@@ -24,8 +24,12 @@ table.px td.num{font-weight:600}
 @media print{
   header.site,footer.site,.tabs,.noprint,.note,.back{display:none!important}
   body{background:#fff}
-  .panel{break-inside:avoid;border:1px solid #ddd}
-  table.px{font-size:12px}
+  h1{font-size:21px;margin:0 0 4px}
+  p.lead{font-size:12px;margin:0 0 8px}
+  .panel{border:1px solid #ddd;margin:8px 0;padding:10px;break-inside:auto}
+  table.px{font-size:11.5px}
+  tr{break-inside:avoid}
+  .metal .box{border:1px solid #ddd}
 }
 </style>
 </head>
@@ -46,7 +50,7 @@ table.px td.num{font-weight:600}
 
   <div class="panel">
     <h2 data-ar="العملات مقابل الجنيه" data-en="Currencies against the pound">العملات مقابل الجنيه</h2>
-    <div class="row">
+    <div class="row noprint">
       <div class="field sm"><label for="amt" data-ar="المبلغ" data-en="Amount">المبلغ</label><input type="number" id="amt" value="100" min="0" step="any" data-testid="amt"></div>
       <div class="field"><label for="from" data-ar="من عملة" data-en="From">من عملة</label><select id="from" data-testid="from"></select></div>
       <div class="field"><label for="to" data-ar="لعملة" data-en="To">لعملة</label><select id="to" data-testid="to"></select></div>
