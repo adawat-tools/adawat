@@ -188,7 +188,7 @@
     });
   }
   function loadFeed(){
-    fetch('../data/deals.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(f){
+    fetch('deals.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(f){
       all = f.deals || [];
       var st = f.stats || {};
       $('feednote').textContent = L('اتفحص ' + (st.seen||0) + ' عرض · اتنشر ' + all.length + ' · اترفض ' + (st.rejected||0) + ' كخصم مش متحقق.',
