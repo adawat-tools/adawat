@@ -3,331 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مولّد المراجع وحاسبة المعدل — صندوق الأدوات</title>
-<meta name="description" content="ولّد مراجع APA 7 وMLA 9 للكتب والأبحاث والمواقع، واحسب المعدل التراكمي GPA داخل المتصفح.">
+<title>مولّد المراجع الأكاديمية APA/MLA — صندوق الأدوات</title>
+<meta name="description" content="ولّد مرجع كتاب بصيغة APA 7 أو MLA 9 أو Chicago من بيانات الكتاب، مع الاستشهاد داخل النص وقائمة مراجع قابلة للنسخ والتصدير.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-.cite{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;line-height:1.9;direction:ltr;text-align:left;text-indent:-24px;padding-right:34px}
+.cite{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;line-height:1.9;direction:ltr;text-align:left;text-indent:-24px;padding-left:34px}
 .cite em{font-style:italic}
 .rule{font-size:12.5px;color:var(--muted);direction:ltr;text-align:left;margin-top:6px}
 .list-item{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
-.list-item .txt{flex:1;direction:ltr;text-align:left;font-size:14.5px;line-height:1.8;text-indent:-22px;padding-right:30px}
+.list-item .txt{flex:1;direction:ltr;text-align:left;font-size:14.5px;line-height:1.8;text-indent:-22px;padding-left:30px}
+.intxt{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:inline-block}
 </style>
 </head>
-<body>
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<body data-title-ar="مولّد المراجع الأكاديمية APA/MLA — صندوق الأدوات" data-title-en="Academic citations APA/MLA — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">صندوق الأدوات</span></div>
+<nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">كل الأدوات</a><span class="langsw"><button data-lang="ar" class="on">ع</button><button data-lang="en">EN</button></span></nav></div></header>
 <main class="wrap">
-  <a class="back" href="../index.html">→ كل الأدوات</a>
-  <h1>المراجع والمعدل التراكمي</h1>
-  <p class="lead">ولّد مرجع بصيغة APA 7 أو MLA 9 للكتب والأبحاث والمواقع، واجمعهم في قائمة واحدة، واحسب معدلك التراكمي.</p>
+  <a class="back" href="../index.html" data-ar="→ كل الأدوات" data-en="→ All tools">→ كل الأدوات</a>
+  <h1 data-ar="مولّد المراجع الأكاديمية" data-en="Academic citation generator">مولّد المراجع الأكاديمية</h1>
+  <p class="lead" data-ar="اكتب بيانات الكتاب مرة واحدة وطلع مرجع APA 7 وMLA 9 وChicago، مع الاستشهاد داخل النص وقائمة مراجع مرتّبة تقدر تنسخها أو تصدّرها." data-en="Enter the book details once and get APA 7, MLA 9 and Chicago references, plus in-text citations and a sorted reference list you can copy or export.">اكتب بيانات الكتاب مرة واحدة وطلع مرجع APA 7 وMLA 9 وChicago، مع الاستشهاد داخل النص وقائمة مراجع مرتّبة تقدر تنسخها أو تصدّرها.</p>
 
   <div class="tabs">
-    <button class="active" data-tab="cite" data-testid="tab-cite">مولّد المراجع</button>
-    <button data-tab="gpa" data-testid="tab-gpa">حاسبة المعدل</button>
+    <button class="active" data-tab="gen" data-testid="tab-gen" data-ar="مولّد المرجع" data-en="Generator">مولّد المرجع</button>
+    <button data-tab="list" data-testid="tab-list" data-ar="قائمة المراجع" data-en="Reference list">قائمة المراجع</button>
   </div>
 
-  <section class="tabpane active" id="pane-cite">
+  <section class="tabpane active" id="pane-gen">
     <div class="panel">
       <div class="row">
-        <div class="field sm">
-          <label for="type">نوع المصدر</label>
-          <select id="type" data-testid="type">
-            <option value="book">كتاب</option>
-            <option value="journal">بحث في مجلة</option>
-            <option value="website">موقع إلكتروني</option>
-          </select>
-        </div>
-        <div class="field sm">
-          <label for="style">الصيغة</label>
-          <select id="style" data-testid="style">
-            <option value="apa">APA 7</option>
-            <option value="mla">MLA 9</option>
-          </select>
-        </div>
-      </div>
-      <div class="row" style="margin-top:10px">
         <div class="field" style="flex:1 1 100%">
-          <label for="authors">المؤلفون (اسم في كل سطر، أو «اللقب, الاسم»)</label>
-          <textarea id="authors" data-testid="authors" style="min-height:70px;direction:rtl;text-align:right" placeholder="Ahmed Ali&#10;Mona Hassan"></textarea>
+          <label for="authors" data-ar="المؤلفون — اسم في كل سطر (اكتب «اللقب, الاسم» أو «الاسم اللقب»)" data-en="Authors — one per line (write &quot;Last, First&quot; or &quot;First Last&quot;)">المؤلفون — اسم في كل سطر (اكتب «اللقب, الاسم» أو «الاسم اللقب»)</label>
+          <textarea id="authors" data-testid="authors" style="min-height:70px;direction:ltr;text-align:left" placeholder="Ahmed Ali&#10;Mona Hassan">Ahmed Ali
+Mona Hassan</textarea>
         </div>
       </div>
       <div class="row" style="margin-top:10px">
-        <div class="field" style="flex:2 1 300px"><label for="title">العنوان</label><input type="text" id="title" data-testid="title" placeholder="Title of the work"></div>
-        <div class="field sm"><label for="year">السنة</label><input type="number" id="year" data-testid="year" placeholder="2026" min="1400" max="2100"></div>
-        <div class="field sm" id="monthWrap" style="display:none"><label for="month">الشهر</label><input type="number" id="month" min="1" max="12" placeholder="3"></div>
-        <div class="field sm" id="dayWrap" style="display:none"><label for="day">اليوم</label><input type="number" id="day" min="1" max="31" placeholder="12"></div>
+        <div class="field" style="flex:2 1 280px"><label for="title" data-ar="عنوان الكتاب" data-en="Book title">عنوان الكتاب</label><input type="text" id="title" data-testid="title" value="أساسيات التصميم الجرافيكي" dir="auto"></div>
+        <div class="field sm"><label for="year" data-ar="سنة النشر" data-en="Year">سنة النشر</label><input type="number" id="year" data-testid="year" value="2024" min="1400" max="2100"></div>
+        <div class="field sm"><label for="edition" data-ar="الطبعة" data-en="Edition">الطبعة</label><input type="text" id="edition" data-testid="edition" placeholder="2nd"></div>
       </div>
       <div class="row" style="margin-top:10px">
-        <div class="field" id="pubWrap"><label for="publisher">الناشر</label><input type="text" id="publisher" data-testid="publisher" placeholder="Publisher"></div>
-        <div class="field" id="containerWrap" style="display:none"><label for="container">اسم المجلة / الموقع</label><input type="text" id="container" data-testid="container" placeholder="Journal or site name"></div>
-        <div class="field sm" id="volWrap" style="display:none"><label for="volume">المجلد</label><input type="text" id="volume" placeholder="12"></div>
-        <div class="field sm" id="issueWrap" style="display:none"><label for="issue">العدد</label><input type="text" id="issue" placeholder="3"></div>
-        <div class="field sm" id="pagesWrap" style="display:none"><label for="pages">الصفحات</label><input type="text" id="pages" placeholder="45-67"></div>
-        <div class="field" id="urlWrap" style="display:none"><label for="url">الرابط (URL / DOI)</label><input type="text" id="url" data-testid="url" placeholder="https://…"></div>
-        <div class="field sm" id="edWrap" style="display:none"><label for="edition">الطبعة</label><input type="text" id="edition" placeholder="2nd"></div>
+        <div class="field"><label for="publisher" data-ar="الناشر" data-en="Publisher">الناشر</label><input type="text" id="publisher" data-testid="publisher" value="دار الكتب"></div>
+        <div class="field"><label for="place" data-ar="مكان النشر" data-en="Place of publication">مكان النشر</label><input type="text" id="place" data-testid="place" value="القاهرة"></div>
+        <div class="field"><label for="url" data-ar="رابط أو DOI (اختياري)" data-en="URL or DOI (optional)">رابط أو DOI (اختياري)</label><input type="text" id="url" data-testid="url" dir="ltr" placeholder="https://…"></div>
+        <div class="field sm"><label for="accessed" data-ar="تاريخ الاطلاع (اختياري)" data-en="Accessed (optional)">تاريخ الاطلاع (اختياري)</label><input type="date" id="accessed" data-testid="accessed"></div>
       </div>
       <div class="row" style="margin-top:12px">
-        <button id="make" data-testid="make">ولّد المرجع</button>
-        <button id="copyCite" class="ghost">انسخ</button>
-        <button id="addList" class="ghost" data-testid="addlist">أضف للقائمة</button>
+        <div class="field sm"><button id="make" data-testid="make" data-ar="ولّد المرجع" data-en="Generate">ولّد المرجع</button></div>
+        <div class="field sm"><button id="addList" class="ghost" data-testid="addlist" data-ar="أضف للقائمة" data-en="Add to list">أضف للقائمة</button></div>
       </div>
     </div>
 
     <div class="panel">
-      <h3 style="margin-top:0">المرجع</h3>
-      <div class="cite" id="citeOut" data-testid="citeout">—</div>
-      <div class="rule" id="citeRule"></div>
-    </div>
+      <h3 style="margin-top:0">APA 7</h3>
+      <div class="cite" id="apaOut" data-testid="apaOut">—</div>
+      <div class="rule">Author, A. A. (Year). <em>Title</em> (ed.). Publisher.</div>
+      <p><span class="mini" data-ar="داخل النص: " data-en="In text: ">داخل النص: </span><span class="intxt" id="apaIn" data-testid="apaIn">—</span></p>
 
-    <div class="panel">
-      <h3 style="margin-top:0">قائمة المراجع <span class="muted" id="listCount"></span></h3>
-      <div id="refList" data-testid="reflist"><span class="muted">مفيش مراجع مضافة لسه.</span></div>
-      <div class="row" style="margin-top:10px">
-        <button id="exportList" class="ghost">تنزيل القائمة (نص)</button>
-        <button id="clearList" class="ghost">تفريغ القائمة</button>
-      </div>
+      <h3>MLA 9</h3>
+      <div class="cite" id="mlaOut" data-testid="mlaOut">—</div>
+      <div class="rule">Author. <em>Title</em>. Edition, Publisher, Year.</div>
+      <p><span class="mini" data-ar="داخل النص: " data-en="In text: ">داخل النص: </span><span class="intxt" id="mlaIn" data-testid="mlaIn">—</span></p>
+
+      <h3>Chicago</h3>
+      <div class="cite" id="chiOut" data-testid="chiOut">—</div>
+      <div class="rule">Author. <em>Title</em>. Edition. Place: Publisher, Year.</div>
+      <p><span class="mini" data-ar="داخل النص: " data-en="In text: ">داخل النص: </span><span class="intxt" id="chiIn" data-testid="chiIn">—</span></p>
     </div>
+    <div class="note" data-ar="القواعد مبنية على دليل APA الإصدار السابع وMLA التاسع وChicago (Notes-Bibliography). للمصادر غير الكتب (مقالات المجلات والتقارير) اكتب اسم الدورية أو الموقع في خانة الناشر مع الرابط." data-en="Rules follow APA 7th, MLA 9th and Chicago notes-bibliography. For non-book sources (journal articles, reports) put the journal or site name in the publisher field and add the URL.">القواعد مبنية على دليل APA الإصدار السابع وMLA التاسع وChicago (Notes-Bibliography). للمصادر غير الكتب (مقالات المجلات والتقارير) اكتب اسم الدورية أو الموقع في خانة الناشر مع الرابط.</div>
   </section>
 
-  <section class="tabpane" id="pane-gpa">
+  <section class="tabpane" id="pane-list">
     <div class="panel">
-      <table>
-        <thead><tr><th>المادة</th><th style="width:110px">الساعات</th><th style="width:130px">التقدير</th><th style="width:60px"></th></tr></thead>
-        <tbody id="gpaRows"></tbody>
-      </table>
-      <div class="row" style="margin-top:12px">
-        <button id="addCourse" class="ghost" data-testid="addcourse">+ مادة</button>
-        <button id="calcGpa" data-testid="calcgpa">احسب المعدل</button>
-        <button id="clearGpa" class="ghost">تفريغ</button>
+      <div class="row">
+        <div class="field"><span class="mini" data-ar="القائمة بتترتب أبجدياً زي ما APA وMLA بتطلب." data-en="The list is sorted alphabetically, as APA and MLA require.">القائمة بتترتب أبجدياً زي ما APA وMLA بتطلب.</span></div>
+        <div class="field sm"><label for="listStyle" data-ar="الصيغة" data-en="Style">الصيغة</label>
+          <select id="listStyle" data-testid="listStyle"><option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="chi">Chicago</option></select>
+        </div>
+        <div class="field sm"><button id="copyAll" class="ghost" data-testid="copyAll" data-ar="انسخ الكل" data-en="Copy all">انسخ الكل</button></div>
+        <div class="field sm"><button id="exportTxt" class="ghost" data-testid="exportTxt" data-ar="نزّل ملف" data-en="Download .txt">نزّل ملف</button></div>
+        <div class="field sm"><button id="clearList" class="ghost" data-testid="clearList" data-ar="امسح القائمة" data-en="Clear list">امسح القائمة</button></div>
       </div>
-      <div id="gpaOut" style="margin-top:16px" data-testid="gpaout"></div>
-      <div class="help">السلم المستخدم: A+ وA = 4.0 · A− = 3.7 · B+ = 3.3 · B = 3.0 · B− = 2.7 · C+ = 2.3 · C = 2.0 · C− = 1.7 · D+ = 1.3 · D = 1.0 · F = 0.</div>
+      <div id="listOut" data-testid="listOut" style="margin-top:12px"></div>
+    </div>
+    <div class="note"><span data-ar="بيكمّل معاك: " data-en="Pairs with: ">بيكمّل معاك: </span>
+      <a href="https://adawat-tools.github.io/glossary/" data-ar="القاموس" data-en="the glossary">القاموس</a>
+      <span data-ar="و" data-en="and">و</span>
+      <a href="https://adawat-tools.github.io/english/" data-ar="كويز الإنجليزي" data-en="the English quiz">كويز الإنجليزي</a>.
     </div>
   </section>
 </main>
-<footer class="site"><div class="wrap">أدوات أكاديمية تعمل في المتصفح — بدون رفع بيانات.</div></footer>
+<footer class="site"><div class="wrap"><span data-ar="مولّد مراجع يعمل في المتصفح — بدون حسابات ولا بيانات بتتسجل." data-en="A citation generator that runs in your browser — no accounts, nothing stored.">مولّد مراجع يعمل في المتصفح — بدون حسابات ولا بيانات بتتسجل.</span></div></footer>
+<script src="../assets/i18n.js"></script>
 <script>
 (function(){
-  var tabBtns = document.querySelectorAll('.tabs button');
-  tabBtns.forEach(function(b){
+  function $(s){ return document.querySelector(s); }
+  function T(ar,en){ return (window.ADW && ADW.lang()==='en') ? en : ar; }
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
     b.addEventListener('click', function(){
-      tabBtns.forEach(function(x){ x.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.tabpane'), function(x){ x.classList.remove('active'); });
       b.classList.add('active');
-      document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.remove('active'); });
       document.getElementById('pane-' + b.getAttribute('data-tab')).classList.add('active');
     });
   });
 
-  var $ = function(id){ return document.getElementById(id); };
-
-  function syncFields(){
-    var t = $('type').value;
-    $('pubWrap').style.display = t === 'book' ? '' : 'none';
-    $('edWrap').style.display = t === 'book' ? '' : 'none';
-    $('containerWrap').style.display = t === 'book' ? 'none' : '';
-    $('volWrap').style.display = t === 'journal' ? '' : 'none';
-    $('issueWrap').style.display = t === 'journal' ? '' : 'none';
-    $('pagesWrap').style.display = t === 'journal' ? '' : 'none';
-    $('urlWrap').style.display = t === 'book' ? 'none' : '';
-    $('monthWrap').style.display = t === 'website' ? '' : 'none';
-    $('dayWrap').style.display = t === 'website' ? '' : 'none';
-    if (t === 'website') $('containerWrap').querySelector('label').textContent = 'اسم الموقع';
-    else if (t === 'journal') $('containerWrap').querySelector('label').textContent = 'اسم المجلة';
-  }
-  $('type').addEventListener('change', syncFields);
-  syncFields();
-
-  function splitAuthors(v){ return v.split(/\n|;/).map(function(s){ return s.trim(); }).filter(Boolean); }
-  function parseName(n){
-    if (n.indexOf(',') > -1){
-      var parts = n.split(',');
-      return {last: parts[0].trim(), first: (parts[1] || '').trim()};
+  function parseAuthor(line){
+    line = line.trim();
+    if (!line) return null;
+    var last, first;
+    if (line.indexOf(',') > -1){
+      var parts = line.split(',');
+      last = parts[0].trim();
+      first = (parts[1] || '').trim();
+    } else {
+      var bits = line.split(/\s+/);
+      last = bits.pop();
+      first = bits.join(' ');
     }
-    var bits = n.split(/\s+/);
-    var last = bits.pop();
-    return {last: last, first: bits.join(' ')};
+    var initials = first.split(/\s+/).filter(Boolean).map(function(w){ return w[0].toUpperCase() + '.'; }).join(' ');
+    return { last: last, first: first, initials: initials };
   }
-  function initials(first){
-    return first.split(/\s+/).filter(Boolean).map(function(w){ return w.charAt(0).toUpperCase() + '.'; }).join(' ');
+  function authors(){
+    return $('#authors').value.split('\n').map(parseAuthor).filter(Boolean);
   }
   function apaAuthors(list){
-    var names = list.map(parseName);
-    var fmt = names.map(function(p){ return (p.last + ', ' + initials(p.first)).replace(/,\s*$/, ''); });
-    if (fmt.length === 1) return fmt[0];
-    if (fmt.length === 2) return fmt[0] + ', & ' + fmt[1];
-    if (fmt.length <= 20) return fmt.slice(0, -1).join(', ') + ', & ' + fmt[fmt.length - 1];
-    return fmt.slice(0, 19).join(', ') + ', … ' + fmt[fmt.length - 1];
+    if (!list.length) return '';
+    var parts = list.map(function(a){ return a.last + ', ' + a.initials; });
+    if (parts.length === 1) return parts[0];
+    if (parts.length === 2) return parts[0] + ', & ' + parts[1];
+    return parts.slice(0, -1).join(', ') + ', & ' + parts[parts.length-1];
   }
   function mlaAuthors(list){
-    var names = list.map(parseName);
-    if (!names.length) return '';
-    var first = names[0].last + ', ' + names[0].first;
-    if (names.length === 1) return first;
-    if (names.length === 2) return first + ', and ' + names[1].first + ' ' + names[1].last;
-    return first + ', et al';
+    if (!list.length) return '';
+    if (list.length === 1) return list[0].last + ', ' + list[0].first;
+    if (list.length === 2) return list[0].last + ', ' + list[0].first + ', and ' + list[1].first + ' ' + list[1].last;
+    return list[0].last + ', ' + list[0].first + ', et al';
   }
-  function sentenceCase(s){
-    if (!s) return s;
-    return s.split(' ').map(function(w, i){
-      if (!w) return w;
-      if (i === 0) return w.charAt(0).toUpperCase() + w.slice(1);
-      if (/[A-Z]{2,}/.test(w)) return w;
-      if (/[0-9]/.test(w)) return w;
-      return w.toLowerCase();
-    }).join(' ');
+  function chiAuthors(list){
+    if (!list.length) return '';
+    if (list.length === 1) return list[0].last + ', ' + list[0].first;
+    if (list.length === 2) return list[0].last + ', ' + list[0].first + ', and ' + list[1].first + ' ' + list[1].last;
+    return list[0].last + ', ' + list[0].first + ', et al';
   }
-  function esc(s){ return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-
-  function build(){
-    var type = $('type').value, style = $('style').value;
-    var authors = splitAuthors($('authors').value);
-    var title = $('title').value.trim();
-    var year = $('year').value.trim();
-    if (!title) return {error: 'اكتب عنوان المصدر'};
-    if (!authors.length) return {error: 'اكتب مؤلف واحد على الأقل'};
-
+  function edition(txt){
+    txt = (txt || '').trim();
+    if (!txt) return '';
+    if (/^\d+$/.test(txt)) return txt + (txt === '1' ? 'st' : txt === '2' ? 'nd' : txt === '3' ? 'rd' : 'th');
+    return txt;
+  }
+  function data(){
+    var a = authors(), y = $('#year').value.trim(), t = $('#title').value.trim();
+    var pub = $('#publisher').value.trim(), place = $('#place').value.trim();
+    var ed = edition($('#edition').value), url = $('#url').value.trim(), acc = $('#accessed').value;
+    return { a: a, y: y, t: t, pub: pub, place: place, ed: ed, url: url, acc: acc };
+  }
+  function build(d, style){
+    var titleItalic = '<em>' + (d.t || 'Title') + '</em>';
     if (style === 'apa'){
-      var a = apaAuthors(authors);
-      if (type === 'book'){
-        var ed = $('edition').value.trim();
-        var pub = $('publisher').value.trim();
-        var t = '<em>' + esc(sentenceCase(title)) + '</em>' + (ed ? ' (' + esc(ed) + ' ed.)' : '');
-        var out = a + ' (' + (year || 'n.d.') + '). ' + t + '.' + (pub ? ' ' + esc(pub) + '.' : '');
-        return {html: out, plain: out.replace(/<[^>]+>/g, ''), rule: 'APA 7 · كتاب'};
-      }
-      if (type === 'journal'){
-        var cont = $('container').value.trim(), vol = $('volume').value.trim(), iss = $('issue').value.trim(), pg = $('pages').value.trim(), url = $('url').value.trim();
-        var out2 = a + ' (' + (year || 'n.d.') + '). ' + esc(sentenceCase(title)) + '. <em>' + esc(cont) + '</em>' +
-          (vol ? ', <em>' + esc(vol) + '</em>' : '') + (iss ? '(' + esc(iss) + ')' : '') + (pg ? ', ' + esc(pg) : '') + '.' +
-          (url ? ' ' + esc(url) : '');
-        return {html: out2, plain: out2.replace(/<[^>]+>/g, ''), rule: 'APA 7 · مقال في مجلة'};
-      }
-      var site = $('container').value.trim(), url2 = $('url').value.trim();
-      var m = Number($('month').value), d = Number($('day').value);
-      var date = year || 'n.d.';
-      if (year && m) date = year + ', ' + MONTHS[m - 1] + (d ? ' ' + d : '');
-      var out3 = a + ' (' + date + '). <em>' + esc(sentenceCase(title)) + '</em>.' + (site ? ' ' + esc(site) + '.' : '') + (url2 ? ' ' + esc(url2) : '');
-      return {html: out3, plain: out3.replace(/<[^>]+>/g, ''), rule: 'APA 7 · صفحة ويب'};
+      var s = apaAuthors(d.a) + ' (' + (d.y || 'n.d.') + '). ' + titleItalic;
+      if (d.ed) s += ' (' + d.ed + ' ed.).';
+      else s += '.';
+      if (d.pub) s += ' ' + d.pub + '.';
+      if (d.url) s += ' ' + d.url;
+      return s;
     }
-
-    var ma = mlaAuthors(authors);
-    if (type === 'book'){
-      var pub2 = $('publisher').value.trim(), ed2 = $('edition').value.trim();
-      var t2 = '<em>' + esc(title) + '</em>' + (ed2 ? ', ' + esc(ed2) + ' ed.' : '') + ', ' + (pub2 ? esc(pub2) + ', ' : '') + (year || 'n.d.') + '.';
-      var p2 = ma + '. ' + t2;
-      return {html: p2, plain: p2.replace(/<[^>]+>/g, ''), rule: 'MLA 9 · كتاب'};
+    if (style === 'mla'){
+      var m = mlaAuthors(d.a) + '. ' + titleItalic + '.';
+      var bits = [];
+      if (d.ed) bits.push(d.ed + ' ed.');
+      if (d.pub) bits.push(d.pub);
+      if (d.y) bits.push(d.y);
+      if (bits.length) m += ' ' + bits.join(', ') + '.';
+      if (d.url) m += ' ' + d.url + '.';
+      if (d.acc) m += ' ' + T('تاريخ الاطلاع ','Accessed ') + d.acc + '.';
+      return m;
     }
-    if (type === 'journal'){
-      var cont2 = $('container').value.trim(), vol2 = $('volume').value.trim(), iss2 = $('issue').value.trim(), pg2 = $('pages').value.trim(), url3 = $('url').value.trim();
-      var parts = [];
-      if (vol2) parts.push('vol. ' + esc(vol2));
-      if (iss2) parts.push('no. ' + esc(iss2));
-      if (year) parts.push(esc(year));
-      if (pg2) parts.push('pp. ' + esc(pg2));
-      var out4 = ma + '. "' + esc(title) + '." <em>' + esc(cont2) + '</em>' + (parts.length ? ', ' + parts.join(', ') : '') + '.' + (url3 ? ' ' + esc(url3) : '');
-      return {html: out4, plain: out4.replace(/<[^>]+>/g, ''), rule: 'MLA 9 · مقال في مجلة'};
-    }
-    var site2 = $('container').value.trim(), url4 = $('url').value.trim();
-    var mm = Number($('month').value), dd = Number($('day').value);
-    var dateStr = (year || 'n.d.');
-    if (year && mm){ dateStr = (dd ? dd + ' ' : '') + MONTHS[mm - 1].slice(0, 3) + '. ' + year; }
-    var out5 = ma + '. "' + esc(title) + '." <em>' + esc(site2) + '</em>, ' + dateStr + (url4 ? ', ' + esc(url4) : '') + '.';
-    return {html: out5, plain: out5.replace(/<[^>]+>/g, ''), rule: 'MLA 9 · صفحة ويب'};
+    var c = chiAuthors(d.a) + '. ' + titleItalic + '.';
+    if (d.ed) c += ' ' + d.ed + ' ed.';
+    if (d.place || d.pub) c += ' ' + [d.place, d.pub].filter(Boolean).join(': ') + ', ' + (d.y || 'n.d.') + '.';
+    else if (d.y) c += ' ' + d.y + '.';
+    if (d.url) c += ' ' + d.url + '.';
+    return c;
+  }
+  function inText(d, style){
+    var last = d.a.length ? d.a[0].last : T('مؤلف','Author');
+    if (style === 'apa') return d.a.length > 2 ? '(' + last + ' et al., ' + (d.y || 'n.d.') + ')' : (d.a.length === 2 ? '(' + last + ' & ' + d.a[1].last + ', ' + (d.y || 'n.d.') + ')' : '(' + last + ', ' + (d.y || 'n.d.') + ')');
+    if (style === 'mla') return '(' + last + ')';
+    return '(' + last + ' ' + (d.y || 'n.d.') + ')';
   }
 
   var current = null;
-  $('make').addEventListener('click', function(){
-    var r = build();
-    if (r.error){
-      $('citeOut').textContent = r.error;
-      $('citeOut').setAttribute('data-plain', '');
-      current = null;
-      return;
-    }
-    $('citeOut').innerHTML = r.html;
-    $('citeOut').setAttribute('data-plain', r.plain);
-    $('citeRule').textContent = r.rule;
-    current = r;
-  });
-
-  $('copyCite').addEventListener('click', function(){
-    if (!current) return;
-    navigator.clipboard.writeText(current.plain);
-    $('citeRule').textContent = 'اتنسخ ✓';
-  });
-
-  var refs = [];
-  function renderList(){
-    var el = $('refList');
-    $('listCount').textContent = refs.length ? '(' + refs.length + ')' : '';
-    if (!refs.length){ el.innerHTML = '<span class="muted">مفيش مراجع مضافة لسه.</span>'; return; }
-    el.innerHTML = refs.map(function(r, i){
-      return '<div class="list-item"><span class="muted">' + (i + 1) + '</span><div class="txt">' + r.html + '</div>' +
-        '<button class="ghost small" data-del="' + i + '">×</button></div>';
-    }).join('');
-    el.querySelectorAll('[data-del]').forEach(function(b){
-      b.addEventListener('click', function(){ refs.splice(Number(b.getAttribute('data-del')), 1); renderList(); });
-    });
+  function render(){
+    var d = data();
+    current = d;
+    $('#apaOut').innerHTML = build(d, 'apa');
+    $('#mlaOut').innerHTML = build(d, 'mla');
+    $('#chiOut').innerHTML = build(d, 'chi');
+    $('#apaIn').textContent = inText(d, 'apa');
+    $('#mlaIn').textContent = inText(d, 'mla');
+    $('#chiIn').textContent = inText(d, 'chi');
   }
-  $('addList').addEventListener('click', function(){
-    if (!current) $('make').click();
-    if (!current) return;
-    refs.push(current);
-    refs.sort(function(a, b){ return a.plain.localeCompare(b.plain); });
-    renderList();
+  $('#make').addEventListener('click', render);
+  ['authors','title','year','edition','publisher','place','url','accessed'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', render);
   });
-  $('clearList').addEventListener('click', function(){ refs = []; renderList(); });
-  $('exportList').addEventListener('click', function(){
-    if (!refs.length) return;
-    var txt = refs.map(function(r){ return r.plain; }).join('\n\n');
-    var blob = new Blob([txt], {type: 'text/plain'});
+  render();
+
+  /* ---- list ---- */
+  var KEY = 'adawat.citations.v1';
+  function getList(){ try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ return []; } }
+  function setList(l){ try{ localStorage.setItem(KEY, JSON.stringify(l)); }catch(e){} }
+  function renderList(){
+    var style = $('#listStyle').value, list = getList(), out = $('#listOut');
+    if (!list.length){ out.innerHTML = '<p class="mini">' + T('القائمة فاضية — ولّد مرجع واضغط «أضف للقائمة».','The list is empty — generate a reference and press “Add to list”.') + '</p>'; return; }
+    var rows = list.map(function(item){
+      var d = { a: item.a.map(function(x){ return x; }), y: item.y, t: item.t, pub: item.pub, place: item.place, ed: item.ed, url: item.url, acc: item.acc };
+      return { sort: (item.a[0] ? item.a[0].last : item.t || '').toLowerCase(), html: build(d, style) };
+    }).sort(function(x, y){ return x.sort < y.sort ? -1 : x.sort > y.sort ? 1 : 0; });
+    out.innerHTML = rows.map(function(r){
+      return '<div class="list-item"><div class="txt">' + r.html + '</div></div>';
+    }).join('');
+    out.setAttribute('data-count', rows.length);
+  }
+  $('#addList').addEventListener('click', function(){
+    var d = data();
+    if (!d.t){ alert(T('اكتب عنوان الكتاب الأول','Enter the book title first')); return; }
+    var list = getList();
+    list.push(d);
+    setList(list);
+    renderList();
+    document.querySelector('[data-tab="list"]').click();
+  });
+  $('#listStyle').addEventListener('change', renderList);
+  $('#clearList').addEventListener('click', function(){ setList([]); renderList(); });
+  $('#copyAll').addEventListener('click', function(){
+    var style = $('#listStyle').value, list = getList();
+    var text = list.map(function(item){ return build(item, style).replace(/<[^>]+>/g, ''); }).sort().join('\n');
+    navigator.clipboard.writeText(text).then(function(){ $('#copyAll').textContent = T('اتنسخ ✓','Copied ✓'); }, function(){});
+  });
+  $('#exportTxt').addEventListener('click', function(){
+    var style = $('#listStyle').value, list = getList();
+    var text = list.map(function(item){ return build(item, style).replace(/<[^>]+>/g, ''); }).sort().join('\n\n');
+    var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'references.txt';
+    a.download = 'references-' + style + '.txt';
     a.click();
   });
-
-  var GRADES = [['A+', 4.0], ['A', 4.0], ['A-', 3.7], ['B+', 3.3], ['B', 3.0], ['B-', 2.7], ['C+', 2.3], ['C', 2.0], ['C-', 1.7], ['D+', 1.3], ['D', 1.0], ['F', 0]];
-  var rowsEl = $('gpaRows');
-  function addCourse(name, credits, grade){
-    var tr = document.createElement('tr');
-    var opts = GRADES.map(function(g){ return '<option value="' + g[1] + '"' + (g[0] === (grade || 'A') ? ' selected' : '') + '>' + g[0] + ' (' + g[1].toFixed(1) + ')</option>'; }).join('');
-    tr.innerHTML = '<td><input type="text" class="c-name" value="' + (name || '') + '" placeholder="اسم المادة"></td>' +
-      '<td><input type="number" class="c-cred" min="0" max="12" step="0.5" value="' + (credits || 3) + '"></td>' +
-      '<td><select class="c-grade">' + opts + '</select></td>' +
-      '<td><button class="ghost small c-del">×</button></td>';
-    rowsEl.appendChild(tr);
-    tr.querySelector('.c-del').addEventListener('click', function(){ tr.remove(); });
-  }
-  function calcGpa(){
-    var pts = 0, creds = 0, n = 0;
-    rowsEl.querySelectorAll('tr').forEach(function(tr){
-      var c = Number(tr.querySelector('.c-cred').value) || 0;
-      var g = Number(tr.querySelector('.c-grade').value);
-      if (c > 0){ pts += c * g; creds += c; n++; }
-    });
-    if (!n){ $('gpaOut').innerHTML = '<span class="badge warn">ضيف مادة واحدة على الأقل</span>'; return; }
-    var gpa = pts / creds;
-    var pct = gpa / 4 * 100;
-    var cls = gpa >= 3.5 ? 'ممتاز' : gpa >= 3.0 ? 'جيد جداً' : gpa >= 2.0 ? 'جيد' : 'محتاج تحسين';
-    $('gpaOut').innerHTML = '<div class="kv">' +
-      '<div class="box"><span class="n" data-testid="gpavalue">' + gpa.toFixed(2) + '</span><span class="l">المعدل التراكمي من 4.0</span></div>' +
-      '<div class="box"><span class="n">' + creds + '</span><span class="l">إجمالي الساعات</span></div>' +
-      '<div class="box"><span class="n">' + n + '</span><span class="l">عدد المواد</span></div>' +
-      '<div class="box"><span class="n">' + pct.toFixed(1) + '%</span><span class="l">المعادل المئوي التقريبي</span></div>' +
-      '</div><p class="muted" style="margin-top:10px">التقدير العام: ' + cls + '</p>';
-    $('gpaOut').setAttribute('data-gpa', gpa.toFixed(2));
-  }
-  $('addCourse').addEventListener('click', function(){ addCourse('', 3, 'A'); });
-  $('calcGpa').addEventListener('click', calcGpa);
-  $('clearGpa').addEventListener('click', function(){ rowsEl.innerHTML = ''; $('gpaOut').innerHTML = ''; addCourse('', 3, 'A'); });
-
-  addCourse('', 3, 'A');
-  addCourse('', 3, 'A');
-  addCourse('', 3, 'A');
   renderList();
+  document.addEventListener('langchange', function(){ render(); renderList(); });
 })();
 </script>
 </body>

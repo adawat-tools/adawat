@@ -3,348 +3,403 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بندول ونغمات — صندوق الأدوات</title>
-<meta name="description" content="بندول إيقاع بدقة، مولّد نغمات وترددات، وتيونر لضبط الجيتار والعود يعمل بالكامل في المتصفح بـ Web Audio.">
+<title>أدوات الموسيقيين: تيونر وبندول — صندوق الأدوات</title>
+<meta name="description" content="تيونر دقيق بالمايك لبندول إيقاع ونغمات مرجعية في صفحة واحدة، بجافاسكريبت وWeb Audio جوه المتصفح.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-.beats{display:flex;gap:10px;justify-content:center;margin:16px 0}
-.beat{width:34px;height:34px;border-radius:50%;background:#e2e8f0;transition:.08s;border:2px solid #cbd5e1}
-.beat.on{background:#0f766e;border-color:#0f766e;transform:scale(1.18)}
-.beat.accent.on{background:#f59e0b;border-color:#f59e0b}
-.bpm{font-size:56px;font-weight:700;text-align:center;color:var(--accent2);line-height:1;font-variant-numeric:tabular-nums}
-.tuner-note{font-size:64px;font-weight:700;text-align:center;line-height:1;color:var(--accent2);direction:ltr}
-.tuner-cents{text-align:center;font-size:15px;margin-top:6px}
-.gauge{height:12px;border-radius:999px;background:linear-gradient(90deg,#fecaca,#fde68a,#bbf7d0,#fde68a,#fecaca);position:relative;margin:14px 0}
-.gauge > i{position:absolute;top:-4px;width:4px;height:20px;background:#0f172a;border-radius:2px;left:50%;transform:translateX(-50%)}
+.big{font-size:44px;font-weight:700;color:var(--accent2);line-height:1;text-align:center}
+.beats{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.beats i{width:26px;height:26px;border-radius:50%;background:#e2e8f0;display:block;transition:background .08s,transform .08s}
+.beats i.on{background:#0f766e;transform:scale(1.18)}
+.beats i.accent{background:#0ea5e9}
+.beats i.accent.on{background:#0369a1;transform:scale(1.25)}
+.tuner-note{font-size:52px;font-weight:700;text-align:center;color:var(--accent2);line-height:1.1}
+.tuner-cents{text-align:center;color:var(--muted);font-size:14px;min-height:22px}
+.gauge{position:relative;height:14px;background:linear-gradient(90deg,#f59e0b 0%,#e2e8f0 25%,#15803d 50%,#e2e8f0 75%,#f59e0b 100%);border-radius:999px;margin:14px 0 4px}
+.gauge i{position:absolute;top:-4px;left:50%;width:4px;height:22px;background:#0f172a;border-radius:2px;transform:translateX(-2px)}
+.strings{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:12px}
+.strings button{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:13px;padding:8px 6px}
+.strings button.hit{border-color:#14b8a6;background:#f0fdfa;color:#0f766e}
 </style>
 </head>
-<body>
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<body data-title-ar="أدوات الموسيقيين: تيونر وبندول — صندوق الأدوات" data-title-en="Musician tools: tuner &amp; metronome — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">صندوق الأدوات</span></div>
+<nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">كل الأدوات</a><span class="langsw"><button data-lang="ar" class="on">ع</button><button data-lang="en">EN</button></span></nav></div></header>
 <main class="wrap">
-  <a class="back" href="../index.html">→ كل الأدوات</a>
-  <h1>بندول ونغمات</h1>
-  <p class="lead">بندول إيقاع دقيق، مولّد نغمات لكل الترددات، وتيونر بيسمع الآلة عن طريق المايك. كله بـ Web Audio المدمج في المتصفح، بدون ملفات صوت ولا سيرفر.</p>
+  <a class="back" href="../index.html" data-ar="→ كل الأدوات" data-en="→ All tools">→ كل الأدوات</a>
+  <h1 data-ar="أدوات الموسيقيين" data-en="Musician tools">أدوات الموسيقيين</h1>
+  <p class="lead" data-ar="بندول إيقاع بدقة، تيونر بيسمع من مايك جهازك، ونغمات مرجعية لضبط أوتار الآلة — كله في صفحة واحدة بدون أي تسجيل أو تحميل." data-en="A precise metronome, a tuner that listens through your microphone, and reference tones for tuning strings — one page, nothing to install.">بندول إيقاع بدقة، تيونر بيسمع من مايك جهازك، ونغمات مرجعية لضبط أوتار الآلة — كله في صفحة واحدة بدون أي تسجيل أو تحميل.</p>
 
   <div class="tabs">
-    <button class="active" data-tab="metro" data-testid="tab-metro">البندول</button>
-    <button data-tab="tone" data-testid="tab-tone">مولّد النغمات</button>
-    <button data-tab="tuner" data-testid="tab-tuner">التيونر</button>
+    <button class="active" data-tab="metro" data-testid="tab-metro" data-ar="البندول" data-en="Metronome">البندول</button>
+    <button data-tab="tuner" data-testid="tab-tuner" data-ar="التيونر" data-en="Tuner">التيونر</button>
+    <button data-tab="tone" data-testid="tab-tone" data-ar="نغمات مرجعية" data-en="Reference tones">نغمات مرجعية</button>
   </div>
 
   <section class="tabpane active" id="pane-metro">
     <div class="panel">
-      <div class="bpm" id="bpmView" data-testid="bpmview">100</div>
-      <div class="muted" style="text-align:center;margin-bottom:6px">نبضة في الدقيقة</div>
+      <div class="big" id="bpmView" data-testid="bpmview">100</div>
+      <div class="muted" style="text-align:center" data-ar="نبضة في الدقيقة" data-en="beats per minute">نبضة في الدقيقة</div>
       <div class="beats" id="beats" data-testid="beats"></div>
-      <div class="row">
+      <div class="row" style="margin-top:14px">
         <div class="field" style="flex:2 1 260px">
-          <label for="bpm">السرعة <span class="muted">30 – 300</span></label>
-          <input type="range" id="bpm" min="30" max="300" value="100" style="width:100%" data-testid="bpm">
+          <label for="bpm" data-ar="السرعة" data-en="Tempo">السرعة</label>
+          <input type="range" id="bpm" min="30" max="260" value="100" style="width:100%" data-testid="bpm">
         </div>
         <div class="field sm">
-          <label for="sig">الميزان</label>
+          <label for="sig" data-ar="الميزان" data-en="Time signature">الميزان</label>
           <select id="sig" data-testid="sig">
             <option value="2">2/4</option>
             <option value="3">3/4</option>
             <option value="4" selected>4/4</option>
+            <option value="5">5/4</option>
             <option value="6">6/8</option>
-          </select>
-        </div>
-        <div class="field sm"><button id="startMetro" data-testid="startmetro">ابدأ</button></div>
-        <div class="field sm"><button id="tap" class="ghost" data-testid="tap">دق بالسرعة</button></div>
-      </div>
-      <div class="help">البندول بيستخدم جدولة مسبقة على ساعة الصوت في المتصفح، فالنبضات ثابتة ومش بتتأثر بتحميل الصفحة.</div>
-    </div>
-  </section>
-
-  <section class="tabpane" id="pane-tone">
-    <div class="panel">
-      <div class="bpm" id="freqview" data-testid="freqview">440 Hz</div>
-      <div class="muted" style="text-align:center" id="noteview" data-testid="noteview">A4</div>
-      <div class="row" style="margin-top:14px">
-        <div class="field" style="flex:2 1 260px">
-          <label for="freq">التردد <span class="muted">20 – 2000 هرتز</span></label>
-          <input type="range" id="freq" min="20" max="2000" value="440" style="width:100%" data-testid="freq">
-        </div>
-        <div class="field sm">
-          <label for="wave">الموجة</label>
-          <select id="wave" data-testid="wave">
-            <option value="sine">جيبية (sine)</option>
-            <option value="triangle">مثلثة</option>
-            <option value="square">مربعة</option>
-            <option value="sawtooth">منشارية</option>
+            <option value="7">7/8</option>
+            <option value="9">9/8</option>
+            <option value="12">12/8</option>
           </select>
         </div>
         <div class="field sm">
-          <label for="vol">الصوت <span id="volv" class="muted">0.3</span></label>
-          <input type="range" id="vol" min="0" max="1" step="0.05" value="0.3" style="width:100%">
+          <label for="sub" data-ar="التقسيم" data-en="Subdivision">التقسيم</label>
+          <select id="sub" data-testid="sub">
+            <option value="1" selected data-ar="نبضة" data-en="Quarter">نبضة</option>
+            <option value="2" data-ar="نص" data-en="Eighth">نص</option>
+            <option value="3" data-ar="ثلث" data-en="Triplet">ثلث</option>
+            <option value="4" data-ar="ربع" data-en="Sixteenth">ربع</option>
+          </select>
         </div>
-        <div class="field sm"><button id="playTone" data-testid="playtone">شغّل</button></div>
+        <div class="field sm">
+          <label for="sound" data-ar="الصوت" data-en="Sound">الصوت</label>
+          <select id="sound" data-testid="sound">
+            <option value="click" data-ar="كليك" data-en="Click">كليك</option>
+            <option value="wood" data-ar="خشب" data-en="Wood">خشب</option>
+            <option value="beep" data-ar="صفير" data-en="Beep">صفير</option>
+          </select>
+        </div>
       </div>
-      <div class="row" style="margin-top:6px">
-        <button class="ghost small" data-note="82.41">E2</button>
-        <button class="ghost small" data-note="110">A2</button>
-        <button class="ghost small" data-note="146.83">D3</button>
-        <button class="ghost small" data-note="196">G3</button>
-        <button class="ghost small" data-note="246.94">B3</button>
-        <button class="ghost small" data-note="329.63">E4</button>
-        <button class="ghost small" data-note="440">A4</button>
-        <span class="muted">أوتار الجيتار القياسية</span>
+      <div class="row" style="margin-top:12px">
+        <div class="field sm"><button id="startMetro" data-testid="startmetro" data-ar="ابدأ" data-en="Start">ابدأ</button></div>
+        <div class="field sm"><button id="tap" class="ghost" data-testid="tap" data-ar="دق بالسرعة" data-en="Tap tempo">دق بالسرعة</button></div>
+        <div class="field"><span class="mini" id="barView" data-testid="barview"></span></div>
       </div>
+      <div class="note" data-ar="البندول بيجدول النبضات على ساعة الصوت نفسه (Web Audio)، فالسرعة ثابتة مهما كان تحميل الصفحة." data-en="Beats are scheduled on the audio clock (Web Audio), so the tempo stays steady whatever the page is doing.">البندول بيجدول النبضات على ساعة الصوت نفسه (Web Audio)، فالسرعة ثابتة مهما كان تحميل الصفحة.</div>
     </div>
   </section>
 
   <section class="tabpane" id="pane-tuner">
     <div class="panel">
       <div class="tuner-note" id="tunennote" data-testid="tunennote">—</div>
-      <div class="tuner-cents" id="tunecents" data-testid="tunecents">اضغط «ابدأ الاستماع» واسمح بالمايك</div>
+      <div class="tuner-cents" id="tunecents" data-testid="tunecents" data-ar="اضغط «ابدأ الاستماع» واسمح بالمايك" data-en="Press “Start listening” and allow the microphone">اضغط «ابدأ الاستماع» واسمح بالمايك</div>
       <div class="gauge"><i id="gaugeMark"></i></div>
-      <div class="row">
-        <button id="startTuner" data-testid="starttuner">ابدأ الاستماع</button>
-        <button id="stopTuner" class="ghost">إيقاف</button>
-        <span class="muted" id="tunehz" data-testid="tunehz" dir="ltr"></span>
+      <div class="muted" style="text-align:center" id="tunehz" data-testid="tunehz" dir="ltr"></div>
+      <div class="row" style="margin-top:12px">
+        <div class="field sm"><button id="startTuner" data-testid="starttuner" data-ar="ابدأ الاستماع" data-en="Start listening">ابدأ الاستماع</button></div>
+        <div class="field sm"><button id="stopTuner" class="ghost" data-testid="stoptuner" data-ar="إيقاف" data-en="Stop">إيقاف</button></div>
+        <div class="field sm">
+          <label for="inst" data-ar="الآلة" data-en="Instrument">الآلة</label>
+          <select id="inst" data-testid="inst">
+            <option value="chromatic" data-ar="كروماتيك (أي نغمة)" data-en="Chromatic (any note)">كروماتيك (أي نغمة)</option>
+            <option value="guitar" data-ar="جيتار" data-en="Guitar">جيتار</option>
+            <option value="bass" data-ar="باص" data-en="Bass">باص</option>
+            <option value="violin" data-ar="كمان" data-en="Violin">كمان</option>
+            <option value="oud" data-ar="عود" data-en="Oud">عود</option>
+            <option value="ukulele" data-ar="يوكليلي" data-en="Ukulele">يوكليلي</option>
+          </select>
+        </div>
       </div>
-      <div class="note">الصوت بيتم تحليله جوّه المتصفح بس. مفيش تسجيل بيتبعت لأي مكان، ومفيش إذن تخزين. لو المتصفح رفض المايك، تأكد إن الصفحة مفتوحة على https.</div>
+      <div class="strings" id="strings" data-testid="strings"></div>
+      <div class="note" data-ar="الصوت بيتحلّل جوه المتصفح فقط: مفيش تسجيل بيتحفظ ولا بيتنقل لأي مكان. استخدم مايك قريب من الآلة وقلّل الضوضاء حواليك لدقة أعلى." data-en="Audio is analysed in the browser only: nothing is saved or sent anywhere. Use a mic close to the instrument and keep the room quiet for better accuracy.">الصوت بيتحلّل جوه المتصفح فقط: مفيش تسجيل بيتحفظ ولا بيتنقل لأي مكان. استخدم مايك قريب من الآلة وقلّل الضوضاء حواليك لدقة أعلى.</div>
+    </div>
+  </section>
+
+  <section class="tabpane" id="pane-tone">
+    <div class="panel">
+      <div class="big" id="freqview" data-testid="freqview" dir="ltr">440 Hz</div>
+      <div class="muted" style="text-align:center" id="noteview" data-testid="noteview">A4</div>
+      <div class="row" style="margin-top:14px">
+        <div class="field" style="flex:2 1 260px">
+          <label for="freq" data-ar="التردد" data-en="Frequency">التردد</label>
+          <input type="range" id="freq" min="20" max="2000" value="440" style="width:100%" data-testid="freq">
+        </div>
+        <div class="field sm">
+          <label for="wave" data-ar="شكل الموجة" data-en="Waveform">شكل الموجة</label>
+          <select id="wave" data-testid="wave">
+            <option value="sine">Sine</option>
+            <option value="triangle">Triangle</option>
+            <option value="square">Square</option>
+          </select>
+        </div>
+        <div class="field sm">
+          <label for="vol" data-ar="الصوت" data-en="Volume">الصوت <span id="volv" class="muted">0.3</span></label>
+          <input type="range" id="vol" min="0" max="1" step="0.05" value="0.3" style="width:100%">
+        </div>
+        <div class="field sm"><button id="playTone" data-testid="playtone" data-ar="شغّل" data-en="Play">شغّل</button></div>
+      </div>
+      <div class="strings" id="presets" data-testid="presets"></div>
     </div>
   </section>
 </main>
-<footer class="site"><div class="wrap">أدوات صوت تعمل محلياً — Web Audio API.</div></footer>
+<footer class="site"><div class="wrap"><span data-ar="صندوق الأدوات — أدوات مجانية تعمل في المتصفح." data-en="Adawat — free tools that run in your browser.">صندوق الأدوات — أدوات مجانية تعمل في المتصفح.</span></div></footer>
+<script src="../assets/i18n.js"></script>
 <script>
 (function(){
+  function $(s){ return document.querySelector(s); }
+  function T(ar,en){ return (window.ADW && ADW.lang()==='en') ? en : ar; }
+  var AC = window.AudioContext || window.webkitAudioContext;
   var ac = null;
-  function audio(){
-    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
-    if (ac.state === 'suspended') ac.resume();
-    return ac;
-  }
+  function ctx(){ if (!ac) ac = new AC(); if (ac.state === 'suspended') ac.resume(); return ac; }
 
-  var tabBtns = document.querySelectorAll('.tabs button');
-  tabBtns.forEach(function(b){
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
     b.addEventListener('click', function(){
-      tabBtns.forEach(function(x){ x.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.tabpane'), function(x){ x.classList.remove('active'); });
       b.classList.add('active');
-      document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.remove('active'); });
-      document.getElementById('pane-' + b.getAttribute('data-tab')).classList.add('active');
+      var p = document.getElementById('pane-' + b.getAttribute('data-tab'));
+      if (p) p.classList.add('active');
     });
   });
 
-  // ---------- metronome ----------
-  var bpmEl = document.getElementById('bpm'), bpmView = document.getElementById('bpmView');
-  var sigEl = document.getElementById('sig'), beatsEl = document.getElementById('beats');
-  var startBtn = document.getElementById('startMetro');
-  var running = false, nextTime = 0, beat = 0, timer = null, beatCount = 0;
+  /* ---------------- metronome ---------------- */
+  var bpm = 100, sig = 4, sub = 1, running = false;
+  var nextTime = 0, step = 0, timer = null, queue = [], bar = 0;
+  var beatsEl = $('#beats');
 
   function drawBeats(){
-    var n = Number(sigEl.value);
     beatsEl.innerHTML = '';
-    for (var i = 0; i < n; i++){
-      var d = document.createElement('div');
-      d.className = 'beat' + (i === 0 ? ' accent' : '');
+    for (var i = 0; i < sig; i++){
+      var d = document.createElement('i');
+      if (i === 0) d.className = 'accent';
       beatsEl.appendChild(d);
     }
   }
-  drawBeats();
-  sigEl.addEventListener('change', function(){ drawBeats(); beat = 0; });
-  bpmEl.addEventListener('input', function(){ bpmView.textContent = bpmEl.value; });
-
-  function click(time, accent){
-    var a = audio();
-    var osc = a.createOscillator(), g = a.createGain();
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(accent ? 1800 : 1100, time);
-    g.gain.setValueAtTime(0.0001, time);
-    g.gain.exponentialRampToValueAtTime(accent ? 0.5 : 0.28, time + 0.002);
-    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.045);
-    osc.connect(g); g.connect(a.destination);
-    osc.start(time); osc.stop(time + 0.06);
-    var idx = beat;
-    var wait = Math.max(0, (time - a.currentTime) * 1000);
-    setTimeout(function(){
-      var nodes = beatsEl.children;
-      for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove('on');
-      if (nodes[idx]) nodes[idx].classList.add('on');
-    }, wait);
+  function click(t, accent, subdivision){
+    var c = ctx(), o = c.createOscillator(), g = c.createGain();
+    var sound = $('#sound').value;
+    if (sound === 'beep'){ o.type = 'sine'; o.frequency.value = accent ? 1000 : 760; }
+    else if (sound === 'wood'){ o.type = 'triangle'; o.frequency.value = accent ? 1400 : 900; }
+    else { o.type = 'square'; o.frequency.value = accent ? 1600 : 1100; }
+    var vol = accent ? 0.35 : (subdivision ? 0.12 : 0.2);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + 0.07);
+    queue.push({ t: t, beat: Math.floor(step % (sig*sub) / sub), accent: accent, subdivision: !!subdivision });
   }
-
   function scheduler(){
-    var a = audio();
-    var interval = 60 / Number(bpmEl.value);
-    while (nextTime < a.currentTime + 0.12){
-      click(nextTime, beat === 0);
-      nextTime += interval;
-      beatCount++;
-      beat = (beat + 1) % Number(sigEl.value);
+    var c = ctx();
+    while (nextTime < c.currentTime + 0.12){
+      var pos = step % (sig * sub);
+      var isBeat = pos % sub === 0;
+      var beatIndex = Math.floor(pos / sub);
+      var accent = isBeat && beatIndex === 0;
+      click(nextTime, accent, !isBeat);
+      nextTime += 60 / bpm / sub;
+      step++;
     }
   }
-
-  startBtn.addEventListener('click', function(){
-    var a = audio();
-    if (running){
-      running = false; clearInterval(timer); startBtn.textContent = 'ابدأ';
-      for (var i = 0; i < beatsEl.children.length; i++) beatsEl.children[i].classList.remove('on');
-      return;
+  function paint(){
+    var c = ctx(), now = c.currentTime;
+    while (queue.length && queue[0].t <= now + 0.02){
+      var q = queue.shift();
+      var dots = beatsEl.children;
+      for (var i = 0; i < dots.length; i++) dots[i].classList.remove('on');
+      if (dots[q.beat] && !q.subdivision){
+        dots[q.beat].classList.add('on');
+        if (q.beat === 0) bar++;
+        $('#barView').textContent = T('الميزان ', 'Bar ') + bar;
+      }
     }
-    running = true; beat = 0; beatCount = 0; nextTime = a.currentTime + 0.08;
-    scheduler();
+    if (running) requestAnimationFrame(paint);
+  }
+  function start(){
+    if (running) return;
+    running = true; step = 0; bar = 0; queue = [];
+    nextTime = ctx().currentTime + 0.08;
     timer = setInterval(scheduler, 25);
-    startBtn.textContent = 'وقّف';
-  });
+    $('#startMetro').textContent = T('وقّف', 'Stop');
+    requestAnimationFrame(paint);
+  }
+  function stop(){
+    running = false;
+    if (timer) clearInterval(timer);
+    timer = null;
+    $('#startMetro').textContent = T('ابدأ', 'Start');
+    Array.prototype.forEach.call(beatsEl.children, function(d){ d.classList.remove('on'); });
+  }
+  $('#startMetro').addEventListener('click', function(){ running ? stop() : start(); });
+  $('#bpm').addEventListener('input', function(){ bpm = Number(this.value); $('#bpmView').textContent = bpm; });
+  $('#sig').addEventListener('change', function(){ sig = Number(this.value); drawBeats(); });
+  $('#sub').addEventListener('change', function(){ sub = Number(this.value); });
+  drawBeats();
 
-  // tap tempo
   var taps = [];
-  document.getElementById('tap').addEventListener('click', function(){
+  $('#tap').addEventListener('click', function(){
     var now = performance.now();
-    taps = taps.filter(function(t){ return now - t < 3000; });
+    if (taps.length && now - taps[taps.length-1] > 2200) taps = [];
     taps.push(now);
-    if (taps.length >= 2){
+    if (taps.length > 1 && taps.length <= 6){
       var sum = 0;
       for (var i = 1; i < taps.length; i++) sum += taps[i] - taps[i-1];
       var avg = sum / (taps.length - 1);
-      var bpm = Math.round(60000 / avg);
-      bpm = Math.max(30, Math.min(300, bpm));
-      bpmEl.value = bpm; bpmView.textContent = bpm;
-      if (running){ /* scheduler reads bpmEl live */ }
+      bpm = Math.max(30, Math.min(260, Math.round(60000 / avg)));
+      $('#bpm').value = bpm; $('#bpmView').textContent = bpm;
     }
+    if (taps.length > 6) taps = taps.slice(-6);
   });
 
-  // ---------- tone ----------
-  var freqEl = document.getElementById('freq'), freqview = document.getElementById('freqview');
-  var noteview = document.getElementById('noteview'), waveEl = document.getElementById('wave'), volEl = document.getElementById('vol'), volv = document.getElementById('volv');
-  var osc = null, gainNode = null, toneOn = false;
-  var NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-
-  function noteFromFreq(f){
-    if (!f || f <= 0) return {name: '—', cents: 0};
-    var midi = 69 + 12 * Math.log2(f / 440);
-    var nearest = Math.round(midi);
-    var cents = Math.round((midi - nearest) * 100);
-    var name = NAMES[((nearest % 12) + 12) % 12] + (Math.floor(nearest / 12) - 1);
-    return {name: name, cents: cents, midi: nearest};
+  /* ---------------- tuner ---------------- */
+  var NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  var INSTR = {
+    chromatic: [],
+    guitar: [82.41, 110.00, 146.83, 196.00, 246.94, 329.63],
+    bass: [41.20, 55.00, 73.42, 98.00],
+    violin: [196.00, 293.66, 440.00, 659.25],
+    oud: [73.42, 98.00, 110.00, 146.83, 196.00, 261.63],
+    ukulele: [392.00, 261.63, 329.63, 440.00]
+  };
+  function noteName(f){
+    var n = Math.round(12 * Math.log(f/440) / Math.LN2) + 69;
+    return { name: NOTES[((n % 12) + 12) % 12], oct: Math.floor(n/12) - 1, midi: n };
   }
-
-  function updateFreqUI(){
-    var f = Number(freqEl.value);
-    freqview.textContent = f + ' Hz';
-    var n = noteFromFreq(f);
-    noteview.textContent = n.name + (Math.abs(n.cents) > 1 ? ' (' + (n.cents > 0 ? '+' : '') + n.cents + ' cent)' : '');
-    if (osc){ osc.frequency.cancelScheduledValues(ac.currentTime); osc.frequency.value = f; }
+  function centsOff(f){
+    var n = 12 * Math.log(f/440) / Math.LN2 + 69;
+    return (n - Math.round(n)) * 100;
   }
-  freqEl.addEventListener('input', updateFreqUI);
-  volEl.addEventListener('input', function(){
-    volv.textContent = Number(volEl.value).toFixed(2);
-    if (gainNode) gainNode.gain.setTargetAtTime(Number(volEl.value) * 0.6, ac.currentTime, 0.02);
-  });
-  waveEl.addEventListener('change', function(){ if (osc) osc.type = waveEl.value; });
-
-  document.getElementById('playTone').addEventListener('click', function(){
-    var a = audio();
-    if (toneOn){
-      if (gainNode) gainNode.gain.setTargetAtTime(0, a.currentTime, 0.02);
-      if (osc){ var o = osc; setTimeout(function(){ try { o.stop(); } catch(e){} }, 120); }
-      osc = null; gainNode = null; toneOn = false;
-      this.textContent = 'شغّل';
-      return;
-    }
-    osc = a.createOscillator();
-    gainNode = a.createGain();
-    osc.type = waveEl.value;
-    osc.frequency.value = Number(freqEl.value);
-    gainNode.gain.value = 0;
-    gainNode.gain.setTargetAtTime(Number(volEl.value) * 0.6, a.currentTime, 0.02);
-    osc.connect(gainNode); gainNode.connect(a.destination);
-    osc.start();
-    toneOn = true;
-    this.textContent = 'وقّف';
-  });
-
-  document.querySelectorAll('[data-note]').forEach(function(b){
-    b.addEventListener('click', function(){
-      freqEl.value = b.getAttribute('data-note');
-      updateFreqUI();
+  function drawStrings(){
+    var inst = $('#inst').value, list = INSTR[inst] || [], box = $('#strings');
+    box.innerHTML = '';
+    if (!list.length){ box.innerHTML = '<span class="mini">' + T('اختار آلة لعرض أوتارها', 'Pick an instrument to see its strings') + '</span>'; return; }
+    list.forEach(function(f){
+      var nm = noteName(f), b = document.createElement('button');
+      b.textContent = nm.name + nm.oct + ' · ' + f.toFixed(1) + 'Hz';
+      b.setAttribute('data-freq', f);
+      b.addEventListener('click', function(){ playTone(f); });
+      box.appendChild(b);
     });
-  });
-  updateFreqUI();
+  }
+  $('#inst').addEventListener('change', drawStrings);
+  drawStrings();
 
-  // ---------- tuner ----------
-  var tunennote = document.getElementById('tunennote'), tunecents = document.getElementById('tunecents'), tunehz = document.getElementById('tunehz'), mark = document.getElementById('gaugeMark');
-  var stream = null, analyser = null, buf = null, tunerTimer = null;
-
+  var stream = null, analyser = null, buf = null, raf = null, srcNode = null;
+  function stopTuner(){
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+    if (stream) stream.getTracks().forEach(function(t){ t.stop(); });
+    stream = null;
+    if (srcNode){ try{ srcNode.disconnect(); }catch(e){} srcNode = null; }
+    $('#tunecents').textContent = T('متوقف', 'Stopped');
+    $('#tunennote').textContent = '—';
+  }
   function autoCorrelate(data, sampleRate){
-    var SIZE = data.length;
-    var rms = 0;
-    for (var i = 0; i < SIZE; i++){ var v = data[i]; rms += v * v; }
-    rms = Math.sqrt(rms / SIZE);
-    if (rms < 0.01) return -1;
+    var SIZE = data.length, rms = 0, i;
+    for (i = 0; i < SIZE; i++) rms += data[i]*data[i];
+    rms = Math.sqrt(rms/SIZE);
+    if (rms < 0.008) return -1;
     var r1 = 0, r2 = SIZE - 1, thres = 0.2;
-    for (var a = 0; a < SIZE / 2; a++){ if (Math.abs(data[a]) < thres){ r1 = a; break; } }
-    for (var b = 1; b < SIZE / 2; b++){ if (Math.abs(data[SIZE - b]) < thres){ r2 = SIZE - b; break; } }
-    data = data.slice(r1, r2);
-    SIZE = data.length;
-    var c = new Float32Array(SIZE);
-    for (var lag = 0; lag < SIZE; lag++){
-      var sum = 0;
-      for (var j = 0; j < SIZE - lag; j++) sum += data[j] * data[j + lag];
-      c[lag] = sum;
-    }
+    for (i = 0; i < SIZE/2; i++) if (Math.abs(data[i]) < thres){ r1 = i; break; }
+    for (i = 1; i < SIZE/2; i++) if (Math.abs(data[SIZE-i]) < thres){ r2 = SIZE-i; break; }
+    var b = data.slice(r1, r2), n = b.length, c = new Array(n).fill(0);
+    for (i = 0; i < n; i++) for (var j = 0; j < n-i; j++) c[i] += b[j]*b[j+i];
     var d = 0;
-    while (d < SIZE - 1 && c[d] > c[d + 1]) d++;
+    while (d < n-1 && c[d] > c[d+1]) d++;
     var maxval = -1, maxpos = -1;
-    for (var k = d; k < SIZE; k++){
-      if (c[k] > maxval){ maxval = c[k]; maxpos = k; }
-    }
+    for (i = d; i < n; i++){ if (c[i] > maxval){ maxval = c[i]; maxpos = i; } }
     var T0 = maxpos;
-    if (T0 <= 0) return -1;
-    var x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
-    var a2 = (x1 + x3 - 2 * x2) / 2, b2 = (x3 - x1) / 2;
-    if (a2) T0 = T0 - b2 / (2 * a2);
+    var x1 = c[T0-1] || 0, x2 = c[T0], x3 = c[T0+1] || 0;
+    var a = (x1 + x3 - 2*x2)/2, bb = (x3 - x1)/2;
+    if (a) T0 = T0 - bb/(2*a);
     return sampleRate / T0;
   }
-
-  document.getElementById('startTuner').addEventListener('click', async function(){
-    if (stream) return;
-    try {
-      var a = audio();
-      stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, autoGainControl: false, noiseSuppression: false}});
-      var src = a.createMediaStreamSource(stream);
-      analyser = a.createAnalyser();
-      analyser.fftSize = 2048;
-      src.connect(analyser);
-      buf = new Float32Array(analyser.fftSize);
-      tunecents.textContent = 'بيسمع… اعزف نغمة واحدة';
-      tunerTimer = setInterval(function(){
-        analyser.getFloatTimeDomainData(buf);
-        var f = autoCorrelate(buf, a.sampleRate);
-        if (f > 40 && f < 2000){
-          var n = noteFromFreq(f);
-          tunennote.textContent = n.name;
-          tunecents.textContent = (n.cents === 0 ? 'مضبوط ✓' : (n.cents > 0 ? 'حاد +' + n.cents : 'واطي ' + n.cents) + ' cent');
-          tunehz.textContent = f.toFixed(1) + ' Hz';
-          var pct = Math.max(0, Math.min(100, 50 + n.cents * 2));
-          mark.style.left = pct + '%';
-        }
-      }, 120);
-    } catch (e){
-      tunecents.textContent = 'المايك مش متاح: ' + e.message;
+  function loop(){
+    if (!analyser) return;
+    analyser.getFloatTimeDomainData(buf);
+    var f = autoCorrelate(buf, ac.sampleRate);
+    if (f > 40 && f < 1500){
+      var nm = noteName(f), cents = centsOff(f);
+      $('#tunennote').textContent = nm.name + nm.oct;
+      var centsTxt = (cents > 0 ? '+' : '') + cents.toFixed(0);
+      var state = Math.abs(cents) < 5 ? T('مضبوط', 'in tune') : (cents > 0 ? T('عالي', 'sharp') : T('واطي', 'flat'));
+      $('#tunecents').textContent = state + ' · ' + centsTxt + T(' سنت', ' cents');
+      $('#tunehz').textContent = f.toFixed(2) + ' Hz';
+      var pct = 50 + Math.max(-50, Math.min(50, cents));
+      $('#gaugeMark').style.left = pct + '%';
+      var inst = $('#inst').value, list = INSTR[inst] || [];
+      Array.prototype.forEach.call($('#strings').children, function(b){
+        var bf = Number(b.getAttribute('data-freq'));
+        b.classList.toggle('hit', bf && Math.abs(1200*Math.log(f/bf)/Math.LN2) < 35);
+      });
     }
+    raf = requestAnimationFrame(loop);
+  }
+  $('#startTuner').addEventListener('click', function(){
+    if (stream) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      $('#tunecents').textContent = T('المتصفح مش بيدعم المايك', 'This browser has no mic access');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, autoGainControl:false, noiseSuppression:false}})
+      .then(function(s){
+        stream = s;
+        var c = ctx();
+        srcNode = c.createMediaStreamSource(s);
+        analyser = c.createAnalyser();
+        analyser.fftSize = 2048;
+        buf = new Float32Array(analyser.fftSize);
+        srcNode.connect(analyser);
+        $('#tunecents').textContent = T('بيسمع… اعزف نغمة', 'Listening… play a note');
+        loop();
+      })
+      .catch(function(){
+        $('#tunecents').textContent = T('محتاج إذن المايك من إعدادات المتصفح', 'Microphone permission is needed');
+      });
   });
+  $('#stopTuner').addEventListener('click', stopTuner);
 
-  document.getElementById('stopTuner').addEventListener('click', function(){
-    if (tunerTimer) clearInterval(tunerTimer);
-    tunerTimer = null;
-    if (stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
-    analyser = null;
-    tunennote.textContent = '—';
-    tunecents.textContent = 'اتوقف';
+  /* ---------------- tone generator ---------------- */
+  var osc = null, gain = null;
+  function playTone(f){
+    var c = ctx();
+    if (osc){ try{ osc.stop(); }catch(e){} osc = null; }
+    osc = c.createOscillator();
+    gain = c.createGain();
+    osc.type = $('#wave').value;
+    osc.frequency.value = f || Number($('#freq').value);
+    gain.gain.value = Number($('#vol').value);
+    osc.connect(gain); gain.connect(c.destination);
+    osc.start();
+    $('#playTone').textContent = T('وقّف', 'Stop');
+    var nm = noteName(osc.frequency.value);
+    $('#noteview').textContent = nm.name + nm.oct;
+  }
+  $('#freq').addEventListener('input', function(){
+    var f = Number(this.value);
+    $('#freqview').textContent = f + ' Hz';
+    var nm = noteName(f);
+    $('#noteview').textContent = nm.name + nm.oct;
+    if (osc) osc.frequency.value = f;
   });
+  $('#vol').addEventListener('input', function(){
+    $('#volv').textContent = this.value;
+    if (gain) gain.gain.value = Number(this.value);
+  });
+  $('#playTone').addEventListener('click', function(){
+    if (osc){ try{ osc.stop(); }catch(e){} osc = null; $('#playTone').textContent = T('شغّل', 'Play'); return; }
+    playTone(Number($('#freq').value));
+  });
+  (function presets(){
+    var box = $('#presets'), list = [[110,'A2'],[220,'A3'],[440,'A4'],[82.41,'E2'],[146.83,'D3'],[196,'G3'],[261.63,'C4'],[329.63,'E4']];
+    box.innerHTML = '<span class="mini" style="align-self:center">' + T('نغمات سريعة: ', 'Quick tones: ') + '</span>';
+    list.forEach(function(p){
+      var b = document.createElement('button');
+      b.textContent = p[1] + ' (' + p[0] + ')';
+      b.addEventListener('click', function(){ $('#freq').value = p[0]; $('#freqview').textContent = p[0] + ' Hz'; playTone(p[0]); });
+      box.appendChild(b);
+    });
+  })();
 
-  window.__tool = {
-    get beats(){ return beatCount; },
-    get audioState(){ return ac ? ac.state : 'none'; },
-    get toneOn(){ return toneOn; },
-    get freq(){ return osc ? osc.frequency.value : null; },
-    noteFromFreq: noteFromFreq
-  };
+  document.addEventListener('langchange', function(){ drawStrings(); });
 })();
 </script>
 </body>

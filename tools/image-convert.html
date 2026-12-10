@@ -3,257 +3,447 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محوّل الصور وبيانات EXIF — صندوق الأدوات</title>
-<meta name="description" content="حوّل الصور بين PNG وJPG وWebP داخل المتصفح، واقرأ بيانات EXIF (الكاميرا، التاريخ، الموقع) وشيلها من الصورة.">
+<title>أدوات الصور والفيديو — صندوق الأدوات</title>
+<meta name="description" content="تحويل صيغ الصور WebP/JPG/PNG، قراءة وإزالة بيانات EXIF، استخراج الصوت من الفيديو، وقص فيديو قصير — كله جوه المتصفح وملفاتك ما بتترفعش لأي سيرفر.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+.preview{max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.previewwrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+table.tags td:first-child{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.range{display:flex;gap:10px;align-items:center}
+.range input[type=range]{flex:1}
+video.preview{max-height:260px}
+</style>
 </head>
-<body>
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<body data-title-ar="أدوات الصور والفيديو — صندوق الأدوات" data-title-en="Image &amp; video tools — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">صندوق الأدوات</span></div>
+<nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">كل الأدوات</a><span class="langsw"><button data-lang="ar" class="on">ع</button><button data-lang="en">EN</button></span></nav></div></header>
 <main class="wrap">
-  <a class="back" href="../index.html">→ كل الأدوات</a>
-  <h1>محوّل الصور وبياناتها</h1>
-  <p class="lead">حوّل صورة بين الصيغ، واعرف إيه البيانات المخفية جوّاها (نوع الكاميرا، تاريخ التصوير، وإحداثيات المكان)، وشيلها كلها بنقرة. الصورة ما بتترفعش لأي مكان.</p>
+  <a class="back" href="../index.html" data-ar="→ كل الأدوات" data-en="→ All tools">→ كل الأدوات</a>
+  <h1 data-ar="أدوات الصور والفيديو" data-en="Image &amp; video tools">أدوات الصور والفيديو</h1>
+  <p class="lead" data-ar="حوّل صيغ الصور، شوف وامسح بيانات EXIF، استخرج الصوت من فيديو، أو اقص مقطع قصير — كله بجافاسكريبت جوه متصفحك، والملفات ما بتطلعش من جهازك." data-en="Convert image formats, read and strip EXIF metadata, pull audio out of a video, or trim a short clip — all in your browser, and your files never leave your device.">حوّل صيغ الصور، شوف وامسح بيانات EXIF، استخرج الصوت من فيديو، أو اقص مقطع قصير — كله بجافاسكريبت جوه متصفحك، والملفات ما بتطلعش من جهازك.</p>
 
-  <div class="panel">
-    <div class="row">
-      <div class="field" style="flex:2 1 300px">
-        <label for="file">الصورة</label>
-        <input type="file" id="file" accept="image/*" data-testid="file">
+  <div class="tabs">
+    <button class="active" data-tab="convert" data-testid="tab-convert" data-ar="تحويل الصور" data-en="Convert">تحويل الصور</button>
+    <button data-tab="exif" data-testid="tab-exif" data-ar="بيانات EXIF" data-en="EXIF data">بيانات EXIF</button>
+    <button data-tab="audio" data-testid="tab-audio" data-ar="استخراج الصوت" data-en="Extract audio">استخراج الصوت</button>
+    <button data-tab="trim" data-testid="tab-trim" data-ar="قص فيديو" data-en="Trim video">قص فيديو</button>
+  </div>
+
+  <section class="tabpane active" id="pane-convert">
+    <div class="panel">
+      <div class="drop">
+        <input type="file" id="file1" accept="image/*" data-testid="file1">
+        <p class="mini" data-ar="اختار صورة PNG أو JPG أو WebP من جهازك" data-en="Pick a PNG, JPG or WebP image from your device">اختار صورة PNG أو JPG أو WebP من جهازك</p>
       </div>
-      <div class="field sm">
-        <label for="fmt">الصيغة الناتجة</label>
-        <select id="fmt" data-testid="fmt">
-          <option value="image/jpeg">JPG</option>
-          <option value="image/png">PNG</option>
-          <option value="image/webp">WebP</option>
-        </select>
+      <div class="row" style="margin-top:12px">
+        <div class="field sm">
+          <label for="fmt" data-ar="الصيغة الناتجة" data-en="Output format">الصيغة الناتجة</label>
+          <select id="fmt" data-testid="fmt">
+            <option value="image/webp">WebP</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+        <div class="field sm">
+          <label for="quality" data-ar="الجودة" data-en="Quality">الجودة</label>
+          <input type="range" id="quality" min="40" max="100" value="85" data-testid="quality" style="width:100%">
+          <div class="help"><span id="qv">85</span>%</div>
+        </div>
+        <div class="field sm">
+          <label for="maxw" data-ar="أقصى عرض (بكسل)" data-en="Max width (px)">أقصى عرض (بكسل)</label>
+          <input type="number" id="maxw" min="64" max="8000" step="1" placeholder="—" data-testid="maxw">
+        </div>
+        <div class="field sm"><button id="go1" data-testid="go1" data-ar="حوّل" data-en="Convert">حوّل</button></div>
       </div>
-      <div class="field sm">
-        <label for="q">الجودة <span id="qv" class="muted">0.9</span></label>
-        <input type="range" id="q" min="0.4" max="1" step="0.05" value="0.9" style="width:100%">
-      </div>
-      <div class="field sm"><button id="convert" data-testid="convert">تحويل وإزالة البيانات</button></div>
+      <div class="stat" id="stat1" data-testid="stat1"></div>
+      <div class="previewwrap" id="out1"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <h3 style="margin-top:0">بيانات الصورة (EXIF)</h3>
-    <div id="meta" data-testid="meta" class="muted">اختار صورة الأول…</div>
-  </div>
-
-  <div class="panel" id="resultPanel" style="display:none">
-    <h3 style="margin-top:0">الناتج</h3>
-    <div class="flex">
-      <img id="preview" class="thumb" style="max-width:220px;max-height:220px" alt="">
-      <div id="resultinfo" style="flex:1 1 240px" data-testid="resultinfo"></div>
+  <section class="tabpane" id="pane-exif">
+    <div class="panel">
+      <div class="drop">
+        <input type="file" id="file2" accept="image/*" data-testid="file2">
+        <p class="mini" data-ar="اختار صورة JPG فيها بيانات كاميرا/مكان — هنقراها ونشيلها" data-en="Pick a JPG that carries camera/GPS metadata — we read it, then strip it">اختار صورة JPG فيها بيانات كاميرا/مكان — هنقراها ونشيلها</p>
+      </div>
+      <div id="exifOut" data-testid="exifOut" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px">
+        <div class="field sm"><button id="strip" data-testid="strip" data-ar="امسح البيانات ونزّل نسخة نظيفة" data-en="Strip metadata &amp; download clean copy">امسح البيانات ونزّل نسخة نظيفة</button></div>
+        <div class="field" id="stripMsg" data-testid="stripMsg"></div>
+      </div>
     </div>
-    <div style="margin-top:12px"><a id="download" class="back" download>⬇ تنزيل الصورة النظيفة</a></div>
-  </div>
+  </section>
 
-  <div class="note">إزالة البيانات بتتم بإعادة رسم الصورة على Canvas وتصديرها من جديد، وده بيشيل كل بيانات EXIF وGPS دفعة واحدة. الصور اللي فيها بيانات GPS ممكن تدل على مكان بيتك، فشيلها قبل ما تنشر الصورة.</div>
+  <section class="tabpane" id="pane-audio">
+    <div class="panel">
+      <div class="drop">
+        <input type="file" id="file3" accept="video/*,audio/*" data-testid="file3">
+        <p class="mini" data-ar="اختار فيديو (MP4/WebM/MOV) أو ملف صوت — هنطلع منه ملف WAV" data-en="Pick a video (MP4/WebM/MOV) or audio file — we extract a WAV">اختار فيديو (MP4/WebM/MOV) أو ملف صوت — هنطلع منه ملف WAV</p>
+      </div>
+      <div class="stat" id="stat3" data-testid="stat3"></div>
+      <div id="out3" style="margin-top:12px"></div>
+      <div class="note" data-ar="الصوت بيتفك بفك ترميز المتصفح نفسه (Web Audio)، والناتج WAV غير مضغوط: جودة كاملة وحجم أكبر من MP3. لو الصيغة مش مدعومة في متصفحك هيظهرلك تنبيه." data-en="Audio is decoded by your browser's own Web Audio engine and written as uncompressed WAV — full quality, larger than MP3. If your browser can't decode the format, you'll see a message.">الصوت بيتفك بفك ترميز المتصفح نفسه (Web Audio)، والناتج WAV غير مضغوط: جودة كاملة وحجم أكبر من MP3. لو الصيغة مش مدعومة في متصفحك هيظهرلك تنبيه.</div>
+    </div>
+  </section>
+
+  <section class="tabpane" id="pane-trim">
+    <div class="panel">
+      <div class="drop">
+        <input type="file" id="file4" accept="video/*" data-testid="file4">
+        <p class="mini" data-ar="اختار فيديو قصير (أقل من دقيقتين أفضل) — تقص منه من كام لحد كام" data-en="Pick a short video (under two minutes is best) and cut it between two points">اختار فيديو قصير (أقل من دقيقتين أفضل) — تقص منه من كام لحد كام</p>
+      </div>
+      <div id="trimWrap" style="display:none;margin-top:12px">
+        <video id="trimVideo" class="preview" data-testid="trimVideo" playsinline></video>
+        <div class="row" style="margin-top:12px">
+          <div class="field">
+            <label for="tStart" data-ar="من (ثانية)" data-en="From (s)">من (ثانية)</label>
+            <div class="range"><input type="range" id="tStart" min="0" max="10" step="0.1" value="0" data-testid="tStart"><span class="mini" id="tStartV">0.0</span></div>
+          </div>
+          <div class="field">
+            <label for="tEnd" data-ar="لحد (ثانية)" data-en="To (s)">لحد (ثانية)</label>
+            <div class="range"><input type="range" id="tEnd" min="0" max="10" step="0.1" value="10" data-testid="tEnd"><span class="mini" id="tEndV">10.0</span></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div class="field sm"><button id="go4" data-testid="go4" data-ar="اقص المقطع" data-en="Cut clip">اقص المقطع</button></div>
+          <div class="field sm"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="mute4" style="width:auto"> <span data-ar="من غير صوت" data-en="No audio">من غير صوت</span></label></div>
+          <div class="field" id="trimMsg" data-testid="trimMsg"></div>
+        </div>
+        <div class="progress" id="trimProg" style="display:none"><i></i></div>
+        <div id="out4" style="margin-top:12px"></div>
+        <div class="note" data-ar="القص بيتم بتسجيل المقطع المختار من المتصفح (MediaRecorder)، فالصوت بيتشغّل لحظة التسجيل والناتج WebM. الأداة مخصصة للمقاطع القصيرة." data-en="Trimming records the selected range in the browser (MediaRecorder), so the audio plays while it records and the output is WebM. Best for short clips.">القص بيتم بتسجيل المقطع المختار من المتصفح (MediaRecorder)، فالصوت بيتشغّل لحظة التسجيل والناتج WebM. الأداة مخصصة للمقاطع القصيرة.</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="muted" data-ar="مفيش رفع لأي سيرفر: كل المعالجة بتحصل في ذاكرة المتصفح، وبإغلاق الصفحة بتروح." data-en="Nothing is uploaded: all processing happens in your browser's memory and is gone when you close the page.">مفيش رفع لأي سيرفر: كل المعالجة بتحصل في ذاكرة المتصفح، وبإغلاق الصفحة بتروح.</p>
 </main>
-<footer class="site"><div class="wrap">تحويل وخصوصية الصور — كل حاجة على جهازك.</div></footer>
+<footer class="site"><div class="wrap"><span data-ar="صندوق الأدوات — أدوات مجانية تعمل في المتصفح." data-en="Adawat — free tools that run in your browser.">صندوق الأدوات — أدوات مجانية تعمل في المتصفح.</span></div></footer>
+<script src="../assets/i18n.js"></script>
 <script>
 (function(){
-  var fileEl = document.getElementById('file'), fmtEl = document.getElementById('fmt'), qEl = document.getElementById('q'), qv = document.getElementById('qv');
-  var metaEl = document.getElementById('meta'), resultPanel = document.getElementById('resultPanel');
-  var resultinfo = document.getElementById('resultinfo'), preview = document.getElementById('preview'), dl = document.getElementById('download');
-  var current = null;
+  function $(s){ return document.querySelector(s); }
+  function T(ar,en){ return (window.ADW && ADW.lang()==='en') ? en : ar; }
+  function fmtSize(b){ if(b<1024) return b+' B'; if(b<1048576) return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+  function badge(txt,cls){ return '<span class="badge '+(cls||'')+'">'+txt+'</span>'; }
 
-  qEl.addEventListener('input', function(){ qv.textContent = Number(qEl.value).toFixed(2); });
-
-  // ---------- minimal EXIF reader ----------
-  function readExif(buffer){
-    var view = new DataView(buffer);
-    if (buffer.byteLength < 4 || view.getUint16(0) !== 0xFFD8) return {ok: false, reason: 'مش ملف JPEG (الصيغة دي مفيهاش EXIF)'};
-    var off = 2, len = buffer.byteLength, tiff = -1, app1Size = 0;
-    while (off + 4 <= len){
-      if (view.getUint8(off) !== 0xFF){ off++; continue; }
-      var marker = view.getUint8(off + 1);
-      if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)){ off += 2; continue; }
-      if (marker === 0xDA) break;
-      var segLen = view.getUint16(off + 2);
-      if (marker === 0xE1 && off + 10 <= len){
-        var start = off + 4;
-        if (view.getUint32(start) === 0x45786966 && view.getUint16(start + 4) === 0){
-          tiff = start + 6; app1Size = segLen; break;
-        }
-      }
-      off += 2 + segLen;
-    }
-    if (tiff < 0) return {ok: true, tags: [], size: 0, hasExif: false};
-
-    var little = view.getUint16(tiff) === 0x4949;
-    if (view.getUint16(tiff + 2, little) !== 0x002A) return {ok: true, tags: [], size: app1Size, hasExif: false};
-    var tags = [];
-    var TYPE_SIZE = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8};
-
-    function readValue(type, count, valueOff, inlineOff){
-      var size = (TYPE_SIZE[type] || 1) * count;
-      var at = size <= 4 ? inlineOff : tiff + valueOff;
-      if (at < 0 || at + size > len) return null;
-      if (type === 2){
-        var s = '';
-        for (var i = 0; i < count; i++){
-          var c = view.getUint8(at + i);
-          if (c === 0) break;
-          s += String.fromCharCode(c);
-        }
-        return s;
-      }
-      if (type === 3) return view.getUint16(at, little);
-      if (type === 4) return view.getUint32(at, little);
-      if (type === 5 || type === 10){
-        var out = [];
-        for (var r = 0; r < count; r++){
-          var p = at + r * 8;
-          var num = type === 5 ? view.getUint32(p, little) : view.getInt32(p, little);
-          var den = type === 5 ? view.getUint32(p + 4, little) : view.getInt32(p + 4, little);
-          out.push(den ? num / den : num);
-        }
-        return count === 1 ? out[0] : out;
-      }
-      if (type === 1 || type === 7) return view.getUint8(at);
-      return null;
-    }
-
-    function readIfd(ifdOff, label){
-      if (ifdOff <= 0 || ifdOff + 2 > len) return {};
-      var count = view.getUint16(ifdOff, little);
-      var map = {};
-      for (var i = 0; i < count; i++){
-        var e = ifdOff + 2 + i * 12;
-        if (e + 12 > len) break;
-        var tag = view.getUint16(e, little);
-        var type = view.getUint16(e + 2, little);
-        var cnt = view.getUint32(e + 4, little);
-        var valOff = view.getUint32(e + 8, little);
-        map[tag] = {type: type, count: cnt, val: readValue(type, cnt, valOff, e + 8), label: label};
-      }
-      return map;
-    }
-
-    var ifd0Off = view.getUint32(tiff + 4, little);
-    var ifd0 = readIfd(tiff + ifd0Off, 'main');
-    var exifOff = ifd0[0x8769] ? ifd0[0x8769].val : 0;
-    var exif = exifOff ? readIfd(tiff + exifOff, 'exif') : {};
-    var gpsOff = ifd0[0x8825] ? ifd0[0x8825].val : 0;
-    var gps = gpsOff ? readIfd(tiff + gpsOff, 'gps') : {};
-
-    function push(name, entry, fmt){
-      if (!entry || entry.val === null || entry.val === undefined || entry.val === '') return;
-      tags.push([name, fmt ? fmt(entry.val) : String(entry.val)]);
-    }
-    push('الكاميرا (الماركة)', ifd0[0x010F]);
-    push('الموديل', ifd0[0x0110]);
-    push('اسم البرنامج', ifd0[0x0131]);
-    push('تاريخ التعديل', ifd0[0x0132]);
-    push('اسم المصور', ifd0[0x013B]);
-    push('تاريخ التصوير', exif[0x9003]);
-    push('العدسة', exif[0xA434]);
-    push('سرعة الغالق', exif[0x829A], function(v){ return v ? '1/' + Math.round(1 / v) + ' ث' : ''; });
-    push('فتحة العدسة', exif[0x829D], function(v){ return v ? 'f/' + Number(v).toFixed(1) : ''; });
-    push('ISO', exif[0x8827]);
-    push('البُعد البؤري', exif[0x920A], function(v){ return v ? Math.round(v) + ' مم' : ''; });
-
-    function dmsToDeg(entry, ref){
-      if (!entry || entry.val === null || entry.val === undefined) return null;
-      var v = entry.val;
-      var deg;
-      if (Array.isArray(v)){
-        deg = (v[0] || 0) + (v[1] || 0) / 60 + (v[2] || 0) / 3600;
-      } else if (typeof v === 'number'){
-        deg = v;
-      } else return null;
-      if (ref === 'S' || ref === 'W') deg = -deg;
-      return deg;
-    }
-    var latRef = gps[0x0001] ? String(gps[0x0001].val).trim().charAt(0).toUpperCase() : '';
-    var lonRef = gps[0x0003] ? String(gps[0x0003].val).trim().charAt(0).toUpperCase() : '';
-    var latDeg = dmsToDeg(gps[0x0002], latRef);
-    var lonDeg = dmsToDeg(gps[0x0004], lonRef);
-    if (latDeg !== null && lonDeg !== null){
-      tags.push(['إحداثيات GPS', latDeg.toFixed(6) + ', ' + lonDeg.toFixed(6)]);
-      tags.push(['رابط الخريطة', 'https://www.openstreetmap.org/?mlat=' + latDeg.toFixed(6) + '&mlon=' + lonDeg.toFixed(6) + '#map=15/' + latDeg.toFixed(6) + '/' + lonDeg.toFixed(6)]);
-    } else if (gps[0x0002] || gps[0x0004]){
-      tags.push(['إحداثيات GPS', 'موجودة في الصورة']);
-    }
-    return {ok: true, tags: tags, size: app1Size, hasExif: true};
-  }
-
-  function fmtSize(b){ return b < 1024 ? b + ' بايت' : b < 1048576 ? (b / 1024).toFixed(1) + ' كيلوبايت' : (b / 1048576).toFixed(2) + ' ميجابايت'; }
-
-  function showMeta(info, file){
-    var html = '<div class="kv" style="margin-bottom:12px">' +
-      '<div class="box"><span class="n">' + fmtSize(file.size) + '</span><span class="l">حجم الملف</span></div>' +
-      '<div class="box"><span class="n">' + (info.tags ? info.tags.length : 0) + '</span><span class="l">حقل بيانات</span></div>' +
-      '<div class="box"><span class="n">' + (info.hasExif ? 'موجود' : 'مفيش') + '</span><span class="l">EXIF</span></div>' +
-      '</div>';
-    if (info.tags && info.tags.length){
-      html += '<table><thead><tr><th>الحقل</th><th>القيمة</th></tr></thead><tbody>' +
-        info.tags.map(function(t){ return '<tr><td>' + t[0] + '</td><td style="direction:ltr;text-align:left">' + String(t[1]).replace(/</g, '&lt;') + '</td></tr>'; }).join('') +
-        '</tbody></table>';
-    } else {
-      html += '<p class="muted">' + (info.reason || 'مفيش بيانات EXIF في الصورة دي.') + '</p>';
-    }
-    metaEl.innerHTML = html;
-    metaEl.className = '';
-  }
-
-  fileEl.addEventListener('change', function(){
-    var f = fileEl.files[0];
-    if (!f) return;
-    resultPanel.style.display = 'none';
-    current = f;
-    var reader = new FileReader();
-    reader.onload = function(){
-      var info;
-      try { info = readExif(reader.result); }
-      catch (e){ info = {ok: true, tags: [], reason: 'تعذّر قراءة البيانات: ' + e.message}; }
-      current.exif = info;
-      showMeta(info, f);
-    };
-    reader.readAsArrayBuffer(f);
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.tabpane'), function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      var p = document.getElementById('pane-' + b.getAttribute('data-tab'));
+      if (p) p.classList.add('active');
+    });
   });
 
-  document.getElementById('convert').addEventListener('click', function(){
-    if (!current){ metaEl.innerHTML = '<span class="badge warn">اختار صورة الأول</span>'; return; }
-    var type = fmtEl.value;
-    var img = new Image();
-    var url = URL.createObjectURL(current);
-    img.onload = function(){
-      var canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
-      var ctx = canvas.getContext('2d');
-      if (type === 'image/jpeg'){ ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-      ctx.drawImage(img, 0, 0);
-      URL.revokeObjectURL(url);
-      canvas.toBlob(function(blob){
-        var outUrl = URL.createObjectURL(blob);
-        preview.src = outUrl;
-        var ext = type === 'image/jpeg' ? 'jpg' : (type === 'image/png' ? 'png' : 'webp');
-        dl.href = outUrl;
-        dl.download = (current.name || 'image').replace(/\.[^.]+$/, '') + '-clean.' + ext;
-        resultPanel.style.display = 'block';
-        // verify the new file really has no EXIF
+  /* ---------- 1) convert ---------- */
+  var srcImg = null, srcFile = null;
+  $('#quality').addEventListener('input', function(){ $('#qv').textContent = this.value; });
+
+  $('#file1').addEventListener('change', function(){
+    var f = this.files && this.files[0]; if(!f) return;
+    srcFile = f;
+    var url = URL.createObjectURL(f);
+    var im = new Image();
+    im.onload = function(){
+      srcImg = im;
+      $('#stat1').innerHTML =
+        '<div class="b"><b data-testid="origSize">'+fmtSize(f.size)+'</b>'+T('الحجم الأصلي','original size')+'</div>' +
+        '<div class="b"><b data-testid="origDims">'+im.naturalWidth+'×'+im.naturalHeight+'</b>'+T('الأبعاد','dimensions')+'</div>' +
+        '<div class="b"><b>'+(f.type||'').replace('image/','').toUpperCase()+'</b>'+T('النوع','type')+'</div>';
+      $('#out1').innerHTML = '<img class="preview" src="'+url+'" alt="">';
+    };
+    im.onerror = function(){ srcImg = null; $('#stat1').innerHTML = badge(T('مش صورة مدعومة','Not a supported image'),'bad'); };
+    im.src = url;
+  });
+
+  $('#go1').addEventListener('click', function(){
+    if(!srcImg){ $('#stat1').innerHTML = badge(T('اختار صورة الأول','Pick an image first'),'warn'); return; }
+    var type = $('#fmt').value, q = Number($('#quality').value)/100;
+    var maxw = Number($('#maxw').value) || 0;
+    var w = srcImg.naturalWidth, h = srcImg.naturalHeight;
+    if(maxw && w > maxw){ h = Math.round(h * maxw / w); w = maxw; }
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var ctx = c.getContext('2d');
+    if(type === 'image/jpeg'){ ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h); }
+    ctx.drawImage(srcImg, 0, 0, w, h);
+    c.toBlob(function(blob){
+      if(!blob){ $('#stat1').innerHTML = badge(T('المتصفح مش قادر يطلع الصيغة دي','Browser cannot encode this format'),'bad'); return; }
+      var ext = type === 'image/webp' ? 'webp' : (type === 'image/jpeg' ? 'jpg' : 'png');
+      var base = (srcFile.name || 'image').replace(/\.[^.]+$/, '');
+      var url = URL.createObjectURL(blob);
+      var saved = srcFile.size ? Math.round((1 - blob.size/srcFile.size) * 100) : 0;
+      $('#stat1').innerHTML =
+        '<div class="b"><b data-testid="newSize">'+fmtSize(blob.size)+'</b>'+T('الحجم الجديد','new size')+'</div>' +
+        '<div class="b"><b data-testid="newDims">'+w+'×'+h+'</b>'+T('الأبعاد','dimensions')+'</div>' +
+        '<div class="b"><b data-testid="saved">'+(saved>0?'−':'+')+Math.abs(saved)+'%</b>'+T('الفرق عن الأصل','vs original')+'</div>';
+      $('#out1').innerHTML =
+        '<div><img class="preview" data-testid="convPreview" src="'+url+'" alt=""><br>' +
+        '<a href="'+url+'" download="'+base+'.'+ext+'" data-testid="download1"><button class="small" style="margin-top:8px">'+T('نزّل','Download')+' '+ext.toUpperCase()+'</button></a></div>';
+    }, type, q);
+  });
+
+  /* ---------- 2) EXIF ---------- */
+  var exifFile = null;
+  var NAMES = {0x010F:'Make',0x0110:'Model',0x0112:'Orientation',0x0131:'Software',0x0132:'DateTime',
+    0x013B:'Artist',0x8298:'Copyright',0x9003:'DateTimeOriginal',0x9004:'DateTimeDigitized',
+    0x829A:'ExposureTime',0x829D:'FNumber',0x8827:'ISO',0x920A:'FocalLength',0x9204:'ExposureBias',
+    0xA002:'PixelXDimension',0xA003:'PixelYDimension',0x9286:'UserComment'};
+
+  function parseExif(buf){
+    var res = { tags: [], gps: null, jpeg: false };
+    var dv = new DataView(buf);
+    if (dv.byteLength < 12 || dv.getUint16(0) !== 0xFFD8) return res;
+    res.jpeg = true;
+    var off = 2, tiff = -1;
+    while (off < dv.byteLength - 4){
+      if (dv.getUint8(off) !== 0xFF){ off++; continue; }
+      var m = dv.getUint8(off+1);
+      if (m === 0xDA) break;
+      if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)){ off += 2; continue; }
+      var len = dv.getUint16(off+2);
+      if (m === 0xE1 && dv.getUint32(off+4) === 0x45786966){ tiff = off + 10; break; }
+      if (!len) break;
+      off += 2 + len;
+    }
+    if (tiff < 0) return res;
+    var le = dv.getUint16(tiff) === 0x4949;
+    function u16(p){ return dv.getUint16(p, le); }
+    function u32(p){ return dv.getUint32(p, le); }
+    function readIfd(p){
+      var out = {}, n = u16(p);
+      for (var i = 0; i < n && i < 80; i++){
+        var e = p + 2 + i*12;
+        if (e + 12 > dv.byteLength) break;
+        var tag = u16(e), type = u16(e+2), count = u32(e+4);
+        var size = (type===3||type===8) ? 2 : (type===4||type===9||type===11) ? 4 : (type===5||type===10) ? 8 : 1;
+        var total = size*count;
+        var vp = total <= 4 ? e+8 : tiff + u32(e+8);
+        if (vp < 0 || vp + total > dv.byteLength) continue;
+        if (type === 2){
+          var s = '';
+          for (var k = 0; k < count && k < 400; k++){ var ch = dv.getUint8(vp+k); if (ch === 0) break; s += String.fromCharCode(ch); }
+          out[tag] = s;
+        } else if (type === 3){ out[tag] = u16(vp); }
+        else if (type === 4){ out[tag] = u32(vp); }
+        else if (type === 5 || type === 10){
+          var arr = [];
+          for (var q = 0; q < count && q < 8; q++){
+            var nm = type === 5 ? u32(vp+q*8) : dv.getInt32(vp+q*8, le);
+            var dn = type === 5 ? u32(vp+q*8+4) : dv.getInt32(vp+q*8+4, le);
+            arr.push(dn ? nm/dn : 0);
+          }
+          out[tag] = count === 1 ? arr[0] : arr;
+        }
+      }
+      return out;
+    }
+    var ifd0 = readIfd(tiff + u32(tiff+4));
+    Object.keys(ifd0).forEach(function(t){
+      var name = NAMES[Number(t)];
+      if (name){
+        var v = ifd0[t];
+        if (typeof v === 'number' && name === 'ExposureTime') v = v >= 1 ? v+'s' : '1/'+Math.round(1/v)+'s';
+        if (typeof v === 'number' && name === 'FNumber') v = 'f/'+v.toFixed(1);
+        if (typeof v === 'number' && name === 'FocalLength') v = v.toFixed(0)+'mm';
+        res.tags.push({ name: name, val: v });
+      }
+    });
+    if (ifd0[0x8769]){
+      var ex = readIfd(tiff + ifd0[0x8769]);
+      Object.keys(ex).forEach(function(t){
+        var name = NAMES[Number(t)];
+        if (!name) return;
+        var v = ex[t];
+        if (typeof v === 'number' && name === 'ExposureTime') v = v >= 1 ? v+'s' : '1/'+Math.round(1/v)+'s';
+        if (typeof v === 'number' && name === 'FNumber') v = 'f/'+v.toFixed(1);
+        if (typeof v === 'number' && name === 'FocalLength') v = v.toFixed(0)+'mm';
+        if (!res.tags.some(function(x){ return x.name === name; })) res.tags.push({ name: name, val: v });
+      });
+    }
+    if (ifd0[0x8825]){
+      var g = readIfd(tiff + ifd0[0x8825]);
+      function dec(v, ref){
+        if (!v || !v.length || v.length < 3) return null;
+        var d = v[0] + v[1]/60 + v[2]/3600;
+        return (ref === 'S' || ref === 'W') ? -d : d;
+      }
+      res.gps = { lat: dec(g[2], g[1]), lon: dec(g[4], g[3]) };
+    }
+    return res;
+  }
+
+  $('#file2').addEventListener('change', function(){
+    var f = this.files && this.files[0]; if(!f) return;
+    exifFile = f;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var info = parseExif(fr.result);
+      var rows = '';
+      info.tags.forEach(function(t){ rows += '<tr><td>'+t.name+'</td><td dir="ltr">'+String(t.val)+'</td></tr>'; });
+      var hasGps = info.gps && info.gps.lat !== null && info.gps.lon !== null;
+      if (hasGps){
+        rows += '<tr><td>GPS</td><td dir="ltr">'+info.gps.lat.toFixed(5)+', '+info.gps.lon.toFixed(5)+'</td></tr>';
+        rows += '<tr><td>Map</td><td dir="ltr"><a href="https://www.openstreetmap.org/?mlat='+info.gps.lat+'&mlon='+info.gps.lon+'#map=15/'+info.gps.lat+'/'+info.gps.lon+'" target="_blank" rel="noopener">OpenStreetMap</a></td></tr>';
+      }
+      var found = info.tags.length + (hasGps ? 1 : 0);
+      $('#exifOut').innerHTML =
+        '<div style="margin-bottom:8px">' + (found ? badge(T('لقينا '+found+' بيان','Found '+found+' fields'),'warn') : badge(T('مفيش بيانات EXIF في الصورة دي','No EXIF data in this image'),'ok')) +
+        ' <span class="mini">'+f.name+' · '+fmtSize(f.size)+'</span></div>' + (rows ? '<table class="tags">'+rows+'</table>' : '');
+    };
+    fr.readAsArrayBuffer(f);
+  });
+
+  $('#strip').addEventListener('click', function(){
+    if(!exifFile){ $('#stripMsg').innerHTML = badge(T('اختار صورة الأول','Pick an image first'),'warn'); return; }
+    var im = new Image(), url = URL.createObjectURL(exifFile);
+    im.onload = function(){
+      var c = document.createElement('canvas');
+      c.width = im.naturalWidth; c.height = im.naturalHeight;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(im, 0, 0);
+      c.toBlob(function(blob){
         var fr = new FileReader();
         fr.onload = function(){
-          var after = readExif(fr.result);
-          resultinfo.innerHTML =
-            '<div class="kv">' +
-              '<div class="box"><span class="n">' + canvas.width + '×' + canvas.height + '</span><span class="l">الأبعاد</span></div>' +
-              '<div class="box"><span class="n">' + fmtSize(blob.size) + '</span><span class="l">الحجم الجديد</span></div>' +
-              '<div class="box"><span class="n">' + (after.hasExif ? 'لسه موجود' : 'اتشال') + '</span><span class="l">EXIF</span></div>' +
-            '</div>' +
-            '<p class="muted" style="margin:10px 0 0">' + (after.hasExif ? 'تحذير: الملف الناتج لسه فيه بيانات.' : 'الملف الناتج مفيهوش أي بيانات وصفية — اتأكدنا بإعادة قراءته.') + '</p>';
-          resultinfo.setAttribute('data-exif-after', after.hasExif ? 'yes' : 'no');
+          var b = new Uint8Array(fr.result), hasExif = false;
+          for (var i = 0; i < b.length-4; i++){
+            if (b[i]===0x45 && b[i+1]===0x78 && b[i+2]===0x69 && b[i+3]===0x66){ hasExif = true; break; }
+          }
+          var out = URL.createObjectURL(blob);
+          var base = (exifFile.name || 'photo').replace(/\.[^.]+$/, '');
+          $('#stripMsg').innerHTML =
+            (hasExif ? badge(T('لسه فيه بيانات — جرّب صورة تانية','Metadata still present — try another image'),'bad')
+                     : badge(T('اتمسحت كل البيانات ✓','All metadata removed ✓'),'ok')) +
+            ' <a href="'+out+'" download="'+base+'-clean.jpg" data-testid="download2"><button class="small" style="margin-inline-start:8px">'+T('نزّل النسخة النظيفة','Download clean copy')+'</button></a>' +
+            ' <span class="mini">'+fmtSize(blob.size)+'</span>';
         };
         fr.readAsArrayBuffer(blob);
-      }, type, Number(qEl.value));
+      }, 'image/jpeg', 0.95);
     };
-    img.onerror = function(){ metaEl.innerHTML = '<span class="badge bad">المتصفح مش قادر يفتح الصيغة دي</span>'; };
-    img.src = url;
+    im.onerror = function(){ $('#stripMsg').innerHTML = badge(T('الصورة مش مدعومة','Image not supported'),'bad'); };
+    im.src = url;
+  });
+
+  /* ---------- 3) audio extract ---------- */
+  function encodeWav(audio){
+    var ch = audio.numberOfChannels, len = audio.length, sr = audio.sampleRate;
+    var bytes = 44 + len*ch*2, ab = new ArrayBuffer(bytes), view = new DataView(ab);
+    function str(o,s){ for (var i=0;i<s.length;i++) view.setUint8(o+i, s.charCodeAt(i)); }
+    str(0,'RIFF'); view.setUint32(4, bytes-8, true); str(8,'WAVE'); str(12,'fmt ');
+    view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,ch,true);
+    view.setUint32(24,sr,true); view.setUint32(28,sr*ch*2,true); view.setUint16(32,ch*2,true); view.setUint16(34,16,true);
+    str(36,'data'); view.setUint32(40, len*ch*2, true);
+    var chans = [], i, j, off = 44;
+    for (i=0;i<ch;i++) chans.push(audio.getChannelData(i));
+    for (i=0;i<len;i++){
+      for (j=0;j<ch;j++){
+        var s = Math.max(-1, Math.min(1, chans[j][i]));
+        view.setInt16(off, s < 0 ? s*0x8000 : s*0x7FFF, true);
+        off += 2;
+      }
+    }
+    return new Blob([ab], {type:'audio/wav'});
+  }
+
+  $('#file3').addEventListener('change', function(){
+    var f = this.files && this.files[0]; if(!f) return;
+    $('#stat3').innerHTML = badge(T('بيتفك…','Decoding…'));
+    $('#out3').innerHTML = '';
+    var fr = new FileReader();
+    fr.onload = function(){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC){ $('#stat3').innerHTML = badge(T('المتصفح ده مش بيدعم Web Audio','This browser has no Web Audio'),'bad'); return; }
+      var ac = new AC();
+      var done = false;
+      ac.decodeAudioData(fr.result.slice(0), function(audio){
+        done = true;
+        var wav = encodeWav(audio), url = URL.createObjectURL(wav);
+        var base = (f.name || 'audio').replace(/\.[^.]+$/, '');
+        $('#stat3').innerHTML =
+          '<div class="b"><b data-testid="dur">'+audio.duration.toFixed(1)+'s</b>'+T('المدة','duration')+'</div>' +
+          '<div class="b"><b>'+audio.numberOfChannels+'</b>'+T('قنوات','channels')+'</div>' +
+          '<div class="b"><b>'+audio.sampleRate+' Hz</b>'+T('معدل العينات','sample rate')+'</div>' +
+          '<div class="b"><b data-testid="wavSize">'+fmtSize(wav.size)+'</b>'+T('حجم WAV','WAV size')+'</div>';
+        $('#out3').innerHTML =
+          '<audio controls src="'+url+'" style="width:100%;max-width:460px" data-testid="audioOut"></audio><br>' +
+          '<a href="'+url+'" download="'+base+'.wav" data-testid="download3"><button class="small" style="margin-top:8px">'+T('نزّل WAV','Download WAV')+'</button></a>';
+      }, function(){
+        if (done) return;
+        $('#stat3').innerHTML = badge(T('مش قادر أفك الصوت من الملف ده — جرّب MP4 أو WebM أو WAV','Could not decode audio from this file — try MP4, WebM or WAV'),'bad');
+      });
+    };
+    fr.readAsArrayBuffer(f);
+  });
+
+  /* ---------- 4) trim ---------- */
+  var v = $('#trimVideo'), trimUrl = null;
+  $('#file4').addEventListener('change', function(){
+    var f = this.files && this.files[0]; if(!f) return;
+    if (trimUrl) URL.revokeObjectURL(trimUrl);
+    trimUrl = URL.createObjectURL(f);
+    $('#trimWrap').style.display = 'block';
+    $('#out4').innerHTML = '';
+    v.src = trimUrl;
+    v.onloadedmetadata = function(){
+      var d = v.duration || 0;
+      ['tStart','tEnd'].forEach(function(id){
+        var el = document.getElementById(id);
+        el.max = d; el.step = 0.1;
+      });
+      $('#tStart').value = 0; $('#tEnd').value = Math.min(d, 5);
+      $('#tStartV').textContent = '0.0';
+      $('#tEndV').textContent = Math.min(d, 5).toFixed(1);
+      $('#trimMsg').innerHTML = badge(T('المدة: '+d.toFixed(1)+' ثانية','Duration: '+d.toFixed(1)+'s'),'');
+    };
+  });
+  $('#tStart').addEventListener('input', function(){ $('#tStartV').textContent = Number(this.value).toFixed(1); });
+  $('#tEnd').addEventListener('input', function(){ $('#tEndV').textContent = Number(this.value).toFixed(1); });
+
+  $('#go4').addEventListener('click', function(){
+    if (!v.src){ $('#trimMsg').innerHTML = badge(T('اختار فيديو الأول','Pick a video first'),'warn'); return; }
+    var a = Number($('#tStart').value), b = Number($('#tEnd').value);
+    if (!(b > a)){ $('#trimMsg').innerHTML = badge(T('النهاية لازم تكون بعد البداية','End must be after start'),'warn'); return; }
+    if (!v.captureStream && !v.mozCaptureStream){ $('#trimMsg').innerHTML = badge(T('المتصفح ده مش بيدعم القص','This browser cannot trim'),'bad'); return; }
+    var stream = v.captureStream ? v.captureStream() : v.mozCaptureStream();
+    if ($('#mute4').checked) stream = new MediaStream(stream.getVideoTracks());
+    var types = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+    var mime = '';
+    for (var i=0;i<types.length;i++){ if (window.MediaRecorder && MediaRecorder.isTypeSupported(types[i])){ mime = types[i]; break; } }
+    if (!mime){ $('#trimMsg').innerHTML = badge(T('المتصفح ده مش بيدعم التسجيل','This browser cannot record'),'bad'); return; }
+    var chunks = [], rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 });
+    rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function(){
+      v.pause();
+      var blob = new Blob(chunks, {type:'video/webm'});
+      var url = URL.createObjectURL(blob);
+      $('#trimProg').style.display = 'none';
+      $('#trimMsg').innerHTML = badge(T('تم القص ✓','Trimmed ✓'),'ok') + ' <span class="mini">'+fmtSize(blob.size)+'</span>';
+      $('#out4').innerHTML =
+        '<video class="preview" controls src="'+url+'" data-testid="trimOut"></video><br>' +
+        '<a href="'+url+'" download="clip.webm" data-testid="download4"><button class="small" style="margin-top:8px">'+T('نزّل المقطع','Download clip')+'</button></a>';
+    };
+    $('#trimProg').style.display = 'block';
+    $('#trimProg').firstElementChild.style.width = '0%';
+    $('#trimMsg').innerHTML = badge(T('بيتسجّل…','Recording…'),'');
+    v.currentTime = a;
+    var started = false;
+    function begin(){
+      if (started) return;
+      started = true;
+      v.play();
+      rec.start(200);
+    }
+    v.onseeked = begin;
+    v.ontimeupdate = function(){
+      var pct = Math.max(0, Math.min(100, (v.currentTime - a) / (b - a) * 100));
+      $('#trimProg').firstElementChild.style.width = pct + '%';
+      if (v.currentTime >= b && rec.state === 'recording'){ rec.stop(); v.ontimeupdate = null; }
+    };
+    setTimeout(begin, 400);
   });
 })();
 </script>

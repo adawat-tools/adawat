@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبة السعرات والماكروز — صندوق الأدوات</title>
-<meta name="description" content="احسب احتياجك اليومي من السعرات (TDEE) والبروتين والدهون والكارب ومؤشر كتلة الجسم، بمعادلة Mifflin-St Jeor.">
+<title>حاسبات اللياقة والتغذية — صندوق الأدوات</title>
+<meta name="description" content="احسب سعراتك اليومية TDEE، نسبة دهون الجسم، احتياجك من البروتين، وجدول تمرين أسبوعي — كله جوه المتصفح بدون تسجيل.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
@@ -16,144 +16,339 @@
 .macro .box .l{font-size:12.5px;color:var(--muted)}
 .pbar{height:8px;border-radius:999px;background:#e2e8f0;margin-top:8px;overflow:hidden}
 .pbar > i{display:block;height:100%}
+table.plan td, table.plan th{font-size:13.5px}
+table.plan ul{margin:0;padding-inline-start:16px}
+@media print{header.site,footer.site,.tabs,.noprint{display:none!important}body{background:#fff}}
 </style>
 </head>
-<body>
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<body data-title-ar="حاسبات اللياقة والتغذية — صندوق الأدوات" data-title-en="Fitness &amp; nutrition calculators — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">صندوق الأدوات</span></div>
+<nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">كل الأدوات</a><span class="langsw"><button data-lang="ar" class="on">ع</button><button data-lang="en">EN</button></span></nav></div></header>
 <main class="wrap">
-  <a class="back" href="../index.html">→ كل الأدوات</a>
-  <h1>حاسبة السعرات والماكروز</h1>
-  <p class="lead">احسب معدل الأيض الأساسي واحتياجك اليومي (TDEE)، وتوزيع البروتين والدهون والكارب حسب هدفك. الحساب بمعادلة Mifflin-St Jeor المستخدمة في العيادات.</p>
+  <a class="back" href="../index.html" data-ar="→ كل الأدوات" data-en="→ All tools">→ كل الأدوات</a>
+  <h1 data-ar="حاسبات اللياقة والتغذية" data-en="Fitness &amp; nutrition calculators">حاسبات اللياقة والتغذية</h1>
+  <p class="lead" data-ar="سعراتك اليومية (TDEE)، نسبة دهون الجسم، احتياج البروتين، وجدول تمرين أسبوعي على مقاسك — حسابات بتتم في المتصفح ومفيش بيانات بتتسجل." data-en="Daily calories (TDEE), body-fat percentage, protein needs and a weekly workout plan built for you — all calculated in your browser, nothing stored.">سعراتك اليومية (TDEE)، نسبة دهون الجسم، احتياج البروتين، وجدول تمرين أسبوعي على مقاسك — حسابات بتتم في المتصفح ومفيش بيانات بتتسجل.</p>
 
-  <div class="panel">
-    <div class="row">
-      <div class="field sm">
-        <label for="sex">النوع</label>
-        <select id="sex" data-testid="sex">
-          <option value="male">ذكر</option>
-          <option value="female">أنثى</option>
-        </select>
-      </div>
-      <div class="field sm">
-        <label for="age">العمر (سنة)</label>
-        <input type="number" id="age" value="30" min="14" max="90" data-testid="age">
-      </div>
-      <div class="field sm">
-        <label for="weight">الوزن (كجم)</label>
-        <input type="number" id="weight" value="80" min="30" max="250" step="0.1" data-testid="weight">
-      </div>
-      <div class="field sm">
-        <label for="height">الطول (سم)</label>
-        <input type="number" id="height" value="175" min="120" max="230" data-testid="height">
-      </div>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <div class="field" style="flex:2 1 260px">
-        <label for="activity">مستوى النشاط</label>
-        <select id="activity" data-testid="activity">
-          <option value="1.2">قليل الحركة (شغل مكتبي، بدون رياضة)</option>
-          <option value="1.375">نشاط خفيف (رياضة ١-٣ أيام/أسبوع)</option>
-          <option value="1.55" selected>نشاط متوسط (رياضة ٣-٥ أيام/أسبوع)</option>
-          <option value="1.725">نشاط عالي (رياضة ٦-٧ أيام/أسبوع)</option>
-          <option value="1.9">نشاط شديد (شغل بدني + تمرين يومي)</option>
-        </select>
-      </div>
-      <div class="field" style="flex:1 1 200px">
-        <label for="goal">الهدف</label>
-        <select id="goal" data-testid="goal">
-          <option value="cut">تنشيف / خسارة دهون (−20%)</option>
-          <option value="maintain" selected>ثبات الوزن</option>
-          <option value="bulk">تضخيم (+10%)</option>
-        </select>
-      </div>
-      <div class="field sm"><button id="calc" data-testid="calc">احسب</button></div>
-    </div>
+  <div class="tabs">
+    <button class="active" data-tab="cal" data-testid="tab-cal" data-ar="السعرات (TDEE)" data-en="Calories (TDEE)">السعرات (TDEE)</button>
+    <button data-tab="fat" data-testid="tab-fat" data-ar="دهون الجسم" data-en="Body fat">دهون الجسم</button>
+    <button data-tab="prot" data-testid="tab-prot" data-ar="البروتين" data-en="Protein">البروتين</button>
+    <button data-tab="plan" data-testid="tab-plan" data-ar="جدول التمرين" data-en="Workout plan">جدول التمرين</button>
   </div>
 
-  <div id="out" data-testid="out"></div>
+  <section class="tabpane active" id="pane-cal">
+    <div class="panel">
+      <div class="row">
+        <div class="field sm">
+          <label for="sex" data-ar="النوع" data-en="Sex">النوع</label>
+          <select id="sex" data-testid="sex">
+            <option value="male" data-ar="ذكر" data-en="Male">ذكر</option>
+            <option value="female" data-ar="أنثى" data-en="Female">أنثى</option>
+          </select>
+        </div>
+        <div class="field sm"><label for="age" data-ar="العمر (سنة)" data-en="Age (years)">العمر (سنة)</label><input type="number" id="age" value="30" min="14" max="90" data-testid="age"></div>
+        <div class="field sm"><label for="weight" data-ar="الوزن (كجم)" data-en="Weight (kg)">الوزن (كجم)</label><input type="number" id="weight" value="80" min="30" max="250" step="0.1" data-testid="weight"></div>
+        <div class="field sm"><label for="height" data-ar="الطول (سم)" data-en="Height (cm)">الطول (سم)</label><input type="number" id="height" value="175" min="120" max="230" data-testid="height"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="field" style="flex:2 1 260px">
+          <label for="activity" data-ar="مستوى النشاط" data-en="Activity level">مستوى النشاط</label>
+          <select id="activity" data-testid="activity">
+            <option value="1.2" data-ar="قليل الحركة (شغل مكتبي بدون رياضة)" data-en="Sedentary (desk job, no exercise)">قليل الحركة (شغل مكتبي بدون رياضة)</option>
+            <option value="1.375" data-ar="نشاط خفيف (رياضة ١-٣ أيام/أسبوع)" data-en="Light (exercise 1-3 days/week)">نشاط خفيف (رياضة ١-٣ أيام/أسبوع)</option>
+            <option value="1.55" selected data-ar="نشاط متوسط (رياضة ٣-٥ أيام/أسبوع)" data-en="Moderate (exercise 3-5 days/week)">نشاط متوسط (رياضة ٣-٥ أيام/أسبوع)</option>
+            <option value="1.725" data-ar="نشاط عالي (رياضة ٦-٧ أيام/أسبوع)" data-en="Very active (exercise 6-7 days/week)">نشاط عالي (رياضة ٦-٧ أيام/أسبوع)</option>
+            <option value="1.9" data-ar="نشاط شديد (شغل بدني + تمرين يومي)" data-en="Athlete (physical job + daily training)">نشاط شديد (شغل بدني + تمرين يومي)</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1 1 200px">
+          <label for="goal" data-ar="الهدف" data-en="Goal">الهدف</label>
+          <select id="goal" data-testid="goal">
+            <option value="cut" data-ar="تنشيف / خسارة دهون (−20%)" data-en="Cut / fat loss (−20%)">تنشيف / خسارة دهون (−20%)</option>
+            <option value="maintain" selected data-ar="ثبات الوزن" data-en="Maintain">ثبات الوزن</option>
+            <option value="bulk" data-ar="تضخيم (+10%)" data-en="Bulk (+10%)">تضخيم (+10%)</option>
+          </select>
+        </div>
+        <div class="field sm"><button id="calc" data-testid="calc" data-ar="احسب" data-en="Calculate">احسب</button></div>
+      </div>
+    </div>
+    <div id="out" data-testid="out"></div>
+    <div class="note" data-ar="الأرقام تقديرية (±١٠٪) لأن المعادلات مبنية على متوسطات. راقب وزنك أسبوعين وعدّل ±١٠٠-٢٠٠ سعرة. الأداة مش بديل عن طبيب أو أخصائي تغذية." data-en="Numbers are estimates (±10%) because formulas are based on averages. Track your weight for two weeks and adjust by 100-200 kcal. This is not a substitute for a doctor or dietitian.">الأرقام تقديرية (±١٠٪) لأن المعادلات مبنية على متوسطات. راقب وزنك أسبوعين وعدّل ±١٠٠-٢٠٠ سعرة. الأداة مش بديل عن طبيب أو أخصائي تغذية.</div>
+  </section>
 
-  <div class="note">الأرقام تقديرية (±١٠٪ تقريباً) لأن المعادلات مبنية على متوسطات. لو بتتمرن بانتظام، راقب الوزن أسبوعين وعدّل السعرات ±١٠٠-٢٠٠. الأداة مش بديل عن طبيب أو أخصائي تغذية، ومش مناسبة للحوامل أو أصحاب أمراض مزمنة بدون استشارة.</div>
+  <section class="tabpane" id="pane-fat">
+    <div class="panel">
+      <p class="mini" data-ar="طريقة البحرية الأمريكية (قياس بالشريط): بتقيس المحيط بالسنتيمتر." data-en="US Navy method (tape measure), in centimetres.">طريقة البحرية الأمريكية (قياس بالشريط): بتقيس المحيط بالسنتيمتر.</p>
+      <div class="row" style="margin-top:8px">
+        <div class="field sm"><label for="fSex" data-ar="النوع" data-en="Sex">النوع</label>
+          <select id="fSex" data-testid="fSex"><option value="male" data-ar="ذكر" data-en="Male">ذكر</option><option value="female" data-ar="أنثى" data-en="Female">أنثى</option></select>
+        </div>
+        <div class="field sm"><label for="fHeight" data-ar="الطول (سم)" data-en="Height (cm)">الطول (سم)</label><input type="number" id="fHeight" value="175" data-testid="fHeight"></div>
+        <div class="field sm"><label for="fWeight" data-ar="الوزن (كجم)" data-en="Weight (kg)">الوزن (كجم)</label><input type="number" id="fWeight" value="80" data-testid="fWeight"></div>
+        <div class="field sm"><label for="fNeck" data-ar="الرقبة (سم)" data-en="Neck (cm)">الرقبة (سم)</label><input type="number" id="fNeck" value="38" data-testid="fNeck"></div>
+        <div class="field sm"><label for="fWaist" data-ar="الوسط (سم)" data-en="Waist (cm)">الوسط (سم)</label><input type="number" id="fWaist" value="88" data-testid="fWaist"></div>
+        <div class="field sm" id="hipWrap"><label for="fHip" data-ar="الأرداف (سم)" data-en="Hip (cm)">الأرداف (سم)</label><input type="number" id="fHip" value="98" data-testid="fHip"></div>
+        <div class="field sm"><label for="fAge" data-ar="العمر" data-en="Age">العمر</label><input type="number" id="fAge" value="30" data-testid="fAge"></div>
+        <div class="field sm"><button id="calcFat" data-testid="calcFat" data-ar="احسب" data-en="Calculate">احسب</button></div>
+      </div>
+      <div id="fatOut" data-testid="fatOut" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="tabpane" id="pane-prot">
+    <div class="panel">
+      <div class="row">
+        <div class="field sm"><label for="pWeight" data-ar="الوزن (كجم)" data-en="Weight (kg)">الوزن (كجم)</label><input type="number" id="pWeight" value="80" data-testid="pWeight"></div>
+        <div class="field sm"><label for="pGoal" data-ar="الهدف" data-en="Goal">الهدف</label>
+          <select id="pGoal" data-testid="pGoal">
+            <option value="maintain" data-ar="الحفاظ على العضل" data-en="Maintain muscle">الحفاظ على العضل</option>
+            <option value="cut" selected data-ar="تنشيف (بروتين أعلى)" data-en="Cutting (higher protein)">تنشيف (بروتين أعلى)</option>
+            <option value="bulk" data-ar="تضخيم" data-en="Bulking">تضخيم</option>
+          </select>
+        </div>
+        <div class="field sm"><label for="pMeals" data-ar="عدد الوجبات" data-en="Meals per day">عدد الوجبات</label>
+          <select id="pMeals" data-testid="pMeals"><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+        </div>
+        <div class="field sm"><button id="calcProt" data-testid="calcProt" data-ar="احسب" data-en="Calculate">احسب</button></div>
+      </div>
+      <div id="protOut" data-testid="protOut" style="margin-top:14px"></div>
+      <div class="note" data-ar="المدى المعتمد في الأبحاث ١.٦–٢.٢ جم/كجم للرياضيين. أصحاب أمراض الكلى أو الكبد يستشيروا الطبيب قبل رفع البروتين." data-en="Research range is 1.6-2.2 g/kg for people who train. Anyone with kidney or liver disease should ask a doctor before raising protein.">المدى المعتمد في الأبحاث ١.٦–٢.٢ جم/كجم للرياضيين. أصحاب أمراض الكلى أو الكبد يستشيروا الطبيب قبل رفع البروتين.</div>
+    </div>
+  </section>
+
+  <section class="tabpane" id="pane-plan">
+    <div class="panel noprint">
+      <div class="row">
+        <div class="field sm"><label for="dDays" data-ar="أيام التمرين/أسبوع" data-en="Days per week">أيام التمرين/أسبوع</label>
+          <select id="dDays" data-testid="dDays"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+        </div>
+        <div class="field sm"><label for="dGoal" data-ar="الهدف" data-en="Goal">الهدف</label>
+          <select id="dGoal" data-testid="dGoal">
+            <option value="fat" data-ar="خسارة دهون" data-en="Fat loss">خسارة دهون</option>
+            <option value="muscle" selected data-ar="بناء عضل" data-en="Build muscle">بناء عضل</option>
+            <option value="strength" data-ar="قوة" data-en="Strength">قوة</option>
+          </select>
+        </div>
+        <div class="field sm"><label for="dPlace" data-ar="المكان" data-en="Where">المكان</label>
+          <select id="dPlace" data-testid="dPlace">
+            <option value="gym" data-ar="جيم (أجهزة وأثقال)" data-en="Gym (machines &amp; weights)">جيم (أجهزة وأثقال)</option>
+            <option value="home" data-ar="البيت (دمبل بسيط)" data-en="Home (a pair of dumbbells)">البيت (دمبل بسيط)</option>
+            <option value="bw" data-ar="بدون أدوات" data-en="Bodyweight only">بدون أدوات</option>
+          </select>
+        </div>
+        <div class="field sm"><label for="dLevel" data-ar="المستوى" data-en="Level">المستوى</label>
+          <select id="dLevel" data-testid="dLevel">
+            <option value="beginner" data-ar="مبتدئ" data-en="Beginner">مبتدئ</option>
+            <option value="inter" selected data-ar="متوسط" data-en="Intermediate">متوسط</option>
+          </select>
+        </div>
+        <div class="field sm"><button id="makePlan" data-testid="makePlan" data-ar="اعمل الجدول" data-en="Build plan">اعمل الجدول</button></div>
+        <div class="field sm"><button id="printPlan" class="ghost" data-testid="printPlan" data-ar="اطبع" data-en="Print">اطبع</button></div>
+      </div>
+    </div>
+    <div id="planOut" data-testid="planOut"></div>
+  </section>
 </main>
-<footer class="site"><div class="wrap">حسابات تغذية تعمل في المتصفح — بدون بيانات بتتسجل.</div></footer>
+<footer class="site"><div class="wrap"><span data-ar="حسابات تغذية وتمرين تعمل في المتصفح — بدون بيانات بتتسجل." data-en="Nutrition and training maths in your browser — nothing stored.">حسابات تغذية وتمرين تعمل في المتصفح — بدون بيانات بتتسجل.</span></div></footer>
+<script src="../assets/i18n.js"></script>
 <script>
 (function(){
+  function $(s){ return document.querySelector(s); }
+  function T(ar,en){ return (window.ADW && ADW.lang()==='en') ? en : ar; }
   function num(id){ return Number(document.getElementById(id).value); }
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.tabpane'), function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      document.getElementById('pane-' + b.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+  function badge(t,c){ return '<span class="badge '+(c||'')+'">'+t+'</span>'; }
 
+  /* ---- TDEE ---- */
   function compute(){
-    var sex = document.getElementById('sex').value;
-    var age = num('age'), w = num('weight'), h = num('height');
-    var act = Number(document.getElementById('activity').value);
-    var goal = document.getElementById('goal').value;
-    if (!(age > 0 && w > 0 && h > 0)) return {error: 'اكتب العمر والوزن والطول'};
-
-    var bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161);
+    var sex = $('#sex').value, age = num('age'), w = num('weight'), h = num('height');
+    var act = Number($('#activity').value), goal = $('#goal').value;
+    if (!(age > 0 && w > 0 && h > 0)) return {error: T('اكتب العمر والوزن والطول','Enter age, weight and height')};
+    var bmr = 10*w + 6.25*h - 5*age + (sex === 'male' ? 5 : -161);
     var tdee = bmr * act;
     var factor = goal === 'cut' ? 0.8 : (goal === 'bulk' ? 1.1 : 1);
     var target = Math.round(tdee * factor);
-    var floor = sex === 'male' ? 1500 : 1200;
-    var floored = target < floor;
+    var floor = sex === 'male' ? 1500 : 1200, floored = target < floor;
     if (floored) target = floor;
-
-    var proteinPerKg = goal === 'cut' ? 2.2 : (goal === 'bulk' ? 1.8 : 1.6);
-    var proteinG = Math.round(w * proteinPerKg);
-    var fatG = Math.round(target * 0.25 / 9);
-    var carbG = Math.round((target - proteinG * 4 - fatG * 9) / 4);
-    if (carbG < 0) carbG = 0;
-
-    var bmi = w / Math.pow(h / 100, 2);
-    var bmiCat = bmi < 18.5 ? 'نقص في الوزن' : bmi < 25 ? 'وزن طبيعي' : bmi < 30 ? 'زيادة في الوزن' : 'سمنة';
+    var pPerKg = goal === 'cut' ? 2.2 : (goal === 'bulk' ? 1.8 : 1.6);
+    var proteinG = Math.round(w * pPerKg), fatG = Math.round(target * 0.25 / 9);
+    var carbG = Math.max(0, Math.round((target - proteinG*4 - fatG*9) / 4));
+    var bmi = w / Math.pow(h/100, 2);
+    var bmiCat = bmi < 18.5 ? T('نقص في الوزن','Underweight') : bmi < 25 ? T('وزن طبيعي','Normal') : bmi < 30 ? T('زيادة في الوزن','Overweight') : T('سمنة','Obese');
     var bmiColor = bmi < 18.5 ? '#b45309' : bmi < 25 ? '#15803d' : bmi < 30 ? '#b45309' : '#b91c1c';
-    var idealMin = Math.round(18.5 * Math.pow(h / 100, 2));
-    var idealMax = Math.round(24.9 * Math.pow(h / 100, 2));
-    var water = (w * 35 / 1000).toFixed(1);
-
-    return {
-      bmr: Math.round(bmr), tdee: Math.round(tdee), target: target, goal: goal, floored: floored,
+    return { bmr: Math.round(bmr), tdee: Math.round(tdee), target: target, floored: floored,
       proteinG: proteinG, fatG: fatG, carbG: carbG, bmi: bmi, bmiCat: bmiCat, bmiColor: bmiColor,
-      idealMin: idealMin, idealMax: idealMax, water: water,
-      proteinKcal: proteinG * 4, fatKcal: fatG * 9, carbKcal: carbG * 4
-    };
+      proteinKcal: proteinG*4, fatKcal: fatG*9, carbKcal: carbG*4 };
   }
-
   function render(r){
-    var out = document.getElementById('out');
-    if (r.error){ out.innerHTML = '<div class="panel"><span class="badge bad">' + r.error + '</span></div>'; return; }
-    var pPct = Math.round(r.proteinKcal / r.target * 100), fPct = Math.round(r.fatKcal / r.target * 100), cPct = 100 - pPct - fPct;
+    var out = $('#out');
+    if (r.error){ out.innerHTML = '<div class="panel">' + badge(r.error,'bad') + '</div>'; return; }
+    var pPct = Math.round(r.proteinKcal/r.target*100), fPct = Math.round(r.fatKcal/r.target*100), cPct = Math.max(0, 100-pPct-fPct);
     out.innerHTML =
-      '<div class="panel">' +
-        '<div class="big" data-testid="target">' + r.target + ' <small>سعرة/يوم</small></div>' +
-        '<div class="muted" style="text-align:center">هدفك اليومي' + (r.floored ? ' (اتحدد على الحد الأدنى الآمن)' : '') + '</div>' +
-        '<div class="kv" style="margin-top:16px">' +
-          '<div class="box"><span class="n" data-testid="bmr">' + r.bmr + '</span><span class="l">أيض أساسي (BMR)</span></div>' +
-          '<div class="box"><span class="n" data-testid="tdee">' + r.tdee + '</span><span class="l">الحرق اليومي (TDEE)</span></div>' +
-          '<div class="box"><span class="n" data-testid="delta">' + (r.target - r.tdee > 0 ? '+' : '') + (r.target - r.tdee) + '</span><span class="l">الفرق عن TDEE</span></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="panel">' +
-        '<h3 style="margin-top:0">الماكروز</h3>' +
-        '<div class="macro">' +
-          '<div class="box"><span class="n" data-testid="protein" style="color:#0f766e">' + r.proteinG + ' جم</span><span class="l">بروتين (' + pPct + '%)</span><div class="pbar"><i style="width:' + pPct + '%;background:#0f766e"></i></div></div>' +
-          '<div class="box"><span class="n" data-testid="fat" style="color:#b45309">' + r.fatG + ' جم</span><span class="l">دهون (' + fPct + '%)</span><div class="pbar"><i style="width:' + fPct + '%;background:#f59e0b"></i></div></div>' +
-          '<div class="box"><span class="n" data-testid="carbs" style="color:#1d4ed8">' + r.carbG + ' جم</span><span class="l">كارب (' + cPct + '%)</span><div class="pbar"><i style="width:' + cPct + '%;background:#3b82f6"></i></div></div>' +
-        '</div>' +
-        '<p class="muted" style="margin-top:12px">بروتين ' + r.proteinKcal + ' سعرة · دهون ' + r.fatKcal + ' سعرة · كارب ' + r.carbKcal + ' سعرة</p>' +
-      '</div>' +
-      '<div class="panel">' +
-        '<h3 style="margin-top:0">مؤشرات الجسم</h3>' +
-        '<div class="kv">' +
-          '<div class="box"><span class="n" data-testid="bmi" style="color:' + r.bmiColor + '">' + r.bmi.toFixed(1) + '</span><span class="l">مؤشر كتلة الجسم</span></div>' +
-          '<div class="box"><span class="n" data-testid="bmicat" style="color:' + r.bmiColor + ';font-size:17px">' + r.bmiCat + '</span><span class="l">التصنيف</span></div>' +
-          '<div class="box"><span class="n" data-testid="ideal" style="font-size:18px">' + r.idealMin + '–' + r.idealMax + ' كجم</span><span class="l">الوزن الصحي لطولك</span></div>' +
-          '<div class="box"><span class="n">' + r.water + ' لتر</span><span class="l">مياه تقريبية/يوم</span></div>' +
-        '</div>' +
-      '</div>';
+      '<div class="panel"><div class="big" data-testid="target">' + r.target + ' <small>' + T('سعرة/يوم','kcal/day') + '</small></div>' +
+      '<div class="muted" style="text-align:center">' + T('هدفك اليومي','your daily target') + (r.floored ? T(' (الحد الأدنى الآمن)',' (safe floor)') : '') + '</div>' +
+      '<div class="kv" style="margin-top:16px">' +
+        '<div class="box"><span class="n" data-testid="bmr">' + r.bmr + '</span><span class="l">' + T('أيض أساسي (BMR)','BMR') + '</span></div>' +
+        '<div class="box"><span class="n" data-testid="tdee">' + r.tdee + '</span><span class="l">' + T('الحرق اليومي (TDEE)','TDEE') + '</span></div>' +
+        '<div class="box"><span class="n" data-testid="bmi" style="color:' + r.bmiColor + '">' + r.bmi.toFixed(1) + '</span><span class="l">' + r.bmiCat + '</span></div>' +
+      '</div></div>' +
+      '<div class="panel"><h3 style="margin-top:0">' + T('الماكروز','Macros') + '</h3><div class="macro">' +
+        '<div class="box"><span class="n" data-testid="protein" style="color:#0f766e">' + r.proteinG + ' ' + T('جم','g') + '</span><span class="l">' + T('بروتين','protein') + ' (' + pPct + '%)</span><div class="pbar"><i style="width:' + pPct + '%;background:#0f766e"></i></div></div>' +
+        '<div class="box"><span class="n" data-testid="fat" style="color:#b45309">' + r.fatG + ' ' + T('جم','g') + '</span><span class="l">' + T('دهون','fat') + ' (' + fPct + '%)</span><div class="pbar"><i style="width:' + fPct + '%;background:#f59e0b"></i></div></div>' +
+        '<div class="box"><span class="n" data-testid="carbs" style="color:#1d4ed8">' + r.carbG + ' ' + T('جم','g') + '</span><span class="l">' + T('كارب','carbs') + ' (' + cPct + '%)</span><div class="pbar"><i style="width:' + cPct + '%;background:#3b82f6"></i></div></div>' +
+      '</div></div>';
   }
-
-  document.getElementById('calc').addEventListener('click', function(){ render(compute()); });
+  $('#calc').addEventListener('click', function(){ render(compute()); });
   ['sex','age','weight','height','activity','goal'].forEach(function(id){
     document.getElementById(id).addEventListener('change', function(){ if (document.querySelector('[data-testid="target"]')) render(compute()); });
   });
   render(compute());
+
+  /* ---- body fat ---- */
+  function fatCalc(){
+    var sex = $('#fSex').value, h = num('fHeight'), w = num('fWeight'), neck = num('fNeck'), waist = num('fWaist'), hip = num('fHip'), age = num('fAge');
+    var out = $('#fatOut');
+    if (!(h > 0 && w > 0 && neck > 0 && waist > 0)){ out.innerHTML = badge(T('كمّل القياسات','Fill in the measurements'),'warn'); return; }
+    var bf = null, method = '';
+    if (sex === 'male'){
+      if (waist - neck > 0){ bf = 495 / (1.0324 - 0.19077*Math.log10(waist - neck) + 0.15456*Math.log10(h)) - 450; method = 'US Navy'; }
+    } else {
+      if (waist + hip - neck > 0){ bf = 495 / (1.29579 - 0.35004*Math.log10(waist + hip - neck) + 0.22100*Math.log10(h)) - 450; method = 'US Navy'; }
+    }
+    var bmi = w / Math.pow(h/100, 2);
+    var bfBmi = 1.20*bmi + 0.23*age - 10.8*(sex === 'male' ? 1 : 0) - 5.4;
+    if (bf === null || !isFinite(bf) || bf <= 0){ bf = bfBmi; method = 'BMI'; }
+    bf = Math.max(2, Math.min(65, bf));
+    var cats = sex === 'male'
+      ? [[6,T('أساسي','Essential')],[14,T('رياضي','Athletic')],[18,T('لياقة','Fitness')],[25,T('متوسط','Average')],[99,T('مرتفع','High')]]
+      : [[14,T('أساسي','Essential')],[21,T('رياضي','Athletic')],[25,T('لياقة','Fitness')],[32,T('متوسط','Average')],[99,T('مرتفع','High')]];
+    var cat = cats.filter(function(c){ return bf < c[0]; })[0];
+    var fatMass = w * bf/100, lean = w - fatMass;
+    out.innerHTML =
+      '<div class="kv">' +
+        '<div class="box"><span class="n" data-testid="bf" style="color:#0f766e">' + bf.toFixed(1) + '%</span><span class="l">' + T('نسبة الدهون','body fat') + ' · ' + method + '</span></div>' +
+        '<div class="box"><span class="n">' + fatMass.toFixed(1) + ' ' + T('كجم','kg') + '</span><span class="l">' + T('كتلة الدهون','fat mass') + '</span></div>' +
+        '<div class="box"><span class="n">' + lean.toFixed(1) + ' ' + T('كجم','kg') + '</span><span class="l">' + T('الكتلة اللادهنية','lean mass') + '</span></div>' +
+        '<div class="box"><span class="n" style="font-size:18px">' + cat[1] + '</span><span class="l">' + T('التصنيف','category') + '</span></div>' +
+      '</div>' +
+      '<p class="mini" style="margin-top:10px">' + T('تقدير طريقة BMI (Deurenberg): ','BMI-based estimate (Deurenberg): ') + bfBmi.toFixed(1) + '%</p>';
+  }
+  $('#calcFat').addEventListener('click', fatCalc);
+  $('#fSex').addEventListener('change', function(){
+    $('#hipWrap').style.display = this.value === 'female' ? '' : 'none';
+  });
+  $('#fSex').dispatchEvent(new Event('change'));
+  fatCalc();
+
+  /* ---- protein ---- */
+  function protCalc(){
+    var w = num('pWeight'), goal = $('#pGoal').value, meals = Number($('#pMeals').value);
+    var out = $('#protOut');
+    if (!(w > 0)){ out.innerHTML = badge(T('اكتب الوزن','Enter your weight'),'warn'); return; }
+    var perKg = goal === 'cut' ? 2.2 : (goal === 'bulk' ? 1.8 : 1.6);
+    var g = Math.round(w * perKg);
+    out.innerHTML =
+      '<div class="kv">' +
+        '<div class="box"><span class="n" data-testid="protG" style="color:#0f766e">' + g + ' ' + T('جم','g') + '</span><span class="l">' + T('بروتين في اليوم','protein per day') + '</span></div>' +
+        '<div class="box"><span class="n">' + (g/meals).toFixed(0) + ' ' + T('جم','g') + '</span><span class="l">' + T('في الوجبة (' + meals + ' وجبات)','per meal (' + meals + ' meals)') + '</span></div>' +
+        '<div class="box"><span class="n">' + Math.round(g*4) + '</span><span class="l">' + T('سعرة من البروتين','kcal from protein') + '</span></div>' +
+        '<div class="box"><span class="n">' + perKg.toFixed(1) + '</span><span class="l">' + T('جم/كجم','g per kg') + '</span></div>' +
+      '</div>' +
+      '<p class="mini" style="margin-top:10px">' + T('يعادل تقريباً ','About ') + Math.round(g/25) + T(' حصة بروتين (٢٥ جم للحصة).','servings of 25 g each.') + '</p>';
+  }
+  $('#calcProt').addEventListener('click', protCalc);
+  protCalc();
+
+  /* ---- workout plan ---- */
+  var POOL = {
+    gym: {
+      push: ['تمرين بنش برس بالبار','ضغط أكتاف بالبار','بنش مائل بالدمبل','رفرفة جانبية','تراي بوش داون'],
+      pull: ['سحب أرضي بالبار','سحب أمامي (لات بول داون)','سحب كابل جالس','فيس بول','بايسبس بالبار'],
+      legs: ['سكوات خلفي','رفعة رومانية','ليج برس','ليج كيرل','رفع السمانة'],
+      core: ['بلانك','رفع أرجل معلق']
+    },
+    home: {
+      push: ['بنش أرضي بالدمبل','ضغط أكتاف بالدمبل','تراي بالدمبل فوق الرأس','ضغط بوش أب'],
+      pull: ['سحب دمبل بذراع واحدة','رفعة رومانية بالدمبل','بايسبس بالدمبل','فيس بول بشريط'],
+      legs: ['سكوات جوبليت','سكوات بلغاري','جسر الأرداف','الطعن للخلف'],
+      core: ['بلانك','جسر الأرداف','سوبرمان']
+    },
+    bw: {
+      push: ['بوش أب','بايك بوش أب','دبس على كرسي'],
+      pull: ['سوبرمان','سحب بمنشفة','بايسبس بالشريط'],
+      legs: ['سكوات بوزن الجسم','طعن للخلف','جسر الأرداف','وول سيت'],
+      core: ['بلانك','ماونتن كلايمر','رفع أرجل']
+    }
+  };
+  var SPLITS = {
+    2: [['A','full'],['B','full']],
+    3: [['A','full'],['B','full'],['C','full']],
+    4: [['Upper A','upper'],['Lower A','lower'],['Upper B','upper'],['Lower B','lower']],
+    5: [['Push','push'],['Pull','pull'],['Legs','legs'],['Upper','upper'],['Lower','lower']],
+    6: [['Push A','push'],['Pull A','pull'],['Legs A','legs'],['Push B','push'],['Pull B','pull'],['Legs B','legs']]
+  };
+  var DAYNAMES_AR = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+  var DAYNAMES_EN = ['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+  var FOCUS = {
+    push: ['صدر وأكتاف وتراي','Chest, shoulders, triceps'],
+    pull: ['ظهر وبايسبس','Back and biceps'],
+    legs: ['أرجل وسمانة','Legs and calves'],
+    upper: ['النصف العلوي','Upper body'],
+    lower: ['النصف السفلي والبطن','Lower body and core'],
+    full: ['الجسم كامل','Full body']
+  };
+  function pick(arr, n, seed){
+    var out = [], i = seed || 0;
+    while (out.length < n && arr.length){
+      out.push(arr[i % arr.length]);
+      i++;
+      if (i > arr.length * 3) break;
+    }
+    return out;
+  }
+  function buildPlan(){
+    var days = Number($('#dDays').value), goal = $('#dGoal').value, place = $('#dPlace').value, level = $('#dLevel').value;
+    var pool = POOL[place], split = SPLITS[days];
+    var scheme = goal === 'fat' ? ['3 × 12-15', T('٤٥ ث','45 s')] : goal === 'strength' ? ['5 × 5', T('٣ د','3 min')] : ['4 × 8-12', T('٩٠ ث','90 s')];
+    var extra = level === 'beginner' ? T('ابدأ بأوزان خفيفة وركّز على الأداء الصح.','Start light and focus on form.') : T('زوّد الوزن ٢.٥٪ كل أسبوعين لو التكرارات سهلة.','Add 2.5% load every two weeks when reps feel easy.');
+    var rows = '';
+    split.forEach(function(s, idx){
+      var name = s[0], type = s[1], ex = [];
+      if (type === 'full'){
+        ex = [pool.legs[0], pool.push[0], pool.pull[0], pool.legs[2] || pool.legs[1], pool.core[0]];
+      } else if (type === 'upper'){
+        ex = [pool.push[0], pool.pull[0], pool.push[1], pool.pull[1], pool.core[0]];
+      } else if (type === 'lower'){
+        ex = [pool.legs[0], pool.legs[1], pool.legs[2] || pool.legs[0], pool.core[0], pool.core[1] || pool.core[0]];
+      } else {
+        ex = (pool[type] || pool.push).slice(0, 4);
+        if (pool.core[0]) ex.push(pool.core[0]);
+      }
+      ex = ex.filter(Boolean);
+      var lis = ex.map(function(e){ return '<li>' + e + ' — ' + scheme[0] + '</li>'; }).join('');
+      rows += '<tr><td><b>' + (T(DAYNAMES_AR[idx], DAYNAMES_EN[idx])) + '</b></td>' +
+        '<td><b>' + name + '</b><br><span class="mini">' + T(FOCUS[type][0], FOCUS[type][1]) + '</span></td>' +
+        '<td><ul>' + lis + '</ul></td><td>' + scheme[1] + '</td></tr>';
+    });
+    $('#planOut').innerHTML =
+      '<div class="panel"><h3 style="margin-top:0">' + T('جدولك الأسبوعي','Your weekly plan') + '</h3>' +
+      '<p class="mini">' + days + T(' أيام تمرين · ',' training days · ') + T({fat:'خسارة دهون',muscle:'بناء عضل',strength:'قوة'}[goal], {fat:'fat loss',muscle:'muscle',strength:'strength'}[goal]) + ' · ' + T('راحة ١-٢ دقيقة بين المجموعات','rest 1-2 min between sets') + '</p>' +
+      '<table class="plan"><thead><tr><th>' + T('اليوم','Day') + '</th><th>' + T('التركيز','Focus') + '</th><th>' + T('التمارين','Exercises') + '</th><th>' + T('الراحة','Rest') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="mini" style="margin-top:10px">' + extra + ' ' + T('ابدأ كل يوم بـ٥ دقايق تسخين (مشي أو دراجة + تحريك مفاصل).','Start each session with 5 minutes of warm-up (walk or bike + joint circles).') + '</p>' +
+      (goal === 'fat' ? '<p class="mini">' + T('زوّد ١٠ دقايق كارديو في نهاية كل تمرين، وامشي ٧-٨ آلاف خطوة يومياً.','Add 10 minutes of cardio at the end of each session and walk 7-8k steps a day.') + '</p>' : '') +
+      '</div>';
+  }
+  $('#makePlan').addEventListener('click', buildPlan);
+  $('#printPlan').addEventListener('click', function(){ window.print(); });
+  buildPlan();
+  document.addEventListener('langchange', function(){ render(compute()); fatCalc(); protCalc(); buildPlan(); });
 })();
 </script>
 </body>
