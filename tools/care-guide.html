@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد جدول عناية بالنباتات والحيوانات · صندوق الأدوات</title>
+<meta name="description" content="اعمل جدول عناية قابل للطباعة: نباتات منزلية شائعة في مصر، وقطط وكلاب، بالري والإضاءة والتغذية والتطعيمات والممنوعات.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:6px}
+.chk{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}
+.chk input{margin-top:4px;accent-color:#0f766e}
+.chk b{display:block;font-size:14px}
+.chk small{color:var(--muted);font-size:12px}
+table.care{font-size:13px}
+table.care th{background:#f8fafc;position:sticky;top:0}
+table.care td{vertical-align:top}
+table.care td.name{font-weight:600;min-width:110px}
+.tox{color:var(--bad);font-weight:600}
+.safe{color:var(--ok);font-weight:600}
+h2.sec{border-inline-start:4px solid #14b8a6;padding-inline-start:10px}
+.scroll{overflow:auto}
+@media print{
+  header.site,footer.site,.noprint,.note,.tabs{display:none!important}
+  body{background:#fff}
+  .panel{border:0;padding:0;margin:0}
+  table.care{font-size:10.5pt}
+  table.care th{background:#eee}
+  h2.sec{break-after:avoid}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body data-title-ar="مولّد جدول عناية بالنباتات والحيوانات · صندوق الأدوات" data-title-en="Plant &amp; pet care table generator · Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">صندوق الأدوات</span></div>
+<nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">كل الأدوات</a><span class="langsw"><button data-lang="ar" class="on">ع</button><button data-lang="en">EN</button></span></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html" data-ar="→ كل الأدوات" data-en="→ All tools">→ كل الأدوات</a>
+  <h1 data-ar="مولّد جدول عناية بالنباتات والحيوانات" data-en="Plant and pet care table generator">مولّد جدول عناية بالنباتات والحيوانات</h1>
+  <p class="lead" data-ar="اختار اللي عندك في البيت، واضغط ولّد، وهتلاقي جدول واحد فيه الري والإضاءة والتغذية والتطعيمات والممنوعات، جاهز للطباعة أو للتنزيل." data-en="Pick what you keep at home, press generate, and get one table with watering, light, feeding, vaccines and things to avoid, ready to print or download.">اختار اللي عندك في البيت، واضغط ولّد، وهتلاقي جدول واحد فيه الري والإضاءة والتغذية والتطعيمات والممنوعات، جاهز للطباعة أو للتنزيل.</p>
+
+  <div class="panel noprint">
+    <h2 data-ar="١. اختار" data-en="1. Choose">١. اختار</h2>
+    <div class="opts">
+      <label class="chk"><input type="checkbox" id="optPlants" checked data-testid="optPlants"><span><b data-ar="نباتات منزلية" data-en="Houseplants">نباتات منزلية</b><small data-ar="١٣ نبات شائع في البيوت المصرية" data-en="13 plants common in Egyptian homes">١٣ نبات شائع في البيوت المصرية</small></span></label>
+      <label class="chk"><input type="checkbox" id="optCats" checked data-testid="optCats"><span><b data-ar="قطط" data-en="Cats">قطط</b><small data-ar="تطعيمات وتغذية وعناية يومية" data-en="Vaccines, feeding and daily care">تطعيمات وتغذية وعناية يومية</small></span></label>
+      <label class="chk"><input type="checkbox" id="optDogs" checked data-testid="optDogs"><span><b data-ar="كلاب" data-en="Dogs">كلاب</b><small data-ar="تطعيمات وتمشية وتغذية" data-en="Vaccines, walks and feeding">تطعيمات وتمشية وتغذية</small></span></label>
+      <label class="chk"><input type="checkbox" id="optVac" checked data-testid="optVac"><span><b data-ar="جدول التطعيمات" data-en="Vaccine schedule">جدول التطعيمات</b><small data-ar="بالأسابيع للقطط والكلاب" data-en="By week, for cats and dogs">بالأسابيع للقطط والكلاب</small></span></label>
+      <label class="chk"><input type="checkbox" id="optAvoid" checked data-testid="optAvoid"><span><b data-ar="قائمة الممنوعات" data-en="Things to avoid">قائمة الممنوعات</b><small data-ar="أكلات ونباتات خطرة" data-en="Dangerous foods and plants">أكلات ونباتات خطرة</small></span></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="gen" data-testid="gen" data-ar="ولّد الجدول" data-en="Generate the table">ولّد الجدول</button>
+      <button id="print" class="ghost" data-testid="print" data-ar="اطبع" data-en="Print">اطبع</button>
+      <button id="csv" class="ghost" data-testid="csv" data-ar="نزّل CSV" data-en="Download CSV">نزّل CSV</button>
+    </div>
+  </div>
+
+  <div id="out" data-testid="out"></div>
+
+  <div class="note noprint" data-ar="الأرقام دي إرشادية ومجمّعة من مراجع العناية الشائعة. أي حيوان عنده حالة صحية أو بيعاني من عرض محتاج طبيب بيطري، وأي نبات في مكان مش مناسب ليه بيتأقلم أو بيموت، فجرّب وشوف استجابة النبات قبل ما تغيّر الجدول." data-en="These figures are general guidance gathered from common care references. Any animal with a health condition or a symptom needs a vet, and a plant in the wrong spot will tell you: watch how it responds before changing the schedule.">الأرقام دي إرشادية ومجمّعة من مراجع العناية الشائعة. أي حيوان عنده حالة صحية أو بيعاني من عرض محتاج طبيب بيطري، وأي نبات في مكان مش مناسب ليه بيتأقلم أو بيموت، فجرّب وشوف استجابة النبات قبل ما تغيّر الجدول.</div>
+</main>
+<footer class="site"><div class="wrap"><span data-ar="عناية بالنباتات والحيوانات · صندوق الأدوات" data-en="Plant and pet care · Adawat">عناية بالنباتات والحيوانات · صندوق الأدوات</span></div></footer>
+
+<script src="../assets/i18n.js"></script>
+<script>
+(function(){
+  var PLANTS = [
+    {ar:'بوتس (اللبلاب الشيطاني)', en:'Pothos (devil\'s ivy)',
+     wa:'كل ٥-٧ أيام، لما أول ٢ سم من التراب ينشف', we:'Every 5-7 days, when the top 2 cm of soil dries',
+     la:'إضاءة غير مباشرة متوسطة، يبعد عن الشمس المباشرة', le:'Medium indirect light, away from direct sun',
+     fa:'سماد سائل مخفّف مرة في الشهر في الربيع والصيف', fe:'Diluted liquid feed once a month in spring and summer',
+     tox:1, na:'من أسهل النباتات، وبيمتد بسرعة على الرفوف', ne:'One of the easiest plants and it trails fast on shelves'},
+    {ar:'سانسيفيريا (نبات الحية)', en:'Snake plant',
+     wa:'كل ٢-٣ أسابيع، أقل في الشتا', we:'Every 2-3 weeks, less in winter',
+     la:'إضاءة قوية أو غير مباشرة، ويتحمل الإضاءة القليلة', le:'Bright or indirect light, tolerates low light',
+     fa:'سماد للصبار مرة كل ٢-٣ شهور', fe:'Cactus feed every 2-3 months',
+     tox:1, na:'بيتحمل الإهمال، وخطر تعفّن الجذور لو زاد الماء', ne:'Handles neglect well, but root rot if overwatered'},
+    {ar:'زاميوكالكس (ZZ)', en:'ZZ plant',
+     wa:'كل ٢-٣ أسابيع، وسيبه ينشف تمامًا بين الرية والتانية', we:'Every 2-3 weeks, let it dry out completely between waterings',
+     la:'إضاءة متوسطة إلى قليلة', le:'Medium to low light',
+     fa:'سماد مرة كل ٣ شهور', fe:'Feed every 3 months',
+     tox:1, na:'أفضل اختيار لمكان مافيهوش شمس', ne:'Best choice for a spot with no sun'},
+    {ar:'مونستيرا', en:'Monstera',
+     wa:'كل ٧-١٠ أيام', we:'Every 7-10 days',
+     la:'إضاءة غير مباشرة ساطعة', le:'Bright indirect light',
+     fa:'سماد متوازن مرة في الشهر صيفًا', fe:'Balanced feed once a month in summer',
+     tox:1, na:'محتاجة دعامة أو خيط لتتسلق', ne:'Needs a moss pole or support to climb'},
+    {ar:'صبار (إيشينوكاكتوس)', en:'Cactus (echinocactus)',
+     wa:'كل ٣-٤ أسابيع صيفًا، ومرة أو مرتين في الشتا', we:'Every 3-4 weeks in summer, once or twice in winter',
+     la:'شمس مباشرة ٤-٦ ساعات', le:'Direct sun 4-6 hours',
+     fa:'سماد للصبار مرة كل شهرين', fe:'Cactus feed every 2 months',
+     tox:0, na:'التراب لازم يكون سريع التصريف', ne:'Soil must drain fast'},
+    {ar:'ألوفيرا', en:'Aloe vera',
+     wa:'كل ٢-٣ أسابيع، وقلّل في الشتا', we:'Every 2-3 weeks, less in winter',
+     la:'شمس أو إضاءة قوية', le:'Sun or bright light',
+     fa:'سماد للصبار مرة كل شهرين', fe:'Cactus feed every 2 months',
+     tox:1, na:'الجل سام للقطط والكلاب لو أكلوا الورقة', ne:'The gel is toxic to cats and dogs that chew the leaf'},
+    {ar:'سباثيفيلم (زنبق السلام)', en:'Peace lily',
+     wa:'كل ٥-٧ أيام، بيقولك عطشان لما الورق يتهدّل', we:'Every 5-7 days; it droops when thirsty',
+     la:'إضاءة متوسطة، بعيد عن الشمس المباشرة', le:'Medium light, out of direct sun',
+     fa:'سماد مرة كل ٦ أسابيع', fe:'Feed every 6 weeks',
+     tox:1, na:'حسّاس للكلور، سيب ماء الصنبور يوم قبل الري', ne:'Sensitive to chlorine; let tap water sit a day first'},
+    {ar:'دراسينا مارجيناتا', en:'Dracaena marginata',
+     wa:'كل ٧-١٠ أيام', we:'Every 7-10 days',
+     la:'إضاءة غير مباشرة ساطعة', le:'Bright indirect light',
+     fa:'سماد مرة في الشهر ربيع وصيف', fe:'Feed once a month in spring and summer',
+     tox:1, na:'أطراف الورق بتبوّظ من ماء فيه فلورايد عالي', ne:'Leaf tips brown from high-fluoride water'},
+    {ar:'فيكس إيلاستيكا (المطاط)', en:'Rubber plant (ficus elastica)',
+     wa:'كل ٧-١٠ أيام', we:'Every 7-10 days',
+     la:'إضاءة ساطعة غير مباشرة', le:'Bright indirect light',
+     fa:'سماد مرة في الشهر', fe:'Feed once a month',
+     tox:1, na:'امسح الورق بقطنة مبلولة، بيتربّي عليه تراب', ne:'Wipe the leaves; they collect dust'},
+    {ar:'كالاثيا', en:'Calathea',
+     wa:'كل ٥-٧ أيام بماء مفلتر', we:'Every 5-7 days with filtered water',
+     la:'إضاءة متوسطة، ويفضّل رطوبة عالية', le:'Medium light, prefers high humidity',
+     fa:'سماد مخفّف كل ٤-٦ أسابيع', fe:'Diluted feed every 4-6 weeks',
+     tox:0, na:'بتتحرك أوراقها مع الضوء، وده طبيعي', ne:'Its leaves move with the light; that is normal'},
+    {ar:'شجرة المال (باكيرة)', en:'Money tree (pachira)',
+     wa:'كل ١٠-١٤ يوم، لما التراب ينشف لتحت', we:'Every 10-14 days, once the soil dries deeper down',
+     la:'إضاءة ساطعة غير مباشرة', le:'Bright indirect light',
+     fa:'سماد مرة كل شهرين', fe:'Feed every 2 months',
+     tox:0, na:'بتكره المياه الراكدة، والتصريف مهم', ne:'Hates standing water; drainage matters'},
+    {ar:'بامبو الحظ', en:'Lucky bamboo',
+     wa:'غيّر ماء المزهرية كل أسبوع، أو ري كل ٧ أيام في التراب', we:'Change vase water weekly, or water every 7 days in soil',
+     la:'إضاءة متوسطة غير مباشرة', le:'Medium indirect light',
+     fa:'قطرة سماد مرة كل شهرين', fe:'A drop of feed every 2 months',
+     tox:1, na:'بيصفّر لو استخدمت ماء فيه نسبة أملاح عالية', ne:'Turns yellow with salty water'},
+    {ar:'بيليا (نبات العملات)', en:'Pilea (Chinese money plant)',
+     wa:'كل ٧ أيام', we:'Every 7 days',
+     la:'إضاءة ساطعة غير مباشرة', le:'Bright indirect light',
+     fa:'سماد مخفّف مرة في الشهر', fe:'Diluted feed once a month',
+     tox:0, na:'بيطلع نباتات صغيرة حواليه، انقلها لأصيص تاني', ne:'Pups appear around it; pot them up'}
+  ];
+
+  var PETS = [
+    {g:'cat', ar:'التطعيمات', en:'Vaccines',
+     car:'ثلاثي FVRCP (هيربس، كاليسي، بانليكوبينيا) + السعار. أول جرعة عند ٨-٩ أسابيع، وبعدها جرعتين كل ٣-٤ أسابيع، والسعار من ١٢-١٦ أسبوع.',
+     cen:'FVRCP (herpes, calici, panleukopenia) plus rabies. First dose at 8-9 weeks, then two more 3-4 weeks apart, with rabies at 12-16 weeks.',
+     tar:'مرة في السنة', ten:'Yearly booster'},
+    {g:'cat', ar:'الديدان', en:'Deworming',
+     car:'كل ٣ شهور في أول سنة، وبعد كده كل ٣-٦ شهور حسب الطبيب ولو القطة بتخرج.',
+     cen:'Every 3 months in the first year, then every 3-6 months depending on the vet and whether the cat goes outside.',
+     tar:'كل ٣-٦ شهور', ten:'Every 3-6 months'},
+    {g:'cat', ar:'التغذية', en:'Feeding',
+     car:'وجبتين إلى ٣ وجبات في اليوم، طعام قطط كامل (جاف أو مبلل أو خليط). ممنوع لبن البقر، البصل والثوم، الشوكولاتة، العنب والزبيب، وأي حاجة فيها زايلتول (محلّي صناعي).',
+     cen:'Two to three meals a day of complete cat food, dry, wet or mixed. No cow milk, onion or garlic, chocolate, grapes or raisins, and nothing with xylitol.',
+     tar:'يوميًا', ten:'Daily'},
+    {g:'cat', ar:'الماء', en:'Water',
+     car:'وعاء ماء بعيد عن وعاء الأكل، ويتغيّر يوميًا. القطط بتشرب قليل، ونافورة ماء بتشجّعها أكتر.',
+     cen:'A water bowl away from the food bowl, refreshed daily. Cats drink little, and a fountain encourages them.',
+     tar:'يوميًا', ten:'Daily'},
+    {g:'cat', ar:'الليتر بوكس', en:'Litter box',
+     car:'تنظيف الكتل يوميًا، وتغيير الرمل كله أسبوعيًا. صندوق واحد لكل قطة وزيادة واحد.',
+     cen:'Scoop daily and change the litter fully once a week. One box per cat plus one extra.',
+     tar:'يومي / أسبوعي', ten:'Daily / weekly'},
+    {g:'cat', ar:'العناية والتعقيم', en:'Grooming and neutering',
+     car:'تمشيط ٢-٣ مرات في الأسبوع (أكتر في الشتا)، تقليم الأظافر كل ٢-٣ أسابيع، والتعقيم من ٥-٦ شهور.',
+     cen:'Brush two or three times a week (more in winter), trim nails every 2-3 weeks, and neuter at 5-6 months.',
+     tar:'متابعة مستمرة', ten:'Ongoing'},
+    {g:'dog', ar:'التطعيمات', en:'Vaccines',
+     car:'رباعي DHPP (ديستمبر، بارفو، هيباتايتس، بارا إنفلوينزا) + السعار (إجباري في مصر). أول جرعة ٦-٨ أسابيع، وتلات جرعات كل ٣-٤ أسابيع، والسعار من ١٢ أسبوع.',
+     cen:'DHPP (distemper, parvo, hepatitis, parainfluenza) plus rabies, which is required in Egypt. First dose at 6-8 weeks, three doses 3-4 weeks apart, rabies from 12 weeks.',
+     tar:'مرة في السنة', ten:'Yearly booster'},
+    {g:'dog', ar:'الديدان', en:'Deworming',
+     car:'كل شهر لحد ٦ شهور، وبعد كده كل ٣ شهور. الديدان القلبية حسب المنطقة واستشارة الطبيب.',
+     cen:'Monthly until 6 months old, then every 3 months. Heartworm prevention depends on the area; ask the vet.',
+     tar:'كل ٣ شهور', ten:'Every 3 months'},
+    {g:'dog', ar:'التغذية', en:'Feeding',
+     car:'وجبتين في اليوم طعام كلاب كامل، والكمية حسب الوزن والنشاط (اتّبع الجدول على الكيس). ممنوع: الشوكولاتة، العنب والزبيب، البصل والثوم، الأفوكادو، العظام المطبوخة، وأي حاجة فيها زايلتول.',
+     cen:'Two meals a day of complete dog food, portioned by weight and activity (follow the bag chart). Never: chocolate, grapes or raisins, onion or garlic, avocado, cooked bones, or anything with xylitol.',
+     tar:'يوميًا', ten:'Daily'},
+    {g:'dog', ar:'التمشية والحركة', en:'Walks and exercise',
+     car:'٣٠-٦٠ دقيقة حركة في اليوم، مقسّمة على مرتين. السلالات الصغيرة والكبيرة في السن أقل، وسلالات العمل أكتر.',
+     cen:'30-60 minutes of exercise a day, split into two walks. Less for small or senior dogs, more for working breeds.',
+     tar:'يوميًا', ten:'Daily'},
+    {g:'dog', ar:'الحمام والعناية', en:'Bathing and grooming',
+     car:'حمام كل ٤-٦ أسابيع بشامبو كلاب، وتقليم أظافر كل ٣-٤ أسابيع، وتنظيف الأسنان ٢-٣ مرات في الأسبوع.',
+     cen:'Bath every 4-6 weeks with dog shampoo, nails every 3-4 weeks, teeth two or three times a week.',
+     tar:'شهري', ten:'Monthly'},
+    {g:'dog', ar:'التعقيم والطوق', en:'Neutering and collar',
+     car:'التعقيم من ٦ شهور، وطوق فيه رقم تليفون، وشريحة إلكترونية لو متاحة عند الطبيب.',
+     cen:'Neuter at 6 months, use a collar with a phone number, and a microchip if the vet offers one.',
+     tar:'مرة واحدة', ten:'One-off'}
+  ];
+
+  var VAX = [
+    {g:'cat', w:'٨-٩ أسابيع', we:'8-9 weeks', car:'FVRCP جرعة أولى', cen:'FVRCP dose 1'},
+    {g:'cat', w:'١٢ أسبوع', we:'12 weeks', car:'FVRCP جرعة ثانية', cen:'FVRCP dose 2'},
+    {g:'cat', w:'١٦ أسبوع', we:'16 weeks', car:'FVRCP جرعة ثالثة + السعار', cen:'FVRCP dose 3 + rabies'},
+    {g:'cat', w:'سنويًا', we:'Yearly', car:'جرعة تنشيطية FVRCP + السعار', cen:'FVRCP + rabies booster'},
+    {g:'dog', w:'٦-٨ أسابيع', we:'6-8 weeks', car:'DHPP جرعة أولى', cen:'DHPP dose 1'},
+    {g:'dog', w:'١٠-١٢ أسبوع', we:'10-12 weeks', car:'DHPP جرعة ثانية', cen:'DHPP dose 2'},
+    {g:'dog', w:'١٤-١٦ أسبوع', we:'14-16 weeks', car:'DHPP جرعة ثالثة + السعار', cen:'DHPP dose 3 + rabies'},
+    {g:'dog', w:'سنويًا', we:'Yearly', car:'جرعة تنشيطية DHPP + السعار', cen:'DHPP + rabies booster'}
+  ];
+
+  var AVOID = [
+    {g:'cat', car:'بصل وثوم (بكل صورهم، حتى البودرة)', cen:'Onion and garlic, in any form, including powder'},
+    {g:'cat', car:'شوكولاتة وكافيين', cen:'Chocolate and caffeine'},
+    {g:'cat', car:'عنب وزبيب', cen:'Grapes and raisins'},
+    {g:'cat', car:'لبن البقر', cen:'Cow milk'},
+    {g:'cat', car:'أي محلّي فيه زايلتول (لبان وعلك)', cen:'Anything with xylitol (gum, sweets)'},
+    {g:'cat', car:'زنابق (Lilies) وأغلب النباتات السامة', cen:'Lilies and most toxic houseplants'},
+    {g:'dog', car:'شوكولاتة وكافيين', cen:'Chocolate and caffeine'},
+    {g:'dog', car:'عنب وزبيب', cen:'Grapes and raisins'},
+    {g:'dog', car:'بصل وثوم', cen:'Onion and garlic'},
+    {g:'dog', car:'عظام مطبوخة (بتتكسر وتجرح الأمعاء)', cen:'Cooked bones (they splinter and cut the gut)'},
+    {g:'dog', car:'أفوكادو وزايلتول', cen:'Avocado and xylitol'},
+    {g:'dog', car:'ملح كتير وعجين خام', cen:'Large amounts of salt and raw dough'}
+  ];
+
+  var L = function(){ return (window.ADW && ADW.lang()) || 'ar'; };
+  var T = function(ar, en){ return L() === 'en' ? en : ar; };
+  var esc = function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var lastData = [];
+
+  function build(){
+    var out = document.getElementById('out');
+    var parts = [];
+    var rows = [];
+    var plants = document.getElementById('optPlants').checked;
+    var cats = document.getElementById('optCats').checked;
+    var dogs = document.getElementById('optDogs').checked;
+    var vac = document.getElementById('optVac').checked;
+    var avoid = document.getElementById('optAvoid').checked;
+
+    if (plants){
+      var h = '<div class="panel"><h2 class="sec">' + T('نباتات منزلية', 'Houseplants') + '</h2><div class="scroll"><table class="care" data-testid="plantsTable"><thead><tr>' +
+        '<th>' + T('النبات','Plant') + '</th><th>' + T('الري','Watering') + '</th><th>' + T('الإضاءة','Light') + '</th>' +
+        '<th>' + T('التغذية','Feeding') + '</th><th>' + T('السمية','Toxicity') + '</th><th>' + T('ملاحظة','Note') + '</th></tr></thead><tbody>';
+      PLANTS.forEach(function(p){
+        var tox = p.tox ? '<span class="tox">' + T('سام للقطط والكلاب','Toxic to cats and dogs') + '</span>'
+                        : '<span class="safe">' + T('غير سام','Non-toxic') + '</span>';
+        h += '<tr><td class="name">' + esc(T(p.ar, p.en)) + '</td><td>' + esc(T(p.wa, p.we)) + '</td><td>' + esc(T(p.la, p.le)) +
+             '</td><td>' + esc(T(p.fa, p.fe)) + '</td><td>' + tox + '</td><td>' + esc(T(p.na, p.ne)) + '</td></tr>';
+        rows.push(['plant', T(p.ar,p.en), T(p.wa,p.we), T(p.la,p.le), T(p.fa,p.fe), p.tox ? T('سام','Toxic') : T('غير سام','Non-toxic')]);
+      });
+      h += '</tbody></table></div></div>';
+      parts.push(h);
+    }
+
+    ['cat','dog'].forEach(function(g){
+      if ((g === 'cat' && !cats) || (g === 'dog' && !dogs)) return;
+      var title = g === 'cat' ? T('قطط','Cats') : T('كلاب','Dogs');
+      var list = PETS.filter(function(x){ return x.g === g; });
+      var h = '<div class="panel"><h2 class="sec">' + title + '</h2><div class="scroll"><table class="care" data-testid="' + g + 'Table"><thead><tr>' +
+        '<th>' + T('البند','Item') + '</th><th>' + T('التفاصيل','Details') + '</th><th>' + T('التوقيت','When') + '</th></tr></thead><tbody>';
+      list.forEach(function(p){
+        h += '<tr><td class="name">' + esc(T(p.ar, p.en)) + '</td><td>' + esc(T(p.car, p.cen)) + '</td><td>' + esc(T(p.tar, p.ten)) + '</td></tr>';
+        rows.push([g, T(p.ar,p.en), T(p.car,p.cen), T(p.tar,p.ten)]);
+      });
+      h += '</tbody></table></div>';
+
+      if (vac){
+        var vlist = VAX.filter(function(v){ return v.g === g; });
+        h += '<h3>' + T('جدول التطعيمات','Vaccine schedule') + '</h3><div class="scroll"><table class="care"><thead><tr>' +
+             '<th>' + T('العمر','Age') + '</th><th>' + T('الجرعة','Dose') + '</th></tr></thead><tbody>';
+        vlist.forEach(function(v){
+          h += '<tr><td class="name">' + esc(T(v.w, v.we)) + '</td><td>' + esc(T(v.car, v.cen)) + '</td></tr>';
+          rows.push([g + ' vaccine', T(v.w,v.we), T(v.car,v.cen)]);
+        });
+        h += '</tbody></table></div>';
+      }
+
+      if (avoid){
+        var alist = AVOID.filter(function(a){ return a.g === g; });
+        h += '<h3>' + T('ممنوع تمامًا','Never give') + '</h3><ul class="muted" style="margin:0;padding-inline-start:18px">';
+        alist.forEach(function(a){
+          h += '<li>' + esc(T(a.car, a.cen)) + '</li>';
+          rows.push([g + ' avoid', T(a.car, a.cen)]);
+        });
+        h += '</ul>';
+      }
+      h += '</div>';
+      parts.push(h);
+    });
+
+    out.innerHTML = parts.join('') || '<div class="panel muted">' + T('اختار حاجة واحدة على الأقل','Pick at least one thing') + '</div>';
+    lastData = rows;
+  }
+
+  document.getElementById('gen').addEventListener('click', build);
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  document.getElementById('csv').addEventListener('click', function(){
+    if (!lastData.length) build();
+    var lines = [['group','item','detail','when'].join(',')];
+    lastData.forEach(function(r){
+      lines.push(r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\n')], {type: 'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'care-guide.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+  });
+  document.addEventListener('langchange', build);
+  build();
+})();
+</script>
+</body>
+</html>
