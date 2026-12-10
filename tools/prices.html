@@ -163,13 +163,14 @@ table.px td.num{font-weight:600}
 
   function fillSelects(){
     var from = $('from'), to = $('to');
-    if (from.options.length) return;
+    var fv = from.value || 'USD', tv = to.value || 'EGP';
+    from.innerHTML = ''; to.innerHTML = '';
     CURS.forEach(function(c){
       var name = L() === 'en' ? c[2] : c[1];
       from.add(new Option(name + ' (' + c[0] + ')', c[0]));
       to.add(new Option(name + ' (' + c[0] + ')', c[0]));
     });
-    from.value = 'USD'; to.value = 'EGP';
+    from.value = fv; to.value = tv;
   }
 
   function rateOf(code){ // EGP per 1 unit of code
@@ -353,7 +354,9 @@ table.px td.num{font-weight:600}
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
   });
-  document.addEventListener('langchange', function(){ renderAll(); });
+  function onLang(){ renderAll(); }
+  window.addEventListener('langchange', onLang);
+  document.addEventListener('langchange', onLang);
 })();
 </script>
 </body>
