@@ -29,8 +29,8 @@ h2{font-size:21px;margin:34px 0 6px;font-weight:700}
 
 .players{display:grid;grid-template-columns:1fr;gap:18px;margin:18px 0 6px}
 .player{background:#0b0b0b;border-radius:14px;overflow:hidden}
-.player iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
-.player.portrait iframe{aspect-ratio:9/16;max-width:420px;margin:0 auto}
+.player video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.player.portrait video{aspect-ratio:9/16;max-width:420px;margin:0 auto}
 .cap{color:#e9e9e9;background:#0b0b0b;font-size:14px;padding:10px 12px;text-align:center}
 .prices{list-style:none;padding:0;margin:14px 0 0}
 .prices li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -47,9 +47,9 @@ h2{font-size:21px;margin:34px 0 6px;font-weight:700}
 <p class="fact">مونتاج فيديو وتصميم محتوى</p>
 <p class="intro">دي نماذج من شغل فريق ميا: فيديو قصير للسوشيال ميديا، إعلانات، وتصاميم ومحتوى مكتوب بالعربي.</p>
 <div class="players">
-<div class="player"><iframe src="https://drive.google.com/file/d/1IWYnOtZnIz6CgR_C1l9oa6rBBB9sBx7y/preview" title="ريل إعلاني لمطعم" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="cap">ريل إعلاني لمطعم — 28 ثانية</div></div>
-<div class="player portrait"><iframe src="https://drive.google.com/file/d/1iSL87fEdyfLPUNtMxfmEzpx0TYu98NAm/preview" title="ريل عمودي" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="cap">ريل عمودي — 26 ثانية</div></div>
-<div class="player"><iframe src="https://drive.google.com/file/d/1ndognhUAiR3jXL1iLNa3u-hTdz7Kq455/preview" title="فيديو منتج" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="cap">فيديو منتج — 10 ثواني</div></div>
+<div class="player"><video controls preload="metadata" playsinline src="https://drive.usercontent.google.com/download?id=1IWYnOtZnIz6CgR_C1l9oa6rBBB9sBx7y&export=download"></video><div class="cap">ريل إعلاني لمطعم — 28 ثانية</div></div>
+<div class="player portrait"><video controls preload="metadata" playsinline src="https://drive.usercontent.google.com/download?id=1iSL87fEdyfLPUNtMxfmEzpx0TYu98NAm&export=download"></video><div class="cap">ريل عمودي — 26 ثانية</div></div>
+<div class="player"><video controls preload="metadata" playsinline src="https://drive.usercontent.google.com/download?id=1ndognhUAiR3jXL1iLNa3u-hTdz7Kq455&export=download"></video><div class="cap">فيديو منتج — 10 ثواني</div></div>
 </div>
 <h2>فيديو</h2>
 <ul class="rows">
