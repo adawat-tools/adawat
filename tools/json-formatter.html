@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منسّق JSON — صندوق الأدوات</title>
+<meta name="description" content="تحقق من صحة JSON ونسّقه أو صغّره أو رتّب مفاتيحه داخل المتصفح، مع تحديد مكان الخطأ.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>منسّق JSON</h1>
+  <p class="lead">الصق أي JSON: الأداة بتتحقق منه، وبتقولك مكان الخطأ بالظبط لو فيه مشكلة، وبتنسّقه أو تصغّره أو ترتّب مفاتيحه.</p>
+
+  <div class="panel">
+    <label for="src">الـ JSON</label>
+    <textarea id="src" spellcheck="false" data-testid="src" placeholder='{"name":"قيمة","items":[1,2,3]}'></textarea>
+    <div class="row" style="margin-top:12px">
+      <div class="field sm">
+        <label for="indent">المسافة البادئة</label>
+        <select id="indent" data-testid="indent">
+          <option value="2">مسافتين</option>
+          <option value="4">٤ مسافات</option>
+          <option value="tab">تاب</option>
+        </select>
+      </div>
+      <button id="format" data-testid="format">نسّق</button>
+      <button id="minify" class="ghost" data-testid="minify">صغّر</button>
+      <button id="sort" class="ghost" data-testid="sort">رتّب المفاتيح</button>
+      <button id="check" class="ghost" data-testid="check">تحقق فقط</button>
+      <button id="copy" class="ghost">نسخ الناتج</button>
+      <button id="download" class="ghost">تنزيل .json</button>
+      <button id="clear" class="ghost">تفريغ</button>
+    </div>
+    <div id="status" data-testid="status" style="margin-top:12px"></div>
+  </div>
+
+  <div class="panel">
+    <label>الناتج</label>
+    <textarea id="out" readonly spellcheck="false" data-testid="out" style="min-height:200px"></textarea>
+    <div class="help" id="stats" data-testid="stats">—</div>
+  </div>
+
+  <div class="note">كل حاجة بتتم في المتصفح. مفيش نصوص بتتبعت لأي سيرفر، فتقدر تلصق JSON فيه بيانات حقيقية بأمان نسبي (خد بالك من أي إضافة متصفح مثبتة عندك).</div>
+</main>
+<footer class="site"><div class="wrap">أداة للمطورين — تحقق وتنسيق بدون سيرفر.</div></footer>
+<script>
+(function(){
+  var src = document.getElementById('src');
+  var out = document.getElementById('out');
+  var status = document.getElementById('status');
+  var stats = document.getElementById('stats');
+  var indentEl = document.getElementById('indent');
+
+  function bytes(s){ return new Blob([s]).size; }
+  function fmtSize(n){ return n < 1024 ? n + ' بايت' : (n/1024).toFixed(1) + ' كيلوبايت'; }
+  function indentVal(){ return indentEl.value === 'tab' ? '\t' : Number(indentEl.value); }
+
+  function show(kind, msg){
+    var cls = kind === 'ok' ? 'ok' : (kind === 'warn' ? 'warn' : 'bad');
+    var icon = kind === 'ok' ? '✓' : (kind === 'warn' ? '!' : '✕');
+    status.innerHTML = '<span class="badge ' + cls + '" data-testid="badge">' + icon + ' ' + msg + '</span>';
+  }
+
+  function parseInput(){
+    var text = src.value;
+    if (!text.trim()){ show('bad', 'مفيش نص للتحقق منه'); return null; }
+    try { return {ok: true, value: JSON.parse(text)}; }
+    catch (e){ show('bad', 'JSON غير صالح: ' + e.message); return {ok: false, error: e.message}; }
+  }
+
+  function countNodes(v){
+    var n = 0;
+    (function walk(x){
+      n++;
+      if (Array.isArray(x)) x.forEach(walk);
+      else if (x && typeof x === 'object') Object.keys(x).forEach(function(k){ walk(x[k]); });
+    })(v);
+    return n;
+  }
+
+  function sorted(v){
+    if (Array.isArray(v)) return v.map(sorted);
+    if (v && typeof v === 'object'){
+      var o = {};
+      Object.keys(v).sort(function(a,b){ return a.localeCompare(b); }).forEach(function(k){ o[k] = sorted(v[k]); });
+      return o;
+    }
+    return v;
+  }
+
+  function write(value){
+    var text = JSON.stringify(value, null, indentVal());
+    out.value = text;
+    var lines = text.split('\n').length;
+    stats.textContent = fmtSize(bytes(text)) + ' · ' + lines + ' سطر · ' + countNodes(value) + ' عنصر';
+    stats.setAttribute('data-bytes', bytes(text));
+    stats.setAttribute('data-lines', lines);
+    return text;
+  }
+
+  document.getElementById('format').addEventListener('click', function(){
+    var p = parseInput(); if (!p || !p.ok) { out.value = ''; return; }
+    write(p.value);
+    show('ok', 'JSON صالح واتنسّق');
+  });
+
+  document.getElementById('minify').addEventListener('click', function(){
+    var p = parseInput(); if (!p || !p.ok) { out.value = ''; return; }
+    out.value = JSON.stringify(p.value);
+    stats.textContent = fmtSize(bytes(out.value)) + ' · سطر واحد · ' + countNodes(p.value) + ' عنصر';
+    stats.setAttribute('data-bytes', bytes(out.value));
+    stats.setAttribute('data-lines', 1);
+    show('ok', 'اتصغّر');
+  });
+
+  document.getElementById('sort').addEventListener('click', function(){
+    var p = parseInput(); if (!p || !p.ok) { out.value = ''; return; }
+    write(sorted(p.value));
+    show('ok', 'المفاتيح اترتّبت أبجدياً');
+  });
+
+  document.getElementById('check').addEventListener('click', function(){
+    var p = parseInput(); if (!p || !p.ok) return;
+    var root = Array.isArray(p.value) ? 'مصفوفة من ' + p.value.length + ' عنصر' :
+      (p.value && typeof p.value === 'object' ? 'كائن فيه ' + Object.keys(p.value).length + ' مفتاح' : 'قيمة مفردة (' + typeof p.value + ')');
+    show('ok', 'JSON صالح — ' + root + ' · ' + countNodes(p.value) + ' عنصر إجمالي');
+  });
+
+  document.getElementById('copy').addEventListener('click', function(){
+    if (!out.value) return;
+    navigator.clipboard.writeText(out.value).then(function(){ show('ok', 'اتنسخ'); },
+      function(){ show('bad', 'النسخ محتاج إذن من المتصفح'); });
+  });
+
+  document.getElementById('download').addEventListener('click', function(){
+    if (!out.value) return;
+    var blob = new Blob([out.value], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data.json';
+    a.click();
+  });
+
+  document.getElementById('clear').addEventListener('click', function(){
+    src.value = ''; out.value = ''; status.innerHTML = ''; stats.textContent = '—';
+  });
+})();
+</script>
+</body>
+</html>

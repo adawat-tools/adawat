@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات الخصوصية — صندوق الأدوات</title>
+<meta name="description" content="توليد كلمات مرور قوية، فحص قوة كلمة السر، وتشفير نص وفك تشفيره محلياً بـ AES-GCM داخل المتصفح.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.meter{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:8px}
+.meter > i{display:block;height:100%;width:0;background:#dc2626;transition:width .2s,background .2s}
+.pwbox{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:18px;letter-spacing:1px;background:#0f172a;color:#5eead4;border-radius:10px;padding:14px;word-break:break-all;min-height:24px}
+.chk{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);font-weight:500}
+.chk input{width:16px;height:16px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>أدوات الخصوصية</h1>
+  <p class="lead">كلمات مرور قوية، فحص لقوة كلمة السر، وتشفير نصوص بمفتاحك انت. كل الحسابات بتتم جوّه المتصفح بـ Web Crypto، ومفيش أي حاجة بتتبعت لأي سيرفر.</p>
+
+  <div class="tabs">
+    <button class="active" data-tab="gen" data-testid="tab-gen">توليد كلمة مرور</button>
+    <button data-tab="check" data-testid="tab-check">فحص القوة</button>
+    <button data-tab="crypt" data-testid="tab-crypt">تشفير نص</button>
+  </div>
+
+  <section class="tabpane active" id="pane-gen">
+    <div class="panel">
+      <div class="pwbox" id="pw" data-testid="pw">—</div>
+      <div class="row" style="margin-top:14px">
+        <div class="field" style="flex:2 1 260px">
+          <label for="len">الطول: <span id="lenv">20</span> حرف</label>
+          <input type="range" id="len" min="8" max="64" value="20" style="width:100%" data-testid="len">
+        </div>
+        <div class="field" style="flex:1 1 220px">
+          <label>المكوّنات</label>
+          <label class="chk"><input type="checkbox" id="upper" checked> حروف كبيرة (A-Z)</label>
+          <label class="chk"><input type="checkbox" id="lower" checked> حروف صغيرة (a-z)</label>
+          <label class="chk"><input type="checkbox" id="digits" checked> أرقام (0-9)</label>
+          <label class="chk"><input type="checkbox" id="symbols" checked> رموز (!@#$…)</label>
+          <label class="chk"><input type="checkbox" id="nosimilar"> استبعد المتشابه (O0Il1)</label>
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button id="gen" data-testid="gen">ولّد كلمة مرور</button>
+        <button id="copyPw" class="ghost">انسخ</button>
+        <span id="geninfo" class="muted" data-testid="geninfo"></span>
+      </div>
+      <div class="meter"><i id="genMeter"></i></div>
+      <div class="help">التوليد بيستخدم <code>crypto.getRandomValues</code> (عشوائية حقيقية من المتصفح)، مش <code>Math.random</code>.</div>
+    </div>
+  </section>
+
+  <section class="tabpane" id="pane-check">
+    <div class="panel">
+      <label for="testpw">اكتب كلمة السر اللي عايز تفحصها</label>
+      <input type="text" id="testpw" autocomplete="off" spellcheck="false" data-testid="testpw" placeholder="اكتب هنا…">
+      <div class="meter"><i id="chkMeter"></i></div>
+      <div id="chkout" style="margin-top:12px" data-testid="chkout"></div>
+      <div class="help">التقدير تقريبي: بيفترض مهاجم بيجرب ١٠ مليار محاولة في الثانية على هجوم تخمين شامل (offline).</div>
+    </div>
+  </section>
+
+  <section class="tabpane" id="pane-crypt">
+    <div class="panel">
+      <div class="row">
+        <div class="field" style="flex:1 1 260px">
+          <label for="pass">كلمة السر / المفتاح</label>
+          <input type="password" id="pass" data-testid="pass" placeholder="مفتاح طويل أفضل">
+        </div>
+        <div class="field sm"><button id="showPass" class="ghost small">إظهار</button></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="field" style="flex:1 1 100%">
+          <label for="plain">النص</label>
+          <textarea id="plain" data-testid="plain" placeholder="النص اللي عايز تشفّره…" style="direction:rtl;text-align:right"></textarea>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="enc" data-testid="enc">شفّر</button>
+        <button id="dec" class="ghost" data-testid="dec">فك التشفير</button>
+        <button id="copyCrypt" class="ghost">انسخ الناتج</button>
+      </div>
+      <div id="cryptout" class="result mono" data-testid="cryptout" style="min-height:60px">—</div>
+      <div class="note">التشفير AES-GCM بمفتاح 256 بت مشتق من كلمة السر بـ PBKDF2-SHA256 (١٥٠ ألف دورة) مع salt وIV عشوائيين لكل عملية. لو نسيت كلمة السر، النص مش هيتفك — مفيش استرجاع.</div>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">أدوات أمان تعمل محلياً — المفاتيح ما بتسيبش جهازك.</div></footer>
+<script>
+(function(){
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tabs button');
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      tabBtns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.remove('active'); });
+      document.getElementById('pane-' + b.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  function randInt(max){
+    var buf = new Uint32Array(1);
+    var limit = Math.floor(4294967296 / max) * max;
+    while (true){
+      crypto.getRandomValues(buf);
+      if (buf[0] < limit) return buf[0] % max;
+    }
+  }
+
+  function entropyBits(charsetSize, length){
+    return Math.log2(charsetSize) * length;
+  }
+
+  function strengthLabel(bits){
+    if (bits < 40) return {label: 'ضعيفة', color: '#dc2626', pct: Math.max(8, bits / 100 * 100)};
+    if (bits < 60) return {label: 'متوسطة', color: '#d97706', pct: 55};
+    if (bits < 80) return {label: 'قوية', color: '#0f766e', pct: 78};
+    return {label: 'قوية جداً', color: '#15803d', pct: 100};
+  }
+
+  // ---- generator
+  var lenEl = document.getElementById('len'), lenv = document.getElementById('lenv');
+  var pwEl = document.getElementById('pw'), geninfo = document.getElementById('geninfo'), genMeter = document.getElementById('genMeter');
+  lenEl.addEventListener('input', function(){ lenv.textContent = lenEl.value; });
+
+  function buildSet(){
+    var up = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lo = 'abcdefghijklmnopqrstuvwxyz',
+        di = '0123456789', sy = '!@#$%^&*()-_=+[]{};:,.?';
+    if (document.getElementById('nosimilar').checked){
+      up = up.replace(/[OI]/g, ''); lo = lo.replace(/[l]/g, ''); di = di.replace(/[01]/g, '');
+    }
+    var sets = [];
+    if (document.getElementById('upper').checked) sets.push(up);
+    if (document.getElementById('lower').checked) sets.push(lo);
+    if (document.getElementById('digits').checked) sets.push(di);
+    if (document.getElementById('symbols').checked) sets.push(sy);
+    return sets;
+  }
+
+  function generate(){
+    var sets = buildSet();
+    if (!sets.length){ pwEl.textContent = 'اختار مكوّن واحد على الأقل'; geninfo.textContent = ''; genMeter.style.width = '0'; return; }
+    var len = Number(lenEl.value);
+    var all = sets.join('');
+    var chars = [];
+    sets.forEach(function(s){ chars.push(s[randInt(s.length)]); });
+    while (chars.length < len) chars.push(all[randInt(all.length)]);
+    for (var i = chars.length - 1; i > 0; i--){ var j = randInt(i + 1); var t = chars[i]; chars[i] = chars[j]; chars[j] = t; }
+    var pw = chars.join('');
+    pwEl.textContent = pw;
+    var bits = entropyBits(all.length, len);
+    var st = strengthLabel(bits);
+    geninfo.textContent = Math.round(bits) + ' بت احتمال · ' + st.label;
+    genMeter.style.width = st.pct + '%';
+    genMeter.style.background = st.color;
+    pwEl.setAttribute('data-entropy', Math.round(bits));
+  }
+  document.getElementById('gen').addEventListener('click', generate);
+  document.getElementById('copyPw').addEventListener('click', function(){
+    var t = pwEl.textContent;
+    if (t && t !== '—') navigator.clipboard.writeText(t).then(function(){ geninfo.textContent = 'اتنسخت ✓'; });
+  });
+
+  // ---- strength checker
+  var testpw = document.getElementById('testpw'), chkout = document.getElementById('chkout'), chkMeter = document.getElementById('chkMeter');
+  function humanTime(seconds){
+    if (seconds < 1) return 'أقل من ثانية';
+    var units = [['سنة', 31536000], ['يوم', 86400], ['ساعة', 3600], ['دقيقة', 60], ['ثانية', 1]];
+    for (var i = 0; i < units.length; i++){
+      var v = seconds / units[i][1];
+      if (v >= 1) return (v > 1e6 ? v.toExponential(1) : Math.round(v).toLocaleString('ar-EG')) + ' ' + units[i][0];
+    }
+    return 'أقل من ثانية';
+  }
+  function analyze(){
+    var v = testpw.value;
+    if (!v){ chkout.innerHTML = ''; chkMeter.style.width = '0'; return; }
+    var size = 0;
+    if (/[a-z]/.test(v)) size += 26;
+    if (/[A-Z]/.test(v)) size += 26;
+    if (/[0-9]/.test(v)) size += 10;
+    if (/[^A-Za-z0-9]/.test(v)) size += 32;
+    var bits = size > 0 ? Math.log2(size) * v.length : 0;
+    var guesses = Math.pow(2, bits - 1);
+    var seconds = guesses / 1e10;
+    var st = strengthLabel(bits);
+    var notes = [];
+    if (v.length < 12) notes.push('الطول أقل من ١٢ حرف');
+    if (/^[a-z]+$/.test(v)) notes.push('حروف صغيرة بس');
+    if (/^\d+$/.test(v)) notes.push('أرقام بس — أسهل نمط للتخمين');
+    if (/(.)\1{2,}/.test(v)) notes.push('فيه تكرار لنفس الحرف');
+    if (/^(012|123|234|345|456|567|678|789|abc|qwerty|password|admin)/i.test(v)) notes.push('بيبدأ بنمط شائع');
+    chkout.innerHTML = '<div class="flex"><span class="badge ' + (bits < 60 ? 'warn' : 'ok') + '" data-testid="chklabel">' + st.label + ' — ' + Math.round(bits) + ' بت</span>' +
+      '<span class="muted">وقت التخمين التقديري: ' + humanTime(seconds) + '</span></div>' +
+      (notes.length ? '<div class="help">ملاحظات: ' + notes.join(' · ') + '</div>' : '<div class="help">مفيش أنماط شائعة ظاهرة.</div>');
+    chkout.setAttribute('data-bits', Math.round(bits));
+    chkMeter.style.width = st.pct + '%';
+    chkMeter.style.background = st.color;
+  }
+  testpw.addEventListener('input', analyze);
+
+  // ---- encryption
+  var passEl = document.getElementById('pass'), plainEl = document.getElementById('plain'), cryptout = document.getElementById('cryptout');
+  document.getElementById('showPass').addEventListener('click', function(){
+    passEl.type = passEl.type === 'password' ? 'text' : 'password';
+    this.textContent = passEl.type === 'password' ? 'إظهار' : 'إخفاء';
+  });
+
+  var enc = new TextEncoder(), dec = new TextDecoder();
+
+  function toB64(bytes){
+    var s = '';
+    for (var i = 0; i < bytes.length; i += 0x8000){ s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); }
+    return btoa(s);
+  }
+  function fromB64(str){
+    var bin = atob(str), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  async function deriveKey(pass, salt){
+    var base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name: 'PBKDF2', salt: salt, iterations: 150000, hash: 'SHA-256'},
+      base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+  }
+  async function doEncrypt(){
+    var pass = passEl.value, text = plainEl.value;
+    if (!pass || !text){ cryptout.textContent = 'اكتب النص وكلمة السر الأول'; return; }
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var key = await deriveKey(pass, salt);
+    var ct = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv: iv}, key, enc.encode(text)));
+    var buf = new Uint8Array(16 + 12 + ct.length);
+    buf.set(salt, 0); buf.set(iv, 16); buf.set(ct, 28);
+    var b64 = toB64(buf);
+    cryptout.textContent = 'AESGCM1:' + b64;
+    cryptout.setAttribute('data-out', 'AESGCM1:' + b64);
+  }
+  async function doDecrypt(){
+    var pass = passEl.value, raw = (cryptout.textContent || '').trim();
+    if (raw.indexOf('AESGCM1:') !== 0){ cryptout.textContent = 'الناتج مش نص مشفّر بالأداة دي (لازم يبدأ بـAESGCM1:)'; return; }
+    if (!pass){ cryptout.textContent = 'اكتب كلمة السر الأول'; return; }
+    try {
+      var buf = fromB64(raw.slice(8));
+      var salt = buf.slice(0, 16), iv = buf.slice(16, 28), ct = buf.slice(28);
+      var key = await deriveKey(pass, salt);
+      var pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: iv}, key, ct);
+      var text = dec.decode(pt);
+      cryptout.textContent = text;
+      cryptout.setAttribute('data-out', text);
+      plainEl.value = text;
+    } catch (e){
+      cryptout.textContent = 'فشل فك التشفير: كلمة السر غلط أو النص اتغيّر.';
+      cryptout.setAttribute('data-out', '');
+    }
+  }
+  document.getElementById('enc').addEventListener('click', doEncrypt);
+  document.getElementById('dec').addEventListener('click', doDecrypt);
+  document.getElementById('copyCrypt').addEventListener('click', function(){
+    navigator.clipboard.writeText(cryptout.textContent || '');
+  });
+
+  generate();
+})();
+</script>
+</body>
+</html>

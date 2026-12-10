@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مغامرة نصية: قضية الساعة — صندوق الأدوات</title>
+<meta name="description" content="قصة تحقيق متشعبة تعمل في المتصفح: كل اختيار بيغيّر المسار، خمس نهايات، وتقدمك محفوظ تلقائياً.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.storybox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;min-height:180px}
+.storytext{font-size:16.5px;line-height:1.95;white-space:pre-wrap}
+.choices{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.choice{text-align:right;background:#fff;color:var(--ink);border:1px solid #cbd5e1;padding:12px 14px;border-radius:10px;font-weight:500;transition:.12s}
+.choice:hover{background:#f0fdfa;border-color:#14b8a6;color:var(--accent2)}
+.choice:disabled{opacity:.45;background:#f8fafc}
+.choice .req{font-size:12px;color:#b45309;display:block;margin-top:2px}
+.inv{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:12.5px;background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;border-radius:999px;padding:3px 10px}
+.ending{border:2px solid #0f766e;border-radius:14px;padding:20px;background:#f0fdfa;margin-top:16px}
+.ending h3{margin:0 0 6px;color:var(--accent2)}
+.step{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>قضية الساعة النادرة</h1>
+  <p class="lead">مغامرة تحقيق نصية: انت المحقق، والقرارات كلها بيدك. سبع نهايات مختلفة، وتقدمك محفوظ في متصفحك لو قفلت الصفحة.</p>
+
+  <div class="panel" style="padding:0;background:none;border:none">
+    <div class="storybox">
+      <div class="step" id="step" data-testid="step"></div>
+      <div class="storytext" id="text" data-testid="text"></div>
+      <div class="choices" id="choices" data-testid="choices"></div>
+      <div id="invWrap" style="display:none">
+        <div class="muted" style="margin-top:14px;font-size:12.5px">في جيبك</div>
+        <div class="inv" id="inv" data-testid="inv"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="restart" class="ghost" data-testid="restart">ابدأ القضية من الأول</button>
+      <span class="muted" id="saved"></span>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">قصة تفاعلية بدون سيرفر — القصة كلها في الصفحة.</div></footer>
+
+<script type="application/json" id="story">
+{
+  "start": {
+    "text": "الساعة النادرة — ساعة جيب سويسرية من ١٩١٢ — كانت المفروض تتعرض في معرض الأنتيكات بكرة الصبح. لكن قبل ساعتين، الفيترينة اتكسرت والساعة اختفت.\n\nالمحل بتاع «عم رشدي» في وسط البلد. الدنيا لسه بتصحي، والشارع فاضي إلا من بتاع الجرايد. عم رشدي قاعد على الكرسي وباين عليه إنه مقلق أكتر من اللازم.\n\nمن فين تبدأ؟",
+    "choices": [
+      {"t": "افحص الفيترينة والمحل بنفسك", "to": "shop"},
+      {"t": "اقعد مع عم رشدي واسأله", "to": "owner"},
+      {"t": "راجع كاميرات الشارع", "to": "camera"}
+    ]
+  },
+  "shop": {
+    "text": "الفيترينة الزجاج اتكسر من برّه، والكسر فيه حتة نضيفة: الضربة كانت واحدة ومحسوبة. تحت الرف لقيت قصاصة قماش حمرا صغيرة، مسنونة في إطار الشيشة.\n\nمفيش بصمات واضحة، لكن فيه خطوة طين على السجادة باتجاه الباب الخلفي.",
+    "choices": [
+      {"t": "خد قصاصة القماش", "to": "shop_cloth"},
+      {"t": "اتبع أثر الطين للباب الخلفي", "to": "backdoor"},
+      {"t": "ارجع للبداية", "to": "start"}
+    ]
+  },
+  "shop_cloth": {
+    "text": "قصاصة قماش حمرا، ناعمة، من صوف غالي — مش من هدوم الشارع. في طرفها خيط فضي متكتّل. حطيتها في كيس بلاستيك في جيبك.",
+    "gain": ["قصاصة قماش حمرا"],
+    "choices": [
+      {"t": "اتبع أثر الطين للباب الخلفي", "to": "backdoor"},
+      {"t": "روح اتكلم مع عم رشدي", "to": "owner"}
+    ]
+  },
+  "backdoor": {
+    "text": "الباب الخلفي بيطل على حارة ضيقة. في الآخر لقيت ورشة تصليح ساعات صغيرة، النور جوّاها شغال رغم إن الساعة لسه ٧ الصبح.\n\nالراجل اللي جوّا رفع راسه بسرعة، وقفل درج المكتب بكتفه.",
+    "choices": [
+      {"t": "ادخل الورشة وسلّم عليه", "to": "workshop"},
+      {"t": "استنى برّه وشوف هيطلع فين", "to": "wait_workshop"}
+    ]
+  },
+  "workshop": {
+    "text": "اسمه «حسن». بيقول إنه بيصلّح ساعات من ٢٠ سنة، وإنه مايعرفش حاجة عن أي ساعة مسروقة.\n\nلكن على مكتبه فيه ترس نحاسي صغير لسه فيه أثر زيت جديد، ومقاسه مش مقاس أي حاجة في الورشة.",
+    "choices": [
+      {"t": "اسأله عن الترس النحاسي", "to": "gear"},
+      {"t": "اطلب منه يفتح الدرج المقفول", "to": "drawer"},
+      {"t": "امشي وارجع للمحل", "to": "start"}
+    ]
+  },
+  "gear": {
+    "text": "حسن اتلخبط. قال إن الترس ده جه له «حد بيصلّح ساعة قديمة»، وإنه ركّبه امبارح بالليل بالكاش.\n\n«مين؟» سألته. قال: «شاب، لابس سكارف أحمر، ومستعجل». وسكت فجأة كأنه قال حاجة زيادة.",
+    "gain": ["ترس نحاسي بديل", "وصف: سكارف أحمر"],
+    "choices": [
+      {"t": "اطلب منه يفتح الدرج المقفول", "to": "drawer"},
+      {"t": "روح للمحل تسأل عن الشاب بالسكارف الأحمر", "to": "owner"}
+    ]
+  },
+  "drawer": {
+    "text": "حسن رفض يفتح الدرج. لكن لما رفعت صوتك، فتحه: فيه فاتورة تصليح باسم «كريم رشدي» — تاريخ امبارح، ومكتوب فيها «ترس بديل + تلميع».\n\nكريم ده ابن أخو عم رشدي.",
+    "gain": ["فاتورة تصليح باسم كريم"],
+    "choices": [
+      {"t": "خد صورة من الفاتورة", "to": "photo"},
+      {"t": "روح للمحل على طول", "to": "owner"}
+    ]
+  },
+  "photo": {
+    "text": "صورت الفاتورة بالتليفون. دلوقتي عندك دليل مكتوب، مش مجرد كلام. حسن بيقول إنه مش عايز مشاكل وإنه مش عارف حاجة عن السرقة.",
+    "gain": ["صورة الفاتورة"],
+    "choices": [
+      {"t": "روح للمحل على طول", "to": "owner"}
+    ]
+  },
+  "wait_workshop": {
+    "text": "استنيت برّه نص ساعة. حسن طلع قافل الورشة وراح على القهوة اللي في أول الشارع، وقعد مع راجل لابس سكارف أحمر.\n\nاتكلموا خمس دقايق، وبعدين الشاب مشي بسرعة في اتجاه الميدان.",
+    "gain": ["مشاهدة: حسن مع شاب بسكارف أحمر"],
+    "choices": [
+      {"t": "اتبع الشاب", "to": "follow"},
+      {"t": "ادخل الورشة من غير ما حد يشوفك", "to": "workshop"}
+    ]
+  },
+  "follow": {
+    "text": "مشيت وراه لحد ما دخل عمارة قديمة في شارع جانبي، وطلع للدور التالت. على الشباك في الدور ده فيه ستارة حمرا بتتحرك.\n\nقبل ما تقرر تعمل إيه، تليفونك رن: عم رشدي.",
+    "gain": ["عنوان العمارة"],
+    "choices": [
+      {"t": "ارد على عم رشدي", "to": "owner"},
+      {"t": "اطلع للشقة", "to": "flat"}
+    ]
+  },
+  "flat": {
+    "text": "خبطت على الباب. اللي فتح شاب في التلاتينات، لابس تيشيرت، ومش لابس سكارف. «أيوه؟»\n\nمن وراه، على الكنبة، فيه سكارف أحمر مطوي بعناية. وعلى الترابيزة، علبة ساعات فاضية.",
+    "choices": [
+      {"t": "اسأله عن العلبة الفاضية", "to": "flat_ask"},
+      {"t": "اتصل بعم رشدي وقوله العنوان", "to": "call_owner"}
+    ]
+  },
+  "flat_ask": {
+    "text": "«العلبة دي بتاعة ساعة كنت بصلّحها، خلصت ورجعتها» — قالها وهو بيبص في الأرض.\n\nسألته: «لمين؟» قال: «لعمي». وسكت. في السكات ده، عرفت إن فيه حاجة غلط.",
+    "gain": ["إفادة: الشاب قال رجّع الساعة لعمه"],
+    "choices": [
+      {"t": "اتصل بعم رشدي وقوله العنوان", "to": "call_owner"},
+      {"t": "اقفل الموضوع وامشي", "to": "end_drop"}
+    ]
+  },
+  "call_owner": {
+    "text": "عم رشدي وصل في ١٠ دقايق، وشكله كان غريب: مش غضبان، خايف.\n\n«كريم…» قال بصوت واطي وهو بيبص للشاب. الشاب ماردش. بعدين قال: «أنا كنت هبعت الفلوس، أنا كنت هبعت الفلوس بس محتاج أسبوع».\n\nدلوقتي انت اللي تقرر: القصة دي تتقفل إزاي؟",
+    "choices": [
+      {"t": "اتهم كريم وسلّمه للبوليس", "to": "end_kareem"},
+      {"t": "خلي عم رشدي يتصرف بنفسه", "to": "end_mercy"}
+    ]
+  },
+  "owner": {
+    "text": "عم رشدي قعد على الكرسي وقال: «أنا عندي ديون. المحل مش مكفّي، والمعرض ده آخر فرصة». عينه بتروح للفيترينة كل شوية.\n\nسألته مين كان في المحل امبارح. قال: «أنا، وكريم ابن أخويا، والحارس. سمير التاجر جه كمان يزور الساعة قبل ما أقفل».",
+    "gain": ["إفادة: كريم والحارس وسمير كانوا في المحل"],
+    "choices": [
+      {"t": "اضغط عليه بخصوص الديون", "to": "owner_press"},
+      {"t": "اسأله عن سمير التاجر", "to": "samir"},
+      {"t": "اسأله عن كريم ابن أخوه", "to": "kareem"}
+    ]
+  },
+  "owner_press": {
+    "text": "«الديون دي مالهاش علاقة بالساعة!» رفع صوته لأول مرة، وبعدين هدي وقال: «بس لو المحل قفل، كريم هيقعد في الشارع. أنا اللي ربيته».\n\nده كلام راجل خايف على حاجة أكتر من المحل.",
+    "gain": ["إفادة: عم رشدي بيدافع عن كريم"],
+    "choices": [
+      {"t": "اسأله عن كريم", "to": "kareem"},
+      {"t": "اسأله عن سمير التاجر", "to": "samir"}
+    ]
+  },
+  "kareem": {
+    "text": "كريم وصل المحل وهو لابس سكارف أحمر. قال إنه كان في الورشة امبارح بالليل يصلّح ساعة، وإنه مشي الساعة ١١.\n\nسألته: «الورشة بتاعة مين؟» قال: «حسن، صاحبي». وده يتطابق مع اللي شفته.",
+    "gain": ["إفادة: كريم كان في ورشة حسن"],
+    "choices": [
+      {"t": "اسأله عن السكارف الأحمر", "to": "scarf"},
+      {"t": "روح لورشة حسن", "to": "workshop"}
+    ]
+  },
+  "scarf": {
+    "text": "«السكارف ده هدية من عمي» قالها وهو بيلمس السكارف. سألته لو حد تاني ممكن يلبس سكارف زيه، ضحك وقال: «ده سكارف مستورد، مفيش منه غير واحد في البلد».\n\nكلامه صح ولا غلط؟ انت لسه محتاج دليل مادي.",
+    "gain": ["معلومة: السكارف قطعة واحدة"],
+    "choices": [
+      {"t": "روح لورشة حسن", "to": "workshop"},
+      {"t": "راجع الكاميرات", "to": "camera"}
+    ]
+  },
+  "samir": {
+    "text": "سمير التاجر قاعد في مقهى فخم على النيل. أول ما شافك، عرف إنك محقق.\n\n«الساعة دي تسوى كتير» قال وهو بيقلّب السكر في فنجانه. «أنا ممكن أساعدك… أو أساعد نفسي. عندي عرض: تسيب الموضوع، وتاخد ٥٠ ألف، وسيبك من وجع الدماغ».",
+    "choices": [
+      {"t": "تاخد الفلوس وتسيب القضية", "to": "end_bribe"},
+      {"t": "ترفض وتسأله عن كريم", "to": "samir_kareem"},
+      {"t": "ترفض وتسأله عن حسن الورشة", "to": "samir_hasan"}
+    ]
+  },
+  "samir_kareem": {
+    "text": "«كريم؟» رفع حاجبه. «الولد ده بيشتغل معايا من شهرين. بيجيبلي قطع نادرة من محلات مش بتحب تبيع. لو الساعة عنده، أنا مش هبلغ عنك… بس هتدفعلي حقي».\n\nفهمت من كلامه إن كريم بيشتغل مع سمير في السوق السودا بتاعة قطع الأنتيكات.",
+    "gain": ["إفادة: كريم بيشتغل مع سمير"],
+    "choices": [
+      {"t": "روح لكريم", "to": "kareem"},
+      {"t": "روح لورشة حسن", "to": "workshop"}
+    ]
+  },
+  "samir_hasan": {
+    "text": "«حسن؟» ضحك. «الورشة دي بتشتغل ليا أنا. أي حاجة نادرة بتدخلها، أنا أول واحد يعرف».\n\nكلامه يفتح باب جديد: الورشة بتاعة حسن مش مجرد ورشة تصليح.",
+    "gain": ["إفادة: حسن بيشتغل لسمير"],
+    "choices": [
+      {"t": "روح لورشة حسن", "to": "workshop"}
+    ]
+  },
+  "camera": {
+    "text": "صاحب كشك الكاميرات طلع راجل متعاون. راجع معاك التسجيل: الساعة ٣:١٠ الفجر، شخص بيدخل من الحارة الجانبية، على وشه كاب، وبرقعة قماش حمرا على كتفه. الفيديو وحش، لكن الحركة واضحة: راح ناحية الباب الخلفي للمحل ورجع بعد ٤ دقايق.\n\nفي إيده حاجة صغيرة بتلمع.",
+    "gain": ["تسجيل كاميرا ٣:١٠ الفجر"],
+    "choices": [
+      {"t": "خد نسخة من التسجيل", "to": "camera_copy"},
+      {"t": "روح للمحل", "to": "start"}
+    ]
+  },
+  "camera_copy": {
+    "text": "نسخت الفيديو على فلاشة. قبل ما تمشي، صاحب الكشك قال حاجة أخيرة: «الراجل ده جه هنا امبارح كمان، بيشتري سجاير، وبيسأل عن المحل».\n\nعندك دلوقتي تسجيل، وقصاصة قماش، وشاهد.",
+    "gain": ["فلاشة الفيديو"],
+    "choices": [
+      {"t": "اتكلم مع عم رشدي", "to": "owner"},
+      {"t": "روح لورشة حسن", "to": "workshop"},
+      {"t": "حل القضية دلوقتي", "to": "solve"}
+    ]
+  },
+  "solve": {
+    "text": "قعدت في المحل، وحطيت كل اللي جمعته على الترابيزة. عم رشدي قاعد قدامك، وكريم واقف عند الباب، وسمير جاي بعد شوية.\n\nالسؤال اللي بيحدد كل حاجة: مين اللي كسر الفيترينة وخد الساعة؟",
+    "choices": [
+      {"t": "كريم — ابن الأخ", "to": "end_kareem"},
+      {"t": "سمير — التاجر", "to": "end_samir"},
+      {"t": "حسن — صاحب الورشة", "to": "end_hasan"},
+      {"t": "الحارس — بتاع المحل", "to": "end_guard"}
+    ]
+  },
+  "end_kareem": {
+    "title": "النهاية: الساعة رجعت",
+    "text": "كريم قعد على الأرض. «أنا مكنتش عايز أسرقها… أنا كنت هرهنها أسبوع وأرجعها قبل المعرض. سمير كان هيخلص الديون».\n\nالساعة كانت في علبة جوه شقة صاحبه، وطلعت سليمة. عم رشدي دفع الغرامة، وكريم اشتغل عنده في المحل سنة كاملة يرد اللي خده.\n\nالفيترينة اتصلحت، والمعرض فتح في ميعاده. وانت خدت شيكل الساعة الأصلي هدية — وخدت معاه درس: أوضح دليل هو اللي بيقول الحقيقة، مش أسرع إحساس.",
+    "ending": true,
+    "good": true
+  },
+  "end_samir": {
+    "title": "النهاية: قضية مقفولة غلط",
+    "text": "اتهمت سمير. المحامي بتاعه طلّع أوراق تثبت إنه كان في الإسكندرية ليلة السرقة، والكاميرا مش بتوضح وش.\n\nبعد شهرين، الساعة ظهرت في مزاد في الخارج، وسمير هو اللي اشتراها. المحل قفل، وعم رشدي مشي من الشارع ده.\n\nانت كنت قريب… بس الدليل اللي في إيدك كان بيقول اسم تاني، وانت سمعت حدسك بدل ما تسمع الدليل.",
+    "ending": true
+  },
+  "end_hasan": {
+    "title": "النهاية: الراجل الغلط",
+    "text": "حسن الورشة اتقبض عليه، وورشة الساعات اتقفلت. بس التحقيق طلع إن الترس اللي عنده كان لساعة تانية خالص، والراجل كان بيصلّح ساعات ليل ونهار عشان يعالج بنته.\n\nكريم سافر بعدها، والساعة اختفت فعلاً. المحقق اللي بعدك لقى الفاتورة اللي انت سبتها في الدرج، ومسك الخيط من أول وجديد.\n\nالورشة سكتت للأبد، والشارع فقد آخر راجل كان بيصلّح ساعات قديمة.",
+    "ending": true
+  },
+  "end_guard": {
+    "title": "النهاية: الحارس اللي مكنش فيه",
+    "text": "الحارس كان في أجازة ليلة السرقة، وده كان مثبت في دفتر المحل. اتهامك ليه خلّى عم رشدي يفقد الثقة فيك.\n\nالقضية اتقفلت «بدون مجهول»، والساعة بقت مجرد ذكرى في كتالوج معرض ما اتقامش.",
+    "ending": true
+  },
+  "end_bribe": {
+    "title": "النهاية: فلوس سهلة",
+    "text": "خدت الظرف ومشيت. بعد أسبوعين، الرقم اللي حوالته بيه اتقفل، والظرف طلع فيه أوراق مطبوعة بدل الفلوس.\n\nسمير باع الساعة في مزاد، وعم رشدي خسر المحل. وانت قعدت تفتكر إن أسهل قرار في القضية كان أغلى واحد.",
+    "ending": true
+  },
+  "end_mercy": {
+    "title": "النهاية: القرار ساب مكانه",
+    "text": "سيبت القرار لعم رشدي. هو خد كريم على جنب، واتكلموا ربع ساعة. بعدها كريم رجع الساعة بنفسه، وعم رشدي دفع تمن التصليح من جيبه.\n\nمفيش بوليس، ومفيش محضر، ومفيش عدالة رسمية. بس الساعة رجعت، والولد عرف إن اللي ستره مش هيسكت تاني.\n\nانت مش عارف ده كان صح ولا غلط — بس ده كان قرار عم رشدي، مش قرارك.",
+    "ending": true
+  },
+  "end_drop": {
+    "title": "النهاية: القضية اتقفلت بالصدأ",
+    "text": "قفلت الملف ومشيت. بعد شهر، الساعة ظهرت في مزاد بره مصر، والصور بتاعة الفيترينة المكسورة فضلت معلقة في المحل.\n\nعم رشدي قفل المحل، وكريم سافر، وحسن فضل يصلّح ساعات ناس تانية.\n\nالشارع نسى، وانت فضلت تفتكر إن القضية دي كانت هتتقفل بحاجة واحدة صغيرة: إنك تسأل سؤال كمان.",
+    "ending": true
+  }
+}
+</script>
+<script>
+(function(){
+  var STORY = JSON.parse(document.getElementById('story').textContent);
+  var KEY = 'text-adventure:v1';
+  var state = {node: 'start', items: [], steps: 0};
+
+  var textEl = document.getElementById('text'), choicesEl = document.getElementById('choices');
+  var stepEl = document.getElementById('step'), invEl = document.getElementById('inv'), invWrap = document.getElementById('invWrap');
+
+  function load(){
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && s.node && STORY[s.node]) state = s;
+    } catch(e){}
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  function render(){
+    var node = STORY[state.node];
+    if (!node){ state.node = 'start'; node = STORY.start; }
+    textEl.textContent = node.text;
+    stepEl.textContent = node.ending ? 'النهاية' : 'خطوة ' + (state.steps + 1);
+    choicesEl.innerHTML = '';
+
+    if (node.ending){
+      var box = document.createElement('div');
+      box.className = 'ending';
+      box.setAttribute('data-testid', 'ending');
+      box.innerHTML = '<h3>' + node.title + '</h3><div class="muted">' + (node.good ? 'أفضل نهاية — عرفت الحقيقة من الدليل.' : 'نهاية من نهايات القضية الخمس. جرب طريق تاني.') + '</div>';
+      choicesEl.appendChild(box);
+      var again = document.createElement('button');
+      again.className = 'choice';
+      again.textContent = '↺ ابدأ من الأول';
+      again.setAttribute('data-testid', 'again');
+      again.addEventListener('click', restart);
+      choicesEl.appendChild(again);
+    } else {
+      node.choices.forEach(function(c, i){
+        var b = document.createElement('button');
+        b.className = 'choice';
+        b.setAttribute('data-choice', i);
+        b.textContent = c.t;
+        b.addEventListener('click', function(){ go(c); });
+        choicesEl.appendChild(b);
+      });
+    }
+
+    if (state.items.length){
+      invWrap.style.display = 'block';
+      invEl.innerHTML = state.items.map(function(x){ return '<span class="chip">' + x + '</span>'; }).join('');
+    } else {
+      invWrap.style.display = 'none';
+    }
+    save();
+  }
+
+  function collect(list){
+    if (!list) return;
+    list.forEach(function(g){ if (state.items.indexOf(g) === -1) state.items.push(g); });
+  }
+  function go(choice){
+    collect(choice.gain);
+    state.node = choice.to;
+    state.steps++;
+    if (!STORY[state.node]) state.node = 'start';
+    collect(STORY[state.node].gain);
+    render();
+  }
+
+  function restart(){
+    state = {node: 'start', items: [], steps: 0};
+    render();
+  }
+
+  document.getElementById('restart').addEventListener('click', restart);
+  load();
+  if (STORY[state.node] && STORY[state.node].gain && state.steps > 0) collect(STORY[state.node].gain);
+  render();
+})();
+</script>
+</body>
+</html>

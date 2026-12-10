@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد الفواتير — صندوق الأدوات</title>
+<meta name="description" content="اعمل فاتورة ببنودها والضريبة والخصم وكود QR، واطبعها أو احفظها PDF من المتصفح بدون اشتراك.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+#invoice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;margin-top:16px}
+#invoice h2{margin:0 0 2px;font-size:22px}
+.inv-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid #0f766e;padding-bottom:14px;margin-bottom:16px}
+.inv-head .who{font-size:13.5px;color:var(--muted);line-height:1.8}
+.inv-meta{text-align:left;font-size:13.5px;line-height:1.9}
+.inv-meta b{color:var(--ink)}
+.items{width:100%;border-collapse:collapse;margin:10px 0}
+.items th{background:#f1f5f9;font-size:12.5px;padding:8px;border:1px solid #e2e8f0;text-align:right}
+.items td{padding:8px;border:1px solid #e2e8f0;font-size:13.5px}
+.items td.num{text-align:left;direction:ltr;white-space:nowrap}
+.totals{margin-right:auto;width:280px;max-width:100%;font-size:14px}
+.totals div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e2e8f0}
+.totals .grand{font-weight:700;font-size:17px;color:var(--accent2);border-bottom:none;border-top:2px solid #0f766e;margin-top:6px;padding-top:8px}
+#qr{display:flex;justify-content:center;margin:10px 0}
+#qr svg{width:104px;height:104px}
+.rowitem input{width:100%}
+td input{padding:6px 8px;font-size:13px}
+.note-inv{font-size:12.5px;color:var(--muted);margin-top:14px;border-top:1px solid #e2e8f0;padding-top:10px}
+@media print{
+  body{background:#fff}
+  header.site,footer.site,.noprint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  main{padding:0}
+  #invoice{border:none;padding:0;margin:0}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>مولّد الفواتير</h1>
+  <p class="lead">اكتب بياناتك وبيانات العميل والبنود، والفاوتة بتتكوّن فوراً بكود QR. اطبعها أو احفظها PDF من نافذة الطباعة (اختر «حفظ كـ PDF»). كل حاجة جوّه المتصفح.</p>
+
+  <div class="panel noprint">
+    <h3 style="margin-top:0">بياناتك</h3>
+    <div class="row">
+      <div class="field" style="flex:2 1 260px"><label for="biz">اسم النشاط / المتجر</label><input type="text" id="biz" data-testid="biz" placeholder="مثال: مطبخ البيت"></div>
+      <div class="field" style="flex:2 1 260px"><label for="bizInfo">العنوان ورقم التواصل</label><input type="text" id="bizInfo" data-testid="bizinfo" placeholder="القاهرة · 01000000000"></div>
+      <div class="field sm"><label for="cur">العملة</label>
+        <select id="cur" data-testid="cur"><option value="ج.م">ج.م</option><option value="$">$</option><option value="€">€</option><option value="ر.س">ر.س</option><option value="د.إ">د.إ</option></select>
+      </div>
+    </div>
+    <h3>بيانات الفاتورة</h3>
+    <div class="row">
+      <div class="field sm"><label for="no">رقم الفاتورة</label><input type="text" id="no" data-testid="no"></div>
+      <div class="field sm"><label for="date">التاريخ</label><input type="date" id="date" data-testid="date"></div>
+      <div class="field sm"><label for="due">تاريخ الاستحقاق</label><input type="date" id="due"></div>
+      <div class="field" style="flex:2 1 240px"><label for="cust">اسم العميل</label><input type="text" id="cust" data-testid="cust" placeholder="اسم العميل"></div>
+      <div class="field" style="flex:2 1 240px"><label for="custInfo">بيانات العميل</label><input type="text" id="custInfo" placeholder="تليفون / عنوان"></div>
+    </div>
+    <h3>البنود</h3>
+    <table class="items" id="editor"><thead><tr><th style="width:46%">الوصف</th><th style="width:14%">الكمية</th><th style="width:20%">سعر الوحدة</th><th style="width:14%">الإجمالي</th><th style="width:6%"></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="row">
+      <button id="addRow" class="ghost" data-testid="addrow">+ بند جديد</button>
+      <div class="field sm"><label for="tax">ضريبة %</label><input type="number" id="tax" value="14" min="0" max="100" step="0.5" data-testid="tax"></div>
+      <div class="field sm"><label for="disc">خصم %</label><input type="number" id="disc" value="0" min="0" max="100" step="0.5" data-testid="disc"></div>
+      <div class="field" style="flex:2 1 220px"><label for="notes">ملاحظات</label><input type="text" id="notes" placeholder="شكراً لتعاملكم معنا"></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="print" data-testid="print">طباعة / حفظ PDF</button>
+      <button id="reset" class="ghost">فاتورة جديدة</button>
+      <span class="muted" id="savedInfo"></span>
+    </div>
+  </div>
+
+  <div id="invoice">
+    <div class="inv-head">
+      <div>
+        <h2 id="vBiz" data-testid="vbiz">اسم النشاط</h2>
+        <div class="who" id="vBizInfo">العنوان · التليفون</div>
+      </div>
+      <div class="inv-meta">
+        <div><b>فاتورة</b> <span id="vNo" data-testid="vno">—</span></div>
+        <div>التاريخ: <span id="vDate">—</span></div>
+        <div>الاستحقاق: <span id="vDue">—</span></div>
+      </div>
+    </div>
+    <div style="margin-bottom:10px">
+      <div class="muted" style="font-size:12.5px">فاتورة إلى</div>
+      <div id="vCust" data-testid="vcust" style="font-weight:600">—</div>
+      <div class="who" id="vCustInfo" style="font-size:13px;color:var(--muted)"></div>
+    </div>
+    <table class="items"><thead><tr><th>الوصف</th><th style="width:70px">الكمية</th><th style="width:110px">السعر</th><th style="width:120px">الإجمالي</th></tr></thead><tbody id="vRows"></tbody></table>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+      <div id="qr" data-testid="qr" title="كود الفاتورة"></div>
+      <div class="totals">
+        <div><span>المجموع</span><span id="vSub" data-testid="vsub">0</span></div>
+        <div><span>الخصم</span><span id="vDisc">0</span></div>
+        <div><span>الضريبة</span><span id="vTax">0</span></div>
+        <div class="grand"><span>الإجمالي</span><span id="vTotal" data-testid="vtotal">0</span></div>
+      </div>
+    </div>
+    <div class="note-inv" id="vNotes"></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">فاتورة بلا اشتراك — تُنشأ وتُطبع من متصفحك.</div></footer>
+<script src="../assets/qrcode.js"></script>
+<script>
+(function(){
+  var rowsEl = document.getElementById('rows');
+  var STORE = 'invoice-tool-v1';
+
+  function money(n){ return (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+
+  function addRow(desc, qty, price){
+    var tr = document.createElement('tr');
+    tr.className = 'rowitem';
+    tr.innerHTML =
+      '<td><input type="text" class="i-desc" value="' + (desc || '') + '" placeholder="اسم المنتج أو الخدمة"></td>' +
+      '<td><input type="number" class="i-qty" min="0" step="1" value="' + (qty === undefined ? 1 : qty) + '"></td>' +
+      '<td><input type="number" class="i-price" min="0" step="0.01" value="' + (price === undefined ? 0 : price) + '"></td>' +
+      '<td class="num i-total">0.00</td>' +
+      '<td><button class="ghost small i-del" title="حذف">×</button></td>';
+    rowsEl.appendChild(tr);
+    tr.querySelectorAll('input').forEach(function(i){ i.addEventListener('input', update); });
+    tr.querySelector('.i-del').addEventListener('click', function(){ tr.remove(); update(); });
+    update();
+  }
+
+  function readItems(){
+    var items = [];
+    rowsEl.querySelectorAll('tr').forEach(function(tr){
+      var desc = tr.querySelector('.i-desc').value.trim();
+      var qty = Number(tr.querySelector('.i-qty').value) || 0;
+      var price = Number(tr.querySelector('.i-price').value) || 0;
+      tr.querySelector('.i-total').textContent = money(qty * price);
+      if (desc || qty || price) items.push({desc: desc || '—', qty: qty, price: price, total: qty * price});
+    });
+    return items;
+  }
+
+  function todayStr(offset){
+    var d = new Date();
+    if (offset) d.setDate(d.getDate() + offset);
+    var m = String(d.getMonth() + 1), day = String(d.getDate());
+    if (m.length < 2) m = '0' + m;
+    if (day.length < 2) day = '0' + day;
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function update(){
+    var cur = document.getElementById('cur').value;
+    var items = readItems();
+    var sub = items.reduce(function(s, i){ return s + i.total; }, 0);
+    var discPct = Number(document.getElementById('disc').value) || 0;
+    var taxPct = Number(document.getElementById('tax').value) || 0;
+    var disc = sub * discPct / 100;
+    var taxable = sub - disc;
+    var tax = taxable * taxPct / 100;
+    var total = taxable + tax;
+
+    document.getElementById('vBiz').textContent = document.getElementById('biz').value || 'اسم النشاط';
+    document.getElementById('vBizInfo').textContent = document.getElementById('bizInfo').value || 'العنوان · التليفون';
+    document.getElementById('vNo').textContent = document.getElementById('no').value || '—';
+    document.getElementById('vDate').textContent = document.getElementById('date').value || '—';
+    document.getElementById('vDue').textContent = document.getElementById('due').value || '—';
+    document.getElementById('vCust').textContent = document.getElementById('cust').value || '—';
+    document.getElementById('vCustInfo').textContent = document.getElementById('custInfo').value || '';
+    document.getElementById('vNotes').textContent = document.getElementById('notes').value || '';
+
+    var vr = document.getElementById('vRows');
+    vr.innerHTML = '';
+    if (!items.length){
+      vr.innerHTML = '<tr><td colspan="4" class="muted">مفيش بنود لسه</td></tr>';
+    } else {
+      items.forEach(function(i){
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + i.desc.replace(/</g, '&lt;') + '</td><td class="num">' + i.qty + '</td><td class="num">' + money(i.price) + ' ' + cur + '</td><td class="num">' + money(i.total) + ' ' + cur + '</td>';
+        vr.appendChild(tr);
+      });
+    }
+    document.getElementById('vSub').textContent = money(sub) + ' ' + cur;
+    document.getElementById('vDisc').textContent = money(disc) + ' ' + cur;
+    document.getElementById('vTax').textContent = money(tax) + ' ' + cur;
+    var totalEl = document.getElementById('vTotal');
+    totalEl.textContent = money(total) + ' ' + cur;
+    totalEl.setAttribute('data-total', (Math.round(total * 100) / 100).toFixed(2));
+
+    // QR: short invoice summary
+    try {
+      var qrText = (document.getElementById('no').value || '-') + ' | ' + (document.getElementById('date').value || '') +
+                   ' | ' + money(total) + ' ' + cur + ' | ' + (document.getElementById('biz').value || '');
+      var qr = qrcode(0, 'M');
+      qr.addData(qrText);
+      qr.make();
+      var holder = document.getElementById('qr');
+      holder.innerHTML = qr.createSvgTag({cellSize: 4, margin: 2});
+      holder.setAttribute('data-qr', qrText);
+    } catch (e){
+      document.getElementById('qr').innerHTML = '<span class="muted">تعذّر توليد QR</span>';
+    }
+    save();
+  }
+
+  function save(){
+    var data = {
+      biz: document.getElementById('biz').value, bizInfo: document.getElementById('bizInfo').value,
+      cur: document.getElementById('cur').value, no: document.getElementById('no').value,
+      date: document.getElementById('date').value, due: document.getElementById('due').value,
+      cust: document.getElementById('cust').value, custInfo: document.getElementById('custInfo').value,
+      tax: document.getElementById('tax').value, disc: document.getElementById('disc').value,
+      notes: document.getElementById('notes').value,
+      items: readItems()
+    };
+    try { localStorage.setItem(STORE, JSON.stringify(data)); } catch(e){}
+  }
+
+  function load(){
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch(e){}
+    if (!d){
+      document.getElementById('no').value = 'INV-' + todayStr().replace(/-/g, '') + '-01';
+      document.getElementById('date').value = todayStr();
+      document.getElementById('due').value = todayStr(7);
+      addRow('', 1, 0);
+      update();
+      return;
+    }
+    ['biz','bizInfo','cur','no','date','due','cust','custInfo','tax','disc','notes'].forEach(function(k){
+      if (d[k] !== undefined) document.getElementById(k).value = d[k];
+    });
+    (d.items || []).forEach(function(i){ addRow(i.desc === '—' ? '' : i.desc, i.qty, i.price); });
+    if (!d.items || !d.items.length) addRow('', 1, 0);
+    update();
+  }
+
+  document.querySelectorAll('input, select').forEach(function(el){
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  document.getElementById('addRow').addEventListener('click', function(){ addRow('', 1, 0); });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  document.getElementById('reset').addEventListener('click', function(){
+    localStorage.removeItem(STORE);
+    location.reload();
+  });
+  load();
+})();
+</script>
+</body>
+</html>

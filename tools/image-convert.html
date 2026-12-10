@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل الصور وبيانات EXIF — صندوق الأدوات</title>
+<meta name="description" content="حوّل الصور بين PNG وJPG وWebP داخل المتصفح، واقرأ بيانات EXIF (الكاميرا، التاريخ، الموقع) وشيلها من الصورة.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>محوّل الصور وبياناتها</h1>
+  <p class="lead">حوّل صورة بين الصيغ، واعرف إيه البيانات المخفية جوّاها (نوع الكاميرا، تاريخ التصوير، وإحداثيات المكان)، وشيلها كلها بنقرة. الصورة ما بتترفعش لأي مكان.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field" style="flex:2 1 300px">
+        <label for="file">الصورة</label>
+        <input type="file" id="file" accept="image/*" data-testid="file">
+      </div>
+      <div class="field sm">
+        <label for="fmt">الصيغة الناتجة</label>
+        <select id="fmt" data-testid="fmt">
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+      </div>
+      <div class="field sm">
+        <label for="q">الجودة <span id="qv" class="muted">0.9</span></label>
+        <input type="range" id="q" min="0.4" max="1" step="0.05" value="0.9" style="width:100%">
+      </div>
+      <div class="field sm"><button id="convert" data-testid="convert">تحويل وإزالة البيانات</button></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-top:0">بيانات الصورة (EXIF)</h3>
+    <div id="meta" data-testid="meta" class="muted">اختار صورة الأول…</div>
+  </div>
+
+  <div class="panel" id="resultPanel" style="display:none">
+    <h3 style="margin-top:0">الناتج</h3>
+    <div class="flex">
+      <img id="preview" class="thumb" style="max-width:220px;max-height:220px" alt="">
+      <div id="resultinfo" style="flex:1 1 240px" data-testid="resultinfo"></div>
+    </div>
+    <div style="margin-top:12px"><a id="download" class="back" download>⬇ تنزيل الصورة النظيفة</a></div>
+  </div>
+
+  <div class="note">إزالة البيانات بتتم بإعادة رسم الصورة على Canvas وتصديرها من جديد، وده بيشيل كل بيانات EXIF وGPS دفعة واحدة. الصور اللي فيها بيانات GPS ممكن تدل على مكان بيتك، فشيلها قبل ما تنشر الصورة.</div>
+</main>
+<footer class="site"><div class="wrap">تحويل وخصوصية الصور — كل حاجة على جهازك.</div></footer>
+<script>
+(function(){
+  var fileEl = document.getElementById('file'), fmtEl = document.getElementById('fmt'), qEl = document.getElementById('q'), qv = document.getElementById('qv');
+  var metaEl = document.getElementById('meta'), resultPanel = document.getElementById('resultPanel');
+  var resultinfo = document.getElementById('resultinfo'), preview = document.getElementById('preview'), dl = document.getElementById('download');
+  var current = null;
+
+  qEl.addEventListener('input', function(){ qv.textContent = Number(qEl.value).toFixed(2); });
+
+  // ---------- minimal EXIF reader ----------
+  function readExif(buffer){
+    var view = new DataView(buffer);
+    if (buffer.byteLength < 4 || view.getUint16(0) !== 0xFFD8) return {ok: false, reason: 'مش ملف JPEG (الصيغة دي مفيهاش EXIF)'};
+    var off = 2, len = buffer.byteLength, tiff = -1, app1Size = 0;
+    while (off + 4 <= len){
+      if (view.getUint8(off) !== 0xFF){ off++; continue; }
+      var marker = view.getUint8(off + 1);
+      if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)){ off += 2; continue; }
+      if (marker === 0xDA) break;
+      var segLen = view.getUint16(off + 2);
+      if (marker === 0xE1 && off + 10 <= len){
+        var start = off + 4;
+        if (view.getUint32(start) === 0x45786966 && view.getUint16(start + 4) === 0){
+          tiff = start + 6; app1Size = segLen; break;
+        }
+      }
+      off += 2 + segLen;
+    }
+    if (tiff < 0) return {ok: true, tags: [], size: 0, hasExif: false};
+
+    var little = view.getUint16(tiff) === 0x4949;
+    if (view.getUint16(tiff + 2, little) !== 0x002A) return {ok: true, tags: [], size: app1Size, hasExif: false};
+    var tags = [];
+    var TYPE_SIZE = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8};
+
+    function readValue(type, count, valueOff, inlineOff){
+      var size = (TYPE_SIZE[type] || 1) * count;
+      var at = size <= 4 ? inlineOff : tiff + valueOff;
+      if (at < 0 || at + size > len) return null;
+      if (type === 2){
+        var s = '';
+        for (var i = 0; i < count; i++){
+          var c = view.getUint8(at + i);
+          if (c === 0) break;
+          s += String.fromCharCode(c);
+        }
+        return s;
+      }
+      if (type === 3) return view.getUint16(at, little);
+      if (type === 4) return view.getUint32(at, little);
+      if (type === 5 || type === 10){
+        var out = [];
+        for (var r = 0; r < count; r++){
+          var p = at + r * 8;
+          var num = type === 5 ? view.getUint32(p, little) : view.getInt32(p, little);
+          var den = type === 5 ? view.getUint32(p + 4, little) : view.getInt32(p + 4, little);
+          out.push(den ? num / den : num);
+        }
+        return count === 1 ? out[0] : out;
+      }
+      if (type === 1 || type === 7) return view.getUint8(at);
+      return null;
+    }
+
+    function readIfd(ifdOff, label){
+      if (ifdOff <= 0 || ifdOff + 2 > len) return {};
+      var count = view.getUint16(ifdOff, little);
+      var map = {};
+      for (var i = 0; i < count; i++){
+        var e = ifdOff + 2 + i * 12;
+        if (e + 12 > len) break;
+        var tag = view.getUint16(e, little);
+        var type = view.getUint16(e + 2, little);
+        var cnt = view.getUint32(e + 4, little);
+        var valOff = view.getUint32(e + 8, little);
+        map[tag] = {type: type, count: cnt, val: readValue(type, cnt, valOff, e + 8), label: label};
+      }
+      return map;
+    }
+
+    var ifd0Off = view.getUint32(tiff + 4, little);
+    var ifd0 = readIfd(tiff + ifd0Off, 'main');
+    var exifOff = ifd0[0x8769] ? ifd0[0x8769].val : 0;
+    var exif = exifOff ? readIfd(tiff + exifOff, 'exif') : {};
+    var gpsOff = ifd0[0x8825] ? ifd0[0x8825].val : 0;
+    var gps = gpsOff ? readIfd(tiff + gpsOff, 'gps') : {};
+
+    function push(name, entry, fmt){
+      if (!entry || entry.val === null || entry.val === undefined || entry.val === '') return;
+      tags.push([name, fmt ? fmt(entry.val) : String(entry.val)]);
+    }
+    push('الكاميرا (الماركة)', ifd0[0x010F]);
+    push('الموديل', ifd0[0x0110]);
+    push('اسم البرنامج', ifd0[0x0131]);
+    push('تاريخ التعديل', ifd0[0x0132]);
+    push('اسم المصور', ifd0[0x013B]);
+    push('تاريخ التصوير', exif[0x9003]);
+    push('العدسة', exif[0xA434]);
+    push('سرعة الغالق', exif[0x829A], function(v){ return v ? '1/' + Math.round(1 / v) + ' ث' : ''; });
+    push('فتحة العدسة', exif[0x829D], function(v){ return v ? 'f/' + Number(v).toFixed(1) : ''; });
+    push('ISO', exif[0x8827]);
+    push('البُعد البؤري', exif[0x920A], function(v){ return v ? Math.round(v) + ' مم' : ''; });
+
+    function dmsToDeg(entry, ref){
+      if (!entry || entry.val === null || entry.val === undefined) return null;
+      var v = entry.val;
+      var deg;
+      if (Array.isArray(v)){
+        deg = (v[0] || 0) + (v[1] || 0) / 60 + (v[2] || 0) / 3600;
+      } else if (typeof v === 'number'){
+        deg = v;
+      } else return null;
+      if (ref === 'S' || ref === 'W') deg = -deg;
+      return deg;
+    }
+    var latRef = gps[0x0001] ? String(gps[0x0001].val).trim().charAt(0).toUpperCase() : '';
+    var lonRef = gps[0x0003] ? String(gps[0x0003].val).trim().charAt(0).toUpperCase() : '';
+    var latDeg = dmsToDeg(gps[0x0002], latRef);
+    var lonDeg = dmsToDeg(gps[0x0004], lonRef);
+    if (latDeg !== null && lonDeg !== null){
+      tags.push(['إحداثيات GPS', latDeg.toFixed(6) + ', ' + lonDeg.toFixed(6)]);
+      tags.push(['رابط الخريطة', 'https://www.openstreetmap.org/?mlat=' + latDeg.toFixed(6) + '&mlon=' + lonDeg.toFixed(6) + '#map=15/' + latDeg.toFixed(6) + '/' + lonDeg.toFixed(6)]);
+    } else if (gps[0x0002] || gps[0x0004]){
+      tags.push(['إحداثيات GPS', 'موجودة في الصورة']);
+    }
+    return {ok: true, tags: tags, size: app1Size, hasExif: true};
+  }
+
+  function fmtSize(b){ return b < 1024 ? b + ' بايت' : b < 1048576 ? (b / 1024).toFixed(1) + ' كيلوبايت' : (b / 1048576).toFixed(2) + ' ميجابايت'; }
+
+  function showMeta(info, file){
+    var html = '<div class="kv" style="margin-bottom:12px">' +
+      '<div class="box"><span class="n">' + fmtSize(file.size) + '</span><span class="l">حجم الملف</span></div>' +
+      '<div class="box"><span class="n">' + (info.tags ? info.tags.length : 0) + '</span><span class="l">حقل بيانات</span></div>' +
+      '<div class="box"><span class="n">' + (info.hasExif ? 'موجود' : 'مفيش') + '</span><span class="l">EXIF</span></div>' +
+      '</div>';
+    if (info.tags && info.tags.length){
+      html += '<table><thead><tr><th>الحقل</th><th>القيمة</th></tr></thead><tbody>' +
+        info.tags.map(function(t){ return '<tr><td>' + t[0] + '</td><td style="direction:ltr;text-align:left">' + String(t[1]).replace(/</g, '&lt;') + '</td></tr>'; }).join('') +
+        '</tbody></table>';
+    } else {
+      html += '<p class="muted">' + (info.reason || 'مفيش بيانات EXIF في الصورة دي.') + '</p>';
+    }
+    metaEl.innerHTML = html;
+    metaEl.className = '';
+  }
+
+  fileEl.addEventListener('change', function(){
+    var f = fileEl.files[0];
+    if (!f) return;
+    resultPanel.style.display = 'none';
+    current = f;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var info;
+      try { info = readExif(reader.result); }
+      catch (e){ info = {ok: true, tags: [], reason: 'تعذّر قراءة البيانات: ' + e.message}; }
+      current.exif = info;
+      showMeta(info, f);
+    };
+    reader.readAsArrayBuffer(f);
+  });
+
+  document.getElementById('convert').addEventListener('click', function(){
+    if (!current){ metaEl.innerHTML = '<span class="badge warn">اختار صورة الأول</span>'; return; }
+    var type = fmtEl.value;
+    var img = new Image();
+    var url = URL.createObjectURL(current);
+    img.onload = function(){
+      var canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      var ctx = canvas.getContext('2d');
+      if (type === 'image/jpeg'){ ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function(blob){
+        var outUrl = URL.createObjectURL(blob);
+        preview.src = outUrl;
+        var ext = type === 'image/jpeg' ? 'jpg' : (type === 'image/png' ? 'png' : 'webp');
+        dl.href = outUrl;
+        dl.download = (current.name || 'image').replace(/\.[^.]+$/, '') + '-clean.' + ext;
+        resultPanel.style.display = 'block';
+        // verify the new file really has no EXIF
+        var fr = new FileReader();
+        fr.onload = function(){
+          var after = readExif(fr.result);
+          resultinfo.innerHTML =
+            '<div class="kv">' +
+              '<div class="box"><span class="n">' + canvas.width + '×' + canvas.height + '</span><span class="l">الأبعاد</span></div>' +
+              '<div class="box"><span class="n">' + fmtSize(blob.size) + '</span><span class="l">الحجم الجديد</span></div>' +
+              '<div class="box"><span class="n">' + (after.hasExif ? 'لسه موجود' : 'اتشال') + '</span><span class="l">EXIF</span></div>' +
+            '</div>' +
+            '<p class="muted" style="margin:10px 0 0">' + (after.hasExif ? 'تحذير: الملف الناتج لسه فيه بيانات.' : 'الملف الناتج مفيهوش أي بيانات وصفية — اتأكدنا بإعادة قراءته.') + '</p>';
+          resultinfo.setAttribute('data-exif-after', after.hasExif ? 'yes' : 'no');
+        };
+        fr.readAsArrayBuffer(blob);
+      }, type, Number(qEl.value));
+    };
+    img.onerror = function(){ metaEl.innerHTML = '<span class="badge bad">المتصفح مش قادر يفتح الصيغة دي</span>'; };
+    img.src = url;
+  });
+})();
+</script>
+</body>
+</html>
