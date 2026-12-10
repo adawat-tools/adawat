@@ -294,6 +294,7 @@ h2.sec{border-inline-start:4px solid #14b8a6;padding-inline-start:10px}
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
   });
+  window.addEventListener('langchange', build);
   document.addEventListener('langchange', build);
   build();
 })();
