@@ -1,119 +1,1763 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meal budget planner at your own prices — Adawat</title>
-<meta name="description" content="Plan meals at the prices you actually pay: set a weekly cap, list your meals and how often you eat them, and see weekly, monthly and yearly totals plus cost per serving.">
-<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/meal-planner.html">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
-<link rel="stylesheet" href="../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do the meal prices come from?","acceptedAnswer":{"@type":"Answer","text":"From you. The planner never guesses a price; you type what a meal costs where you shop, so the totals match your receipts rather than an average."}},{"@type":"Question","name":"How are the monthly and yearly totals worked out?","acceptedAnswer":{"@type":"Answer","text":"Weekly cost times four for the month and times 52 for the year, which is why the year is not simply twelve months of the weekly figure."}},{"@type":"Question","name":"What does cost per serving mean?","acceptedAnswer":{"@type":"Answer","text":"The pack price divided by the number of servings in it. It lets you compare two packs of different sizes fairly, which is the whole point of unit pricing."}},{"@type":"Question","name":"Does it plan the nutrition?","acceptedAnswer":{"@type":"Answer","text":"No. It is a money planner only. Calories, protein and dietary needs are not modelled here; the calories calculator covers those separately."}},{"@type":"Question","name":"Is my plan saved?","acceptedAnswer":{"@type":"Answer","text":"It stays in your browser between visits and is never uploaded. Clearing site data removes it."}}]}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173c35">
+  <title>Budget Nutrition & Meal Planner | Adawat</title>
+  <meta name="description" content="Plan affordable, nutritious weekly meals for your household. Compare food costs, build balanced meals, calculate protein, and create a practical grocery shopping list for your budget.">
+  <!-- Replace the placeholder domain with the real Adawat domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/meal-planner.html">
+  <meta property="og:title" content="Budget Nutrition & Meal Planner | Adawat">
+  <meta property="og:description" content="Build affordable weekly meal plans, compare nutrition, and calculate your grocery budget with this free browser tool.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat Budget Nutrition & Meal Planner",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "description": "A free offline meal planning and grocery budgeting calculator.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json" id="faq-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the meal planner work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your weekly budget and household size, select your preferred meals, and the calculator builds a suggested meal plan and grocery list using its built-in food database."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the food prices real-time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The calculator uses illustrative sample prices. Actual prices vary by country, location, retailer, season, and date. You can adjust item prices to match your local market."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the tool without an internet connection?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The calculator works offline after the HTML file is downloaded because its food database and calculations run inside your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the meal plan provide enough protein?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The calculator estimates protein from the selected foods. Individual protein needs vary with age, body size, activity, pregnancy, and health conditions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are grocery lists and saved foods stored online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Saved items are stored locally in your browser using localStorage. They are not uploaded to an online account."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #176b52;
+      --primary-dark: #104b3b;
+      --primary-light: #e7f3ed;
+      --accent: #e9ad56;
+      --bg: #f5f7f4;
+      --surface: #ffffff;
+      --text: #24332e;
+      --muted: #78857f;
+      --border: #e4eae5;
+      --danger: #c24b45;
+      --success: #23845e;
+      --shadow: 0 8px 28px rgba(28, 65, 48, .055);
+      --radius: 15px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1.3px;
+      color: var(--primary-dark);
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-btn {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 40px 0 22px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      margin: 10px 0 0;
+      font-size: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-value {
+      font-size: 23px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--primary-dark);
+    }
+
+    .ad-slot {
+      min-height: 82px;
+      background: #f0f1ed;
+      border: 1px dashed #cbd4ca;
+      border-radius: 12px;
+      margin: 22px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #87918a;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .ad-slot strong {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 0;
+      letter-spacing: -.3px;
+    }
+
+    h3 { font-size: 15px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .field input, .field select, .search-input {
+      width: 100%;
+      height: 43px;
+      padding: 0 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(23,107,82,.09);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 17px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-light {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      background: #fff0ee;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .notice {
+      margin-top: 15px;
+      background: #fff8e9;
+      border: 1px solid #f2e5c7;
+      color: #80642e;
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .85fr;
+      gap: 18px;
+    }
+
+    .meal-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      background: #fff;
+    }
+
+    .day-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 9px;
+    }
+
+    .meal-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding: 7px 0;
+      border-top: 1px solid #f0f2ef;
+      font-size: 12px;
+    }
+
+    .meal-row small {
+      display: block;
+      color: var(--muted);
+    }
+
+    .meal-price {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .shopping-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .shopping-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eff1ee;
+    }
+
+    .shopping-item label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .shopping-item input { accent-color: var(--primary); }
+
+    .shopping-item strong {
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .totals {
+      background: var(--primary-light);
+      border-radius: 11px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      gap: 10px;
+    }
+
+    .total-line.final {
+      border-top: 1px solid #cddfd2;
+      margin-top: 8px;
+      padding-top: 12px;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--primary-dark);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .food-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      min-width: 0;
+    }
+
+    .food-card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .food-name { font-weight: 800; }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .food-info {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 9px 0;
+    }
+
+    .food-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .food-price { font-weight: 800; }
+
+    .save-btn {
+      background: #f0f5f0;
+      border: 0;
+      color: var(--primary);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .saved-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .remove-btn {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-weight: 800;
+      padding: 0 3px;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 13px 0;
+    }
+
+    .updated {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 15px;
+    }
+
+    .content-section { margin: 32px 0; }
+
+    .content-section > h2 { margin-bottom: 15px; }
+
+    .steps {
+      counter-reset: steps;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+    }
+
+    .step::before {
+      counter-increment: steps;
+      content: counter(steps, decimal-leading-zero);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .step h3 { margin: 5px 0; }
+
+    .step p, .example p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .example {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .example-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 12px;
+    }
+
+    .example-table td, .example-table th {
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 7px;
+    }
+
+    .example-table th {
+      background: #f5f8f5;
+      color: var(--primary-dark);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:first-of-type { padding-top: 0; }
+    .faq-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .faq-item h3 { margin: 0 0 6px; }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .related-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: .2s;
+    }
+
+    .related-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .related-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .related-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer {
+      background: #173c35;
+      color: #d9e7de;
+      padding: 28px 0;
+      margin-top: 45px;
+    }
+
+    footer p {
+      color: #b5c8bd;
+      font-size: 12px;
+      margin: 5px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    [hidden] { display: none !important; }
+
+    [dir="rtl"] {
+      text-align: right;
+    }
+
+    [dir="rtl"] .day-title,
+    [dir="rtl"] .section-heading,
+    [dir="rtl"] .total-line,
+    [dir="rtl"] .food-card-top,
+    [dir="rtl"] .food-bottom,
+    [dir="rtl"] .shopping-item,
+    [dir="rtl"] .meal-row {
+      direction: rtl;
+    }
+
+    [dir="rtl"] .example-table td,
+    [dir="rtl"] .example-table th {
+      text-align: right;
+    }
+
+    @media(max-width: 800px) {
+      .results-grid { grid-template-columns: 1fr; }
+      .food-grid { grid-template-columns: repeat(2, 1fr); }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 560px) {
+      .container { width: calc(100% - 24px); }
+      .hero { padding-top: 28px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters .search-input { grid-column: 1 / -1; }
+      .food-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .panel { padding: 16px; }
+      .stat-value { font-size: 20px; }
+      .nav { height: 62px; }
+      .logo { font-size: 22px; }
+    }
+
+    @media print {
+      header, .ad-slot, .actions, .filters, .save-btn,
+      .lang-btn, footer, .content-section, .notice {
+        display: none !important;
+      }
+      body { background: white; }
+      .panel { box-shadow: none; break-inside: avoid; }
+      .container { width: 100%; }
+    }
+  </style>
 </head>
-<body data-title-ar="مخطط ميزانية وجبات بأسعارك أنت — صندوق الأدوات" data-title-en="Meal budget planner — Adawat">
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
-<main class="wrap">
-  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
-  <h1 data-ar="مخطط ميزانية وجبات بأسعارك أنت" data-en="Meal budget planner at your own prices">Meal budget planner at your own prices</h1>
-  <p class="lead" data-ar="حدد سقف أسبوعي، اكتب وجباتك وكم مرة بتاكلها في الأسبوع بسعرها الحقيقي عندك، وشوف الإجمالي أسبوعي وشهري وسنوي — وقارنه بسقفك. وفي الآخر حاسبة صغيرة لسعر الحصة من العبوة." data-en="Set a weekly cap, list the meals you eat and how often, at the price you actually pay, then see the weekly, monthly and yearly total against your cap — plus a small per-serving calculator for packs.">Set a weekly cap and list your meals at your own prices to see what the week, month and year cost.</p>
 
-  <div class="panel">
-    <h2 style="margin-top:0" data-ar="١. العملة والسقف" data-en="1. Currency and cap">1. Currency and cap</h2>
-    <div class="row">
-      <div class="field sm"><label for="ccy" data-ar="العملة" data-en="Currency">Currency</label><input type="text" id="ccy" value="EGP" maxlength="6"></div>
-      <div class="field sm"><label for="cap" data-ar="سقف أسبوعي (اختياري)" data-en="Weekly cap (optional)">Weekly cap (optional)</label><input type="number" id="cap" value="0" min="0" step="10"></div>
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo">Adawat<span>.</span></div>
+    <div class="nav-right">
+      <span style="font-size:11px;color:#78857f" data-i18n="free">FREE BROWSER TOOL</span>
+      <button class="lang-btn" id="langToggle" type="button">العربية AR</button>
     </div>
   </div>
+</header>
 
-  <div class="panel">
-    <h2 style="margin-top:0" data-ar="٢. الوجبات" data-en="2. Meals">2. Meals</h2>
-    <table id="meals"><thead><tr><th data-ar="الوجبة" data-en="Meal">Meal</th><th data-ar="سعرها" data-en="Cost">Cost</th><th data-ar="مرات/أسبوع" data-en="Times/week">Times/week</th><th data-ar="الإجمالي" data-en="Total">Total</th></tr></thead><tbody></tbody></table>
-    <div class="row" style="margin-top:10px"><button id="addMeal" class="ghost small" data-ar="أضف وجبة" data-en="Add a meal">Add a meal</button><button id="calc" data-ar="احسب" data-en="Calculate">Calculate</button></div>
-    <p class="mini" id="mealCount"></p>
-  </div>
+<main class="container">
 
-  <div class="panel" id="capBox" hidden>
-    <h2 style="margin-top:0" data-ar="٣. المجاميع" data-en="3. Totals">3. Totals</h2>
-    <div class="kv" id="totals"></div>
-    <p class="mini" id="capNote"></p>
-  </div>
+  <section class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">SMART EVERYDAY PLANNING</div>
+    <h1 data-i18n="title">Budget Nutrition & Meal Planner</h1>
+    <p data-i18n="subtitle">Eat well without overspending. Build a practical weekly meal plan, estimate food costs, and prepare a grocery list based on your household size and available budget.</p>
+  </section>
 
-  <div class="panel">
-    <h2 style="margin-top:0" data-ar="٤. تكلفة الحصة من عبوة" data-en="4. Cost per serving from a pack">4. Cost per serving from a pack</h2>
-    <div class="row">
-      <div class="field sm"><label for="pkPrice" data-ar="سعر العبوة" data-en="Pack price">Pack price</label><input type="number" id="pkPrice" value="0" min="0" step="0.5"></div>
-      <div class="field sm"><label for="pkServ" data-ar="عدد الحصص في العبوة" data-en="Servings in the pack">Servings in the pack</label><input type="number" id="pkServ" value="0" min="0" step="1"></div>
-      <button id="pkCalc" data-ar="احسب" data-en="Calculate">Calculate</button>
+  <section class="stats" aria-label="Tool statistics">
+    <div class="stat">
+      <div class="stat-label" data-i18n="statFoods">Available food items</div>
+      <div class="stat-value" id="statFoods">16</div>
     </div>
-    <div class="result" id="pkOut">—</div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statMeals">Weekly meal slots</div>
+      <div class="stat-value">21</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statCurrency">Selected currency</div>
+      <div class="stat-value" id="statCurrency">EGP</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statSaved">Saved foods</div>
+      <div class="stat-value" id="statSaved">0</div>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    <strong data-i18n="adLabel">ADVERTISEMENT</strong>
+    <span data-i18n="adText">Advertising space reserved for relevant cooking and household offers.</span>
   </div>
 
-  <h2 data-ar="طريقة الاستخدام" data-en="How to use it">How to use it</h2>
-  <ol>
-    <li data-ar="اكتب عملتك، وحط سقف أسبوعي لو عندك سقف." data-en="Set your currency and, if you have one, a weekly cap.">Set currency and cap.</li>
-    <li data-ar="اكتب كل وجبة بتشتريها أو بتطبخها بسعرها الحقيقي وكم مرة في الأسبوع." data-en="List each meal you buy or cook at its real price and how often you have it.">List meals at real prices.</li>
-    <li data-ar="دوس احسب، وشوف الإجمالي مقابل السقف." data-en="Press Calculate and compare the total with your cap.">Calculate and compare.</li>
-    <li data-ar="استخدم حاسبة الحصة لمقارنة عبوتين بحجمين مختلفين." data-en="Use the per-serving calculator to compare two packs of different sizes.">Compare packs per serving.</li>
-  </ol>
+  <section class="panel">
+    <div class="section-heading">
+      <h2 data-i18n="setupTitle">Your weekly meal budget</h2>
+      <span class="tag" data-i18n="localTag">Runs locally</span>
+    </div>
 
-  <h2 data-ar="مثال حقيقي" data-en="A worked example">A worked example</h2>
-  <p data-ar="فطار ٢٠ ج × ٧ مرات = ١٤٠، وغدا ٦٠ ج × ٥ = ٣٠٠، وعشا ٣٥ ج × ٦ = ٢١٠ → الأسبوع ٦٥٠ ج، الشهر (×٤) ٢٬٦٠٠ ج، والسنة (×٥٢) ٣٣٬٨٠٠ ج. لو السقف الأسبوعي ٦٠٠ ج، الأداة بتقولك إنك فوقه بـ٥٠ ج في الأسبوع." data-en="Breakfast 20 × 7 = 140, lunch 60 × 5 = 300, dinner 35 × 6 = 210, so the week is 650, the month (×4) is 2,600 and the year (×52) is 33,800. With a 600 weekly cap the planner tells you that you are 50 over each week.">Breakfast 20 × 7 plus lunch 60 × 5 plus dinner 35 × 6 gives 650 a week, 2,600 a month and 33,800 a year.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="budget" data-i18n="budgetLabel">Weekly food budget</label>
+        <input type="number" id="budget" min="1" value="2500">
+      </div>
+      <div class="field">
+        <label for="people" data-i18n="peopleLabel">Household members</label>
+        <input type="number" id="people" min="1" max="20" value="4">
+      </div>
+      <div class="field">
+        <label for="currency" data-i18n="currencyLabel">Currency</label>
+        <select id="currency">
+          <option value="EGP">EGP - Egyptian Pound</option>
+          <option value="USD">USD - US Dollar</option>
+          <option value="SAR">SAR - Saudi Riyal</option>
+          <option value="AED">AED - UAE Dirham</option>
+          <option value="EUR">EUR - Euro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="days" data-i18n="daysLabel">Planning period</label>
+        <select id="days">
+          <option value="7" data-i18n="sevenDays">7 days</option>
+          <option value="5" data-i18n="fiveDays">5 days</option>
+          <option value="3" data-i18n="threeDays">3 days</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="diet" data-i18n="dietLabel">Food preference</label>
+        <select id="diet">
+          <option value="all" data-i18n="allFoods">All foods</option>
+          <option value="vegetarian" data-i18n="vegetarian">Vegetarian</option>
+          <option value="animal" data-i18n="animal">Include animal protein</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="goal" data-i18n="goalLabel">Meal priority</label>
+        <select id="goal">
+          <option value="balanced" data-i18n="balanced">Balanced nutrition</option>
+          <option value="protein" data-i18n="protein">Higher protein</option>
+          <option value="economy" data-i18n="economy">Lowest cost</option>
+        </select>
+      </div>
+    </div>
 
-  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
-  <details><summary data-ar="أسعار الوجبات جاية منين؟" data-en="Where do the meal prices come from?">Where do the meal prices come from?</summary><p data-ar="منك. المخطط مش بيخمّن سعر؛ بتكتب سعر الوجبة عندك، فالإجمالي يطابق فواتيرك مش متوسط عام." data-en="From you. The planner never guesses a price; you type what a meal costs where you shop, so totals match your receipts.">From you.</p></details>
-  <details><summary data-ar="الشهري والسنوي بيتحسبوا إزاي؟" data-en="How are the monthly and yearly totals worked out?">How are monthly and yearly totals worked out?</summary><p data-ar="الأسبوعي × ٤ للشهر، و× ٥٢ للسنة — عشان كده السنة مش ١٢ شهر من رقم الأسبوع." data-en="Weekly times four for the month and times 52 for the year, which is why the year is not twelve times the weekly figure.">Weekly ×4 and ×52.</p></details>
-  <details><summary data-ar="سعر الحصة يعني إيه؟" data-en="What does cost per serving mean?">What does cost per serving mean?</summary><p data-ar="سعر العبوة ÷ عدد الحصص فيها. بيخليك تقارن عبوتين بأحجام مختلفة بعدل." data-en="Pack price divided by servings in it, so two packs of different sizes can be compared fairly.">Price divided by servings.</p></details>
-  <details><summary data-ar="بيخطط التغذية؟" data-en="Does it plan nutrition?">Does it plan nutrition?</summary><p data-ar="لأ. ده مخطط فلوس بس؛ السعرات والبروتين في حاسبة السعرات." data-en="No. It is a money planner only; calories and protein live in the calories calculator.">No.</p></details>
-  <details><summary data-ar="الخطة بتتحفظ؟" data-en="Is my plan saved?">Is my plan saved?</summary><p data-ar="بتفضل في متصفحك بين الزيارات ومش بتترفع. مسح بيانات الموقع بيشيلها." data-en="It stays in your browser between visits and is never uploaded; clearing site data removes it.">In your browser only.</p></details>
+    <div class="actions">
+      <button class="btn btn-primary" id="generateBtn" data-i18n="generate">Generate my meal plan</button>
+      <button class="btn btn-light" id="resetBtn" data-i18n="clear">Clear and reset</button>
+      <button class="btn btn-light" id="printBtn" data-i18n="print">Print plan</button>
+    </div>
 
-  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
-  <p><a href="unit-price.html" data-ar="سعر الوحدة ومقارنة العبوات" data-en="Unit price comparison">Unit price comparison</a> · <a href="frugal.html" data-ar="أدلة التوفير" data-en="Frugal guides">Frugal guides</a> · <a href="../calculators/meal-budget.html" data-ar="ميزانية الوجبات" data-en="Meal budget">Meal budget</a> · <a href="../tools/calories.html" data-ar="حاسبات اللياقة" data-en="Fitness calculators">Fitness calculators</a></p>
+    <div class="notice" data-i18n="priceNotice">
+      Important: Food prices are illustrative sample values, not live market quotations. Update the prices to match your local shops before relying on the budget estimate.
+    </div>
+  </section>
 
-  <div class="note" data-ar="الصفحة دي مخطط فلوس بس. مش بتحسب سعرات ولا قيم غذائية ولا بدائل صحية — دي في حاسبة السعرات." data-en="This page is a money planner only. It does not model calories, nutrition or healthier swaps — the calories calculator covers those.">Money only, not nutrition.</div>
+  <div class="results-grid">
+    <section class="panel">
+      <div class="section-heading">
+        <h2 data-i18n="planTitle">Your suggested weekly plan</h2>
+        <span class="tag" id="planStatus" data-i18n="notGenerated">Not generated yet</span>
+      </div>
+      <div id="mealPlan" class="meal-list">
+        <div class="empty" data-i18n="emptyPlan">Your meal schedule will appear here after you generate a plan.</div>
+      </div>
+      <div class="totals" id="planTotals" hidden>
+        <div class="total-line">
+          <span data-i18n="estimatedCost">Estimated grocery cost</span>
+          <strong id="estimatedCost">0</strong>
+        </div>
+        <div class="total-line">
+          <span data-i18n="budgetRemaining">Budget remaining</span>
+          <strong id="budgetRemaining">0</strong>
+        </div>
+        <div class="total-line">
+          <span data-i18n="proteinDaily">Estimated protein per person / day</span>
+          <strong id="proteinDaily">0 g</strong>
+        </div>
+        <div class="total-line final">
+          <span data-i18n="budgetStatus">Budget status</span>
+          <strong id="budgetStatus">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2 data-i18n="groceryTitle">Grocery shopping list</h2>
+        <button class="btn btn-light" id="copyList" style="padding:7px 10px;font-size:11px" data-i18n="copy">Copy list</button>
+      </div>
+      <div id="groceryList" class="shopping-list">
+        <div class="empty" data-i18n="emptyGrocery">Generate a meal plan to create your shopping list.</div>
+      </div>
+      <div class="totals" id="groceryTotals" hidden>
+        <div class="total-line">
+          <span data-i18n="itemsCount">Number of ingredients</span>
+          <strong id="itemsCount">0</strong>
+        </div>
+        <div class="total-line final">
+          <span data-i18n="listTotal">Shopping list total</span>
+          <strong id="listTotal">0</strong>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="section-heading">
+      <h2 data-i18n="databaseTitle">Explore affordable foods</h2>
+      <span class="tag" data-i18n="databaseTag">16 sample foods</span>
+    </div>
+
+    <div class="filters">
+      <input type="search" id="search" class="search-input" placeholder="Search food items..." data-i18n-placeholder="searchPlaceholder">
+      <select id="categoryFilter" aria-label="Category filter">
+        <option value="all" data-i18n="allCategories">All categories</option>
+        <option value="protein" data-i18n="catProtein">Protein</option>
+        <option value="carbs" data-i18n="catCarbs">Grains & carbohydrates</option>
+        <option value="vegetables" data-i18n="catVegetables">Vegetables</option>
+        <option value="dairy" data-i18n="catDairy">Dairy</option>
+        <option value="fruit" data-i18n="catFruit">Fruit</option>
+      </select>
+      <select id="sort">
+        <option value="price" data-i18n="sortPrice">Lowest price</option>
+        <option value="protein" data-i18n="sortProtein">Highest protein</option>
+        <option value="name" data-i18n="sortName">Name A–Z</option>
+      </select>
+    </div>
+
+    <div class="food-grid" id="foodGrid"></div>
+
+    <div class="updated">
+      <span data-i18n="lastUpdated">Sample database last updated:</span>
+      <strong id="lastUpdated"></strong>
+      <span data-i18n="localPrices">These are editable illustrative prices, not live market data.</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <h2 data-i18n="savedTitle">Your saved food items</h2>
+      <button class="btn btn-danger" id="clearSaved" style="padding:7px 10px;font-size:11px" data-i18n="removeAll">Remove all</button>
+    </div>
+    <div id="savedList" class="saved-list">
+      <div class="empty" data-i18n="noSaved">You have not saved any food items yet.</div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <div class="steps">
+      <article class="step">
+        <h3 data-i18n="step1Title">Set your household budget</h3>
+        <p data-i18n="step1Text">Enter the total amount you can spend on food during your selected planning period. Choose your preferred currency.</p>
+      </article>
+      <article class="step">
+        <h3 data-i18n="step2Title">Enter household details</h3>
+        <p data-i18n="step2Text">Specify the number of people and select your food preference and nutritional priority.</p>
+      </article>
+      <article class="step">
+        <h3 data-i18n="step3Title">Generate your meal plan</h3>
+        <p data-i18n="step3Text">The calculator combines available foods into breakfast, lunch, and dinner suggestions, then estimates cost and protein.</p>
+      </article>
+      <article class="step">
+        <h3 data-i18n="step4Title">Review your shopping list</h3>
+        <p data-i18n="step4Text">Check the quantities and estimated costs, mark items as purchased, and copy your list for shopping.</p>
+      </article>
+      <article class="step">
+        <h3 data-i18n="step5Title">Save your favorite ingredients</h3>
+        <p data-i18n="step5Text">Use the save buttons in the food database to keep useful ingredients in your separate saved list.</p>
+      </article>
+      <article class="step">
+        <h3 data-i18n="step6Title">Adjust for your local market</h3>
+        <p data-i18n="step6Text">Compare sample prices with actual shop prices. Recalculate your plan whenever your budget or household needs change.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="exampleTitle">Real example</h2>
+    <div class="example">
+      <h3 data-i18n="exampleHeading">A household of four with a weekly budget of EGP 2,500</h3>
+      <p data-i18n="exampleIntro">The following illustrative example shows how a household might divide its food budget across economical ingredients.</p>
+      <table class="example-table">
+        <thead>
+          <tr>
+            <th data-i18n="exampleItem">Food item</th>
+            <th data-i18n="exampleQuantity">Weekly quantity</th>
+            <th data-i18n="exampleCost">Estimated cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="exLentils">Lentils</td><td>1.5 kg</td><td>EGP 105</td></tr>
+          <tr><td data-i18n="exEggs">Eggs</td><td>30 pieces</td><td>EGP 210</td></tr>
+          <tr><td data-i18n="exChicken">Chicken</td><td>2 kg</td><td>EGP 340</td></tr>
+          <tr><td data-i18n="exRice">Rice</td><td>3 kg</td><td>EGP 135</td></tr>
+          <tr><td data-i18n="exBeans">Beans</td><td>1.5 kg</td><td>EGP 90</td></tr>
+          <tr><td data-i18n="exVegetables">Seasonal vegetables</td><td>5 kg</td><td>EGP 200</td></tr>
+          <tr><td data-i18n="exOther">Other foods and staples</td><td data-i18n="exOtherQty">Various</td><td>EGP 620</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="2" data-i18n="exampleTotal">Illustrative subtotal</th>
+            <th>EGP 1,700</th>
+          </tr>
+        </tfoot>
+      </table>
+      <p data-i18n="exampleConclusion">This leaves EGP 800 for additional fruit, dairy, bread, cooking ingredients, and price fluctuations. Actual quantities and costs depend on household appetites, local prices, and portion sizes.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <div class="panel">
+      <article class="faq-item">
+        <h3 data-i18n="faqQ1">1. How does the meal planner work?</h3>
+        <p data-i18n="faqA1">Enter your weekly budget and household size, select your preferred meals, and the calculator builds a suggested meal plan and grocery list using its built-in food database.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="faqQ2">2. Are the food prices real-time?</h3>
+        <p data-i18n="faqA2">The calculator uses illustrative sample prices. Actual prices vary by country, location, retailer, season, and date. You can adjust item prices to match your local market.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="faqQ3">3. Can I use the tool without an internet connection?</h3>
+        <p data-i18n="faqA3">Yes. The calculator works offline after the HTML file is downloaded because its food database and calculations run inside your browser.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="faqQ4">4. Does the meal plan provide enough protein?</h3>
+        <p data-i18n="faqA4">The calculator estimates protein from the selected foods. Individual protein needs vary with age, body size, activity, pregnancy, and health conditions.</p>
+      </article>
+      <article class="faq-item">
+        <h3 data-i18n="faqQ5">5. Are grocery lists and saved foods stored online?</h3>
+        <p data-i18n="faqA5">No. Saved items are stored locally in your browser using localStorage. They are not uploaded to an online account.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <div class="related-grid">
+      <a href="gold-currency-monitor.html" class="related-card">
+        <strong data-i18n="related1Title">Budget Calculator</strong>
+        <span data-i18n="related1Text">Organize household expenses and manage monthly spending.</span>
+      </a>
+      <a href="service-status.html" class="related-card">
+        <strong data-i18n="related2Title">Price Comparison</strong>
+        <span data-i18n="related2Text">Compare everyday product prices and identify savings.</span>
+      </a>
+      <a href="shrinkflation-tracker.html" class="related-card">
+        <strong data-i18n="related3Title">Shopping List Planner</strong>
+        <span data-i18n="related3Text">Prepare organized shopping lists for everyday purchases.</span>
+      </a>
+      <a href="micro-business-ideas.html" class="related-card">
+        <strong data-i18n="related4Title">Low-Cost Project Planner</strong>
+        <span data-i18n="related4Text">Explore practical projects with limited starting budgets.</span>
+      </a>
+    </div>
+  </section>
+
 </main>
-<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="logo" style="color:white">Adawat<span>.</span></div>
+      <p data-i18n="footerText">Free tools for smarter everyday decisions.</p>
+    </div>
+    <p data-i18n="footerDisclaimer">Nutrition estimates are informational and do not replace professional dietary advice.</p>
+  </div>
+</footer>
+
 <script>
-(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
-function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
-Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
-var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
-Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
-try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
-window.ADW={lang:lang,apply:apply};
-document.addEventListener('DOMContentLoaded',function(){apply(lang());
-Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
-(function(){
-var tbody=document.querySelector('#meals tbody'),capBox=document.getElementById('capBox');
-function EN(){return !window.ADW||window.ADW.lang()==='en';}
-function ccy(){return (document.getElementById('ccy').value||'').trim();}
-function money(n){return isFinite(n)?(Math.round(n*100)/100).toLocaleString(EN()?'en-US':'ar-EG')+' '+ccy():'—';}
-function row(name,cost,times){
- var tr=document.createElement('tr');
- tr.innerHTML='<td><input type="text" value="'+(name||'')+'" style="min-width:140px"></td>'+
- '<td><input type="number" value="'+(cost||0)+'" min="0" step="1" style="width:110px"></td>'+
- '<td><input type="number" value="'+(times||1)+'" min="0" step="1" style="width:90px"></td><td class="tot">—</td>';
- tbody.appendChild(tr);}
-row(EN()?'Breakfast':'فطار',20,7);row(EN()?'Lunch':'غدا',60,5);row(EN()?'Dinner':'عشا',35,6);
-function calc(){
- var rows=Array.prototype.map.call(tbody.querySelectorAll('tr'),function(tr){var i=tr.querySelectorAll('input');
- return{c:Number(i[1].value)||0,t:Number(i[2].value)||0,cell:tr.querySelector('.tot')};});
- var wk=0;rows.forEach(function(r){var v=r.c*r.t;wk+=v;r.cell.textContent=money(v);});
- var mo=wk*4,yr=wk*52,cap=Number(document.getElementById('cap').value)||0;
- capBox.hidden=false;
- document.getElementById('totals').innerHTML='<div class="box"><span class="n">'+money(wk)+'</span><span class="l">'+(EN()?'per week':'في الأسبوع')+'</span></div>'+
- '<div class="box"><span class="n">'+money(mo)+'</span><span class="l">'+(EN()?'per month (×4)':'في الشهر (×4)')+'</span></div>'+
- '<div class="box"><span class="n">'+money(yr)+'</span><span class="l">'+(EN()?'per year (×52)':'في السنة (×52)')+'</span></div>'+
- (cap?'<div class="box"><span class="n" style="color:'+(wk>cap?'#b91c1c':'#15803d')+'">'+(wk>cap?'+':'')+money(wk-cap)+'</span><span class="l">'+(EN()?'against your weekly cap':'مقابل سقفك الأسبوعي')+'</span></div>':'');
- document.getElementById('capNote').textContent=cap?(wk>cap?(EN()?'You are over the cap by '+money(wk-cap)+' a week, about '+money((wk-cap)*4)+' a month.':'انت فوق السقف بـ'+money(wk-cap)+' في الأسبوع، حوالي '+money((wk-cap)*4)+' في الشهر.'):(EN()?'You are under the cap by '+money(cap-wk)+' a week.':'انت تحت السقف بـ'+money(cap-wk)+' في الأسبوع.')):(EN()?'Add a weekly cap to compare.':'حط سقف أسبوعي للمقارنة.');
- document.getElementById('mealCount').textContent=(EN()?'Meals: ':'عدد الوجبات: ')+rows.length;}
-document.getElementById('calc').addEventListener('click',calc);
-document.getElementById('addMeal').addEventListener('click',function(){row(EN()?'New meal':'وجبة جديدة',0,1);calc();});
-document.getElementById('pkCalc').addEventListener('click',function(){
- var p=Number(document.getElementById('pkPrice').value)||0,s=Number(document.getElementById('pkServ').value)||0;
- document.getElementById('pkOut').textContent=(!p||!s)?(EN()?'Enter the pack price and the number of servings.':'اكتب سعر العبوة وعدد الحصص.'):(EN()?'Cost per serving: ':'سعر الحصة: ')+money(p/s);});
-document.getElementById('ccy').addEventListener('change',calc);
-document.addEventListener('langchange',calc);
-calc();})();
+(function () {
+  "use strict";
+
+  const translations = {
+    en: {
+      free:"FREE BROWSER TOOL",
+      eyebrow:"SMART EVERYDAY PLANNING",
+      title:"Budget Nutrition & Meal Planner",
+      subtitle:"Eat well without overspending. Build a practical weekly meal plan, estimate food costs, and prepare a grocery list based on your household size and available budget.",
+      statFoods:"Available food items",
+      statMeals:"Weekly meal slots",
+      statCurrency:"Selected currency",
+      statSaved:"Saved foods",
+      adLabel:"ADVERTISEMENT",
+      adText:"Advertising space reserved for relevant cooking and household offers.",
+      setupTitle:"Your weekly meal budget",
+      localTag:"Runs locally",
+      budgetLabel:"Weekly food budget",
+      peopleLabel:"Household members",
+      currencyLabel:"Currency",
+      daysLabel:"Planning period",
+      sevenDays:"7 days",
+      fiveDays:"5 days",
+      threeDays:"3 days",
+      dietLabel:"Food preference",
+      allFoods:"All foods",
+      vegetarian:"Vegetarian",
+      animal:"Include animal protein",
+      goalLabel:"Meal priority",
+      balanced:"Balanced nutrition",
+      protein:"Higher protein",
+      economy:"Lowest cost",
+      generate:"Generate my meal plan",
+      clear:"Clear and reset",
+      print:"Print plan",
+      priceNotice:"Important: Food prices are illustrative sample values, not live market quotations. Update the prices to match your local shops before relying on the budget estimate.",
+      planTitle:"Your suggested weekly plan",
+      notGenerated:"Not generated yet",
+      emptyPlan:"Your meal schedule will appear here after you generate a plan.",
+      estimatedCost:"Estimated grocery cost",
+      budgetRemaining:"Budget remaining",
+      proteinDaily:"Estimated protein per person / day",
+      budgetStatus:"Budget status",
+      groceryTitle:"Grocery shopping list",
+      copy:"Copy list",
+      emptyGrocery:"Generate a meal plan to create your shopping list.",
+      itemsCount:"Number of ingredients",
+      listTotal:"Shopping list total",
+      databaseTitle:"Explore affordable foods",
+      databaseTag:"16 sample foods",
+      searchPlaceholder:"Search food items...",
+      allCategories:"All categories",
+      catProtein:"Protein",
+      catCarbs:"Grains & carbohydrates",
+      catVegetables:"Vegetables",
+      catDairy:"Dairy",
+      catFruit:"Fruit",
+      sortPrice:"Lowest price",
+      sortProtein:"Highest protein",
+      sortName:"Name A–Z",
+      lastUpdated:"Sample database last updated:",
+      localPrices:"These are editable illustrative prices, not live market data.",
+      savedTitle:"Your saved food items",
+      removeAll:"Remove all",
+      noSaved:"You have not saved any food items yet.",
+      howTitle:"How to use",
+      step1Title:"Set your household budget",
+      step1Text:"Enter the total amount you can spend on food during your selected planning period. Choose your preferred currency.",
+      step2Title:"Enter household details",
+      step2Text:"Specify the number of people and select your food preference and nutritional priority.",
+      step3Title:"Generate your meal plan",
+      step3Text:"The calculator combines available foods into breakfast, lunch, and dinner suggestions, then estimates cost and protein.",
+      step4Title:"Review your shopping list",
+      step4Text:"Check the quantities and estimated costs, mark items as purchased, and copy your list for shopping.",
+      step5Title:"Save your favorite ingredients",
+      step5Text:"Use the save buttons in the food database to keep useful ingredients in your separate saved list.",
+      step6Title:"Adjust for your local market",
+      step6Text:"Compare sample prices with actual shop prices. Recalculate your plan whenever your budget or household needs change.",
+      exampleTitle:"Real example",
+      exampleHeading:"A household of four with a weekly budget of EGP 2,500",
+      exampleIntro:"The following illustrative example shows how a household might divide its food budget across economical ingredients.",
+      exampleItem:"Food item",
+      exampleQuantity:"Weekly quantity",
+      exampleCost:"Estimated cost",
+      exLentils:"Lentils",
+      exEggs:"Eggs",
+      exChicken:"Chicken",
+      exRice:"Rice",
+      exBeans:"Beans",
+      exVegetables:"Seasonal vegetables",
+      exOther:"Other foods and staples",
+      exOtherQty:"Various",
+      exampleTotal:"Illustrative subtotal",
+      exampleConclusion:"This leaves EGP 800 for additional fruit, dairy, bread, cooking ingredients, and price fluctuations. Actual quantities and costs depend on household appetites, local prices, and portion sizes.",
+      faqTitle:"Frequently asked questions",
+      faqQ1:"1. How does the meal planner work?",
+      faqA1:"Enter your weekly budget and household size, select your preferred meals, and the calculator builds a suggested meal plan and grocery list using its built-in food database.",
+      faqQ2:"2. Are the food prices real-time?",
+      faqA2:"The calculator uses illustrative sample prices. Actual prices vary by country, location, retailer, season, and date. You can adjust item prices to match your local market.",
+      faqQ3:"3. Can I use the tool without an internet connection?",
+      faqA3:"Yes. The calculator works offline after the HTML file is downloaded because its food database and calculations run inside your browser.",
+      faqQ4:"4. Does the meal plan provide enough protein?",
+      faqA4:"The calculator estimates protein from the selected foods. Individual protein needs vary with age, body size, activity, pregnancy, and health conditions.",
+      faqQ5:"5. Are grocery lists and saved foods stored online?",
+      faqA5:"No. Saved items are stored locally in your browser using localStorage. They are not uploaded to an online account.",
+      relatedTitle:"Related tools",
+      related1Title:"Budget Calculator",
+      related1Text:"Organize household expenses and manage monthly spending.",
+      related2Title:"Price Comparison",
+      related2Text:"Compare everyday product prices and identify savings.",
+      related3Title:"Shopping List Planner",
+      related3Text:"Prepare organized shopping lists for everyday purchases.",
+      related4Title:"Low-Cost Project Planner",
+      related4Text:"Explore practical projects with limited starting budgets.",
+      footerText:"Free tools for smarter everyday decisions.",
+      footerDisclaimer:"Nutrition estimates are informational and do not replace professional dietary advice.",
+      breakfast:"Breakfast",
+      lunch:"Lunch",
+      dinner:"Dinner",
+      day:"Day",
+      proteinShort:"Protein",
+      cost:"Cost",
+      save:"Save",
+      saved:"Saved",
+      remove:"Remove",
+      overBudget:"Over budget",
+      withinBudget:"Within budget",
+      checked:"Purchased",
+      copySuccess:"Shopping list copied.",
+      copyFail:"Copy is not available in this browser.",
+      noResults:"No matching foods found.",
+      resetMessage:"The calculator has been reset.",
+      added:"Item saved.",
+      removed:"Item removed.",
+      allRemoved:"All saved foods removed.",
+      noIngredients:"No ingredients found.",
+      quantity:"Quantity",
+      unit:"Unit",
+      grams:"g",
+      servings:"servings",
+      mealDisclaimer:"Meal suggestions are illustrative, not individualized medical nutrition advice."
+    },
+    ar: {
+      free:"أداة مجانية تعمل في المتصفح",
+      eyebrow:"تخطيط يومي ذكي",
+      title:"دليل الأغذية منخفضة التكلفة وعالية القيمة الغذائية",
+      subtitle:"تناول طعاماً جيداً دون تجاوز ميزانيتك. أنشئ خطة وجبات أسبوعية عملية، وقدّر تكاليف الطعام، وجهّز قائمة مشتريات تناسب عدد أفراد أسرتك والميزانية المتاحة.",
+      statFoods:"الأغذية المتاحة",
+      statMeals:"وجبات الأسبوع",
+      statCurrency:"العملة المختارة",
+      statSaved:"الأغذية المحفوظة",
+      adLabel:"مساحة إعلانية",
+      adText:"مساحة مخصصة للإعلانات والعروض المتعلقة بالطهي والأسرة.",
+      setupTitle:"ميزانية الطعام الأسبوعية",
+      localTag:"يعمل محلياً",
+      budgetLabel:"ميزانية الطعام الأسبوعية",
+      peopleLabel:"عدد أفراد الأسرة",
+      currencyLabel:"العملة",
+      daysLabel:"فترة التخطيط",
+      sevenDays:"7 أيام",
+      fiveDays:"5 أيام",
+      threeDays:"3 أيام",
+      dietLabel:"التفضيل الغذائي",
+      allFoods:"جميع الأغذية",
+      vegetarian:"نباتي",
+      animal:"يتضمن بروتيناً حيوانياً",
+      goalLabel:"أولوية الوجبات",
+      balanced:"تغذية متوازنة",
+      protein:"بروتين أعلى",
+      economy:"أقل تكلفة",
+      generate:"أنشئ خطة وجباتي",
+      clear:"مسح وإعادة ضبط",
+      print:"طباعة الخطة",
+      priceNotice:"مهم: أسعار الطعام المعروضة تقديرية وتوضيحية وليست أسعاراً مباشرة من الأسواق. حدّث الأسعار لتطابق المتاجر المحلية قبل الاعتماد على تقدير الميزانية.",
+      planTitle:"خطة الوجبات الأسبوعية المقترحة",
+      notGenerated:"لم يتم الإنشاء بعد",
+      emptyPlan:"سيظهر جدول الوجبات هنا بعد إنشاء الخطة.",
+      estimatedCost:"التكلفة التقديرية للمشتريات",
+      budgetRemaining:"المتبقي من الميزانية",
+      proteinDaily:"البروتين التقديري للفرد يومياً",
+      budgetStatus:"حالة الميزانية",
+      groceryTitle:"قائمة مشتريات البقالة",
+      copy:"نسخ القائمة",
+      emptyGrocery:"أنشئ خطة وجبات لإعداد قائمة المشتريات.",
+      itemsCount:"عدد المكونات",
+      listTotal:"إجمالي قائمة المشتريات",
+      databaseTitle:"اكتشف الأغذية الاقتصادية",
+      databaseTag:"16 صنفاً تجريبياً",
+      searchPlaceholder:"ابحث عن الأغذية...",
+      allCategories:"كل الفئات",
+      catProtein:"مصادر البروتين",
+      catCarbs:"الحبوب والنشويات",
+      catVegetables:"الخضروات",
+      catDairy:"منتجات الألبان",
+      catFruit:"الفاكهة",
+      sortPrice:"الأقل سعراً",
+      sortProtein:"الأعلى بروتيناً",
+      sortName:"الاسم أبجدياً",
+      lastUpdated:"آخر تحديث لقاعدة البيانات:",
+      localPrices:"هذه أسعار تقديرية قابلة للتعديل وليست بيانات سوق مباشرة.",
+      savedTitle:"الأغذية التي حفظتها",
+      removeAll:"حذف الكل",
+      noSaved:"لم تحفظ أي أغذية حتى الآن.",
+      howTitle:"كيفية الاستخدام",
+      step1Title:"حدد ميزانية الأسرة",
+      step1Text:"أدخل المبلغ الإجمالي المتاح للطعام خلال فترة التخطيط المختارة، ثم اختر العملة المناسبة.",
+      step2Title:"أدخل تفاصيل الأسرة",
+      step2Text:"حدد عدد الأفراد واختر التفضيل الغذائي والأولوية الغذائية المطلوبة.",
+      step3Title:"أنشئ خطة الوجبات",
+      step3Text:"تجمع الخوارزمية الأغذية المتاحة في اقتراحات للفطور والغداء والعشاء، ثم تقدّر التكلفة والبروتين.",
+      step4Title:"راجع قائمة المشتريات",
+      step4Text:"راجع الكميات والتكاليف التقديرية، وحدد المنتجات التي اشتريتها، وانسخ القائمة أثناء التسوق.",
+      step5Title:"احفظ مكوناتك المفضلة",
+      step5Text:"استخدم أزرار الحفظ في قاعدة الأغذية للاحتفاظ بالمكونات المفيدة في قائمة منفصلة.",
+      step6Title:"اضبط الأسعار حسب سوقك",
+      step6Text:"قارن الأسعار التقديرية بأسعار المتاجر الفعلية. أعد حساب الخطة عند تغيير الميزانية أو احتياجات الأسرة.",
+      exampleTitle:"مثال عملي",
+      exampleHeading:"أسرة من أربعة أفراد بميزانية أسبوعية قدرها 2500 جنيه مصري",
+      exampleIntro:"يوضح المثال التقديري التالي كيفية توزيع ميزانية الطعام على مكونات اقتصادية متنوعة.",
+      exampleItem:"الصنف الغذائي",
+      exampleQuantity:"الكمية الأسبوعية",
+      exampleCost:"التكلفة التقديرية",
+      exLentils:"العدس",
+      exEggs:"البيض",
+      exChicken:"الدجاج",
+      exRice:"الأرز",
+      exBeans:"الفاصوليا",
+      exVegetables:"الخضروات الموسمية",
+      exOther:"أغذية ومكونات أساسية أخرى",
+      exOtherQty:"متنوعة",
+      exampleTotal:"الإجمالي التقديري",
+      exampleConclusion:"يتبقى 800 جنيه لشراء فاكهة إضافية ومنتجات ألبان وخبز ومكونات الطهي ومواجهة تغيرات الأسعار. تعتمد الكميات والتكاليف الفعلية على احتياجات الأسرة والأسعار المحلية وحجم الحصص.",
+      faqTitle:"الأسئلة الشائعة",
+      faqQ1:"1. كيف تعمل أداة تخطيط الوجبات؟",
+      faqA1:"أدخل ميزانيتك الأسبوعية وعدد أفراد الأسرة، وحدد تفضيلاتك الغذائية، ثم تنشئ الحاسبة خطة وجبات مقترحة وقائمة مشتريات باستخدام قاعدة الأغذية المدمجة.",
+      faqQ2:"2. هل أسعار الأغذية محدثة لحظياً؟",
+      faqA2:"تستخدم الحاسبة أسعاراً تجريبية توضيحية. تختلف الأسعار الفعلية حسب البلد والموقع والمتجر والموسم والتاريخ. يمكنك تعديل أسعار الأصناف لتناسب السوق المحلي.",
+      faqQ3:"3. هل يمكن استخدام الأداة دون اتصال بالإنترنت؟",
+      faqA3:"نعم. تعمل الحاسبة دون اتصال بعد تنزيل ملف HTML، لأن قاعدة الأغذية والحسابات تعمل داخل المتصفح.",
+      faqQ4:"4. هل توفر خطة الوجبات كمية كافية من البروتين؟",
+      faqA4:"تقدّر الحاسبة كمية البروتين في الأغذية المختارة. تختلف الاحتياجات الفردية حسب العمر وحجم الجسم والنشاط والحمل والحالة الصحية.",
+      faqQ5:"5. هل تُحفظ قوائم المشتريات والأغذية عبر الإنترنت؟",
+      faqA5:"لا. تُحفظ العناصر المختارة محلياً في متصفحك باستخدام التخزين المحلي، ولا يتم رفعها إلى حساب على الإنترنت.",
+      relatedTitle:"أدوات ذات صلة",
+      related1Title:"حاسبة الميزانية",
+      related1Text:"نظّم مصروفات الأسرة وأدر إنفاقك الشهري.",
+      related2Title:"مقارنة الأسعار",
+      related2Text:"قارن أسعار المنتجات اليومية واكتشف فرص التوفير.",
+      related3Title:"منظم قوائم التسوق",
+      related3Text:"أنشئ قوائم تسوق منظمة للمشتريات اليومية.",
+      related4Title:"مخطط المشاريع منخفضة التكلفة",
+      related4Text:"استكشف مشاريع عملية بميزانيات تأسيس محدودة.",
+      footerText:"أدوات مجانية لاتخاذ قرارات يومية أكثر ذكاءً.",
+      footerDisclaimer:"التقديرات الغذائية للتوعية ولا تغني عن استشارة متخصص في التغذية.",
+      breakfast:"الإفطار",
+      lunch:"الغداء",
+      dinner:"العشاء",
+      day:"اليوم",
+      proteinShort:"بروتين",
+      cost:"التكلفة",
+      save:"حفظ",
+      saved:"محفوظ",
+      remove:"حذف",
+      overBudget:"تجاوز الميزانية",
+      withinBudget:"ضمن الميزانية",
+      checked:"تم الشراء",
+      copySuccess:"تم نسخ قائمة المشتريات.",
+      copyFail:"النسخ غير متاح في هذا المتصفح.",
+      noResults:"لم يتم العثور على أغذية مطابقة.",
+      resetMessage:"تمت إعادة ضبط الحاسبة.",
+      added:"تم حفظ الصنف.",
+      removed:"تم حذف الصنف.",
+      allRemoved:"تم حذف جميع الأغذية المحفوظة.",
+      noIngredients:"لم يتم العثور على مكونات.",
+      quantity:"الكمية",
+      unit:"الوحدة",
+      grams:"جرام",
+      servings:"حصص",
+      mealDisclaimer:"اقتراحات الوجبات توضيحية وليست نصيحة طبية غذائية مخصصة."
+    }
+  };
+
+  let language = "en";
+  let generated = false;
+  let groceryItems = [];
+
+  const foods = [
+    {id:1,name:"Eggs",ar:"البيض",category:"protein",price:7,unit:"piece",protein:6.3,vegetarian:false},
+    {id:2,name:"Lentils",ar:"العدس",category:"protein",price:70,unit:"kg",protein:25,vegetarian:true},
+    {id:3,name:"Chicken",ar:"الدجاج",category:"protein",price:170,unit:"kg",protein:27,vegetarian:false},
+    {id:4,name:"Dry Beans",ar:"الفاصوليا الجافة",category:"protein",price:60,unit:"kg",protein:21,vegetarian:true},
+    {id:5,name:"Chickpeas",ar:"الحمص",category:"protein",price:75,unit:"kg",protein:19,vegetarian:true},
+    {id:6,name:"Rice",ar:"الأرز",category:"carbs",price:45,unit:"kg",protein:7,vegetarian:true},
+    {id:7,name:"Oats",ar:"الشوفان",category:"carbs",price:100,unit:"kg",protein:13,vegetarian:true},
+    {id:8,name:"Potatoes",ar:"البطاطس",category:"carbs",price:20,unit:"kg",protein:2,vegetarian:true},
+    {id:9,name:"Pasta",ar:"المكرونة",category:"carbs",price:30,unit:"kg",protein:12,vegetarian:true},
+    {id:10,name:"Bread",ar:"الخبز",category:"carbs",price:35,unit:"kg",protein:9,vegetarian:true},
+    {id:11,name:"Tomatoes",ar:"الطماطم",category:"vegetables",price:20,unit:"kg",protein:1,vegetarian:true},
+    {id:12,name:"Carrots",ar:"الجزر",category:"vegetables",price:25,unit:"kg",protein:1,vegetarian:true},
+    {id:13,name:"Spinach",ar:"السبانخ",category:"vegetables",price:25,unit:"kg",protein:3,vegetarian:true},
+    {id:14,name:"Milk",ar:"الحليب",category:"dairy",price:45,unit:"liter",protein:3.3,vegetarian:true},
+    {id:15,name:"Yogurt",ar:"الزبادي",category:"dairy",price:12,unit:"cup",protein:5,vegetarian:true},
+    {id:16,name:"Bananas",ar:"الموز",category:"fruit",price:30,unit:"kg",protein:1.1,vegetarian:true}
+  ];
+
+  const recipes = [
+    {name:"Eggs with bread",ar:"بيض مع الخبز",items:[1,10],qty:[2,0.12],meal:"breakfast"},
+    {name:"Oatmeal with milk and banana",ar:"شوفان بالحليب والموز",items:[7,14,16],qty:[0.08,0.2,0.12],meal:"breakfast"},
+    {name:"Lentil soup and bread",ar:"شوربة العدس والخبز",items:[2,10,11],qty:[0.1,0.1,0.1],meal:"lunch"},
+    {name:"Chicken with rice",ar:"الدجاج مع الأرز",items:[3,6,11],qty:[0.15,0.12,0.08],meal:"lunch"},
+    {name:"Beans with tomatoes",ar:"الفاصوليا بالطماطم",items:[4,11,10],qty:[0.1,0.1,0.1],meal:"lunch"},
+    {name:"Chickpea rice bowl",ar:"الأرز بالحمص",items:[5,6,11],qty:[0.1,0.1,0.08],meal:"lunch"},
+    {name:"Potato and egg plate",ar:"طبق البطاطس والبيض",items:[8,1,11],qty:[0.15,1,0.08],meal:"dinner"},
+    {name:"Pasta with vegetables",ar:"المكرونة بالخضروات",items:[9,11,13],qty:[0.12,0.1,0.05],meal:"dinner"},
+    {name:"Yogurt with oats",ar:"الزبادي بالشوفان",items:[15,7,16],qty:[1,0.05,0.08],meal:"breakfast"},
+    {name:"Spinach and lentils",ar:"السبانخ بالعدس",items:[13,2,6],qty:[0.08,0.08,0.1],meal:"dinner"}
+  ];
+
+  const $ = id => document.getElementById(id);
+  const t = key => translations[language][key] || translations.en[key] || key;
+  const money = value => {
+    const currency = $("currency").value;
+    const symbol = currency === "EGP" ? "EGP" : currency;
+    return symbol + " " + Number(value).toLocaleString(language === "ar" ? "ar-EG" : "en-US", {maximumFractionDigits:0});
+  };
+
+  function foodName(food) {
+    return language === "ar" ? food.ar : food.name;
+  }
+
+  function translatePage() {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (translations[language][key] !== undefined) {
+        el.textContent = translations[language][key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+
+    $("langToggle").textContent = language === "en" ? "العربية AR" : "English EN";
+    $("statCurrency").textContent = $("currency").value;
+
+    renderFoods();
+    renderSaved();
+    if (generated) generatePlan();
+  }
+
+  $("langToggle").addEventListener("click", () => {
+    language = language === "en" ? "ar" : "en";
+    translatePage();
+  });
+
+  function renderFoods() {
+    const query = $("search").value.trim().toLowerCase();
+    const category = $("categoryFilter").value;
+    const sort = $("sort").value;
+
+    let list = foods.filter(food => {
+      const matches = food.name.toLowerCase().includes(query) || food.ar.includes(query);
+      return matches && (category === "all" || food.category === category);
+    });
+
+    list.sort((a,b) => {
+      if (sort === "protein") return b.protein - a.protein;
+      if (sort === "name") return foodName(a).localeCompare(foodName(b));
+      return a.price - b.price;
+    });
+
+    $("foodGrid").innerHTML = "";
+
+    if (!list.length) {
+      $("foodGrid").innerHTML = `<div class="empty">${t("noResults")}</div>`;
+      return;
+    }
+
+    list.forEach(food => {
+      const isSaved = getSaved().includes(food.id);
+      const card = document.createElement("article");
+      card.className = "food-card";
+
+      const top = document.createElement("div");
+      top.className = "food-card-top";
+
+      const name = document.createElement("div");
+      name.className = "food-name";
+      name.textContent = foodName(food);
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = t("cat" + ({
+        protein:"Protein",
+        carbs:"Carbs",
+        vegetables:"Vegetables",
+        dairy:"Dairy",
+        fruit:"Fruit"
+      })[food.category];
+
+      top.append(name, tag);
+
+      const info = document.createElement("div");
+      info.className = "food-info";
+      info.textContent = food.protein + " g " + t("proteinShort") + " / 100 g";
+
+      const bottom = document.createElement("div");
+      bottom.className = "food-bottom";
+
+      const price = document.createElement("span");
+      price.className = "food-price";
+      price.textContent = money(food.price) + " / " + food.unit;
+
+      const save = document.createElement("button");
+      save.className = "save-btn";
+      save.textContent = isSaved ? t("saved") : t("save");
+      save.disabled = isSaved;
+      save.addEventListener("click", () => {
+        saveFood(food.id);
+      });
+
+      bottom.append(price, save);
+      card.append(top, info, bottom);
+      $("foodGrid").appendChild(card);
+    });
+  }
+
+  function getSaved() {
+    try {
+      return JSON.parse(localStorage.getItem("adawat33_saved") || "[]");
+    } catch(e) {
+      return [];
+    }
+  }
+
+  function saveFood(id) {
+    const saved = getSaved();
+    if (!saved.includes(id)) saved.push(id);
+    localStorage.setItem("adawat33_saved", JSON.stringify(saved));
+    renderSaved();
+    renderFoods();
+  }
+
+  function removeSaved(id) {
+    const saved = getSaved().filter(x => x !== id);
+    localStorage.setItem("adawat33_saved", JSON.stringify(saved));
+    renderSaved();
+    renderFoods();
+  }
+
+  function renderSaved() {
+    const saved = getSaved();
+    $("statSaved").textContent = saved.length;
+    $("savedList").innerHTML = "";
+
+    if (!saved.length) {
+      $("savedList").innerHTML = `<div class="empty">${t("noSaved")}</div>`;
+      return;
+    }
+
+    saved.forEach(id => {
+      const food = foods.find(f => f.id === id);
+      if (!food) return;
+
+      const chip = document.createElement("div");
+      chip.className = "saved-chip";
+
+      const name = document.createElement("span");
+      name.textContent = foodName(food);
+
+      const remove = document.createElement("button");
+      remove.className = "remove-btn";
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", t("remove") + " " + foodName(food));
+      remove.addEventListener("click", () => removeSaved(id));
+
+      chip.append(name, remove);
+      $("savedList").appendChild(chip);
+    });
+  }
+
+  function getRecipe(recipe, multiplier) {
+    const cost = recipe.items.reduce((sum, id, index) => {
+      const food = foods.find(f => f.id === id);
+      return sum + food.price * recipe.qty[index] * multiplier;
+    }, 0);
+
+    const protein = recipe.items.reduce((sum, id, index) => {
+      const food = foods.find(f => f.id === id);
+      return sum + food.protein * recipe.qty[index] * 10 * multiplier;
+    }, 0);
+
+    return {cost,protein};
+  }
+
+  function recipeAllowed(recipe) {
+    const diet = $("diet").value;
+    if (diet !== "vegetarian") return true;
+    return recipe.items.every(id => foods.find(f => f.id === id).vegetarian);
+  }
+
+  function generatePlan() {
+    const budget = Math.max(1, Number($("budget").value) || 1);
+    const people = Math.max(1, Math.min(20, Number($("people").value) || 1));
+    const days = Number($("days").value);
+    const goal = $("goal").value;
+    const diet = $("diet").value;
+
+    const available = recipes.filter(recipeAllowed);
+    const breakfast = available.filter(r => r.meal === "breakfast");
+    const lunch = available.filter(r => r.meal === "lunch");
+    const dinner = available.filter(r => r.meal === "dinner");
+
+    const choose = (arr, index) => {
+      let sorted = [...arr];
+
+      if (goal === "economy") {
+        sorted.sort((a,b) => getRecipe(a,people).cost - getRecipe(b,people).cost);
+      } else if (goal === "protein") {
+        sorted.sort((a,b) => getRecipe(b,people).protein - getRecipe(a,people).protein);
+      } else {
+        sorted.sort((a,b) => {
+          const pa = getRecipe(a,people);
+          const pb = getRecipe(b,people);
+          return (pa.cost - pa.protein * 1.2) - (pb.cost - pb.protein * 1.2);
+        });
+      }
+
+      return sorted[index % Math.min(sorted.length, 4)] || sorted[0];
+    };
+
+    let totalCost = 0;
+    let totalProtein = 0;
+    let counts = {};
+
+    $("mealPlan").innerHTML = "";
+
+    const dayNames = language === "ar"
+      ? ["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]
+      : ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"];
+
+    for (let d=0; d<days; d++) {
+      const meals = [
+        choose(breakfast,d),
+        choose(lunch,d),
+        choose(dinner,d)
+      ];
+
+      const card = document.createElement("article");
+      card.className = "day-card";
+
+      const title = document.createElement("div");
+      title.className = "day-title";
+      title.innerHTML = `<span>${t("day")} ${d+1} · ${dayNames[d]}</span><span></span>`;
+
+      card.appendChild(title);
+
+      meals.forEach(recipe => {
+        const data = getRecipe(recipe, people);
+        totalCost += data.cost;
+        totalProtein += data.protein;
+
+        recipe.items.forEach((id,index) => {
+          const quantity = recipe.qty[index] * people;
+          counts[id] = (counts[id] || 0) + quantity;
+        });
+
+        const row = document.createElement("div");
+        row.className = "meal-row";
+
+        const label = document.createElement("div");
+        const mealName = t(recipe.meal);
+        const recipeName = language === "ar" ? recipe.ar : recipe.name;
+        label.innerHTML = `<strong>${mealName}</strong><small>${recipeName} · ${data.protein.toFixed(1)} g ${t("proteinShort")}</small>`;
+
+        const price = document.createElement("span");
+        price.className = "meal-price";
+        price.textContent = money(data.cost);
+
+        row.append(label,price);
+        card.appendChild(row);
+      });
+
+      $("mealPlan").appendChild(card);
+    }
+
+    const perPersonProtein = totalProtein / days / people;
+    const over = totalCost > budget;
+
+    $("planStatus").textContent = t("withinBudget");
+    $("planStatus").style.background = over ? "#fff0ee" : "var(--primary-light)";
+    $("planStatus").style.color = over ? "var(--danger)" : "var(--primary)";
+
+    $("estimatedCost").textContent = money(totalCost);
+    $("budgetRemaining").textContent = money(budget-totalCost);
+    $("proteinDaily").textContent = perPersonProtein.toFixed(1) + " g";
+    $("budgetStatus").textContent = over ? t("overBudget") : t("withinBudget");
+    $("budgetStatus").style.color = over ? "var(--danger)" : "var(--success)";
+    $("planTotals").hidden = false;
+
+    groceryItems = Object.entries(counts).map(([id,quantity]) => {
+      const food = foods.find(f => f.id === Number(id));
+      return {
+        id:food.id,
+        quantity,
+        cost:food.price * quantity
+      };
+    });
+
+    renderGroceries();
+    generated = true;
+  }
+
+  function renderGroceries() {
+    $("groceryList").innerHTML = "";
+
+    if (!groceryItems.length) {
+      $("groceryList").innerHTML = `<div class="empty">${t("noIngredients")}</div>`;
+      $("groceryTotals").hidden = true;
+      return;
+    }
+
+    groceryItems.forEach(item => {
+      const food = foods.find(f => f.id === item.id);
+
+      const row = document.createElement("div");
+      row.className = "shopping-item";
+
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+
+      const text = document.createElement("span");
+      text.textContent = foodName(food) + " (" + item.quantity.toFixed(2) + " " + food.unit + ")";
+
+      checkbox.addEventListener("change", () => {
+        text.style.textDecoration = checkbox.checked ? "line-through" : "none";
+        text.style.opacity = checkbox.checked ? ".5" : "1";
+      });
+
+      label.append(checkbox,text);
+
+      const price = document.createElement("strong");
+      price.textContent = money(item.cost);
+
+      row.append(label,price);
+      $("groceryList").appendChild(row);
+    });
+
+    const total = groceryItems.reduce((sum,item) => sum+item.cost,0);
+    $("itemsCount").textContent = groceryItems.length;
+    $("listTotal").textContent = money(total);
+    $("groceryTotals").hidden = false;
+  }
+
+  function reset() {
+    $("budget").value = 2500;
+    $("people").value = 4;
+    $("days").value = 7;
+    $("diet").value = "all";
+    $("goal").value = "balanced";
+    $("currency").value = "EGP";
+    $("statCurrency").textContent = "EGP";
+
+    generated = false;
+    groceryItems = [];
+
+    $("mealPlan").innerHTML = `<div class="empty">${t("emptyPlan")}</div>`;
+    $("groceryList").innerHTML = `<div class="empty">${t("emptyGrocery")}</div>`;
+    $("planTotals").hidden = true;
+    $("groceryTotals").hidden = true;
+    $("planStatus").textContent = t("notGenerated");
+    $("planStatus").style.background = "";
+    $("planStatus").style.color = "";
+
+    renderFoods();
+  }
+
+  $("generateBtn").addEventListener("click", generatePlan);
+  $("resetBtn").addEventListener("click", reset);
+  $("printBtn").addEventListener("click", () => window.print());
+
+  $("clearSaved").addEventListener("click", () => {
+    localStorage.removeItem("adawat33_saved");
+    renderSaved();
+    renderFoods();
+  });
+
+  $("search").addEventListener("input",renderFoods);
+  $("categoryFilter").addEventListener("change",renderFoods);
+  $("sort").addEventListener("change",renderFoods);
+
+  $("currency").addEventListener("change", () => {
+    $("statCurrency").textContent = $("currency").value;
+    renderFoods();
+    if (generated) generatePlan();
+  });
+
+  $("copyList").addEventListener("click", async () => {
+    const text = groceryItems.map(item => {
+      const food = foods.find(f => f.id === item.id);
+      return foodName(food) + " - " + item.quantity.toFixed(2) + " " + food.unit + " - " + money(item.cost);
+    }).join("\n");
+
+    try {
+      if (!text) throw new Error("Empty");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      alert(t("copySuccess"));
+    } catch(e) {
+      alert(t("copyFail"));
+    }
+  });
+
+  $("statFoods").textContent = foods.length;
+  $("lastUpdated").textContent = new Date().toLocaleDateString("en-GB");
+  renderFoods();
+  renderSaved();
+  translatePage();
+
+})();
 </script>
+
 </body>
 </html>
