@@ -1,658 +1,170 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مقارنة تكاليف الدراسة والمنح، نسخة مؤرخة 2026-12-11</title>
-<style>
-  :root{
-    --bg:#f5f6f8; --card:#ffffff; --ink:#16202b; --muted:#5d6b7a; --line:#e2e6ec;
-    --accent:#14536b; --accent-soft:#e8f0f3;
-    --ok:#0d7a4f; --ok-soft:#e6f4ec;
-    --closed:#6b7480; --closed-soft:#eef0f3;
-    --soon:#a35b00; --soon-soft:#fdf1e2;
-    --guide:#41528f; --guide-soft:#eaedf8;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
-       line-height:1.7;font-size:16px}
-  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
-  header.top{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px}
-  h1{font-size:26px;margin:0 0 6px;line-height:1.35}
-  .sub{color:var(--muted);margin:0 0 14px;font-size:15px}
-  .badges{display:flex;flex-wrap:wrap;gap:8px}
-  .badge{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #cfe0e6}
-  .badge.warn{background:var(--soon-soft);color:var(--soon);border-color:#f0dcc0}
-  nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-  nav.jump a{font-size:14px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);
-             padding:6px 12px;border-radius:999px}
-  nav.jump a:hover{background:var(--accent-soft)}
-  section{margin-top:26px}
-  h2{font-size:20px;margin:0 0 4px}
-  .cap{color:var(--muted);font-size:14px;margin:0 0 14px}
-  .grid{display:grid;gap:14px}
-  @media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
-  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .scroll table{min-width:620px}
-  .card h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px}
-  dt{color:var(--muted);white-space:nowrap}
-  dd{margin:0}
-  .src{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px dotted #9dbcc7}
-  .src:hover{border-bottom-style:solid}
-  .meta{font-size:12.5px;color:var(--muted);margin-top:6px}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
-        border-radius:12px;overflow:hidden;font-size:14.5px}
-  th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:#f0f3f6;font-weight:600;font-size:13.5px;color:#33414f}
-  tr:last-child td{border-bottom:none}
-  .chip{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .chip.open{background:var(--ok-soft);color:var(--ok)}
-  .chip.closed{background:var(--closed-soft);color:var(--closed)}
-  .chip.upcoming{background:var(--soon-soft);color:var(--soon)}
-  .chip.guidance,.chip.varies{background:var(--guide-soft);color:var(--guide)}
-  .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;display:inline-block;white-space:nowrap}
-  form.calc{display:grid;gap:12px;grid-template-columns:1fr}
-  @media(min-width:680px){form.calc{grid-template-columns:1fr 1fr}}
-  label{display:block;font-size:14px;color:#33414f;margin-bottom:4px}
-  input,select{width:100%;padding:9px 11px;border:1px solid #ccd4dd;border-radius:9px;font:inherit;background:#fff}
-  input:focus,select:focus{outline:2px solid #9dc4d1;outline-offset:1px}
-  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-  button{font:inherit;padding:10px 18px;border-radius:10px;border:1px solid var(--accent);
-         background:var(--accent);color:#fff;cursor:pointer}
-  button.ghost{background:#fff;color:var(--accent)}
-  button:hover{filter:brightness(1.05)}
-  .out{margin-top:16px;background:#fbfcfd;border:1px dashed #cdd6e0;border-radius:12px;padding:14px}
-  .out table{background:transparent;border:none}
-  .out th{background:transparent;border-bottom:1px solid var(--line)}
-  .err{color:#a3242b;font-size:14px;margin:6px 0 0}
-  .note{background:var(--soon-soft);border:1px solid #f0dcc0;border-radius:12px;padding:14px 16px;font-size:14.5px}
-  .note strong{color:#8a4d00}
-  ul.tight{margin:8px 0 0;padding-inline-start:20px;font-size:14.5px}
-  ul.tight li{margin-bottom:5px}
-  footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
-  @media(max-width:640px){
-    .wrap{padding:18px 14px 48px}
-    h1{font-size:21px}
-    dl{grid-template-columns:1fr;gap:2px}
-    dt{white-space:normal;font-size:13px}
-    dd{margin-bottom:8px}
-  }
-  @media print{body{background:#fff}.wrap{padding:0}nav.jump{display:none}.card,table{break-inside:avoid}}
-</style>
+<title>Study costs and scholarships — dated snapshot (11 Dec 2026) — Adawat</title>
+<meta name="description" content="What official sources publish about tuition, living costs and visa proof for Germany, the UK, Canada and Türkiye, four university examples, funding windows with live status, and a total-cost calculator.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/study-costs.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these tuition figures the price I will pay?","acceptedAnswer":{"@type":"Answer","text":"No. They are what the named source published on 11 December 2026 for a named programme and academic year. The binding number is the one in your admission offer."}},{"@type":"Question","name":"Why do some numbers say derived?","acceptedAnswer":{"@type":"Answer","text":"A source often publishes a monthly figure only. When the yearly amount is a multiplication it is labelled derived, so you can see it is arithmetic rather than a published number."}},{"@type":"Question","name":"How is the funding status calculated?","acceptedAnswer":{"@type":"Answer","text":"In your browser, from your device date compared with the published window. When a body publishes only a month without a day, the page says so instead of inventing a day."}},{"@type":"Question","name":"Does the calculator use a live exchange rate?","acceptedAnswer":{"@type":"Answer","text":"No. You type the rate yourself and the result depends on it alone. Nothing is sent anywhere."}},{"@type":"Question","name":"Does the visa proof amount equal the cost of study?","acceptedAnswer":{"@type":"Answer","text":"No. It is a threshold for the visa application, not a budget, and tuition is usually added on top of it."}}]}</script>
 </head>
-<body>
-<div class="wrap">
+<body data-title-ar="مقارنة تكاليف الدراسة والمنح، نسخة مؤرخة — صندوق الأدوات" data-title-en="Study costs and scholarships — dated snapshot — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
+  <h1 data-ar="مقارنة تكاليف الدراسة والمنح — نسخة مؤرخة ١١ ديسمبر ٢٠٢٦" data-en="Study costs and scholarships — dated snapshot, 11 December 2026">Study costs and scholarships — dated snapshot</h1>
+  <p class="lead" data-ar="الأرقام اللي الجهات الرسمية بتنشرها فعلاً عن الرسوم والمعيشة وإثبات التأشيرة، مع أربع أمثلة جامعية، ومواعيد المنح وحالتها النهارده، وحاسبة تكلفة كلية. الأرقام منشورة بتاريخ ١١ ديسمبر ٢٠٢٦ ومصادرها مذكورة." data-en="What official bodies actually publish about tuition, living costs and visa proof, four documented university examples, funding windows with their status today, and a total-cost calculator. Figures as published on 11 December 2026, sources listed.">What official sources publish, dated 11 December 2026, with sources.</p>
 
-<header class="top">
-  <h1>مقارنة تكاليف الدراسة والمنح، نسخة مؤرخة</h1>
-  <p class="sub">أرقام مأخوذة من صفحات رسمية (جامعات/حكومات/جهات منح) مع رابط كل مصدر وتاريخ التحقق. الأرقام لا تُحدَّث تلقائياً: هذه لقطة بتاريخ محدد.</p>
-  <div class="badges">
-    <span class="badge">تاريخ التحقق: <span class="num">2026-12-11</span></span>
-    <span class="badge">4 وجهات · 5 مسارات تمويل</span>
-    <span class="badge">كل الحسابات داخل المتصفح</span>
-    <span class="badge warn">لا تُغني عن مراجعة الصفحة الرسمية قبل أي قرار</span>
-  </div>
-  <nav class="jump">
-    <a href="#dest">الأرقام الوطنية</a>
-    <a href="#unis">أمثلة جامعية</a>
-    <a href="#fund">المنح والمواعيد</a>
-    <a href="#calc">حاسبة التكلفة</a>
-    <a href="#cover">حدود التغطية</a>
-    <a href="#src">المصادر</a>
-    <a href="#lic">الترخيص</a>
-  </nav>
-</header>
+  <h2 data-ar="١. الأرقام الوطنية الرسمية" data-en="1. Official national figures">1. Official national figures</h2>
+  <p data-ar="ما تنشره الجهة الرسمية فعلاً: رسوم، مساهمات، ومبلغ الإثبات المالي. الأرقام المشتقة (زي شهري × ١٢) موسومة بأنها محسوبة." data-en="What the official body publishes: fees, contributions and the financial proof threshold. Derived figures (such as monthly x 12) are labelled as calculated.">Published figures only; derived ones are labelled.</p>
 
-<section id="dest">
-  <h2>١. الأرقام الوطنية الرسمية (المعيشة والإثبات المالي)</h2>
-  <p class="cap">ما تنشره الجهة الرسمية فعلاً: رسوم، مساهمات، ومبلغ الإثبات المالي المطلوب للتأشيرة. الأرقام المشتقة (مثل ضرب مبلغ شهري × ١٢) موسومة بأنها محسوبة.</p>
-  <div class="grid two" id="destGrid"></div>
-</section>
+  <div class="panel"><h3 style="margin-top:0">🇩🇪 <span data-ar="ألمانيا" data-en="Germany">Germany</span></h3>
+    <p><b data-ar="الرسوم" data-en="Tuition">Tuition</b>: <span data-ar="لا رسوم في معظم الجامعات الحكومية للبكالوريوس ومعظم الماجستير. استثناء معلن: بادن-فورتمبيرغ ١٫٥٠٠ يورو لكل فصل على غير مواطني الاتحاد الأوروبي، وبافاريا قد تفرض رسوماً تحددها كل جامعة." data-en="No tuition at most public universities for bachelor's and most master's. Stated exception: Baden-Württemberg charges EUR 1,500 per semester for non-EU citizens, and Bavaria may charge fees set by each university.">No tuition at most public universities; Baden-Württemberg EUR 1,500/semester for non-EU.</span></p>
+    <p><b data-ar="مساهمة فصلية إلزامية" data-en="Mandatory semester contribution">Semester contribution</b>: <span data-ar="٧٠ إلى ٤٣٠ يورو لكل فصل، تُدفع عند التسجيل وقبل كل فصل." data-en="EUR 70 to 430 per semester, paid at enrolment and before each semester.">EUR 70–430 per semester.</span></p>
+    <p><b data-ar="المعيشة" data-en="Living">Living</b>: <span data-ar="٩٠٠ إلى ١٫٢٠٠ يورو شهرياً حسب المدينة (مسح ٢٠٢٣ يذكر متوسط ٨٧٦ يورو)." data-en="EUR 900 to 1,200 per month depending on the city (a 2023 survey cites an average of EUR 876).">EUR 900–1,200/month.</span></p>
+    <p><b data-ar="إثبات التأشيرة" data-en="Visa proof">Visa proof</b>: <span data-ar="٩٩٢ يورو شهرياً، ساري من ١ يناير ٢٠٢٥. سنوي مشتق: ١١٫٩٠٤ يورو." data-en="EUR 992 per month, in force from 1 January 2025. Derived yearly figure: EUR 11,904.">EUR 992/month (from 1 Jan 2025); EUR 11,904/year derived.</span></p>
+    <p class="small"><a href="https://www.daad.de/en/studying-in-germany/living-in-germany/finances/">DAAD — costs of education and living</a></p></div>
 
+  <div class="panel"><h3 style="margin-top:0">🇬🇧 <span data-ar="المملكة المتحدة" data-en="United Kingdom">United Kingdom</span></h3>
+    <p><b data-ar="الرسوم" data-en="Tuition">Tuition</b>: <span data-ar="بتتحدد في شهادة القبول (CAS) لكل برنامج. صفحة GOV.UK المستخدمة مش بتنشر مبلغ ثابت." data-en="Set in the confirmation of acceptance (CAS) for each programme. The GOV.UK page used publishes no flat amount.">Set per programme in the CAS; no flat figure published.</span></p>
+    <p><b data-ar="شرط الإعالة" data-en="Maintenance condition">Maintenance condition</b>: <span data-ar="المبلغ لازم يفضل محفوظ ٢٨ يوماً متصلة تنتهي خلال ٣١ يوماً من تاريخ التقديم." data-en="The money must be held for 28 consecutive days ending within 31 days of the application date.">Held 28 consecutive days, ending within 31 days of applying.</span></p>
+    <p><b data-ar="المعيشة" data-en="Living">Living</b>: <span data-ar="١٫٥٧٠ جنيهاً شهرياً في لندن أو ١٫٢٠٣ خارجه، لمدة تصل إلى ٩ أشهر." data-en="GBP 1,570 per month in London or 1,203 outside, for up to 9 months.">GBP 1,570/month London, 1,203 outside, up to 9 months.</span></p>
+    <p><b data-ar="إثبات التأشيرة" data-en="Visa proof">Visa proof</b>: <span data-ar="مبلغ الإعالة + رسم سنة دراسية واحدة. سنوي مشتق: ١٤٫١٣٠ جنيهاً." data-en="Maintenance amount plus one academic year of fees. Derived yearly figure: GBP 14,130.">Maintenance + one year of fees; GBP 14,130/year derived.</span></p>
+    <p class="small"><a href="https://www.gov.uk/student-visa/money">GOV.UK — student visa: money you need</a></p></div>
 
-<section id="unis">
-  <h2>٢. أمثلة جامعية موثقة (روابط رسمية وأرقام بالسنة الدراسية)</h2>
-  <p class="cap">أربعة أمثلة فقط، مقصورة على ما تنشره كل جامعة عن برنامج محدد وسنة دراسية محددة. ليست قائمة كاملة ولا مقارنة ترتيب، والرسوم تختلف بالبرنامج والجنسية والمرحلة، والرقم المُلزم هو ما يظهر في عرض القبول.</p>
-  <div class="card scroll">
-    <table>
-      <thead><tr><th>الجامعة</th><th>المرحلة والبرنامج</th><th>الرقم المنشور</th><th>السنة الدراسية</th><th>المصدر</th></tr></thead>
-      <tbody id="uniBody"></tbody>
-    </table>
-  </div>
-</section>
+  <div class="panel"><h3 style="margin-top:0">🇨🇦 <span data-ar="كندا" data-en="Canada">Canada</span></h3>
+    <p><b data-ar="الرسوم" data-en="Tuition">Tuition</b>: <span data-ar="بتتثبت بإيصال دفع من المؤسسة التعليمية المعتمدة، ومفيش مبلغ موحد منشور." data-en="Proven by a payment receipt from the designated learning institution; no single published amount.">Proven by receipt from the institution; no single figure.</span></p>
+    <p><b data-ar="المطلوب إثباته" data-en="What must be shown">What must be shown</b>: <span data-ar="تغطية السنة الأولى وخطة لبقية المدة لو زادت عن سنة." data-en="Coverage of the first year plus a plan for the rest if the programme is longer.">First year plus a plan for the remainder.</span></p>
+    <p><b data-ar="المعيشة" data-en="Living">Living</b>: <span data-ar="٢٣٫٤٤٨ دولاراً كندياً سنوياً لشخص واحد (بدون الرسوم والنقل) للطلبات من ١ سبتمبر ٢٠٢٦. الطلبات من ١ يناير ٢٠٢٥ لـ٣١ أغسطس ٢٠٢٦: ٢٢٫٨٩٥ دولاراً." data-en="CAD 23,448 per year for one person (excluding tuition and travel) for applications from 1 September 2026. Applications between 1 January 2025 and 31 August 2026: CAD 22,895.">CAD 23,448/year (applications from 1 Sept 2026); CAD 22,895 earlier.</span></p>
+    <p class="small"><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html">Canada.ca — proof of financial support</a> <span data-ar="(الصفحة محدَّثة ٢٨ أغسطس ٢٠٢٦)" data-en="(page updated 28 August 2026)">(updated 28 Aug 2026)</span></p></div>
 
-<section id="fund">
-  <h2>٣. مسارات التمويل وحالة مواعيدها اليوم</h2>
-  <p class="cap">الحالة محسوبة في المتصفح من تاريخ اليوم مقابل النوافذ المعلنة. حين تنشر الجهة شهراً فقط دون يوم محدد، يظهر التنبيه بذلك ولا نخترع يوماً.</p>
-  <div class="card scroll">
-    <table>
-      <thead>
-        <tr><th>المنحة</th><th>الدورة / النافذة</th><th>الحالة الآن</th><th>ما تغطيه (بحسب المصدر)</th><th>المصدر</th></tr>
-      </thead>
-      <tbody id="fundBody"></tbody>
-    </table>
-    <p class="meta">«اليوم» في الحساب هو تاريخ جهازك. الفارق الزمني بين المناطق قد يغيّر النتيجة بيوم عند حدود الإغلاق.</p>
-  </div>
-</section>
+  <div class="panel"><h3 style="margin-top:0">🇹🇷 <span data-ar="تركيا" data-en="Türkiye">Türkiye</span></h3>
+    <p><b data-ar="الرسوم" data-en="Tuition">Tuition</b>: <span data-ar="منحة Türkiye Bursları بتغطي الرسوم كاملة لمن يُقبل فيها." data-en="The Türkiye Bursları scholarship covers tuition in full for those who win it.">Covered in full by the scholarship.</span></p>
+    <p><b data-ar="اللي بتغطيه المنحة" data-en="What the scholarship covers">What it covers</b>: <span data-ar="سكن جامعي، تأمين صحي عام، وتذكرة سفر لمرة واحدة." data-en="University accommodation, public health insurance, and a one-time travel ticket.">Accommodation, public health insurance, one-time ticket.</span></p>
+    <p><b data-ar="بدل شهري معلن" data-en="Published monthly stipend">Monthly stipend</b>: <span data-ar="٦٫٥٠٠ ليرة للدبلوم والبكالوريوس، ٩٫٥٠٠ للماجستير، ١٣٫٠٠٠ للدكتوراه." data-en="TRY 6,500 for associate and bachelor's, 9,500 for master's, 13,000 for PhD.">TRY 6,500 / 9,500 / 13,000 by level.</span></p>
+    <p class="small"><a href="https://www.turkiyeburslari.gov.tr/calendar">Türkiye Scholarships — application calendar</a></p></div>
 
-<section id="calc">
-  <h2>٤. حاسبة التكلفة الكلية (حساب محلي فقط)</h2>
-  <p class="cap">لا يوجد اتصال بأي خدمة أسعار صرف. سعر الصرف تُدخله أنت، والنتيجة تعتمد عليه وحده.</p>
-  <div class="card">
-    <form class="calc" id="calcForm" autocomplete="off">
-      <div>
-        <label for="years">عدد سنوات الدراسة</label>
-        <input id="years" type="number" min="0.5" step="0.5" value="2">
-      </div>
-      <div>
-        <label for="tuition">الرسوم الدراسية لكل سنة</label>
-        <input id="tuition" type="number" min="0" step="50" value="0">
-      </div>
-      <div>
-        <label for="cur">عملة الرسوم والمعيشة</label>
-        <select id="cur">
-          <option value="EUR">يورو (EUR)</option>
-          <option value="GBP">جنيه إسترليني (GBP)</option>
-          <option value="CAD">دولار كندي (CAD)</option>
-          <option value="USD">دولار أمريكي (USD)</option>
-          <option value="EGP">جنيه مصري (EGP)</option>
-        </select>
-      </div>
-      <div>
-        <label for="living">تكلفة المعيشة شهرياً</label>
-        <input id="living" type="number" min="0" step="50" value="900">
-      </div>
-      <div>
-        <label for="months">أشهر المعيشة في السنة</label>
-        <input id="months" type="number" min="1" max="12" step="1" value="12">
-      </div>
-      <div>
-        <label for="coverage">نسبة تغطية المنحة (٪)</label>
-        <input id="coverage" type="number" min="0" max="100" step="5" value="0">
-      </div>
-      <div>
-        <label for="fx">سعر الصرف إلى الجنيه المصري (١ وحدة = ؟ جنيه)</label>
-        <input id="fx" type="number" min="0" step="0.01" placeholder="اتركه فارغاً لتجاهل التحويل">
-      </div>
-      <div>
-        <label for="destPick">مقارنة مع مبلغ الإثبات الرسمي</label>
-        <select id="destPick"></select>
-      </div>
-      <div class="actions">
-        <button type="submit">احسب</button>
-        <button type="button" class="ghost" id="resetBtn">إعادة الضبط</button>
-      </div>
-    </form>
-    <div class="out" id="calcOut" aria-live="polite"></div>
-  </div>
-</section>
+  <h2 data-ar="٢. أربع أمثلة جامعية موثقة" data-en="2. Four documented university examples">2. Four documented university examples</h2>
+  <p data-ar="أمثلة محددة لبرنامج وسنة دراسية، مش قائمة كاملة ولا ترتيب. الرقم المُلزم هو اللي في عرض القبول." data-en="Specific programmes and academic years, not a full list or a ranking. The binding number is the one in your offer.">Specific programmes, not a ranking.</p>
+  <div class="panel" style="overflow-x:auto"><table>
+    <thead><tr><th data-ar="الجامعة" data-en="University">University</th><th data-ar="البرنامج" data-en="Programme">Programme</th><th data-ar="الرقم المنشور" data-en="Published figure">Published figure</th><th data-ar="السنة" data-en="Year">Year</th></tr></thead>
+    <tbody>
+      <tr><td>TUM <span data-ar="(ألمانيا)" data-en="(Germany)">(Germany)</span></td><td data-ar="بكالوريوس وماجستير لغير مواطني الاتحاد الأوروبي" data-en="Bachelor's and master's, non-EU students">Bachelor's / master's, non-EU</td><td data-ar="٢٫٠٠٠ أو ٣٫٠٠٠ يورو للفصل (بكالوريوس)، ٤٫٠٠٠ أو ٦٫٠٠٠ (ماجستير) بحسب البرنامج. من ٢٠٢٧/٢٨ ترتفع لـ٢٫٣٠٠/٣٫٤٠٠ و٤٫٦٠٠/٦٫٨٠٠." data-en="EUR 2,000 or 3,000 per semester (bachelor's), 4,000 or 6,000 (master's) depending on the programme. From winter 2027/28 these rise to 2,300/3,400 and 4,600/6,800.">EUR 2,000–3,000 (BSc) / 4,000–6,000 (MSc) per semester; rising from 2027/28</td><td data-ar="من الفصل الشتوي ٢٠٢٤/٢٥" data-en="From winter 2024/25">From winter 2024/25</td></tr>
+      <tr><td data-ar="مانشستر (المملكة المتحدة)" data-en="Manchester (UK)">Manchester (UK)</td><td data-ar="بكالوريوس علوم الحاسب، دخول ٢٠٢٧" data-en="BSc Computer Science, 2027 entry">BSc Computer Science, 2027 entry</td><td data-ar="٣٩٫٧٠٠ جنيهاً إسترلينياً للسنة للطلاب الدوليين (١٠٫٠٥٠ للمحليين). الجامعة بتحتفظ بحق رفع رسم السنوات التالية لحد ٧٪ سنوياً." data-en="GBP 39,700 per year for international students (10,050 for home students). The university may raise later years by up to 7% a year.">GBP 39,700/year international (10,050 home); later years may rise up to 7%/year</td><td>2027/28</td></tr>
+      <tr><td data-ar="تورونتو ميسيساغا (كندا)" data-en="Toronto Mississauga (Canada)">Toronto Mississauga (Canada)</td><td data-ar="بكالوريوس، حمل كامل ٥ كريديت" data-en="Bachelor's, full course load (5.0 credits)">Bachelor's, 5.0 credits</td><td data-ar="٦٦٫١١٠ دولاراً كندياً للسنة الأولى للطلاب الدوليين، والسنوات التالية بين ٦٦٫١١٠ و٧٥٫١٥٠ بحسب البرنامج." data-en="CAD 66,110 for the first year for international students; later years between 66,110 and 75,150 depending on the programme.">CAD 66,110 first year; later years 66,110–75,150</td><td>2026-27</td></tr>
+      <tr><td data-ar="الشرق الأوسط التقنية METU (تركيا)" data-en="METU (Türkiye)">METU (Türkiye)</td><td data-ar="بكالوريوس ودراسات عليا لطلاب الحصص الدولية" data-en="Bachelor's and graduate, international quota">Bachelor's / graduate, international quota</td><td data-ar="١٫٢٠٠ دولار للفصل في الهندسة والعمارة والعلوم، ٨٠٠ في العلوم الاجتماعية، ٣٧٥ للدراسات العليا. تُدفع بالليرة بسعر البنك المركزي." data-en="USD 1,200 per semester in engineering, architecture and science; 800 in social sciences; 375 for graduate programmes. Paid in lira at the central bank rate.">USD 1,200 / 800 / 375 per semester, paid in lira at the central bank rate</td><td>2026-2027</td></tr>
+    </tbody></table></div>
 
-<section id="cover">
-  <h2>٥. حدود التغطية وما لا يقوله هذا الملف</h2>
-  <div class="note">
-    <strong>ما لا يقدّمه هذا الملف:</strong> لا وعد بقبول في أي جامعة أو منحة، ولا تقدير لحظوظ القبول، ولا نصيحة قانونية أو مالية، ولا أرقام رسوم لجامعات بعينها (الرسوم تختلف بين جامعة وأخرى وتُحدَّد في شهادة القبول).
-  </div>
-  <div class="grid two" style="margin-top:14px">
-    <div class="card">
-      <h3>مغطّى</h3>
-      <ul class="tight">
-        <li>ألمانيا: وضع الرسوم، المساهمة الفصلية، تكلفة المعيشة، مبلغ إثبات التأشيرة (DAAD).</li>
-        <li>المملكة المتحدة: مبلغ الإعالة الشهري داخل/خارج لندن (GOV.UK).</li>
-        <li>كندا: مبلغ المعيشة السنوي المطلوب لتصريح الدراسة (Canada.ca).</li>
-        <li>تركيا: ما تغطيه منحة Türkiye Bursları ومقدار البدل الشهري (YTB).</li>
-        <li>حالة المواعيد: Chevening، Türkiye Bursları، Erasmus Mundus، Fulbright مصر، DAAD.</li>
-      </ul>
+  <h2 data-ar="٣. مسارات التمويل وحالتها النهارده" data-en="3. Funding routes and their status today">3. Funding routes and status today</h2>
+  <p data-ar="الحالة بتتحسب في المتصفح من تاريخ جهازك مقابل النوافذ المعلنة. لما الجهة تنشر شهر بدون يوم، بنقول كده ومش بنخترع يوم." data-en="Status is computed in your browser from your device date against the published windows. When a body publishes only a month, the page says so instead of inventing a day.">Computed from your device date.</p>
+  <div class="panel" style="overflow-x:auto"><table>
+    <thead><tr><th data-ar="المنحة" data-en="Scheme">Scheme</th><th data-ar="النافذة" data-en="Window">Window</th><th data-ar="الحالة" data-en="Status">Status</th><th data-ar="اللي بتغطيه" data-en="What it covers">Covers</th></tr></thead>
+    <tbody id="fundBody">
+      <tr data-start="2026-08-01" data-end="2026-10-31"><td>Chevening (UK)</td><td data-ar="دورة ٢٠٢٧-٢٠٢٨: فتح أغسطس ٢٠٢٦ وأغلق أكتوبر ٢٠٢٦ (الشهر معلن، اليوم على صفحة كل بلد). المقابلات مارس-أبريل ٢٠٢٧، النتائج منتصف يونيو ٢٠٢٧، آخر موعد لعرض القبول ٨ يوليو ٢٠٢٧ الساعة ١٧:٠٠ بتوقيت بريطانيا." data-en="2027-28 cycle: opened August 2026 and closed October 2026 (month only published; exact day on each country page). Interviews March-April 2027, results mid-June 2027, unconditional offer deadline 8 July 2027 at 17:00 UK time.">2027-28 cycle: Aug 2026 – Oct 2026 (months only)</td><td class="st">—</td><td data-ar="الصفحة المستخدمة بتوضح الجدول الزمني فقط ومش بتفصّل التغطية المالية." data-en="The page used shows the timeline only and does not detail the financial cover.">Timeline only on this source.</td></tr>
+      <tr data-md="01-10..02-20"><td>Türkiye Bursları</td><td data-ar="تقويم سنوي: من ١٠ يناير لـ٢٠ فبراير" data-en="Annual calendar: 10 January to 20 February">10 Jan – 20 Feb, every year</td><td class="st">—</td><td data-ar="رسوم + سكن + تأمين صحي + تذكرة سفر + بدل شهري." data-en="Tuition, accommodation, health insurance, one-time ticket, monthly stipend.">Tuition, accommodation, insurance, ticket, stipend.</td></tr>
+      <tr data-md="10-01..01-31" data-guidance="1"><td>Erasmus Mundus Joint Masters</td><td data-ar="إرشاد رسمي: «في معظم الحالات بين أكتوبر ويناير» للدراسة في العام التالي، وكل برنامج بيحط موعده على موقعه." data-en="Official guidance: 'in most cases between October and January' for study the following academic year; each programme sets its own date on its site.">Guidance: October to January, per programme</td><td class="st">—</td><td data-ar="تكاليف المشاركة + إسهام في السفر والتأشيرة + بدل معيشة لأفضل المتقدمين بحسب ترتيب البرنامج." data-en="Participation costs, a travel and visa contribution, and a living allowance for the strongest applicants as ranked by the programme.">Participation costs, travel and visa contribution, living allowance.</td></tr>
+      <tr data-start="2027-02-01" data-end="2027-02-28"><td>Fulbright Egyptian Student Program (master's, US)</td><td data-ar="دورة ٢٠٢٨-٢٠٢٩ تُفتح فبراير ٢٠٢٧ (الشهر معلن)." data-en="2028-29 cycle opens February 2027 (month published).">February 2027 (month only)</td><td class="st">—</td><td data-ar="بدل معيشة ورسوم جامعة ضمن ما يغطيه البرنامج." data-en="Living allowance and university fees as the programme covers them.">Living allowance and university fees.</td></tr>
+      <tr><td>DAAD <span data-ar="والمنح الألمانية" data-en="and German scholarships">and German scholarships</span></td><td data-ar="مواعيد مختلفة لكل برنامج، مفيش نافذة موحدة." data-en="Different dates for every programme; no single window.">Varies per programme</td><td class="st" data-ar="لكل برنامج" data-en="per programme">per programme</td><td data-ar="بتتعلن عبر قاعدة بيانات DAAD وصفحات الجامعات." data-en="Announced through the DAAD database and university pages.">Via the DAAD database and university pages.</td></tr>
+    </tbody></table></div>
+  <p class="small" data-ar="«النهارده» في الحساب هو تاريخ جهازك، والفرق الزمني بين المناطق ممكن يغيّر النتيجة بيوم عند حدود الإغلاق." data-en="'Today' in the calculation is your device date; time-zone differences can shift the result by a day at a closing boundary.">'Today' is your device date.</p>
+
+  <h2 data-ar="٤. حاسبة التكلفة الكلية" data-en="4. Total cost calculator">4. Total cost calculator</h2>
+  <p data-ar="مفيش اتصال بأي خدمة أسعار صرف. سعر الصرف بتكتبه أنت والنتيجة بتعتمد عليه لوحده." data-en="No exchange-rate service is contacted. You type the rate and the result depends on it alone.">No live exchange rate; you type it.</p>
+  <div class="panel">
+    <div class="row">
+      <div class="field sm"><label for="years" data-ar="عدد سنوات الدراسة" data-en="Years of study">Years of study</label><input type="number" id="years" value="2" min="1" step="1"></div>
+      <div class="field sm"><label for="tuition" data-ar="الرسوم لكل سنة" data-en="Tuition per year">Tuition per year</label><input type="number" id="tuition" value="3000" min="0" step="100"></div>
+      <div class="field sm"><label for="living" data-ar="المعيشة شهرياً" data-en="Living per month">Living per month</label><input type="number" id="living" value="1000" min="0" step="50"></div>
+      <div class="field sm"><label for="months" data-ar="أشهر المعيشة في السنة" data-en="Months per year">Months per year</label><input type="number" id="months" value="12" min="1" max="12" step="1"></div>
+      <div class="field sm"><label for="coverage" data-ar="تغطية المنحة (٪)" data-en="Scholarship coverage (%)">Coverage %</label><input type="number" id="coverage" value="0" min="0" max="100" step="5"></div>
+      <div class="field sm"><label for="fx" data-ar="سعر الصرف للجنيه المصري" data-en="Rate to Egyptian pound">Rate to EGP</label><input type="number" id="fx" value="50" min="0" step="0.5"></div>
+      <div class="field sm"><label for="proof" data-ar="مبلغ الإثبات الرسمي (اختياري)" data-en="Official proof amount (optional)">Official proof (optional)</label><input type="number" id="proof" value="0" min="0" step="100"></div>
+      <button id="go" data-ar="احسب" data-en="Calculate">Calculate</button>
+      <button id="clr" class="ghost" data-ar="امسح" data-en="Clear">Clear</button>
     </div>
-    <div class="card">
-      <h3>غير مغطّى (فجوة معلنة)</h3>
-      <ul class="tight">
-        <li>رسوم الجامعات كقائمة شاملة: الملف يعرض أربعة أمثلة موثقة فقط، لا رسوماً لكل جامعة.</li>
-        <li>الولايات المتحدة وكندا وأوروبا كوجهات كاملة: لم تُستخدم مصادر رسوم رسمية هنا.</li>
-        <li>تكاليف الدراسة داخل مصر: لم يُستخدم مصدر رسمي مؤرخ.</li>
-        <li>أسعار الصرف الحية: غير موجودة بقصد (لا مفاتيح ولا خدمات خارجية).</li>
-        <li>شروط الأهلية التفصيلية لكل منحة: على صفحة كل منحة.</li>
-      </ul>
-    </div>
+    <div class="result" id="out">—</div>
   </div>
-</section>
 
-<section id="src">
-  <h2>٦. المصادر</h2>
-  <p class="cap">تاريخ الصفحة كما تنشره الجهة (إن نشرته)، وتاريخ التحقق من عندنا.</p>
-  <div class="card scroll">
-    <table>
-      <thead><tr><th>المصدر</th><th>ما أُخذ منه</th><th>تاريخ الجهة</th><th>تحقق</th></tr></thead>
-      <tbody id="srcBody"></tbody>
-    </table>
-  </div>
-</section>
+  <h2 data-ar="٥. حدود التغطية" data-en="5. What this page does not cover">5. What this page does not cover</h2>
+  <ul>
+    <li data-ar="أربع جامعات بس. دي أمثلة مش قائمة كاملة ولا مقارنة ترتيب." data-en="Four universities only. These are examples, not a full list or a ranking.">Four universities only, not a ranking.</li>
+    <li data-ar="الرسوم بتختلف بالبرنامج والجنسية والمرحلة، والرقم المُلزم هو اللي في عرض القبول." data-en="Fees vary by programme, nationality and level; the binding number is the one in your admission offer.">Fees vary; the offer governs.</li>
+    <li data-ar="مفيش أي ضمان إن المواعيد هتفضل زي ما هي — راجع صفحة الجهة قبل التقديم." data-en="No guarantee that windows stay as published. Check the body's own page before applying.">Always re-check the source before applying.</li>
+  </ul>
 
-<section id="lic">
-  <h2>٧. الترخيص وإعادة الاستخدام</h2>
-  <p class="cap">حالة الترخيص كما وجدناها في الصفحة نفسها. حيث لا يوجد ترخيص مُتحقَّق، لم ننقل نصوصاً ولا جداول من المصدر: أخذنا الأرقام والتواريخ كوقائع، وصغناها بأسلوبنا، وأحلنا للرابط.</p>
-  <div class="card scroll">
-    <table>
-      <thead><tr><th>المصدر</th><th>حالة الترخيص</th><th>ما استُخدم منه</th></tr></thead>
-      <tbody id="licBody"></tbody>
-    </table>
-  </div>
-  <p class="meta" style="margin-top:10px">المصدر الوحيد بترخيص مُتحقَّق هنا هو صفحة GOV.UK تحت Open Government Licence v3.0، ويُذكر ذلك مع الرقم المنقول منها. الباقي حقوق محفوظة أو غير مُتحقَّقة، والتعامل معه بأرقام فقط.</p>
-</section>
+  <h2 data-ar="٦. المصادر" data-en="6. Sources">6. Sources</h2>
+  <ul class="small">
+    <li><a href="https://www.daad.de/en/studying-in-germany/living-in-germany/finances/">DAAD — costs of education and living</a></li>
+    <li><a href="https://www.gov.uk/student-visa/money">GOV.UK — student visa: money you need</a></li>
+    <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html">Canada.ca — proof of financial support</a></li>
+    <li><a href="https://www.tum.de/en/studies/fees/tuition">TUM — tuition fees for non-EU students</a></li>
+    <li><a href="https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/fees-and-funding/">Manchester — BSc Computer Science fees (2027 entry)</a></li>
+    <li><a href="https://www.utoronto.ca/future-students/finances/tuition-fees">University of Toronto — tuition fees</a></li>
+    <li><a href="https://iso.metu.edu.tr/en/system/files/2026-2027_tuition_fees_14092026.pdf">METU — 2026-2027 international tuition fees (PDF)</a></li>
+    <li><a href="https://www.chevening.org/scholarships/application-timeline/">Chevening — application timeline</a> · <a href="https://www.chevening.org/scholarships/egypt/">Chevening Egypt</a></li>
+    <li><a href="https://www.turkiyeburslari.gov.tr/calendar">Türkiye Scholarships — calendar</a></li>
+    <li><a href="https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters">Erasmus+ — Erasmus Mundus Joint Masters</a></li>
+    <li><a href="https://fulbright-egypt.org/program/student/">Fulbright Commission in Egypt — student programme</a></li>
+  </ul>
 
-<footer>
-  نسخة مؤرخة <span class="num">2026-12-11</span>. ملف واحد مستقل، بلا مكتبات خارجية ولا خادم ولا مفاتيح.
-  القواعد والمبالغ تتغير؛ افتح رابط المصدر قبل أي التزام.
-</footer>
+  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
+  <details><summary data-ar="الأرقام دي هي اللي هأدفعها؟" data-en="Are these the prices I will pay?">Are these the prices I will pay?</summary><p data-ar="لأ. دي اللي المصدر المذكور نشره يوم ١١ ديسمبر ٢٠٢٦ لبرنامج وسنة محددة. الرقم المُلزم هو اللي في عرض القبول." data-en="No. They are what the named source published on 11 December 2026 for a named programme and year. The binding number is in your admission offer.">No; the offer governs.</p></details>
+  <details><summary data-ar="ليه بعض الأرقام مكتوب عليها مشتقة؟" data-en="Why are some figures labelled derived?">Why "derived"?</summary><p data-ar="لأن المصدر بينشر رقم شهري بس، والسنوي بيبقى ضرب × ١٢ — عشان تشوف إنه حساب مش رقم منشور." data-en="Because the source publishes a monthly figure only and the yearly one is monthly x 12, so you can see it is arithmetic rather than a published number.">Because they are monthly x 12.</p></details>
+  <details><summary data-ar="حالة المواعيد بتتحسب إزاي؟" data-en="How is the funding status calculated?">How is status calculated?</summary><p data-ar="في متصفحك من تاريخ جهازك مقابل النافذة المعلنة. لما الشهر بس هو المعلن، الصفحة بتقول كده." data-en="In your browser, from your device date against the published window. Where only a month is published, the page says so.">From your device date.</p></details>
+  <details><summary data-ar="الحاسبة بتستخدم سعر صرف حي؟" data-en="Does the calculator use a live rate?">Live exchange rate?</summary><p data-ar="لأ. بتكتب السعر بنفسك والنتيجة بتعتمد عليه لوحده." data-en="No. You type the rate and the result depends on it alone.">No.</p></details>
+  <details><summary data-ar="مبلغ إثبات التأشيرة = تكلفة الدراسة؟" data-en="Does the visa proof amount equal the cost of study?">Is proof the cost?</summary><p data-ar="لأ. هو حد أدنى للتأشيرة مش ميزانية، والرسوم بتتضاف عليه عادةً." data-en="No. It is a threshold for the visa, not a budget, and tuition is usually added on top.">No, tuition is added on top.</p></details>
 
-</div>
+  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
+  <p><a href="immigration-directory.html" data-ar="دليل الهجرة" data-en="Immigration directory">Immigration directory</a> · <a href="temporary-stay-comparison.html" data-ar="مقارنة الإقامة المؤقتة" data-en="Temporary stay comparison">Temporary stay comparison</a> · <a href="ppp-calculator.html" data-ar="حاسبة القوة الشرائية" data-en="Purchasing power calculator">Purchasing power calculator</a></p>
 
-<script id="core">
-/* ===== بيانات موثقة ===== */
-var VERIFIED = "2026-12-11";
-
-var DESTINATIONS = [
-  {
-    id: "de", country: "ألمانيا",
-    tuition: "لا رسوم دراسية في معظم جامعات الولايات الحكومية للبكالوريوس ومعظم الماجستير. استثناء معلن: بادن-فورتمبيرغ تفرض 1,500 يورو لكل فصل على غير مواطني الاتحاد الأوروبي، وبافاريا قد تفرض رسوماً تحددها كل جامعة.",
-    extra: "مساهمة فصلية إلزامية في كل الجامعات: من 70 إلى 430 يورو لكل فصل، وتُدفع عند التسجيل وقبل كل فصل.",
-    living: "من 900 إلى 1,200 يورو شهرياً حسب المدينة (المصدر يذكر متوسط إنفاق الطلاب 876 يورو شهرياً في مسح 2023).",
-    proof: "992 يورو شهرياً لإثبات الموارد المالية عند طلب تأشيرة الدراسة، الصفحة تنص أنها سارية اعتباراً من 1 يناير 2025.",
-    proofPerYear: 11904, proofCurrency: "EUR", proofDerived: true,
-    proofNote: "محسوب: 992 × 12. الرقم الشهري هو المنشور؛ السنوي مشتق.",
-    source: { name: "DAAD — Costs of education and living", url: "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/", stated: "ساري اعتباراً من 1 يناير 2025 (إثبات التأشيرة)" }
-  },
-  {
-    id: "uk", country: "المملكة المتحدة",
-    tuition: "الرسوم تُحدَّد في شهادة القبول (CAS) لكل برنامج. صفحة GOV.UK المستخدمة لا تنشر مبلغاً ثابتاً للرسوم.",
-    extra: "يجب إثبات مبلغ الإعالة محفوظاً 28 يوماً متصلة، على أن تنتهي هذه المدة خلال 31 يوماً من تاريخ التقديم.",
-    living: "1,570 جنيهاً إسترلينياً شهرياً للدراسة في لندن، أو 1,203 جنيهات شهرياً خارج لندن، لمدة تصل إلى 9 أشهر.",
-    proof: "مبلغ الإعالة نفسه هو المطلوب إثباته للتأشيرة، مضافاً إليه رسم البرنامج لسنة دراسية واحدة.",
-    proofPerYear: 14130, proofCurrency: "GBP", proofDerived: true,
-    proofNote: "محسوب للندن: 1,570 × 9. خارج لندن: 1,203 × 9 = 10,827.",
-    source: { name: "GOV.UK — Student visa: money you need", url: "https://www.gov.uk/student-visa/money", stated: "الصفحة لا تُظهر تاريخاً" }
-  },
-  {
-    id: "ca", country: "كندا",
-    tuition: "الرسوم تُثبت برسوم دفع أو إيصال من المؤسسة التعليمية المعتمدة، ولا تنشر الصفحة مبلغاً موحداً.",
-    extra: "يجب إثبات القدرة على تغطية السنة الأولى، وخطة لبقية مدة الدراسة إن زادت عن سنة.",
-    living: "23,448 دولاراً كندياً سنوياً لشخص واحد (لا تشمل الرسوم والنقل) للطلبات المقدَّمة في 1 سبتمبر 2026 أو بعده.",
-    proof: "المبلغ نفسه هو حد الإعالة المطلوب؛ الرسوم تُضاف إليه.",
-    proofPerYear: 23448, proofCurrency: "CAD", proofDerived: false,
-    proofNote: "الطلبات بين 1 يناير 2025 و31 أغسطس 2026: 22,895 دولاراً. الأرقام تُحدَّث سنوياً بحسب الصفحة.",
-    source: { name: "Canada.ca — Proof of financial support", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html", stated: "الصفحة محدَّثة في 2026-08-28" }
-  },
-  {
-    id: "tr", country: "تركيا",
-    tuition: "المنحة تغطي الرسوم الدراسية كاملة لمن يُقبل فيها؛ لا تُنشر هنا رسوم جامعة بعينها.",
-    extra: "تشمل المنحة السكن الجامعي ورسومه، وتأميناً صحياً عاماً، وتذكرة سفر لمرة واحدة.",
-    living: "بدل شهري معلن: 6,500 ليرة لمرحلتي الدبلوم والبكالوريوس، 9,500 ليرة للماجستير، 13,000 ليرة للدكتوراه.",
-    proof: "الصفحات المستخدمة لا تنشر مبلغ إثبات مالي مستقل لتأشيرة الدراسة في تركيا.",
-    proofPerYear: null, proofCurrency: null, proofDerived: false,
-    proofNote: "لا رقم رسمي في المصادر المستخدمة، فجوة معلنة، وليست صفراً.",
-    source: { name: "Türkiye Scholarships — Why Türkiye Scholarships", url: "https://turkiyeburslari.gov.tr/whyturkiyescholarships", stated: "الصفحة لا تُظهر تاريخاً" }
-  }
-];
-
-var UNIS = [
-  {
-    id: "tum", country: "ألمانيا", name: "جامعة ميونخ التقنية (TUM)",
-    level: "بكالوريوس وماجستير، للطلاب من خارج الاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية",
-    figure: "2,000 أو 3,000 يورو لكل فصل للبكالوريوس، و4,000 أو 6,000 يورو لكل فصل للماجستير، بحسب البرنامج.",
-    yearNote: "تُفرض من الفصل الشتوي 2024/25 على المسجلين الجدد. ومن الفصل الشتوي 2027/28 ترتفع إلى 2,300 أو 3,400 يورو (بكالوريوس) و4,600 أو 6,800 يورو (ماجستير).",
-    source: { name: "TUM: Tuition Fees for Students from Non-EU Countries", url: "https://www.tum.de/en/studies/fees/tuition" }
-  },
-  {
-    id: "uom", country: "المملكة المتحدة", name: "جامعة مانشستر",
-    level: "بكالوريوس علوم الحاسب، دخول 2027",
-    figure: "39,700 جنيهاً إسترلينياً للسنة الدراسية 2027/28 للطلاب الدوليين (و10,050 للطلاب المحليين).",
-    yearNote: "السنة الدراسية 2027/28 منصوص عليها في صفحة المقرر. وتحتفظ الجامعة بحق رفع رسم السنوات التالية بما يصل إلى 7 في المئة سنوياً.",
-    source: { name: "University of Manchester: BSc Computer Science, fees and funding (2027 entry)", url: "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/fees-and-funding/" }
-  },
-  {
-    id: "utm", country: "كندا", name: "جامعة تورونتو ميسيساغا",
-    level: "بكالوريوس، حمل دراسي كامل (5.0 credits)",
-    figure: "66,110 دولاراً كندياً للسنة الأولى للطلاب الدوليين، والسنوات التالية بين 66,110 و75,150 بحسب البرنامج.",
-    yearNote: "السنة الدراسية 2026-27، والأرقام قابلة للتغيير بحسب الصفحة.",
-    source: { name: "University of Toronto Mississauga: Tuition & Fees (2026-27)", url: "https://www.utm.utoronto.ca/future-students/finances/tuition-fees" }
-  },
-  {
-    id: "metu", country: "تركيا", name: "جامعة الشرق الأوسط التقنية (METU/ODTÜ)",
-    level: "بكالوريوس ودراسات عليا للطلاب الدوليين المقبولين عبر الحصص الدولية",
-    figure: "1,200 دولار أمريكي لكل فصل في الهندسة والعمارة وبرامج العلوم، و800 دولار في العلوم الاجتماعية، و375 دولاراً للدراسات العليا.",
-    yearNote: "السنة الأكاديمية 2026-2027. تُدفع بالليرة التركية بسعر البنك المركزي قبل موعد الدفع، مع حد أدنى معلن في الجريدة الرسمية.",
-    source: { name: "METU: 2026-2027 Tuition Fees for International Students", url: "https://iso.metu.edu.tr/en/system/files/2026-2027_tuition_fees_14092026.pdf" }
-  }
-];
-
-var FUNDING = [
-  {
-    id: "chevening", name: "Chevening (المملكة المتحدة)",
-    covers: "الصفحة المستخدمة توضح الجدول الزمني فقط ولا تفصّل التغطية المالية؛ التفاصيل على صفحة المنحة.",
-    window: { type: "dated", start: "2026-08-01", end: "2026-10-31", precision: "month" },
-    windowLabel: "دورة 2027 إلى 2028: فتح أغسطس 2026 وأغلق أكتوبر 2026 (الشهر فقط معلن، واليوم الدقيق على صفحة كل بلد)",
-    milestones: "المقابلات بين مارس وأبريل 2027 · النتائج من منتصف يونيو 2027 · آخر موعد لإرسال عرض قبول غير مشروط: 8 يوليو 2027 الساعة 17:00 بتوقيت بريطانيا.",
-    source: { name: "Chevening — Application timeline", url: "https://www.chevening.org/scholarships/application-timeline/" },
-    countryNote: "صفحة مصر الرسمية: التقديم على دورة 2027 إلى 2028 مغلق الآن (تحقق 2026-12-11).",
-    countryUrl: "https://www.chevening.org/scholarships/egypt/"
-  },
-  {
-    id: "turkiye", name: "Türkiye Bursları",
-    covers: "رسوم دراسية + سكن + تأمين صحي + تذكرة سفر لمرة واحدة + بدل شهري (6,500 / 9,500 / 13,000 ليرة حسب المرحلة).",
-    window: { type: "recurring", startMD: "01-10", endMD: "02-20" },
-    windowLabel: "تقويم سنوي معلن: يبدأ 10 يناير وينتهي 20 فبراير",
-    milestones: "التقييم بين مارس وأبريل · المقابلات بين أبريل ويونيو · النتائج مطلع أغسطس · الانتقال إلى تركيا سبتمبر.",
-    source: { name: "Türkiye Scholarships — Application Calendar", url: "https://www.turkiyeburslari.gov.tr/calendar" },
-    countryNote: "التقويم يُنشر بالأشهر دون سنة؛ الموعد المحسوب هنا هو التكرار السنوي، وليس إعلاناً مؤكداً للدورة القادمة.",
-    countryUrl: "https://www.turkiyeburslari.gov.tr/calendar"
-  },
-  {
-    id: "erasmus", name: "Erasmus Mundus Joint Masters",
-    covers: "تغطية تكاليف المشاركة، وإسهام في السفر والتأشيرة وبدل معيشة، لأفضل المتقدمين بحسب ترتيب البرنامج.",
-    window: { type: "guidance", startMD: "10-01", endMD: "01-31" },
-    windowLabel: "إرشاد رسمي: «في معظم الحالات بين أكتوبر ويناير» للدراسة في العام الدراسي التالي",
-    milestones: "التقديم مباشرة إلى مؤسسة البرنامج، وكل برنامج يضع موعده ووثائقه على موقعه.",
-    source: { name: "Erasmus+ — Erasmus Mundus Joint Masters (students)", url: "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters" },
-    countryNote: "الصفحة تحمل تاريخ آخر تحديث 26 يونيو 2025.",
-    countryUrl: "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
-  },
-  {
-    id: "fulbright", name: "Fulbright Egyptian Student Program (ماجستير، الولايات المتحدة)",
-    covers: "الصفحة تذكر بدل معيشة ورسوم جامعة ضمن ما يغطيه البرنامج؛ التفاصيل الكاملة على صفحة البرنامج.",
-    window: { type: "dated", start: "2027-02-01", end: "2027-02-28", precision: "month" },
-    windowLabel: "دورة 2028 إلى 2029 تُفتح في فبراير 2027 (بحسب الصفحة الرسمية)",
-    milestones: "دورة 2027 إلى 2028 لها جدول مراحل منشور (تقديم، مراجعة، مقابلات، ترشيح، اختبارات، توزيع جامعي)، والموعد النهائي مذكور في جدول الصفحة.",
-    source: { name: "Fulbright Commission in Egypt — Egyptian Student Program", url: "https://fulbright-egypt.org/program/student/" },
-    countryNote: "الصفحة تحمل تاريخ نشر 31 يناير 2025.",
-    countryUrl: "https://fulbright-egypt.org/program/student/"
-  },
-  {
-    id: "daad", name: "DAAD والمنح الألمانية",
-    covers: "المنح تُعلن برنامجاً برنامجاً؛ لا موعد مركزي واحد لكل المنح.",
-    window: { type: "varies" },
-    windowLabel: "مواعيد مختلفة لكل برنامج، لا نافذة موحدة",
-    milestones: "المنح تُعلن عبر قاعدة بيانات DAAD وصفحات الجامعات والمؤسسات.",
-    source: { name: "DAAD — Costs of education and living (قسم التمويل)", url: "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/" },
-    countryNote: "لا يُستنتج موعد من غياب الموعد.",
-    countryUrl: "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
-  }
-];
-
-/* ===== منطق نقي قابل للاختبار ===== */
-function parseISO(iso) {
-  var p = String(iso).split("-");
-  return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-}
-function dayDiff(aISO, bISO) {
-  return Math.round((parseISO(bISO) - parseISO(aISO)) / 86400000);
-}
-function recurringWindow(startMD, endMD, todayISO) {
-  var y = Number(String(todayISO).slice(0, 4));
-  function mk(year, md) { return year + "-" + md; }
-  var start = mk(y, startMD);
-  var end = mk(y, endMD);
-  if (end < start) { end = mk(y + 1, endMD); }
-  if (end < todayISO) {
-    start = mk(y + 1, startMD);
-    end = mk(y + 1, endMD);
-    if (end < start) { end = mk(y + 2, endMD); }
-  }
-  return { start: start, end: end };
-}
-function windowStatus(win, todayISO) {
-  if (!win || win.type === "varies") {
-    return { state: "varies", label: "مواعيد متغيرة", detail: "لا نافذة موحدة" };
-  }
-  var start = win.start, end = win.end;
-  if (win.type === "recurring") {
-    var rw = recurringWindow(win.startMD, win.endMD, todayISO);
-    start = rw.start; end = rw.end;
-  }
-  if (win.type === "guidance") {
-    var gw = recurringWindow(win.startMD, win.endMD, todayISO);
-    start = gw.start; end = gw.end;
-    return { state: "guidance", start: start, end: end, label: "نافذة إرشادية",
-             detail: "بين " + start + " و" + end + "، تحقق من البرنامج نفسه" };
-  }
-  if (todayISO < start) {
-    var wait = dayDiff(todayISO, start);
-    return { state: "upcoming", start: start, end: end, label: "لم يبدأ",
-             detail: "يفتح بعد " + wait + " يوماً" };
-  }
-  if (todayISO <= end) {
-    var left = dayDiff(todayISO, end);
-    return { state: "open", start: start, end: end, label: "مفتوح",
-             detail: "يغلق بعد " + left + " يوماً" };
-  }
-  return { state: "closed", start: start, end: end, label: "مغلق", detail: "انتهى في " + end };
-}
-function costPlan(input) {
-  var warnings = [];
-  function num(v) { var n = Number(v); return (v === "" || v === null || v === undefined || !isFinite(n)) ? NaN : n; }
-  var years = num(input.years), tuition = num(input.tuitionPerYear), living = num(input.livingPerMonth);
-  var months = num(input.monthsPerYear), coverage = input.coveragePct === "" || input.coveragePct === undefined ? 0 : num(input.coveragePct);
-  var fx = (input.fxToEGP === "" || input.fxToEGP === undefined || input.fxToEGP === null) ? NaN : num(input.fxToEGP);
-  if (!(years > 0)) warnings.push("عدد سنوات الدراسة يجب أن يكون أكبر من صفر.");
-  if (!(tuition >= 0)) warnings.push("الرسوم الدراسية يجب أن تكون رقماً صفراً أو أكثر.");
-  if (!(living >= 0)) warnings.push("تكلفة المعيشة يجب أن تكون رقماً صفراً أو أكثر.");
-  if (!(months >= 1 && months <= 12)) warnings.push("أشهر المعيشة يجب أن تكون بين 1 و12.");
-  if (!(coverage >= 0 && coverage <= 100)) warnings.push("نسبة التغطية يجب أن تكون بين 0 و100.");
-  var fxGiven = !(input.fxToEGP === "" || input.fxToEGP === undefined || input.fxToEGP === null);
-  if (fxGiven && !(isFinite(fx) && fx > 0)) warnings.push("سعر الصرف يجب أن يكون رقماً أكبر من صفر، أو اتركه فارغاً.");
-  if (warnings.length) {
-    return { ok: false, warnings: warnings, tuitionTotal: null, livingTotal: null, total: null,
-             netAfterCoverage: null, totalEGP: null, netEGP: null, perYear: null, fxUsed: null };
-  }
-  var tuitionTotal = tuition * years;
-  var livingTotal = living * months * years;
-  var total = tuitionTotal + livingTotal;
-  var net = total * (1 - coverage / 100);
-  var fxOk = isFinite(fx) && fx > 0;
-  return {
-    ok: true, warnings: [],
-    years: years,
-    tuitionPerYear: tuition,
-    livingPerYear: living * months,
-    tuitionTotal: tuitionTotal, livingTotal: livingTotal, total: total,
-    netAfterCoverage: net, perYear: total / years,
-    totalEGP: fxOk ? total * fx : null,
-    netEGP: fxOk ? net * fx : null,
-    fxUsed: fxOk ? fx : null
-  };
-}
-function compareToOfficial(plan, dest) {
-  if (!plan || !plan.ok || !dest) return null;
-  if (dest.proofPerYear === null || dest.proofPerYear === undefined) {
-    return { comparable: false, reason: "لا مبلغ إثبات رسمي منشور لهذه الوجهة في المصادر المستخدمة." };
-  }
-  return {
-    comparable: true,
-    official: dest.proofPerYear,
-    userLivingPerYear: plan.livingPerYear,
-    below: plan.livingPerYear < dest.proofPerYear,
-    gap: plan.livingPerYear - dest.proofPerYear
-  };
-}
-
-var SOURCES = (function () {
-  var list = [];
-  DESTINATIONS.forEach(function (d) {
-    list.push({ name: d.source.name, url: d.source.url, took: "أرقام " + d.country + ": الرسوم، المعيشة، الإثبات المالي", stated: d.source.stated });
-  });
-  FUNDING.forEach(function (f) {
-    list.push({ name: f.source.name, url: f.source.url, took: "نافذة " + f.name + " والمراحل", stated: "غير مذكور" });
-  });
-  list.push({ name: "Chevening — Egypt", url: "https://www.chevening.org/scholarships/egypt/", took: "حالة دورة 2027 إلى 2028 لمصر", stated: "الصفحة لا تُظهر تاريخاً" });
-  return list;
-})();
-
-var LICENSES = [
-  { name: "GOV.UK: Student visa, money you need", url: "https://www.gov.uk/student-visa/money", status: "verified", statusText: "Open Government Licence v3.0", used: "أرقام مبلغ الإعالة فقط، مع الإسناد." },
-  { name: "DAAD: Costs of education and living", url: "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/", status: "unverified", statusText: "لا بيان ترخيص في الصفحة المستخدمة", used: "أرقام فقط بصياغتنا، والتفاصيل بالرابط." },
-  { name: "Canada.ca: Proof of financial support", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html", status: "unverified", statusText: "لا بيان ترخيص في الصفحة المستخدمة", used: "أرقام فقط بصياغتنا." },
-  { name: "Türkiye Scholarships: Why Türkiye Scholarships", url: "https://turkiyeburslari.gov.tr/whyturkiyescholarships", status: "reserved", statusText: "حقوق محفوظة (© 2026 Türkiye Scholarships)", used: "قائمة التغطية والبدل الشهري كوقائع، بصياغتنا." },
-  { name: "Türkiye Scholarships: Application Calendar", url: "https://www.turkiyeburslari.gov.tr/calendar", status: "reserved", statusText: "حقوق محفوظة (© 2026 Türkiye Scholarships)", used: "أشهر النافذة فقط." },
-  { name: "Chevening: Application timeline", url: "https://www.chevening.org/scholarships/application-timeline/", status: "unverified", statusText: "© Crown copyright، دون بيان OGL في الصفحة", used: "تواريخ المراحل فقط بصياغتنا." },
-  { name: "Chevening: Egypt", url: "https://www.chevening.org/scholarships/egypt/", status: "unverified", statusText: "© Crown copyright، دون بيان OGL في الصفحة", used: "حالة الإغلاق فقط." },
-  { name: "Erasmus+: Erasmus Mundus Joint Masters", url: "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters", status: "unverified", statusText: "لا بيان ترخيص في الصفحة المستخدمة", used: "نافذة التقديم الإرشادية فقط." },
-  { name: "Fulbright Commission in Egypt", url: "https://fulbright-egypt.org/program/student/", status: "reserved", statusText: "حقوق محفوظة (© Commission)", used: "موعد فتح الدورة القادمة فقط." },
-  { name: "TUM: Tuition fees", url: "https://www.tum.de/en/studies/fees/tuition", status: "unverified", statusText: "لا بيان ترخيص في الصفحة المستخدمة", used: "أرقام الرسوم فقط بصياغتنا." },
-  { name: "University of Manchester: BSc Computer Science fees", url: "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/fees-and-funding/", status: "unverified", statusText: "لا بيان ترخيص في الصفحة المستخدمة", used: "رسم 2027/28 فقط." },
-  { name: "University of Toronto Mississauga: Tuition & Fees", url: "https://www.utm.utoronto.ca/future-students/finances/tuition-fees", status: "unverified", statusText: "حقوق محفوظة (© 2026 University of Toronto Mississauga)", used: "أرقام 2026-27 فقط." },
-  { name: "METU: Tuition fees 2026-2027 (PDF)", url: "https://iso.metu.edu.tr/en/system/files/2026-2027_tuition_fees_14092026.pdf", status: "unverified", statusText: "لا بيان ترخيص في الملف المستخدم", used: "أرقام الفصل فقط." }
-];
-
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { DESTINATIONS: DESTINATIONS, FUNDING: FUNDING, SOURCES: SOURCES, UNIS: UNIS, LICENSES: LICENSES, windowStatus: windowStatus,
-                     recurringWindow: recurringWindow, costPlan: costPlan, compareToOfficial: compareToOfficial,
-                     dayDiff: dayDiff, VERIFIED: VERIFIED };
-}
-</script>
-
+  <div class="note" data-ar="نسخة مؤرخة: الأرقام والمواعيد اللي هنا منشورة يوم ١١ ديسمبر ٢٠٢٦. راجع المصدر قبل أي قرار." data-en="A dated snapshot: the figures and windows here are as published on 11 December 2026. Check the source before deciding.">Dated snapshot: check the source before deciding.</div>
+</main>
+<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
 <script>
-(function () {
-  var todayISO = new Date().toISOString().slice(0, 10);
-
-  function fmtDates(t) {
-    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/(\d{4}-\d{2}-\d{2})/g, '<span class="num">$1</span>');
-  }
-
-  function money(n, cur) {
-    if (n === null || n === undefined) return "—";
-    var v = Math.round(n).toLocaleString("en-US");
-    return '<span class="num">' + v + "</span>" + (cur ? " " + cur : "");
-  }
-
-  /* الوجهات */
-  var dg = document.getElementById("destGrid");
-  DESTINATIONS.forEach(function (d) {
-    var el = document.createElement("div");
-    el.className = "card";
-    el.innerHTML =
-      "<h3>" + d.country + "</h3>" +
-      "<dl>" +
-      "<dt>الرسوم</dt><dd>" + d.tuition + "</dd>" +
-      "<dt>إضافات إلزامية</dt><dd>" + d.extra + "</dd>" +
-      "<dt>المعيشة</dt><dd>" + d.living + "</dd>" +
-      "<dt>الإثبات المالي</dt><dd>" + d.proof + "</dd>" +
-      "</dl>" +
-      '<a class="src" href="' + d.source.url + '" target="_blank" rel="noopener">' + d.source.name + " ↗</a>" +
-      '<div class="meta">حالة الجهة: ' + d.source.stated + " · تحقق: " + '<span class="num">' + VERIFIED + "</span></div>" +
-      (d.proofNote ? '<div class="meta">' + d.proofNote + "</div>" : "");
-    dg.appendChild(el);
-  });
-
-  /* المنح */
-  var fb = document.getElementById("fundBody");
-  FUNDING.forEach(function (f) {
-    var st = windowStatus(f.window, todayISO);
-    var tr = document.createElement("tr");
-    tr.innerHTML =
-      "<td><strong>" + f.name + "</strong><div class=\"meta\">" + f.countryNote + "</div></td>" +
-      "<td>" + f.windowLabel + "<div class=\"meta\">" + f.milestones + "</div></td>" +
-      '<td><span class="chip ' + st.state + '">' + st.label + "</span><div class=\"meta\">" + fmtDates(st.detail) + "</div></td>" +
-      "<td>" + f.covers + "</td>" +
-      '<td><a class="src" href="' + f.source.url + '" target="_blank" rel="noopener">' + f.source.name + " ↗</a></td>";
-    fb.appendChild(tr);
-  });
-
-  /* الأمثلة الجامعية */
-  var ub = document.getElementById("uniBody");
-  UNIS.forEach(function (u) {
-    var tr = document.createElement("tr");
-    tr.innerHTML = "<td><strong>" + u.name + "</strong><div class=\"meta\">" + u.country + "</div></td>" +
-      "<td>" + u.level + "</td>" +
-      "<td>" + u.figure + "</td>" +
-      "<td>" + u.yearNote + "</td>" +
-      '<td><a class="src" href="' + u.source.url + '" target="_blank" rel="noopener">' + u.source.name + " ↗</a></td>";
-    ub.appendChild(tr);
-  });
-
-  /* الترخيص */
-  var lb = document.getElementById("licBody");
-  LICENSES.forEach(function (l) {
-    var tr = document.createElement("tr");
-    var chip = l.status === "verified" ? "ok" : (l.status === "reserved" ? "closed" : "guidance");
-    tr.innerHTML = '<td><a class="src" href="' + l.url + '" target="_blank" rel="noopener">' + l.name + " ↗</a></td>" +
-      '<td><span class="chip ' + chip + '">' + l.statusText + "</span></td>" +
-      "<td>" + l.used + "</td>";
-    lb.appendChild(tr);
-  });
-
-  /* المصادر */
-  var sb = document.getElementById("srcBody");
-  SOURCES.forEach(function (s) {
-    var tr = document.createElement("tr");
-    tr.innerHTML =
-      '<td><a class="src" href="' + s.url + '" target="_blank" rel="noopener">' + s.name + " ↗</a></td>" +
-      "<td>" + s.took + "</td><td>" + s.stated + "</td><td>" + '<span class="num">' + VERIFIED + "</span></td>";
-    sb.appendChild(tr);
-  });
-
-  /* الحاسبة */
-  var pick = document.getElementById("destPick");
-  DESTINATIONS.forEach(function (d) {
-    var o = document.createElement("option");
-    o.value = d.id;
-    o.textContent = d.country + (d.proofPerYear ? " (مبلغ إثبات رسمي)" : " (لا مبلغ رسمي)");
-    pick.appendChild(o);
-  });
-
-  var form = document.getElementById("calcForm");
-  var out = document.getElementById("calcOut");
-
-  function run() {
-    var cur = document.getElementById("cur").value;
-    var plan = costPlan({
-      years: document.getElementById("years").value,
-      tuitionPerYear: document.getElementById("tuition").value,
-      livingPerMonth: document.getElementById("living").value,
-      monthsPerYear: document.getElementById("months").value,
-      coveragePct: document.getElementById("coverage").value,
-      fxToEGP: document.getElementById("fx").value
-    });
-    if (!plan.ok) {
-      out.innerHTML = plan.warnings.map(function (w) { return '<p class="err">' + w + "</p>"; }).join("");
-      return;
-    }
-    var dest = null;
-    for (var i = 0; i < DESTINATIONS.length; i++) if (DESTINATIONS[i].id === pick.value) dest = DESTINATIONS[i];
-    var cmp = compareToOfficial(plan, dest);
-
-    var rows =
-      "<tr><th>إجمالي الرسوم</th><td>" + money(plan.tuitionTotal, cur) + "</td></tr>" +
-      "<tr><th>إجمالي المعيشة</th><td>" + money(plan.livingTotal, cur) + "</td></tr>" +
-      "<tr><th>الإجمالي قبل التغطية</th><td><strong>" + money(plan.total, cur) + "</strong></td></tr>" +
-      "<tr><th>الصافي بعد تغطية " + document.getElementById("coverage").value + "٪</th><td><strong>" + money(plan.netAfterCoverage, cur) + "</strong></td></tr>" +
-      "<tr><th>متوسط السنة</th><td>" + money(plan.perYear, cur) + "</td></tr>" +
-      (plan.totalEGP !== null
-        ? "<tr><th>الإجمالي بالجنيه المصري (بسعرك)</th><td>" + money(plan.totalEGP, "EGP") + "</td></tr>" +
-          "<tr><th>الصافي بالجنيه المصري</th><td>" + money(plan.netEGP, "EGP") + "</td></tr>"
-        : "<tr><th>التحويل للجنيه</th><td>لم يُدخل سعر صرف، فلا تحويل.</td></tr>");
-
-    var cmpHtml = "";
-    if (cmp && cmp.comparable) {
-      cmpHtml = '<p style="margin:12px 0 0">' +
-        (cmp.below
-          ? '<strong>تنبيه:</strong> معيشتك السنوية المحسوبة (' + money(cmp.userLivingPerYear, cur) + ") أقل من مبلغ الإثبات الرسمي (" + money(cmp.official, dest.proofCurrency) + "). قد تحتاج إثبات الفرق."
-          : "معيشتك السنوية المحسوبة (" + money(cmp.userLivingPerYear, cur) + ") تساوي أو تتجاوز مبلغ الإثبات الرسمي (" + money(cmp.official, dest.proofCurrency) + ").") +
-        '</p><p class="meta">المقارنة بالعملة الأصلية للوجهة؛ لا تُحوَّل تلقائياً.</p>';
-    } else if (cmp && !cmp.comparable) {
-      cmpHtml = '<p class="meta" style="margin:12px 0 0">' + cmp.reason + "</p>";
-    }
-
-    out.innerHTML = "<table><tbody>" + rows + "</tbody></table>" + cmpHtml;
-  }
-
-  form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
-  document.getElementById("resetBtn").addEventListener("click", function () {
-    form.reset();
-    out.innerHTML = "";
-  });
-  run();
+(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
+function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
+Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
+var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
+try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
+window.ADW={lang:lang,apply:apply};
+document.addEventListener('DOMContentLoaded',function(){apply(lang());
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
+(function(){
+function EN(){return !window.ADW||window.ADW.lang()==='en';}
+function fmt(x,d){var s=x.toLocaleString(EN()?'en-US':'ar-EG',{maximumFractionDigits:d===undefined?0:d,minimumFractionDigits:0});return s;}
+function status(){
+ var today=new Date();today.setHours(0,0,0,0);
+ Array.prototype.forEach.call(document.querySelectorAll('#fundBody tr'),function(tr){
+  var el=tr.querySelector('.st');if(!el||el.hasAttribute('data-ar'))return;
+  var s=tr.getAttribute('data-start'),e=tr.getAttribute('data-end'),md=tr.getAttribute('data-md'),guid=tr.getAttribute('data-guidance');
+  var txt='';
+  if(s&&e){var a=new Date(s+'T00:00:00'),b=new Date(e+'T23:59:59');
+    if(today<a){var d=Math.round((a-today)/86400000);txt=(EN()?'opens in ':'يفتح بعد ')+fmt(d)+(EN()?' days':' يوم');}
+    else if(today>b){txt=(EN()?'closed':'مغلق');}
+    else{var d2=Math.round((b-today)/86400000);txt=(EN()?'open — '+fmt(d2)+' days left':'مفتوح — باقي '+fmt(d2)+' يوم');}}
+  else if(md){var p=md.split('..'),mm=function(x){return x.split('-').map(Number);};
+    var a2=mm(p[0]),b2=mm(p[1]),y=today.getFullYear(),st=new Date(y,a2[0]-1,a2[1]),en=new Date(y,b2[0]-1,b2[1]);
+    var open=(st<=en)?(today>=st&&today<=en):(today>=st||today<=en);
+    txt=(open?(EN()?'open now':'مفتوح دلوقتي'):(EN()?'closed now':'مغلق دلوقتي'))+(guid?(EN()?' (guidance only)':' (إرشاد فقط)'):'');}
+  if(txt)el.textContent=txt;});
+}
+function calc(){
+ var y=+document.getElementById('years').value||0,t=+document.getElementById('tuition').value||0,
+     l=+document.getElementById('living').value||0,m=+document.getElementById('months').value||12,
+     c=(+document.getElementById('coverage').value||0)/100,fx=+document.getElementById('fx').value||0,
+     pr=+document.getElementById('proof').value||0,out=document.getElementById('out');
+ if(!y||!fx){out.textContent=EN()?'Enter the years and a rate.':'اكتب عدد السنوات وسعر الصرف.';return;}
+ var perYear=t+l*m,total=perYear*y,net=total*(1-c),proofTotal=pr*y;
+ out.textContent=(EN()?'Gross total: ':'الإجمالي قبل المنحة: ')+fmt(total)+' · '+(EN()?'after ':'بعد ')+Math.round(c*100)+'% '+(EN()?'coverage: ':'تغطية: ')+fmt(net)+
+ ' · '+(EN()?'per year: ':'في السنة: ')+fmt(perYear)+' · '+(EN()?'in EGP: ':'بالجنيه: ')+fmt(net*fx)+
+ (pr?(EN()?' · official proof over the period: ':' · الإثبات الرسمي للمدة: ')+fmt(proofTotal)+(net<proofTotal?(EN()?' (below the proof threshold)':' (أقل من حد الإثبات)'):(EN()?' (covers the threshold)':' (يغطي حد الإثبات)')):'');}
+document.getElementById('go').addEventListener('click',calc);
+document.getElementById('clr').addEventListener('click',function(){['years','tuition','living','months','coverage','fx','proof'].forEach(function(i){document.getElementById(i).value=0;});document.getElementById('out').textContent='—';});
+document.addEventListener('langchange',function(){status();});
+document.addEventListener('DOMContentLoaded',function(){status();calc();});
 })();
 </script>
 </body>
