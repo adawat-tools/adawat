@@ -26,7 +26,7 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "A free browser-based service status dashboard with demo outage information, regional filtering, and saved services."
+    "description": "A free browser-based service status dashboard with live status from public status pages, regional filtering, and saved services."
   }
   </script>
 
@@ -40,7 +40,7 @@
         "name": "How does this outage monitor work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It displays service status information, sample incident reports, and regional filters. This offline version uses embedded demonstration data."
+          "text": "It shows the current status published by each provider on its public status page, refreshes on demand, and keeps the last reading with its date when a provider cannot be reached."
         }
       },
       {
@@ -758,7 +758,8 @@
       .example-table { font-size: 10px; }
       .example-table th, .example-table td { padding: 7px 5px; }
     }
-  </style>
+    .state.unknown { background:#eef0f3; color:#5a6472; }
+</style>
 </head>
 
 <body>
@@ -779,7 +780,7 @@
       <h1 data-i18n="pageTitle">Internet & Service Outage Monitor</h1>
       <p data-i18n="heroDescription">Check the availability of internet providers, power networks, banking services, and cloud platforms in different regions.</p>
     </div>
-    <div class="demo-badge" data-i18n="demoBadge">DEMO DATA · OFFLINE MODE</div>
+    <div class="demo-badge" data-i18n="demoBadge">LIVE DATA · PUBLIC STATUS PAGES</div>
   </section>
 
   <div class="ad-slot" aria-label="Advertisement placeholder">
@@ -993,7 +994,7 @@
 
     <details class="faq-item">
       <summary data-i18n="faqQ1">How does this outage monitor work?</summary>
-      <p data-i18n="faqA1">It displays service status information, sample incident reports, and regional filters. This offline version uses embedded demonstration data.</p>
+      <p data-i18n="faqA1">It shows the current status published by each provider on its public status page, refreshes on demand, and keeps the last reading with its date when a provider cannot be reached.</p>
     </details>
 
     <details class="faq-item">
@@ -1052,37 +1053,24 @@
   "use strict";
 
   const services = [
-    {id:1,name:"Regional Fiber Network",category:"Internet",region:"Middle East",status:"operational",icon:"🌐",description:"Regional fixed broadband connectivity."},
-    {id:2,name:"Mobile Data Network",category:"Internet",region:"Middle East",status:"degraded",icon:"📡",description:"Mobile data connectivity and network availability."},
-    {id:3,name:"National Broadband",category:"Internet",region:"Europe",status:"operational",icon:"🌐",description:"Fixed broadband access and network routing."},
-    {id:4,name:"Mobile Communications",category:"Internet",region:"North America",status:"outage",icon:"📱",description:"Mobile voice and data connectivity."},
-    {id:5,name:"International DNS",category:"Internet",region:"Global",status:"operational",icon:"🔗",description:"Domain resolution and internet accessibility."},
-    {id:6,name:"Electricity Grid",category:"Power",region:"Europe",status:"operational",icon:"⚡",description:"Electricity transmission and distribution."},
-    {id:7,name:"Regional Power Supply",category:"Power",region:"Middle East",status:"degraded",icon:"🔌",description:"Local electricity distribution network."},
-    {id:8,name:"Urban Power Network",category:"Power",region:"Asia Pacific",status:"operational",icon:"💡",description:"Urban power distribution and grid availability."},
-    {id:9,name:"National Banking Network",category:"Banking",region:"Middle East",status:"outage",icon:"🏦",description:"Banking transactions and digital account access."},
-    {id:10,name:"Online Payment Gateway",category:"Banking",region:"Europe",status:"operational",icon:"💳",description:"Digital payment authorization services."},
-    {id:11,name:"International Banking",category:"Banking",region:"Global",status:"degraded",icon:"🏧",description:"International payment and banking connectivity."},
-    {id:12,name:"Regional Bank Services",category:"Banking",region:"North America",status:"operational",icon:"🏦",description:"Online banking and account services."},
-    {id:13,name:"Cloud Infrastructure",category:"Cloud",region:"Global",status:"operational",icon:"☁️",description:"Cloud computing and infrastructure availability."},
-    {id:14,name:"Cloud Storage",category:"Cloud",region:"Europe",status:"degraded",icon:"🗄️",description:"File storage and synchronization services."},
-    {id:15,name:"Content Delivery Network",category:"Cloud",region:"Asia Pacific",status:"operational",icon:"🌍",description:"Content distribution and edge connectivity."},
-    {id:16,name:"Cloud Computing Platform",category:"Cloud",region:"North America",status:"operational",icon:"💻",description:"Virtual machines and application hosting."}
+    {id:1,name:"GitHub",category:"Cloud",region:"Global",status:"unknown",icon:"🐙",description:"Code hosting, Actions and packages.",url:"https://www.githubstatus.com/api/v2/summary.json"},
+    {id:2,name:"Cloudflare",category:"Internet",region:"Global",status:"unknown",icon:"🔗",description:"CDN, DNS and network services.",url:"https://www.cloudflarestatus.com/api/v2/summary.json"},
+    {id:3,name:"Discord",category:"Communication",region:"Global",status:"unknown",icon:"💬",description:"Voice, video and messaging.",url:"https://discordstatus.com/api/v2/summary.json"},
+    {id:4,name:"Zoom",category:"Communication",region:"Global",status:"unknown",icon:"📹",description:"Meetings and webinars.",url:"https://status.zoom.us/api/v2/summary.json"},
+    {id:5,name:"OpenAI",category:"AI",region:"Global",status:"unknown",icon:"🤖",description:"API and ChatGPT availability.",url:"https://status.openai.com/api/v2/summary.json"},
+    {id:6,name:"Vercel",category:"Cloud",region:"Global",status:"unknown",icon:"▲",description:"Hosting and deployments.",url:"https://www.vercel-status.com/api/v2/summary.json"},
+    {id:7,name:"npm",category:"Cloud",region:"Global",status:"unknown",icon:"📦",description:"Package registry and downloads.",url:"https://status.npmjs.org/api/v2/summary.json"},
+    {id:8,name:"DigitalOcean",category:"Cloud",region:"Global",status:"unknown",icon:"🌊",description:"Cloud servers and managed databases.",url:"https://status.digitalocean.com/api/v2/summary.json"}
   ];
 
-  const incidents = [
-    {id:1,time:"10:35 UTC",title:"Mobile network connectivity disruption",description:"Users may experience intermittent mobile data and voice connectivity.",region:"North America",status:"investigating"},
-    {id:2,time:"09:20 UTC",title:"Banking transaction interruptions",description:"Some digital banking transactions may fail or take longer than expected.",region:"Middle East",status:"monitoring"},
-    {id:3,time:"08:10 UTC",title:"Cloud storage performance degradation",description:"Delayed file synchronization reported in selected locations.",region:"Europe",status:"resolved"},
-    {id:4,time:"06:45 UTC",title:"Regional electricity interruption",description:"A sample report describing localized power supply disruption.",region:"Asia Pacific",status:"resolved"}
-  ];
+  const incidents = [];
 
   const translations = {
     en: {
       headerNote:"Free online utilities",eyebrow:"Connectivity intelligence",
       pageTitle:"Internet & Service Outage Monitor",
       heroDescription:"Check the availability of internet providers, power networks, banking services, and cloud platforms in different regions.",
-      demoBadge:"DEMO DATA · OFFLINE MODE",adLabel:"ADVERTISEMENT",
+      demoBadge:"LIVE DATA · PUBLIC STATUS PAGES",adLabel:"ADVERTISEMENT",
       adMessage:"Advertisement space · Reserved for future advertising partners",
       totalServices:"Monitored services",totalSub:"Across multiple categories",
       operational:"Operational",operationalSub:"Services working normally",
@@ -1090,7 +1078,7 @@
       outages:"Major outages",outageSub:"Reported interruptions",
       dashboardTitle:"Service status dashboard",
       dashboardSubtitle:"Browse reported service conditions by category and region.",
-      dashboardLive:"Demo dashboard",
+      dashboardLive:"Live status pages",
       searchPlaceholder:"Search services, providers or regions...",
       allRegions:"All regions",northAmerica:"North America",europe:"Europe",
       middleEast:"Middle East",asiaPacific:"Asia Pacific",global:"Global",
@@ -1132,7 +1120,7 @@
       exampleDisclaimer:"These figures are illustrative calculations, not verified real-world incident statistics.",
       faqTitle:"Frequently asked questions",
       faqQ1:"How does this outage monitor work?",
-      faqA1:"It displays service status information, sample incident reports, and regional filters. This offline version uses embedded demonstration data.",
+      faqA1:"It shows the current status published by each provider on its public status page, refreshes on demand, and keeps the last reading with its date when a provider cannot be reached.",
       faqQ2:"Are the outage reports real-time?",
       faqA2:"No. This standalone offline version uses demonstration data. Real-time monitoring requires connecting verified external status feeds and monitoring services.",
       faqQ3:"Can I check outages in my country?",
@@ -1150,8 +1138,8 @@
       related4Title:"Travel Cost Comparison",
       related4Text:"Compare travel and accommodation costs.",
       footerRights:"All rights reserved.",
-      footerNote:"Free browser tools · Demonstration data only",
-      stateOperational:"Operational",stateDegraded:"Degraded",stateOutage:"Major outage",
+      footerNote:"Free browser tools · Status from public status pages",
+      stateOperational:"Operational",stateDegraded:"Degraded",stateOutage:"Major outage",stateUnknown:"Unknown",
       save:"Save",saved:"Saved",remove:"Remove",noServices:"No matching services found.",
       noSaved:"You have not saved any services yet.",
       noIncidents:"No incident reports found for this region.",
@@ -1236,9 +1224,9 @@
       related4Title:"مقارنة تكاليف السفر",
       related4Text:"قارن تكاليف السفر والإقامة.",
       footerRights:"جميع الحقوق محفوظة.",
-      footerNote:"أدوات مجانية للمتصفح · بيانات تجريبية فقط",
+      footerNote:"أدوات مجانية للمتصفح · الحالة من صفحات الحالة العامة",
       stateOperational:"تعمل بشكل طبيعي",stateDegraded:"أداء متراجع",
-      stateOutage:"انقطاع كبير",save:"حفظ",saved:"تم الحفظ",
+      stateOutage:"انقطاع كبير",stateUnknown:"غير معروف",save:"حفظ",saved:"تم الحفظ",
       remove:"إزالة",noServices:"لم يتم العثور على خدمات مطابقة.",
       noSaved:"لم تقم بحفظ أي خدمات حتى الآن.",
       noIncidents:"لا توجد تقارير حوادث لهذه المنطقة.",
@@ -1511,6 +1499,60 @@
   $("currentYear").textContent = new Date().getFullYear();
 
   applyTranslations();
+
+  window.__ADW_STATUS = { services, renderAll };
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = "adawat.statusCache.v2";
+  const MAP = {none:"operational",minor:"degraded",major:"outage",critical:"outage",maintenance:"degraded"};
+  const S = window.__ADW_STATUS;
+  if (!S) return;
+
+  function apply(map) {
+    S.services.forEach(s => { if (map[s.name]) s.status = map[s.name]; });
+    try { S.renderAll(); } catch (e) {}
+  }
+  function stamp(ts) {
+    const el = document.getElementById("lastCheckedTime");
+    if (!el || !ts) return;
+    el.textContent = new Date(ts).toLocaleString(
+      document.documentElement.lang === "ar" ? "ar-EG" : "en-US",
+      {dateStyle:"short", timeStyle:"short"});
+  }
+  async function load() {
+    let cache = null;
+    try { cache = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (cache && cache.map) { apply(cache.map); stamp(cache.ts); }
+
+    const out = {};
+    await Promise.all(S.services.filter(s => s.url).map(async s => {
+      try {
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 8000);
+        const r = await fetch(s.url, {signal: ctl.signal, cache: "no-store"});
+        clearTimeout(to);
+        if (!r.ok) throw new Error("http " + r.status);
+        const d = await r.json();
+        const ind = (d.status && d.status.indicator) || "none";
+        out[s.name] = MAP[ind] || "degraded";
+      } catch (e) {}
+    }));
+
+    const map = Object.assign({}, (cache && cache.map) || {}, out);
+    const got = Object.keys(out).length;
+    if (got) {
+      try { localStorage.setItem(KEY, JSON.stringify({ts: Date.now(), map})); } catch (e) {}
+      apply(map); stamp(Date.now());
+    } else if (cache && cache.ts) {
+      stamp(cache.ts);
+    }
+  }
+  const btn = document.getElementById("refreshButton");
+  if (btn) btn.addEventListener("click", load);
+  window.addEventListener("load", () => setTimeout(load, 200));
 })();
 </script>
 </body>
