@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المزادات والتصفيات العلنية: من أين تُنشر رسميًا وكيف تُقرأ شروطها</title>
+<style>
+  :root{
+    --ink:#16181a; --muted:#5a6068; --line:#d9d6cf; --bg:#fbfaf6; --card:#ffffff;
+    --accent:#0b5f4a; --warn:#7a4a00; --warnbg:#fff5e3; --warnline:#e3b168;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.9;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:22px 18px 64px}
+  header.doc{
+    background:var(--card); border:1px solid var(--line);
+    border-inline-start:7px solid var(--accent);
+    border-radius:10px; padding:18px 18px 14px; margin-bottom:22px;
+  }
+  header.doc h1{font-size:1.4rem; line-height:1.55; margin:0 0 10px}
+  .kicker{color:var(--accent); font-weight:700; font-size:.86rem; letter-spacing:.02em; margin:0 0 6px}
+  .headgrid{display:grid; gap:10px; grid-template-columns:1fr; margin-top:12px}
+  @media(min-width:700px){ .headgrid{grid-template-columns:1fr 1fr} }
+  .headbox{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fcfcfa}
+  .headbox h2{font-size:.9rem; margin:0 0 4px; color:var(--muted); font-weight:700}
+  .headbox p{margin:0; font-size:.95rem}
+  .datebar{margin-top:12px; font-size:.9rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:10px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:22px}
+  nav.toc h2{font-size:1rem;margin:0 0 8px}
+  nav.toc ol{margin:0;padding-inline-start:22px}
+  nav.toc li{margin:2px 0}
+  nav.toc a{color:var(--accent);text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section{margin:0 0 26px}
+  h2.sec{font-size:1.18rem; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line)}
+  h3{font-size:1.02rem; margin:18px 0 6px}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px; padding-inline-start:24px}
+  li{margin:4px 0}
+  a{color:#0a5b8a; word-break:break-word; overflow-wrap:anywhere}
+  .note{background:var(--warnbg); border:1px solid var(--warnline); border-radius:10px; padding:12px 14px; margin:0 0 18px}
+  .note strong{color:var(--warn)}
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; background:var(--card)}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:.9rem}
+  th,td{text-align:start; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line)}
+  th{background:#f2f0e9; font-size:.85rem; white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .u{font-size:.82rem; line-height:1.55; color:#0a4f7a}
+  .u span{display:block; color:var(--muted); font-size:.78rem; margin-top:2px}
+  ul.check{list-style:none; padding-inline-start:0}
+  ul.check li{position:relative; padding-inline-start:30px; margin:7px 0}
+  ul.check li::before{content:"\2610"; position:absolute; inset-inline-start:0; top:0; color:var(--accent); font-size:1.1rem}
+  .unk{background:#f6f4ee;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .unk h3{margin-top:0}
+  .steps{counter-reset:s; list-style:none; padding-inline-start:0}
+  .steps li{counter-increment:s; position:relative; padding-inline-start:38px; margin:10px 0}
+  .steps li::before{content:counter(s); position:absolute; inset-inline-start:0; top:2px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-size:.85rem; display:flex; align-items:center; justify-content:center}
+  footer{margin-top:34px; padding-top:14px; border-top:2px solid var(--line); color:var(--muted); font-size:.86rem}
+  .tag{display:inline-block; font-size:.76rem; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); background:#f7f6f1}
+
+  @media (max-width:620px){
+    .tblwrap{border:0; background:transparent; overflow:visible; border-radius:0}
+    table{min-width:0; display:block; width:100%}
+    thead{display:none}
+    tbody{display:block}
+    tr{display:block; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin:0 0 10px}
+    td{display:block; border:0; padding:3px 0; font-size:.92rem}
+    td::before{content:attr(data-l); display:block; font-size:.74rem; color:var(--muted); font-weight:700}
+    td.u{font-size:.86rem}
+  }
+  @media print{
+    body{background:#fff; font-size:11.5pt; line-height:1.6}
+    .wrap{max-width:none; padding:0}
+    nav.toc{display:none}
+    a{color:#000; text-decoration:none}
+    .tblwrap{overflow:visible; border:0}
+    table{min-width:0; font-size:8.5pt}
+    th{background:#eee}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <p class="kicker">دليل قراءة وثائق رسمية: لا شراء ولا متابعة</p>
+  <h1>المزادات والتصفيات العلنية: من ينشرها رسميًا، وما تقوله الشروط عادة، وما تتحقق منه قبل المزايدة</h1>
+  <div class="headgrid">
+    <div class="headbox">
+      <h2>ما هذا المستند</h2>
+      <p>دليل للوصول إلى إعلانات المزادات العلنية من مصادرها الرسمية في مصر، ولفهم ما تنص عليه كراسات الشروط عادة، وما يجب أن تتحقق منه بنفسك قبل أي مزايدة.</p>
+    </div>
+    <div class="headbox">
+      <h2>ما ليس هذا المستند</h2>
+      <p>ليس منصة شراء، ولا يسجّلك في مزاد، ولا يشتري شيئًا، ولا ينشئ تنبيهًا، ولا يتابع أي مزاد أو موعد. لا يقدّر قيمة أي أصل، ولا يقول إن صفقة جيدة.</p>
+    </div>
+  </div>
+  <p class="datebar">تواريخ قراءة المصادر: <strong>11 ديسمبر 2026</strong>. المستند صورة ثابتة في هذا التاريخ؛ الإعلانات والمواعيد والأسعار تتغير بعده، والصفحات الرسمية هي المرجع.</p>
+</header>
+
+<nav class="toc" aria-label="المحتويات">
+  <h2>المحتويات</h2>
+  <ol>
+    <li><a href="#who">من ينشر المزاد العلني في مصر</a></li>
+    <li><a href="#law">الإطار القانوني كما تذكره الجهات نفسها</a></li>
+    <li><a href="#find">كيف تجد إعلان المزاد</a></li>
+    <li><a href="#terms">ما تقوله الشروط عادة</a></li>
+    <li><a href="#check">ما تتحقق منه قبل المزايدة</a></li>
+    <li><a href="#steps">ما تتضمنه العملية عادة</a></li>
+    <li><a href="#gap">التصفية والمزادات القضائية</a></li>
+    <li><a href="#sources">المصادر الرسمية وتواريخ القراءة</a></li>
+    <li><a href="#unknown">ما لم أتحقق منه</a></li>
+  </ol>
+</nav>
+
+<section id="who">
+  <h2 class="sec">1. من ينشر المزاد العلني في مصر</h2>
+  <h3>الهيئة العامة للخدمات الحكومية (GAGS)</h3>
+  <p>صفحة الهيئة عن المزادات تشرح دورها بنصها: تخطيط ومتابعة وإعداد برامج البيع المختلفة بالمزاد العلني التي تفوّضها بها الجهات الحكومية، لأصناف السيارات والرواكد والخردة والمستغنى عنها، وكذلك الموجودة بالمنافذ الجمركية المختلفة، بالإضافة إلى العقارات والأراضي والمركبات المسلَّمة لجهاز مشروعات الخدمة الوطنية. أي أن الجهة البائعة في كثير من الحالات هي جهة حكومية، والهيئة تنفّذ البيع نيابة عنها.</p>
+  <p>الصفحة: gags.gov.eg/Auction، والموقع الرسمي: gags.gov.eg.</p>
+
+  <h3>مصلحة الجمارك المصرية</h3>
+  <p>تنشر المصلحة أخبارًا وإعلانات عن مزادات بيع البضائع المهملة والمصادرة والمتنازل عنها في المنافذ. صفحة الأخبار الرسمية: <a href="https://customs.gov.eg/Home/NewsList">customs.gov.eg/Home/NewsList</a>.</p>
+</section>
+
+<section id="law">
+  <h2 class="sec">2. الإطار القانوني كما تذكره الجهات نفسها</h2>
+  <ul>
+    <li>صفحة الهيئة العامة للخدمات الحكومية تشير إلى <strong>قانون التعاقدات الحكومية رقم 182 لسنة 2018</strong> ضمن موادها المنشورة.</li>
+    <li>وفي تقرير منشور على موقع مصلحة الجمارك عن جلسة مزاد (بتاريخ 9 سبتمبر 2023)، يُذكر أن البيع تم «وفقًا لأحكام القانون رقم 182 لسنة 2018 بشأن تنظيم التعاقدات التي تبرمها الجهات العامة ولائحته التنفيذية الصادرة بالقرار 692 لسنة 2019»، وأن الشراء في المزاد يتم «طبقًا للترتيب الوارد بكراسة الشروط».</li>
+  </ul>
+  <p>هذان المصدران يثبتان الإحالة إلى القانون، ولا يغنيان عن قراءة نص القانون ولائحته من مصدرهما الرسمي، وهو ما لم أفعله (انظر البند 9).</p>
+</section>
+
+<section id="find">
+  <h2 class="sec">3. كيف تجد إعلان المزاد</h2>
+  <ol class="steps">
+    <li><strong>ابدأ من الجهة، لا من محرك البحث.</strong> إعلان المزاد يُنشر على موقع الجهة التي تديره أو التي تفوّض به.</li>
+    <li><strong>الهيئة العامة للخدمات الحكومية:</strong> افتح الصفحة الرئيسية واقرأ المنشورات المؤرخة، وصفحة المزادات لمعرفة نطاق عمل الهيئة.</li>
+    <li><strong>مصلحة الجمارك:</strong> افتح <a href="https://customs.gov.eg/Home/NewsList">صفحة الأخبار</a> واقرأ الإعلانات المؤرخة، ومنها ما يخص المزادات.</li>
+    <li><strong>اقرأ الإعلان نفسه، لا عنوانه.</strong> الإعلان هو ما يحدد موعد الجلسة ومكانها والأصناف وثمن كراسة الشروط.</li>
+    <li><strong>احتفظ بنسخة.</strong> احفظ الإعلان والكراسة بتاريخ التنزيل؛ فالصفحة قد تتغير بعد الجلسة.</li>
+  </ol>
+  <div class="note">
+    <p><strong>تنبيه مهم:</strong> لم أتحقق من وجود فهرس واحد ثابت ومؤرخ لكل المزادات على أي من الموقعين. ما تحققت منه هو أن الإعلانات والأخبار المؤرخة هي القناة المنشورة، وأن صفحات مثل «المزادات» تشرح الدور ولا تعرض قائمة جلسات. لذلك: ابحث في الأبواب المؤرخة بنفسك، ولا تعتمد على هذا المستند كقائمة.</p>
+  </div>
+</section>
+
+<section id="terms">
+  <h2 class="sec">4. ما تقوله الشروط عادة</h2>
+  <p>ما يلي مأخوذ من وصف منشور على موقع مصلحة الجمارك لجلسة مزاد جرت في سبتمبر 2023. هو وصف لجلسة واحدة، وليس نموذجًا لكل مزاد، والشروط الملزمة هي شروط الكراسة الخاصة بكل مزاد.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>البند</th><th>ما ذُكر في الوصف المنشور</th><th>ما يعنيه لك عمليًا</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="البند">كراسة الشروط</td>
+          <td data-l="ما ذُكر في الوصف المنشور">شراء كراسة المزاد شرط لدخول المزاد.</td>
+          <td data-l="ما يعنيه لك عمليًا">لا يمكنك المشاركة بالاعتماد على الإعلان وحده؛ الكراسة هي التي تحمل التفاصيل والالتزامات.</td>
+        </tr>
+        <tr>
+          <td data-l="البند">طريقة البيع</td>
+          <td data-l="ما ذُكر في الوصف المنشور">يباع كل لوط على حدة، ودون عمولة.</td>
+          <td data-l="ما يعنيه لك عمليًا">السعر والالتزامات تخص اللوط الذي ترسو عليه، لا الجلسة ككل.</td>
+        </tr>
+        <tr>
+          <td data-l="البند">التأمين</td>
+          <td data-l="ما ذُكر في الوصف المنشور">إذا لم يرسُ أي لوط على المشترك، يُسترد التأمين؛ وإذا رسا، يُخصم التأمين من سعر اللوط.</td>
+          <td data-l="ما يعنيه لك عمليًا">التأمين ليس رسم دخول ضائعًا، لكنه مرتبط بنتيجة الجلسة. اقرأ شروطه في الكراسة.</td>
+        </tr>
+        <tr>
+          <td data-l="البند">مصدر الأصناف</td>
+          <td data-l="ما ذُكر في الوصف المنشور">تنازلات ومصادرات المصلحة الواردة من الخارج.</td>
+          <td data-l="ما يعنيه لك عمليًا">طبيعة الأصل ومصدره تظهر في الكراسة، وهي التي تحدد ما تتحمله بعد الرسو.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>المصدر: تقرير منشور على موقع مصلحة الجمارك بتاريخ 9 سبتمبر 2023، <a href="https://customs.gov.eg/Home/NewsDetail/95">customs.gov.eg/Home/NewsDetail/95</a>. وتقرير آخر بتاريخ 1 سبتمبر 2023، <a href="https://customs.gov.eg/Home/NewsDetail/97">customs.gov.eg/Home/NewsDetail/97</a>.</p>
+</section>
+
+<section id="check">
+  <h2 class="sec">5. ما تتحقق منه قبل المزايدة</h2>
+  <ul class="check">
+    <li><strong>من الجهة البائعة فعلًا،</strong> وبأي صفة تبيع (مالكة أم منفّذة لبيع نيابة عن جهة أخرى).</li>
+    <li><strong>الكراسة نفسها</strong> بإصدارها وتاريخها، لا ملخصًا عنها.</li>
+    <li><strong>قيمة التأمين وشروط استرداده</strong> ومتى يُصادر.</li>
+    <li><strong>هل البيع «كما هو»</strong> وما إذا كانت المعاينة شرطًا أو متاحة، وأين ومتى.</li>
+    <li><strong>ما يتحمله المشتري بعد الرسو:</strong> النقل، والتخليص، والرسوم، والضرائب، والإزالة من الموقع، والمواعيد.</li>
+    <li><strong>مواعيد السداد</strong> وما يترتب على التأخر فيه.</li>
+    <li><strong>حالة الأصل وما يثبته الفحص:</strong> أوراق الملكية، واللوحات، والفحص الفني، وسجل الأصل إن وُجد.</li>
+    <li><strong>ما لا تشمله الكراسة صراحة</strong> (توصيل، ضمان، إصلاح، إلغاء رسو).</li>
+    <li><strong>شروط الإلغاء أو التأجيل</strong> من جانب الجهة البائعة، وأثرها على التأمين.</li>
+    <li><strong>قنوات التواصل الرسمية</strong> المذكورة في الإعلان للاستفسار قبل الجلسة.</li>
+  </ul>
+  <div class="note">
+    <p><strong>ملاحظة على الأرقام:</strong> لا يذكر هذا المستند أي سعر أو تأمين أو رسم؛ فكل ذلك يخص كل مزاد على حدة ويُقرأ في كراسته. أي رقم تراه في صفحة قديمة لا يصلح لمزاد جديد.</p>
+  </div>
+</section>
+
+<section id="steps">
+  <h2 class="sec">6. ما تتضمنه العملية عادة</h2>
+  <ol class="steps">
+    <li>إعلان مؤرخ من الجهة، يحدد الجلسة والأصناف والشروط العامة.</li>
+    <li>شراء كراسة الشروط، وهي شرط للدخول بحسب ما نشرته المصلحة.</li>
+    <li>معاينة أو فحص بحسب ما تسمح به الكراسة.</li>
+    <li>تقديم التأمين بالطريقة التي تحددها الكراسة قبل الجلسة.</li>
+    <li>حضور الجلسة والمزايدة على اللوطات، لوطًا لوطًا.</li>
+    <li>الرسو: يُخصم التأمين من الثمن؛ وعدم الرسو: يُسترد التأمين بحسب الشروط.</li>
+    <li>السداد والتسليم وما يتبعهما من نقل وتخليص ورسوم، وفق الكراسة.</li>
+  </ol>
+  <p>هذه صورة عامة مبنية على ما سبق. التفاصيل الملزمة دائمًا في الكراسة والإعلان الخاصين بكل جلسة.</p>
+</section>
+
+<section id="gap">
+  <h2 class="sec">7. التصفية والمزادات القضائية</h2>
+  <p>«التصفية» و«البيع بالمزاد العلني» بحكم قضائي موضوعان مختلفان عن بيع فائض الجهات الحكومية، ولهما جهات وإجراءات مختلفة. لم أتحقق من مصدر رسمي منشور يصلح للاعتماد عليه في هذا الجزء، ولهذا لا يقدّم المستند أي رابط أو إجراء هنا بدلًا من التخمين.</p>
+  <p>ما تحققت منه يخص: بيع الأصناف الحكومية والمهمل الجمركي عبر الجهتين المذكورتين في البند 1.</p>
+</section>
+
+<section id="sources">
+  <h2 class="sec">8. المصادر الرسمية وتواريخ القراءة</h2>
+  <p>كلها جهات حكومية. لم يُستخدم أي خبر أو موقع وسيط أو صفحة إعلانات مدفوعة. تاريخ القراءة للجميع: 11 ديسمبر 2026.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>المصدر</th><th>النطاق</th><th>الرابط</th><th>ما يثبته</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="المصدر">الهيئة العامة للخدمات الحكومية: الصفحة الرئيسية</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط">http://www.gags.gov.eg/</td>
+          <td data-l="ما يثبته">الموقع الرسمي للهيئة والمنشورات المؤرخة، وإشارتها إلى قانون التعاقدات الحكومية 182/2018.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">الهيئة العامة للخدمات الحكومية: المزادات</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط">http://www.gags.gov.eg/Auction</td>
+          <td data-l="ما يثبته">نطاق عمل الهيئة في برامج البيع بالمزاد العلني نيابة عن الجهات الحكومية، والأصناف المشمولة.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">مصلحة الجمارك المصرية: الأخبار</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://customs.gov.eg/Home/NewsList">https://customs.gov.eg/Home/NewsList</a></td>
+          <td data-l="ما يثبته">القناة الرسمية المؤرخة التي تُنشر فيها الإعلانات والأخبار، ومنها ما يخص المزادات.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">مصلحة الجمارك: تقرير جلسة مزاد</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://customs.gov.eg/Home/NewsDetail/95">https://customs.gov.eg/Home/NewsDetail/95</a><span>9 سبتمبر 2023</span></td>
+          <td data-l="ما يثبته">الإحالة إلى القانون 182/2018 ولائحته (قرار 692/2019)، وشرط شراء الكراسة، والبيع لوطًا لوطًا دون عمولة، وقاعدة التأمين.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">مصلحة الجمارك: تقرير جلسة مزاد</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://customs.gov.eg/Home/NewsDetail/97">https://customs.gov.eg/Home/NewsDetail/97</a><span>1 سبتمبر 2023</span></td>
+          <td data-l="ما يثبته">مثال آخر على الإعلان/التقرير المؤرخ لجلسة مزاد على مهمل الجمارك.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="unknown">
+  <h2 class="sec">9. ما لم أتحقق منه</h2>
+  <div class="unk">
+    <h3>نقاط أُعلنها بدل أن أملأها</h3>
+    <ul>
+      <li><strong>فهرس مزادات ثابت ومؤرخ:</strong> لم أجد على الموقعين صفحة واحدة تجمع الجلسات القادمة بتواريخها. ما تحققت منه هو الإعلانات والأخبار المؤرخة. <span class="tag">غير محدد</span></li>
+      <li><strong>نص قانون التعاقدات الحكومية 182/2018 ولائحته:</strong> تحققت من الإحالة إليه في مصادر الجهتين، ولم أقرأ نصه من مصدره الرسمي. <span class="tag">غير مقروء</span></li>
+      <li><strong>المزادات القضائية وتصفية الشركات:</strong> لم أتحقق من مصدر رسمي منشور يصلح للاعتماد عليه. لا روابط ولا إجراءات هنا. <span class="tag">غير مغطى</span></li>
+      <li><strong>حالة أي جلسة أو أصل اليوم:</strong> لم أتحقق منها، والمستند لا يتابع شيئًا ولا ينبه إلى شيء. <span class="tag">غير محدد</span></li>
+      <li><strong>ملاحظة فنية عن الموقع:</strong> شهادة الأمان (HTTPS) لموقع الهيئة العامة للخدمات الحكومية لم تُقبل عند الفحص عبر المتصفح، وفتحت الصفحات عبر الرابط غير المشفّر (http) الذي يعمل. هذا لا يغيّر محتوى الصفحات، لكنه سبب لأن تتحقق من الرابط بنفسك قبل الاعتماد عليه. <span class="tag">ملاحظة فحص</span></li>
+      <li><strong>بلدان أخرى:</strong> لم تُقرأ. المستند يغطي مصر فقط. <span class="tag">غير مغطى</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>أُعدّ هذا المستند بتاريخ 11 ديسمبر 2026، ومصادره الرسمية مذكورة بروابطها وتواريخ قراءتها. لا يبيع ولا يشتري ولا يسجّل في مزاد، ولا ينشئ تنبيهًا، ولا يتابع أي موعد. الشروط الملزمة هي شروط الكراسة والإعلان الخاصين بكل جلسة، وعند التعارض بين أي سطر هنا وتلك الشروط، فالكراسة هي المرجع.</p>
+</footer>
+
+</div>
+</body>
+</html>
