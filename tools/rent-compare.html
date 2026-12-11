@@ -110,7 +110,7 @@ function calc(){
   var v=function(c){return Number(d.querySelector('.'+c).value)||0;};
   var rent=v('rent'),area=v('area'),dep=v('dep'),serv=v('serv'),tr=v('trans'),inc=v('inc')/100,yrs=v('yrs')||1;
   if(!rent)return;
-  var rentTotal=0;for(var y=0;y<yrs;y++)rentTotal+=rent*Math.pow(1+inc,y);
+  var rentTotal=0;for(var y=0;y<yrs;y++)rentTotal+=rent*Math.pow(1+inc,y)*12;
   var other=(serv+tr)*12*yrs,total=rentTotal+other,months=12*yrs,avg=total/months;
   var due=rent+dep*rent+serv,ppm=area?rent/area:NaN;
   var r={name:d.querySelector('.nm').value,rent:rent,ppm:ppm,allin:rent+serv+tr,total:total,avg:avg,due:due};
