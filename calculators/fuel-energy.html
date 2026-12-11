@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة البنزين والكهرباء — حاسبات</title>
+<meta name="description" content="حاسبة تكلفة البنزين الشهرية والسنوية، وتكلفة تشغيل جهاز كهربائي بالكيلووات/ساعة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / حاسبة البنزين والكهرباء</div>
+  <h1>حاسبة البنزين والكهرباء</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">اعرف فلوس البنزين بتاعة مشوارك الشهري، وتكلفة أي جهاز كهربائي في البيت على أساس قدرته وساعات تشغيله.</p>
+<div class="grid">
+<div><label>المسافة في الشهر (كم)</label><input id="km" type="number" value="1200" min="0"></div>
+<div><label>الاستهلاك (لتر / 100 كم)</label><input id="cons" type="number" value="8" step="0.1" min="0"></div>
+<div><label>سعر اللتر (جنيه)</label><input id="lp" type="number" value="15.25" step="0.01" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>سعر الكيلووات/ساعة (جنيه)</label><input id="ep" type="number" value="2.3" step="0.01" min="0"></div>
+<div><label>قدرة الجهاز (وات)</label><input id="w" type="number" value="1500" min="0"></div>
+<div><label>ساعات التشغيل في اليوم</label><input id="h" type="number" value="6" step="0.5" min="0"></div>
+<div><label>عدد الأجهزة</label><input id="n" type="number" value="1" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">الكهرباء محسوبة على 30 يوم في الشهر وبسعر الكيلووات اللي إنت بتدخله. سعر الشريحة بيتغير حسب استهلاك البيت كله، فخد الرقم كتقدير للجهاز لوحده.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const km=+$('km').value||0, cons=+$('cons').value||0, lp=+$('lp').value||0;
+  const ep=+$('ep').value||0, w=+$('w').value||0, h=+$('h').value||0, n=+$('n').value||0;
+  const liters=km*cons/100, fuelMonth=liters*lp, perKm=km>0?fuelMonth/km:0;
+  const kwhDay=w/1000*h*n, elecMonth=kwhDay*30*ep, elecYear=elecMonth*12;
+  $('o').innerHTML=`
+   <div>تكلفة البنزين في الشهر</div>
+   <div class="big">${nf(fuelMonth)}</div>
+   <div style="margin-top:6px">${nf2(liters)} لتر، وتكلفة الكيلومتر ${nf2(perKm)} جنيه، والسنة ${nf(fuelMonth*12)}.</div>
+   <div style="margin-top:14px">تكلفة الكهرباء للجهاز/الأجهزة دي في الشهر</div>
+   <div class="big2">${nf(elecMonth)}</div>
+   <div style="margin-top:6px">${nf2(kwhDay)} كيلووات في اليوم، والسنة ${nf(elecYear)}.</div>
+   <table>
+    <tr><th>البند</th><th>شهري</th><th>سنوي</th></tr>
+    <tr><td>البنزين</td><td>${nf(fuelMonth)}</td><td>${nf(fuelMonth*12)}</td></tr>
+    <tr><td>الكهرباء</td><td>${nf(elecMonth)}</td><td>${nf(elecYear)}</td></tr>
+    <tr><td><b>الإجمالي</b></td><td><b>${nf(fuelMonth+elecMonth)}</b></td><td><b>${nf((fuelMonth+elecMonth)*12)}</b></td></tr>
+   </table>`;
+}
+['km','cons','lp','ep','w','h','n'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

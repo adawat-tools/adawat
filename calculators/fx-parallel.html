@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرق السعر الموازي والذهب — حاسبات</title>
+<meta name="description" content="حاسبة الفرق بين سعر الدولار الرسمي والموازي، وسعر جرام الذهب بالعيار من سعر الأونصة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / فرق السعر الموازي والذهب</div>
+  <h1>فرق السعر الموازي والذهب</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">أدخل السعرين اللي إنت شايفهم، والأداة تحسب الفرق بينهم، وتقولك المبلغ بالجنيه يجيب كام دولار على كل سعر، وتحسب سعر جرام الذهب بالعيار من سعر الأونصة.</p>
+<div class="grid">
+<div><label>السعر الرسمي للدولار (جنيه)</label><input id="off" type="number" value="48.5" step="0.01" min="0"></div>
+<div><label>السعر الموازي للدولار (جنيه)</label><input id="par" type="number" value="52" step="0.01" min="0"></div>
+<div><label>المبلغ اللي معاك (جنيه)</label><input id="amt" type="number" value="100000" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>سعر أونصة الذهب (دولار)</label><input id="oz" type="number" value="4200" step="0.01" min="0"></div>
+<div><label>العيار</label><select id="kar"><option value="24">24 (عيار ٩٩٩)</option><option value="21">21</option><option value="18">18</option><option value="14">14</option></select></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">الأسعار كلها بتدخلها بنفسك، الأداة مش بتجيب أسعار لحظة بلحظة. سعر الجرام = سعر الأونصة ÷ 31.1034768 × (العيار ÷ 24) × سعر الدولار، من غير مصنعية أو دمغة.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const off=+$('off').value||0, par=+$('par').value||0, amt=+$('amt').value||0;
+  const oz=+$('oz').value||0, kar=+$('kar').value||24;
+  const spread=par-off, spreadPct=off>0?(spread/off*100):0;
+  const usdOff=off>0?amt/off:0, usdPar=par>0?amt/par:0;
+  const gramUsd=oz/31.1034768, purity=kar/24;
+  const gramOff=gramUsd*purity*off, gramPar=gramUsd*purity*par;
+  $('o').innerHTML=`
+   <div>الفرق بين السعر الرسمي والموازي</div>
+   <div class="big">${nf2(spread)} جنيه للدولار</div>
+   <div style="margin-top:6px">يعني الموازي أغلى بنسبة ${nf2(spreadPct)}% من الرسمي.</div>
+   <table>
+    <tr><th></th><th>بالسعر الرسمي</th><th>بالسعر الموازي</th></tr>
+    <tr><td>${nf(amt)} جنيه تجيب</td><td>${nf2(usdOff)} دولار</td><td>${nf2(usdPar)} دولار</td></tr>
+    <tr><td>فرق الدولارات</td><td colspan="2">${nf2(usdOff-usdPar)} دولار</td></tr>
+   </table>
+   <div style="margin-top:12px">سعر جرام الذهب عيار ${nf(kar)}</div>
+   <div class="big2">${nf2(gramPar)} جنيه</div>
+   <div style="margin-top:6px">بالسعر الرسمي كان ${nf2(gramOff)} جنيه، يعني الفرق ${nf2(gramPar-gramOff)} جنيه في الجرام.</div>`;
+}
+['off','par','amt','oz','kar'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

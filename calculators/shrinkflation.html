@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مؤشر تصغير العبوة — حاسبات</title>
+<meta name="description" content="حاسبة تكشف الزيادة الحقيقية في السعر لما الحجم يقل والسعر يفضل زي ما هو أو يزيد شوية.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / مؤشر تصغير العبوة</div>
+  <h1>مؤشر تصغير العبوة</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">قارن العبوة القديمة بالجديدة: الحجم والسعر. الأداة تحسب سعر الوحدة قبل وبعد، وتطلع نسبة الزيادة الحقيقية اللي مش ظاهرة على العلبة.</p>
+<div class="grid">
+<div><label>الحجم القديم (جرام أو مل)</label><input id="s1" type="number" value="1000" min="0"></div>
+<div><label>السعر القديم</label><input id="p1" type="number" value="25" step="0.01" min="0"></div>
+<div><label>الحجم الجديد</label><input id="s2" type="number" value="850" min="0"></div>
+<div><label>السعر الجديد</label><input id="p2" type="number" value="27" step="0.01" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">سعر الوحدة = السعر ÷ الحجم. مقارنة سعر الوحدة بتكشف التغيير الحقيقي حتى لو السعر الظاهر مااتغيرش.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const s1=+$('s1').value||0, p1=+$('p1').value||0, s2=+$('s2').value||0, p2=+$('p2').value||0;
+  const u1=s1>0?p1/s1:0, u2=s2>0?p2/s2:0;
+  const up=u1>0?((u2-u1)/u1*100):0;
+  const sizePct=s1>0?((s2-s1)/s1*100):0;
+  const pricePct=p1>0?((p2-p1)/p1*100):0;
+  const samePrice=s1>0?p2*(s1/s2):0;
+  $('o').innerHTML=`
+   <div>الزيادة الحقيقية في سعر الوحدة</div>
+   <div class="big">${nf2(up)}%</div>
+   <div style="margin-top:6px">مع إن السعر الظاهر على العلبة اتغير ${nf2(pricePct)}% بس.</div>
+   <table>
+    <tr><th></th><th>قديم</th><th>جديد</th></tr>
+    <tr><td>الحجم</td><td>${nf(s1)}</td><td>${nf(s2)}</td></tr>
+    <tr><td>السعر</td><td>${nf2(p1)}</td><td>${nf2(p2)}</td></tr>
+    <tr><td>سعر الوحدة</td><td>${nf2(u1*1000)} / 1000</td><td>${nf2(u2*1000)} / 1000</td></tr>
+    <tr><td>تغيير الحجم</td><td colspan="2">${nf2(sizePct)}%</td></tr>
+   </table>
+   <div style="margin-top:12px">لو كان الحجم فضل زي ما هو، السعر كان المفروض يبقى</div>
+   <div class="big2">${nf2(samePrice)}</div>
+   <div style="margin-top:6px">يعني الفرق اللي دفعته على الحجم القديم ${nf2(p2-samePrice)}.</div>`;
+}
+['s1','p1','s2','p2'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
