@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="Explore practical DIY repair and maintenance guides for household appliances and vehicles. Diagnose common problems, estimate repair costs, and extend the life of your equipment.">
+  <meta name="keywords" content="DIY repair, appliance maintenance, car maintenance, repair guides, home appliance troubleshooting, vehicle longevity">
+  <title>DIY Repair & Longevity Guides | Adawat</title>
+
+  <!-- Replace the placeholder domain with the real domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/repair-guides.html">
+
+  <meta property="og:title" content="DIY Repair & Longevity Guides | Adawat">
+  <meta property="og:description" content="Practical repair and maintenance guides to help extend the life of household appliances and vehicles.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json" id="application-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "A free browser-based directory of DIY repair and maintenance guides for household appliances and vehicles.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json" id="faq-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are these repair guides free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All guides in this directory are free to browse and use. Some repairs may require purchasing replacement parts or tools."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I repair every appliance myself?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Simple maintenance and low-risk troubleshooting may be suitable for DIY, but electrical, gas, refrigerant, and other hazardous repairs should be handled by qualified professionals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How accurate are the estimated repair costs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Costs are illustrative estimates and vary by country, model, labor rates, part availability, and supplier. Always check current local prices."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I save a repair guide?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Select the save button on any guide. Your saved guides are stored locally in your browser and remain available on the same device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I call a professional?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Contact a qualified technician whenever a repair involves mains electricity, gas leaks, high-pressure systems, airbags, brakes, structural components, or uncertainty about safe procedures."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface2: #f8fafc;
+      --ink: #18263a;
+      --muted: #718096;
+      --primary: #176b61;
+      --primary-dark: #10554e;
+      --accent: #e8a344;
+      --border: #e5eaf0;
+      --success: #16845d;
+      --warning: #a96714;
+      --danger: #bd4545;
+      --shadow: 0 8px 30px rgba(23, 39, 62, .055);
+      --radius: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: #101b2d;
+      color: white;
+      padding: 17px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: -.8px;
+      color: white;
+    }
+
+    .brand span {
+      color: #6bc5b4;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .header-note {
+      color: #b5c1d1;
+      font-size: 12px;
+    }
+
+    .language-btn {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: #101b2d;
+      color: white;
+      padding: 54px 0 75px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      color: #78cdbb;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      letter-spacing: -1.5px;
+      line-height: 1.16;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      color: #c2cbd7;
+      max-width: 660px;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: -32px;
+      position: relative;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 19px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 27px;
+      font-weight: 850;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    main {
+      padding: 32px 0 65px;
+    }
+
+    .ad-slot {
+      min-height: 85px;
+      border: 1px dashed #c9d2dd;
+      border-radius: 12px;
+      background: #edf1f6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 27px;
+      color: #8995a5;
+      text-align: center;
+      font-size: 12px;
+      gap: 3px;
+    }
+
+    .ad-slot strong {
+      color: #66758a;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-heading {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: -.5px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) 180px 180px;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      min-width: 0;
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      background: white;
+      color: var(--ink);
+    }
+
+    .field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(23,107,97,.1);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap input {
+      padding-left: 39px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 10px;
+      color: #8794a5;
+    }
+
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 17px 0;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: #627087;
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .results-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .guide-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      min-width: 0;
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 11px;
+      background: #eaf4f1;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+    }
+
+    .category {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      background: #eaf4f1;
+      padding: 5px 9px;
+      border-radius: 30px;
+      white-space: nowrap;
+    }
+
+    .guide-card h3 {
+      font-size: 16px;
+      margin: 0 0 8px;
+      line-height: 1.4;
+    }
+
+    .guide-card p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 13px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 11px;
+      color: #738197;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .risk {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    .risk.low {
+      color: var(--success);
+      background: #e8f5ee;
+    }
+
+    .risk.medium {
+      color: var(--warning);
+      background: #fff4e4;
+    }
+
+    .risk.high {
+      color: var(--danger);
+      background: #fceaea;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .btn {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      flex: 1;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn.saved {
+      background: #e8f5ee;
+      border-color: #b7dfca;
+      color: var(--success);
+    }
+
+    .btn.danger {
+      color: var(--danger);
+    }
+
+    .empty {
+      padding: 35px 15px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1/-1;
+      font-size: 13px;
+    }
+
+    .saved-section {
+      margin-top: 28px;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface2);
+    }
+
+    .saved-item strong {
+      font-size: 13px;
+    }
+
+    .saved-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .last-updated {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 14px;
+    }
+
+    .guide-details {
+      display: none;
+      margin-top: 20px;
+      padding: 22px;
+      border: 1px solid #cfe3dc;
+      border-radius: 12px;
+      background: #f5fbf8;
+    }
+
+    .guide-details.open {
+      display: block;
+    }
+
+    .guide-details h3 {
+      margin-top: 0;
+    }
+
+    .detail-steps {
+      padding-left: 22px;
+      font-size: 13px;
+    }
+
+    .detail-steps li {
+      margin: 9px 0;
+    }
+
+    .safety-box {
+      background: #fff4e8;
+      border-left: 4px solid var(--accent);
+      padding: 13px;
+      border-radius: 7px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #79511c;
+    }
+
+    .content-section {
+      margin-top: 30px;
+    }
+
+    .content-section h2 {
+      font-size: 23px;
+      margin: 0 0 14px;
+      letter-spacing: -.5px;
+    }
+
+    .content-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+    }
+
+    .steps-list {
+      padding-left: 22px;
+      margin: 0;
+    }
+
+    .steps-list li {
+      padding: 6px 0;
+      font-size: 14px;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .example-box {
+      background: #f7f9fc;
+      padding: 17px;
+      border-radius: 10px;
+    }
+
+    .example-box h3 {
+      font-size: 14px;
+      margin: 0 0 9px;
+    }
+
+    .example-box p {
+      margin: 0;
+      font-size: 13px;
+      color: #617087;
+    }
+
+    .saving {
+      font-size: 29px;
+      font-weight: 850;
+      color: var(--success);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-item h3 {
+      font-size: 14px;
+      margin: 0 0 7px;
+    }
+
+    .faq-item p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .related-link {
+      display: block;
+      padding: 15px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color .2s;
+    }
+
+    .related-link:hover {
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    .related-link strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .related-link span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer {
+      background: #101b2d;
+      color: #aab8c9;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    [dir="rtl"] {
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    [dir="rtl"] .search-wrap input {
+      padding-left: 13px;
+      padding-right: 39px;
+    }
+
+    [dir="rtl"] .search-icon {
+      left: auto;
+      right: 13px;
+    }
+
+    [dir="rtl"] .steps-list,
+    [dir="rtl"] .detail-steps {
+      padding-left: 0;
+      padding-right: 22px;
+    }
+
+    [dir="rtl"] .safety-box {
+      border-left: 0;
+      border-right: 4px solid var(--accent);
+    }
+
+    [dir="rtl"] .last-updated {
+      text-align: left;
+    }
+
+    [dir="rtl"] .results-line {
+      direction: rtl;
+    }
+
+    @media(max-width: 850px) {
+      .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .search-wrap {
+        grid-column: 1/-1;
+      }
+    }
+
+    @media(max-width: 580px) {
+      .container {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .hero {
+        padding: 40px 0 60px;
+      }
+
+      .header-note {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+      }
+
+      .stat {
+        padding: 13px;
+      }
+
+      .stat-value {
+        font-size: 23px;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .search-wrap {
+        grid-column: auto;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .example-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .related-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .saved-item {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="../index.html" class="brand" aria-label="Adawat home">Adaw<span>at</span></a>
+    <div class="header-right">
+      <span class="header-note" data-i18n="headerNote">Free practical browser tools</span>
+      <button class="language-btn" id="languageToggle" type="button">العربية</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow" data-i18n="eyebrow">REPAIR SMARTER · WASTE LESS</div>
+    <h1 data-i18n="heroTitle">DIY Repair & Longevity Guides</h1>
+    <p data-i18n="heroDescription">Discover practical maintenance and troubleshooting guides for household appliances and vehicles. Make informed decisions, reduce unnecessary replacement costs, and extend the useful life of what you own.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-value" id="totalGuides">16</span>
+      <span class="stat-label" data-i18n="statGuides">Repair guides</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="applianceCount">10</span>
+      <span class="stat-label" data-i18n="statAppliances">Appliance guides</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="vehicleCount">6</span>
+      <span class="stat-label" data-i18n="statVehicles">Vehicle guides</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="savedCount">0</span>
+      <span class="stat-label" data-i18n="statSaved">Saved guides</span>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+  <div class="ad-slot" aria-label="Advertisement placeholder">
+    <strong data-i18n="adLabel">ADVERTISEMENT</strong>
+    <span data-i18n="adText">Advertisement space · 728 × 90</span>
+  </div>
+
+  <section class="panel" id="tool">
+    <h2 class="section-heading" data-i18n="directoryTitle">Repair guide directory</h2>
+    <p class="section-description" data-i18n="directoryDescription">Search common problems, compare maintenance options, and explore practical guidance.</p>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input class="field" type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search problems, devices, or keywords..." autocomplete="off">
+      </div>
+
+      <select class="field" id="sortSelect" aria-label="Sort guides">
+        <option value="default" data-i18n="sortDefault">Recommended order</option>
+        <option value="cost" data-i18n="sortCost">Lowest repair cost</option>
+        <option value="time" data-i18n="sortTime">Shortest repair time</option>
+        <option value="risk" data-i18n="sortRisk">Lowest risk</option>
+        <option value="name" data-i18n="sortName">Alphabetical</option>
+      </select>
+
+      <select class="field" id="currencySelect" aria-label="Currency">
+        <option value="USD">USD ($)</option>
+        <option value="EGP">EGP (E£)</option>
+        <option value="EUR">EUR (€)</option>
+      </select>
+    </div>
+
+    <div class="filter-tags" id="filterTags">
+      <button class="filter-btn active" data-filter="all" data-i18n="filterAll">All guides</button>
+      <button class="filter-btn" data-filter="appliance" data-i18n="filterAppliance">Home appliances</button>
+      <button class="filter-btn" data-filter="vehicle" data-i18n="filterVehicle">Vehicles</button>
+      <button class="filter-btn" data-filter="low" data-i18n="filterLow">Low risk</button>
+      <button class="filter-btn" data-filter="medium" data-i18n="filterMedium">Medium risk</button>
+    </div>
+
+    <div class="results-line">
+      <span id="resultCount">Showing 16 guides</span>
+      <button class="btn danger" id="clearFilters" type="button" data-i18n="clearFilters">Clear filters</button>
+    </div>
+
+    <div class="guide-grid" id="guideGrid"></div>
+
+    <div class="guide-details" id="guideDetails" aria-live="polite">
+      <button class="btn" id="closeDetails" type="button" data-i18n="closeDetails">Close guide ×</button>
+      <div id="detailContent"></div>
+    </div>
+
+    <div class="saved-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px">
+        <div>
+          <h2 class="section-heading" style="font-size:18px" data-i18n="savedTitle">Your saved guides</h2>
+          <p class="section-description" style="margin:0" data-i18n="savedDescription">Your personal reading list, stored on this device.</p>
+        </div>
+        <button class="btn danger" id="clearSaved" type="button" data-i18n="clearSaved">Remove all saved</button>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+
+    <div class="last-updated">
+      <span data-i18n="updatedLabel">Last updated:</span>
+      <time id="lastUpdated"></time>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 1: HOW TO USE -->
+  <section class="content-section">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <div class="content-card">
+      <ol class="steps-list">
+        <li data-i18n="how1">Choose a category, such as home appliances or vehicles, to narrow down the directory.</li>
+        <li data-i18n="how2">Enter the device name, symptom, or problem in the search box to find relevant guides instantly.</li>
+        <li data-i18n="how3">Use the sorting options to compare estimated costs, repair duration, and safety risk.</li>
+        <li data-i18n="how4">Open a guide to review the diagnostic checks, suggested actions, and required tools.</li>
+        <li data-i18n="how5">Save useful guides to your personal list so you can return to them later.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 2: REAL EXAMPLE -->
+  <section class="content-section">
+    <h2 data-i18n="exampleTitle">Real example</h2>
+    <div class="content-card">
+      <p style="font-size:14px;color:var(--muted);margin-top:0" data-i18n="exampleIntro">Consider a refrigerator that has stopped cooling properly because its condenser coils are covered in dust.</p>
+
+      <div class="example-grid">
+        <div class="example-box">
+          <h3 data-i18n="exampleBefore">Professional replacement scenario</h3>
+          <p data-i18n="exampleBeforeText">Assumed replacement or repair service cost: $180, including diagnosis and labor.</p>
+        </div>
+        <div class="example-box">
+          <h3 data-i18n="exampleAfter">Basic maintenance scenario</h3>
+          <p data-i18n="exampleAfterText">Estimated cost of a suitable cleaning brush: $12. The user performs safe external cleaning after disconnecting the appliance from power.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:19px">
+        <div class="saving">$168</div>
+        <strong style="font-size:13px" data-i18n="exampleSaving">Illustrative potential savings (180 − 12 = 168)</strong>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:0" data-i18n="exampleDisclaimer">This example assumes that dirty coils are the actual cause. It is not a guarantee of repair success. If cooling remains poor, seek a qualified technician.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 3: FAQ -->
+  <section class="content-section" id="faq">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <div class="content-card">
+
+      <div class="faq-item">
+        <h3 data-i18n="faqQ1">1. Are these repair guides free?</h3>
+        <p data-i18n="faqA1">Yes. All guides in this directory are free to browse and use. Some repairs may require purchasing replacement parts or tools.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 data-i18n="faqQ2">2. Can I repair every appliance myself?</h3>
+        <p data-i18n="faqA2">No. Simple maintenance and low-risk troubleshooting may be suitable for DIY, but electrical, gas, refrigerant, and other hazardous repairs should be handled by qualified professionals.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 data-i18n="faqQ3">3. How accurate are the estimated repair costs?</h3>
+        <p data-i18n="faqA3">Costs are illustrative estimates and vary by country, model, labor rates, part availability, and supplier. Always check current local prices.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 data-i18n="faqQ4">4. How can I save a repair guide?</h3>
+        <p data-i18n="faqA4">Select the save button on any guide. Your saved guides are stored locally in your browser and remain available on the same device.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 data-i18n="faqQ5">5. When should I call a professional?</h3>
+        <p data-i18n="faqA5">Contact a qualified technician whenever a repair involves mains electricity, gas leaks, high-pressure systems, airbags, brakes, structural components, or uncertainty about safe procedures.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 4: RELATED TOOLS -->
+  <section class="content-section">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <div class="related-grid">
+
+      <a href="gold-currency-monitor.html" class="related-link">
+        <strong data-i18n="related1Title">Cost Comparison</strong>
+        <span data-i18n="related1Desc">Compare expenses and identify potential savings.</span>
+      </a>
+
+      <a href="../index.html" class="related-link">
+        <strong data-i18n="related2Title">Shipping & Customs Calculator</strong>
+        <span data-i18n="related2Desc">Estimate delivery fees, customs, and import costs.</span>
+      </a>
+
+      <a href="shrinkflation-tracker.html" class="related-link">
+        <strong data-i18n="related3Title">Shrinkflation Tracker</strong>
+        <span data-i18n="related3Desc">Compare product quantities and price changes.</span>
+      </a>
+
+      <a href="debt-payoff.html" class="related-link">
+        <strong data-i18n="related4Title">Debt Repayment Calculator</strong>
+        <span data-i18n="related4Desc">Explore repayment schedules and debt reduction.</span>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="safety-box" style="margin-top:30px">
+    <strong data-i18n="globalSafetyTitle">Important safety notice</strong>
+    <p style="margin:5px 0 0" data-i18n="globalSafety">These examples are general educational information, not professional repair instructions. Always follow the manufacturer's service documentation. Disconnect power before appropriate maintenance. Never attempt work on gas systems, live electrical circuits, vehicle brakes, airbags, refrigerants, or other hazardous systems without the required qualifications. If unsure, stop and contact a professional.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Adawat</strong>
+    <p data-i18n="footerText">Free browser tools for smarter everyday decisions.</p>
+    <span>© <span id="year"></span> Adawat</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===========================
+   TRANSLATIONS
+=========================== */
+
+const translations = {
+  en: {
+    headerNote: "Free practical browser tools",
+    eyebrow: "REPAIR SMARTER · WASTE LESS",
+    heroTitle: "DIY Repair & Longevity Guides",
+    heroDescription: "Discover practical maintenance and troubleshooting guides for household appliances and vehicles. Make informed decisions, reduce unnecessary replacement costs, and extend the useful life of what you own.",
+    statGuides: "Repair guides",
+    statAppliances: "Appliance guides",
+    statVehicles: "Vehicle guides",
+    statSaved: "Saved guides",
+    adLabel: "ADVERTISEMENT",
+    adText: "Advertisement space · 728 × 90",
+    directoryTitle: "Repair guide directory",
+    directoryDescription: "Search common problems, compare maintenance options, and explore practical guidance.",
+    searchPlaceholder: "Search problems, devices, or keywords...",
+    sortDefault: "Recommended order",
+    sortCost: "Lowest repair cost",
+    sortTime: "Shortest repair time",
+    sortRisk: "Lowest risk",
+    sortName: "Alphabetical",
+    filterAll: "All guides",
+    filterAppliance: "Home appliances",
+    filterVehicle: "Vehicles",
+    filterLow: "Low risk",
+    filterMedium: "Medium risk",
+    clearFilters: "Clear filters",
+    closeDetails: "Close guide ×",
+    savedTitle: "Your saved guides",
+    savedDescription: "Your personal reading list, stored on this device.",
+    clearSaved: "Remove all saved",
+    updatedLabel: "Last updated:",
+    howTitle: "How to use",
+    how1: "Choose a category, such as home appliances or vehicles, to narrow down the directory.",
+    how2: "Enter the device name, symptom, or problem in the search box to find relevant guides instantly.",
+    how3: "Use the sorting options to compare estimated costs, repair duration, and safety risk.",
+    how4: "Open a guide to review the diagnostic checks, suggested actions, and required tools.",
+    how5: "Save useful guides to your personal list so you can return to them later.",
+    exampleTitle: "Real example",
+    exampleIntro: "Consider a refrigerator that has stopped cooling properly because its condenser coils are covered in dust.",
+    exampleBefore: "Professional replacement scenario",
+    exampleBeforeText: "Assumed replacement or repair service cost: $180, including diagnosis and labor.",
+    exampleAfter: "Basic maintenance scenario",
+    exampleAfterText: "Estimated cost of a suitable cleaning brush: $12. The user performs safe external cleaning after disconnecting the appliance from power.",
+    exampleSaving: "Illustrative potential savings (180 − 12 = 168)",
+    exampleDisclaimer: "This example assumes that dirty coils are the actual cause. It is not a guarantee of repair success. If cooling remains poor, seek a qualified technician.",
+    faqTitle: "Frequently asked questions",
+    faqQ1: "1. Are these repair guides free?",
+    faqA1: "Yes. All guides in this directory are free to browse and use. Some repairs may require purchasing replacement parts or tools.",
+    faqQ2: "2. Can I repair every appliance myself?",
+    faqA2: "No. Simple maintenance and low-risk troubleshooting may be suitable for DIY, but electrical, gas, refrigerant, and other hazardous repairs should be handled by qualified professionals.",
+    faqQ3: "3. How accurate are the estimated repair costs?",
+    faqA3: "Costs are illustrative estimates and vary by country, model, labor rates, part availability, and supplier. Always check current local prices.",
+    faqQ4: "4. How can I save a repair guide?",
+    faqA4: "Select the save button on any guide. Your saved guides are stored locally in your browser and remain available on the same device.",
+    faqQ5: "5. When should I call a professional?",
+    faqA5: "Contact a qualified technician whenever a repair involves mains electricity, gas leaks, high-pressure systems, airbags, brakes, structural components, or uncertainty about safe procedures.",
+    relatedTitle: "Related tools",
+    related1Title: "Cost Comparison",
+    related1Desc: "Compare expenses and identify potential savings.",
+    related2Title: "Shipping & Customs Calculator",
+    related2Desc: "Estimate delivery fees, customs, and import costs.",
+    related3Title: "Shrinkflation Tracker",
+    related3Desc: "Compare product quantities and price changes.",
+    related4Title: "Debt Repayment Calculator",
+    related4Desc: "Explore repayment schedules and debt reduction.",
+    globalSafetyTitle: "Important safety notice",
+    globalSafety: "These examples are general educational information, not professional repair instructions. Always follow the manufacturer's service documentation. Disconnect power before appropriate maintenance. Never attempt work on gas systems, live electrical circuits, vehicle brakes, airbags, refrigerants, or other hazardous systems without the required qualifications. If unsure, stop and contact a professional.",
+    footerText: "Free browser tools for smarter everyday decisions.",
+    categoryAppliance: "Appliance",
+    categoryVehicle: "Vehicle",
+    riskLow: "LOW RISK",
+    riskMedium: "MEDIUM RISK",
+    riskHigh: "HIGH RISK",
+    estimatedCost: "Est. cost",
+    estimatedTime: "Est. time",
+    minutes: "min",
+    hours: "hr",
+    days: "days",
+    viewGuide: "View guide",
+    save: "Save",
+    saved: "Saved ✓",
+    remove: "Remove",
+    noResults: "No matching guides found. Try another keyword or filter.",
+    showing: "Showing",
+    guides: "guides",
+    noSaved: "No saved guides yet. Select Save on a guide to add it here.",
+    confirmClear: "Remove all saved guides?",
+    diagnosis: "Initial checks",
+    actions: "Suggested actions",
+    tools: "Required tools",
+    safety: "Safety precautions",
+    repairCost: "Estimated parts cost",
+    warningTitle: "Safety warning",
+    notRepairable: "This issue may require a qualified technician. The information below is for preliminary assessment only.",
+    currencyNote: "Illustrative estimates only",
+    minutesShort: "min",
+    noData: "No data available."
+  },
+
+  ar: {
+    headerNote: "أدوات مجانية وعملية عبر المتصفح",
+    eyebrow: "أصلح بذكاء · قلل الهدر",
+    heroTitle: "أدلة الصيانة الذاتية وإطالة عمر الأجهزة",
+    heroDescription: "اكتشف أدلة عملية لصيانة وتشخيص أعطال الأجهزة المنزلية والسيارات. اتخذ قرارات مدروسة، وقلل تكاليف الاستبدال غير الضرورية، وأطل العمر الافتراضي لما تمتلكه.",
+    statGuides: "دليل صيانة",
+    statAppliances: "أدلة الأجهزة المنزلية",
+    statVehicles: "أدلة السيارات",
+    statSaved: "الأدلة المحفوظة",
+    adLabel: "مساحة إعلانية",
+    adText: "مساحة مخصصة للإعلان · 728 × 90",
+    directoryTitle: "دليل الصيانة والإصلاح",
+    directoryDescription: "ابحث عن الأعطال الشائعة وقارن خيارات الصيانة واستكشف الإرشادات العملية.",
+    searchPlaceholder: "ابحث عن عطل أو جهاز أو كلمة مفتاحية...",
+    sortDefault: "الترتيب المقترح",
+    sortCost: "أقل تكلفة إصلاح",
+    sortTime: "أقصر وقت إصلاح",
+    sortRisk: "أقل مستوى خطورة",
+    sortName: "ترتيب أبجدي",
+    filterAll: "كل الأدلة",
+    filterAppliance: "الأجهزة المنزلية",
+    filterVehicle: "السيارات",
+    filterLow: "خطورة منخفضة",
+    filterMedium: "خطورة متوسطة",
+    clearFilters: "مسح عوامل التصفية",
+    closeDetails: "إغلاق الدليل ×",
+    savedTitle: "الأدلة المحفوظة",
+    savedDescription: "قائمة القراءة الشخصية المحفوظة على هذا الجهاز.",
+    clearSaved: "حذف جميع المحفوظات",
+    updatedLabel: "آخر تحديث:",
+    howTitle: "كيفية الاستخدام",
+    how1: "اختر فئة مثل الأجهزة المنزلية أو السيارات لتحديد الأدلة التي تريد تصفحها.",
+    how2: "اكتب اسم الجهاز أو العَرَض أو المشكلة في مربع البحث للعثور على الأدلة المناسبة فوراً.",
+    how3: "استخدم خيارات الترتيب لمقارنة التكلفة التقديرية ومدة الإصلاح ومستوى الخطورة.",
+    how4: "افتح الدليل لمراجعة الفحوصات الأولية والإجراءات المقترحة والأدوات المطلوبة.",
+    how5: "احفظ الأدلة المفيدة في قائمتك الشخصية للعودة إليها لاحقاً.",
+    exampleTitle: "مثال عملي",
+    exampleIntro: "لنفترض أن الثلاجة لم تعد تبرد بشكل جيد بسبب تراكم الغبار على ملفات المكثف.",
+    exampleBefore: "سيناريو الإصلاح لدى فني",
+    exampleBeforeText: "تكلفة افتراضية لخدمة الفحص والإصلاح: 180 دولاراً، شاملة التشخيص وأجرة العمل.",
+    exampleAfter: "سيناريو الصيانة الأساسية",
+    exampleAfterText: "التكلفة التقديرية لفرشاة تنظيف مناسبة: 12 دولاراً. ينفذ المستخدم التنظيف الخارجي الآمن بعد فصل الجهاز عن الكهرباء.",
+    exampleSaving: "التوفير المحتمل التوضيحي (180 − 12 = 168)",
+    exampleDisclaimer: "يفترض المثال أن اتساخ الملفات هو السبب الفعلي. ولا يضمن نجاح الإصلاح. إذا استمرت مشكلة التبريد، اطلب مساعدة فني مؤهل.",
+    faqTitle: "الأسئلة الشائعة",
+    faqQ1: "1. هل أدلة الصيانة مجانية؟",
+    faqA1: "نعم. جميع الأدلة في هذا الدليل مجانية للتصفح والاستخدام. وقد تتطلب بعض الإصلاحات شراء قطع غيار أو أدوات.",
+    faqQ2: "2. هل يمكنني إصلاح كل الأجهزة بنفسي؟",
+    faqA2: "لا. قد تكون الصيانة البسيطة والتشخيص منخفض الخطورة مناسبين للتنفيذ الذاتي، لكن إصلاحات الكهرباء والغاز وغازات التبريد وغيرها من الأعمال الخطرة يجب أن يتولاها متخصصون مؤهلون.",
+    faqQ3: "3. ما مدى دقة تكاليف الإصلاح التقديرية؟",
+    faqA3: "التكاليف تقديرية للتوضيح، وتختلف حسب البلد والطراز وأجور العمالة وتوافر القطع والمورد. تحقق دائماً من الأسعار المحلية الحالية.",
+    faqQ4: "4. كيف أحفظ دليل صيانة؟",
+    faqA4: "اضغط زر الحفظ في أي دليل. تُخزن الأدلة المحفوظة محلياً في متصفحك وتظل متاحة على الجهاز نفسه.",
+    faqQ5: "5. متى يجب الاستعانة بفني متخصص؟",
+    faqA5: "تواصل مع فني مؤهل عندما يتضمن الإصلاح كهرباء التيار الرئيسي أو تسرب الغاز أو أنظمة الضغط العالي أو الوسائد الهوائية أو المكابح أو المكونات الهيكلية، أو عندما لا تكون متأكداً من سلامة الإجراءات.",
+    relatedTitle: "أدوات ذات صلة",
+    related1Title: "مقارنة التكاليف",
+    related1Desc: "قارن المصروفات واكتشف فرص التوفير المحتملة.",
+    related2Title: "حاسبة الشحن والجمارك",
+    related2Desc: "قدّر رسوم التوصيل والجمارك وتكاليف الاستيراد.",
+    related3Title: "متتبع تقليص أحجام المنتجات",
+    related3Desc: "قارن كميات المنتجات والتغيرات في أسعارها.",
+    related4Title: "حاسبة سداد الديون",
+    related4Desc: "استكشف جداول السداد وطرق تقليل الديون.",
+    globalSafetyTitle: "تنبيه مهم للسلامة",
+    globalSafety: "هذه الأمثلة معلومات تعليمية عامة وليست تعليمات إصلاح احترافية. اتبع دائماً وثائق الصيانة الصادرة عن الشركة المصنعة. افصل الكهرباء قبل أعمال الصيانة المناسبة. لا تحاول العمل على أنظمة الغاز أو الدوائر الكهربائية الحية أو مكابح السيارات أو الوسائد الهوائية أو غازات التبريد أو الأنظمة الخطرة الأخرى دون المؤهلات اللازمة. إذا لم تكن متأكداً، فتوقف واستعن بمتخصص.",
+    footerText: "أدوات مجانية عبر المتصفح لاتخاذ قرارات يومية أكثر ذكاءً.",
+    categoryAppliance: "جهاز منزلي",
+    categoryVehicle: "سيارة",
+    riskLow: "خطورة منخفضة",
+    riskMedium: "خطورة متوسطة",
+    riskHigh: "خطورة مرتفعة",
+    estimatedCost: "التكلفة التقديرية",
+    estimatedTime: "المدة التقديرية",
+    minutes: "دقيقة",
+    hours: "ساعة",
+    days: "أيام",
+    viewGuide: "عرض الدليل",
+    save: "حفظ",
+    saved: "محفوظ ✓",
+    remove: "حذف",
+    noResults: "لم يتم العثور على أدلة مطابقة. جرّب كلمة بحث أو تصفية أخرى.",
+    showing: "عرض",
+    guides: "أدلة",
+    noSaved: "لا توجد أدلة محفوظة بعد. اضغط على زر الحفظ لإضافة دليل إلى قائمتك.",
+    confirmClear: "هل تريد حذف جميع الأدلة المحفوظة؟",
+    diagnosis: "الفحوصات الأولية",
+    actions: "الإجراءات المقترحة",
+    tools: "الأدوات المطلوبة",
+    safety: "احتياطات السلامة",
+    repairCost: "التكلفة التقديرية للقطع",
+    warningTitle: "تحذير للسلامة",
+    notRepairable: "قد تتطلب هذه المشكلة فنيّاً مؤهلاً. المعلومات التالية للتقييم الأولي فقط.",
+    currencyNote: "تقديرات توضيحية فقط",
+    minutesShort: "دقيقة",
+    noData: "لا توجد بيانات متاحة."
+  }
+};
+
+/* ===========================
+   DEMO DATA
+=========================== */
+
+const guides = [
+  {
+    id: 1,
+    name: "Refrigerator not cooling",
+    nameAr: "الثلاجة لا تبرد بشكل كافٍ",
+    category: "appliance",
+    icon: "❄",
+    description: "Check airflow, door seals, and external condenser cleanliness.",
+    descriptionAr: "افحص تدفق الهواء وإحكام الباب ونظافة المكثف الخارجي.",
+    cost: 12,
+    time: 25,
+    risk: "low",
+    keywords: "fridge freezer cooling temperature coils dust",
+    diagnosis: ["Check whether the refrigerator has adequate space around its exterior.", "Inspect the door gasket for visible gaps or damage.", "Check whether external condenser areas are dusty, following the manufacturer's instructions."],
+    diagnosisAr: ["تأكد من وجود مساحة تهوية مناسبة حول الثلاجة.", "افحص الإطار المطاطي للباب بحثاً عن فجوات أو تلف ظاهر.", "تحقق من وجود غبار على مناطق المكثف الخارجية وفق تعليمات الشركة المصنعة."],
+    actions: ["Disconnect the appliance before permitted external cleaning.", "Clean accessible external surfaces using a suitable soft brush.", "Check that air vents are not blocked by stored items.", "If cooling remains poor, arrange professional diagnosis."],
+    actionsAr: ["افصل الجهاز عن الكهرباء قبل التنظيف الخارجي المسموح به.", "نظف الأسطح الخارجية التي يمكن الوصول إليها بفرشاة ناعمة مناسبة.", "تأكد من عدم انسداد فتحات الهواء بالأطعمة المخزنة.", "إذا استمر ضعف التبريد، اطلب فحصاً فنياً."],
+    tools: ["Soft cleaning brush", "Dry cloth"],
+    toolsAr: ["فرشاة تنظيف ناعمة", "قطعة قماش جافة"],
+    safety: "Do not remove electrical panels or touch refrigerant lines.",
+    safetyAr: "لا تفتح الأغطية الكهربائية ولا تلمس أنابيب غاز التبريد."
+  },
+  {
+    id: 2,
+    name: "Washing machine not draining",
+    nameAr: "الغسالة لا تصرف المياه",
+    category: "appliance",
+    icon: "◉",
+    description: "Understand common drainage blockages and preliminary checks.",
+    descriptionAr: "تعرف على أسباب انسداد التصريف والفحوصات الأولية.",
+    cost: 8,
+    time: 30,
+    risk: "medium",
+    keywords: "washer washing machine water drain filter blockage",
+    diagnosis: ["Check the drain hose for visible kinks.", "Consult the manual for the location of the user-serviceable filter.", "Look for an error code on the display."],
+    diagnosisAr: ["افحص خرطوم الصرف بحثاً عن التواءات واضحة.", "راجع الدليل لمعرفة مكان الفلتر المسموح للمستخدم بصيانته.", "تحقق من وجود رمز خطأ على الشاشة."],
+    actions: ["Disconnect power and turn off the water supply.", "Prepare a shallow container for residual water.", "Clean only the filter identified as user-serviceable in the manual.", "Reconnect and test according to the manual."],
+    actionsAr: ["افصل الكهرباء وأغلق مصدر المياه.", "جهز وعاءً منخفضاً لاستقبال المياه المتبقية.", "نظف فقط الفلتر الذي يحدد الدليل أنه قابل للصيانة بواسطة المستخدم.", "أعد التوصيل واختبر التشغيل وفق الدليل."],
+    tools: ["Container", "Towels", "Gloves"],
+    toolsAr: ["وعاء", "مناشف", "قفازات"],
+    safety: "Hot water may remain inside. Follow the manufacturer's drainage instructions.",
+    safetyAr: "قد تبقى مياه ساخنة داخل الغسالة. اتبع تعليمات الشركة المصنعة لتفريغ المياه."
+  },
+  {
+    id: 3,
+    name: "Air conditioner weak airflow",
+    nameAr: "ضعف تدفق الهواء في المكيف",
+    category: "appliance",
+    icon: "❄",
+    description: "Inspect accessible filters and unobstructed airflow.",
+    descriptionAr: "افحص الفلاتر التي يمكن الوصول إليها وتأكد من عدم إعاقة تدفق الهواء.",
+    cost: 10,
+    time: 20,
+    risk: "low",
+    keywords: "AC air conditioning filter airflow cooling split",
+    diagnosis: ["Check whether the filter indicator is active.", "Inspect the user-accessible air filter.", "Check that furniture does not obstruct the intake or outlet."],
+    diagnosisAr: ["تحقق من إضاءة مؤشر الفلتر.", "افحص فلتر الهواء الذي يمكن للمستخدم الوصول إليه.", "تأكد من عدم وجود أثاث يعوق مدخل الهواء أو مخرجه."],
+    actions: ["Switch the unit off.", "Remove and clean the filter as directed by the manual.", "Allow the filter to dry fully before reinstalling.", "Arrange service if airflow remains weak."],
+    actionsAr: ["أوقف تشغيل الجهاز.", "أزل الفلتر ونظفه حسب تعليمات الدليل.", "اترك الفلتر حتى يجف تماماً قبل إعادة تركيبه.", "اطلب الصيانة إذا استمر ضعف تدفق الهواء."],
+    tools: ["Vacuum cleaner", "Soft cloth"],
+    toolsAr: ["مكنسة كهربائية", "قطعة قماش ناعمة"],
+    safety: "Never open refrigerant circuits or electrical compartments.",
+    safetyAr: "لا تفتح دوائر غاز التبريد أو حجرات الكهرباء."
+  },
+  {
+    id: 4,
+    name: "Dishwasher leaves dishes dirty",
+    nameAr: "غسالة الأطباق تترك الأواني متسخة",
+    category: "appliance",
+    icon: "▤",
+    description: "Check loading, spray arm obstructions, and accessible filters.",
+    descriptionAr: "افحص ترتيب الأواني وفتحات الرش والفلاتر التي يمكن الوصول إليها.",
+    cost: 7,
+    time: 20,
+    risk: "low",
+    keywords: "dishwasher cleaning dirty dishes filter spray arm",
+    diagnosis: ["Check that dishes do not block the spray arms.", "Inspect the accessible filter for food debris.", "Check detergent suitability and dosage."],
+    diagnosisAr: ["تأكد من أن الأواني لا تعوق أذرع الرش.", "افحص الفلتر القابل للوصول بحثاً عن بقايا الطعام.", "تحقق من ملاءمة المنظف والكمية المستخدمة."],
+    actions: ["Remove debris from the accessible filter.", "Clean removable spray arms only as instructed.", "Reload dishes with adequate spacing.", "Run a suitable cleaning cycle."],
+    actionsAr: ["أزل البقايا من الفلتر القابل للوصول.", "نظف أذرع الرش القابلة للفك وفق التعليمات فقط.", "أعد ترتيب الأواني مع ترك مسافات كافية.", "شغل دورة تنظيف مناسبة."],
+    tools: ["Soft brush", "Cloth"],
+    toolsAr: ["فرشاة ناعمة", "قطعة قماش"],
+    safety: "Allow hot components to cool before handling.",
+    safetyAr: "اترك المكونات الساخنة حتى تبرد قبل التعامل معها."
+  },
+  {
+    id: 5,
+    name: "Electric kettle slow heating",
+    nameAr: "الغلاية الكهربائية بطيئة التسخين",
+    category: "appliance",
+    icon: "♨",
+    description: "Understand mineral scale buildup and safe descaling.",
+    descriptionAr: "تعرف على تراكم الترسبات المعدنية وطريقة إزالة التكلس الآمنة.",
+    cost: 4,
+    time: 25,
+    risk: "low",
+    keywords: "kettle slow boiling limescale mineral deposits",
+    diagnosis: ["Look for visible mineral deposits inside the kettle.", "Check whether the kettle is filled within the marked limits.", "Inspect the exterior for signs of damage."],
+    diagnosisAr: ["ابحث عن ترسبات معدنية ظاهرة داخل الغلاية.", "تأكد من ملء الغلاية ضمن الحدود المحددة.", "افحص الجزء الخارجي بحثاً عن علامات التلف."],
+    actions: ["Use a manufacturer-approved descaling method.", "Rinse thoroughly as instructed.", "Test the kettle with clean water."],
+    actionsAr: ["استخدم طريقة إزالة التكلس المعتمدة من الشركة المصنعة.", "اشطف الغلاية جيداً وفق التعليمات.", "اختبر الغلاية باستخدام ماء نظيف."],
+    tools: ["Approved descaling solution", "Soft cloth"],
+    toolsAr: ["محلول إزالة تكلس معتمد", "قطعة قماش ناعمة"],
+    safety: "Never immerse the electrical base in water.",
+    safetyAr: "لا تغمر القاعدة الكهربائية في الماء مطلقاً."
+  },
+  {
+    id: 6,
+    name: "Vacuum cleaner losing suction",
+    nameAr: "المكنسة الكهربائية ضعيفة الشفط",
+    category: "appliance",
+    icon: "◌",
+    description: "Check the dust container, filters, and accessible airflow path.",
+    descriptionAr: "افحص حاوية الغبار والفلاتر ومسار الهواء الذي يمكن الوصول إليه.",
+    cost: 9,
+    time: 15,
+    risk: "low",
+    keywords: "vacuum cleaner suction weak filter dust blockage",
+    diagnosis: ["Check the dust container fill level.", "Inspect washable filters according to the manual.", "Look for visible obstruction in accessible hoses."],
+    diagnosisAr: ["افحص مستوى امتلاء حاوية الغبار.", "افحص الفلاتر القابلة للغسل وفق الدليل.", "ابحث عن انسداد ظاهر في الخراطيم التي يمكن الوصول إليها."],
+    actions: ["Switch off and unplug the cleaner.", "Empty the dust container.", "Clean or replace user-serviceable filters.", "Remove accessible debris without forcing tools into the motor."],
+    actionsAr: ["أوقف المكنسة وافصل القابس.", "أفرغ حاوية الغبار.", "نظف أو استبدل الفلاتر التي يمكن للمستخدم صيانتها.", "أزل العوائق الظاهرة دون إدخال أدوات بالقوة إلى المحرك."],
+    tools: ["Cleaning brush", "Replacement filter if required"],
+    toolsAr: ["فرشاة تنظيف", "فلتر بديل عند الحاجة"],
+    safety: "Never open the motor housing while connected to power.",
+    safetyAr: "لا تفتح غطاء المحرك أثناء توصيل الجهاز بالكهرباء."
+  },
+  {
+    id: 7,
+    name: "Microwave door not closing",
+    nameAr: "باب الميكروويف لا يغلق بإحكام",
+    category: "appliance",
+    icon: "▣",
+    description: "Inspect the external door area and check for obstructions.",
+    descriptionAr: "افحص منطقة الباب الخارجية وتحقق من وجود عوائق.",
+    cost: 5,
+    time: 10,
+    risk: "high",
+    keywords: "microwave door latch seal closing",
+    diagnosis: ["Look for food debris around the external door edges.", "Check for visible damage to the door or hinges.", "Observe whether the door closes evenly."],
+    diagnosisAr: ["ابحث عن بقايا الطعام حول حواف الباب الخارجية.", "افحص الباب والمفصلات بحثاً عن تلف ظاهر.", "لاحظ ما إذا كان الباب يغلق بشكل متساوٍ."],
+    actions: ["Disconnect the microwave from power.", "Clean external accessible surfaces gently.", "Stop using the appliance if the door or seal is damaged.", "Arrange qualified inspection."],
+    actionsAr: ["افصل الميكروويف عن الكهرباء.", "نظف الأسطح الخارجية التي يمكن الوصول إليها برفق.", "توقف عن استخدام الجهاز إذا كان الباب أو الإطار تالفاً.", "اطلب فحصاً من فني مؤهل."],
+    tools: ["Soft cloth"],
+    toolsAr: ["قطعة قماش ناعمة"],
+    safety: "Microwave door and interlock repairs require a qualified technician. Never bypass safety switches.",
+    safetyAr: "إصلاح الباب ومفاتيح الأمان في الميكروويف يتطلب فنيّاً مؤهلاً. لا تتجاوز مفاتيح الأمان مطلقاً."
+  },
+  {
+    id: 8,
+    name: "Oven heats unevenly",
+    nameAr: "الفرن يسخن بشكل غير متساوٍ",
+    category: "appliance",
+    icon: "▥",
+    description: "Check rack positioning and basic operating conditions.",
+    descriptionAr: "افحص موضع الرف وظروف التشغيل الأساسية.",
+    cost: 6,
+    time: 15,
+    risk: "medium",
+    keywords: "oven uneven heating temperature cooking",
+    diagnosis: ["Check the rack position and oven loading.", "Confirm that the selected operating mode is appropriate.", "Observe whether the issue happens with all cooking modes."],
+    diagnosisAr: ["تحقق من موضع الرف وطريقة توزيع الطعام.", "تأكد من اختيار وضع التشغيل المناسب.", "لاحظ ما إذا كانت المشكلة تحدث في جميع أوضاع الطهي."],
+    actions: ["Avoid overcrowding the oven.", "Use the manufacturer's recommended rack position.", "Check the door closes properly.", "Contact service if heating remains uneven."],
+    actionsAr: ["تجنب تكديس الطعام داخل الفرن.", "استخدم موضع الرف الموصى به من الشركة المصنعة.", "تأكد من إغلاق الباب بشكل صحيح.", "تواصل مع الصيانة إذا استمر عدم انتظام التسخين."],
+    tools: ["Oven thermometer"],
+    toolsAr: ["ميزان حرارة للفرن"],
+    safety: "Gas and electrical oven repairs must be performed by qualified technicians.",
+    safetyAr: "يجب أن ينفذ الفنيون المؤهلون إصلاحات أفران الغاز والكهرباء."
+  },
+  {
+    id: 9,
+    name: "Water heater temperature fluctuation",
+    nameAr: "تذبذب درجة حرارة سخان المياه",
+    category: "appliance",
+    icon: "♨",
+    description: "Identify basic usage patterns and when professional inspection is needed.",
+    descriptionAr: "تعرف على أنماط الاستخدام الأساسية ومتى يلزم الفحص المتخصص.",
+    cost: 15,
+    time: 15,
+    risk: "high",
+    keywords: "water heater temperature hot water fluctuation",
+    diagnosis: ["Record when temperature changes occur.", "Check whether several taps are being used simultaneously.", "Look for visible external warning indicators."],
+    diagnosisAr: ["سجل الأوقات التي تتغير فيها درجة الحرارة.", "تحقق مما إذا كانت عدة صنابير تستخدم في الوقت نفسه.", "ابحث عن مؤشرات تحذير خارجية ظاهرة."],
+    actions: ["Stop using the unit if leakage, unusual smell, or warning signs appear.", "Check the manufacturer's operating instructions.", "Arrange professional inspection."],
+    actionsAr: ["أوقف استخدام الجهاز عند وجود تسرب أو رائحة غير معتادة أو علامات تحذير.", "راجع تعليمات التشغيل الصادرة عن الشركة المصنعة.", "اطلب فحصاً فنياً متخصصاً."],
+    tools: ["No DIY repair tools recommended"],
+    toolsAr: ["لا يوصى باستخدام أدوات إصلاح ذاتي"],
+    safety: "Do not open the heater or adjust gas and electrical components.",
+    safetyAr: "لا تفتح السخان ولا تعدل مكونات الغاز أو الكهرباء."
+  },
+  {
+    id: 10,
+    name: "Ceiling fan wobbling",
+    nameAr: "مروحة السقف تهتز",
+    category: "appliance",
+    icon: "✳",
+    description: "Learn safe visual checks for fan blade imbalance.",
+    descriptionAr: "تعرف على الفحوصات البصرية الآمنة لاختلال توازن شفرات المروحة.",
+    cost: 8,
+    time: 20,
+    risk: "medium",
+    keywords: "ceiling fan wobble shaking noise blades",
+    diagnosis: ["Switch the fan off and wait until it stops completely.", "Observe whether blades appear visibly bent or damaged.", "Check for unusual movement at the ceiling mounting point from a safe distance."],
+    diagnosisAr: ["أوقف المروحة وانتظر حتى تتوقف تماماً.", "لاحظ ما إذا كانت الشفرات منحنية أو تالفة بشكل ظاهر.", "راقب حركة قاعدة التثبيت من مسافة آمنة."],
+    actions: ["Do not operate a visibly unstable fan.", "Have mounting and electrical connections checked by a qualified person.", "Use manufacturer-approved balancing accessories only where appropriate."],
+    actionsAr: ["لا تشغل المروحة إذا كانت غير مستقرة بشكل واضح.", "اطلب فحص قاعدة التثبيت والتوصيلات الكهربائية بواسطة شخص مؤهل.", "استخدم ملحقات الموازنة المعتمدة من الشركة المصنعة عند الحاجة."],
+    tools: ["Manufacturer-approved balancing kit"],
+    toolsAr: ["عدة موازنة معتمدة من الشركة المصنعة"],
+    safety: "Do not work at height or touch electrical connections without proper qualifications.",
+    safetyAr: "لا تعمل على ارتفاع ولا تلمس التوصيلات الكهربائية دون المؤهلات المناسبة."
+  },
+  {
+    id: 11,
+    name: "Car battery weak starting",
+    nameAr: "بطارية السيارة ضعيفة عند التشغيل",
+    category: "vehicle",
+    icon: "▣",
+    description: "Understand battery age, warning signs, and safe visual inspection.",
+    descriptionAr: "تعرف على عمر البطارية وعلامات الضعف والفحص البصري الآمن.",
+    cost: 15,
+    time: 15,
+    risk: "medium",
+    keywords: "car battery starting engine weak battery",
+    diagnosis: ["Check the battery age and dashboard warning indicators.", "Observe whether starting becomes slower over time.", "Look for visible corrosion without touching the terminals."],
+    diagnosisAr: ["تحقق من عمر البطارية ومؤشرات التحذير في لوحة القيادة.", "لاحظ ما إذا كان تشغيل المحرك أصبح أبطأ تدريجياً.", "ابحث عن التآكل الظاهر دون لمس الأقطاب."],
+    actions: ["Arrange a battery health test.", "Compare replacement specifications with the vehicle manual.", "Use a qualified technician for battery replacement when required."],
+    actionsAr: ["اطلب اختبار حالة البطارية.", "قارن مواصفات البطارية البديلة بدليل السيارة.", "استعن بفني مؤهل عند الحاجة لاستبدال البطارية."],
+    tools: ["Battery tester operated according to its instructions"],
+    toolsAr: ["جهاز اختبار بطارية يستخدم وفق تعليماته"],
+    safety: "Car batteries can cause burns, fires, and serious injury. Avoid terminal handling if untrained.",
+    safetyAr: "قد تسبب بطاريات السيارات حروقاً وحرائق وإصابات خطيرة. تجنب التعامل مع الأقطاب إذا لم تكن مدرباً."
+  },
+  {
+    id: 12,
+    name: "Car tire pressure warning",
+    nameAr: "تحذير ضغط إطارات السيارة",
+    category: "vehicle",
+    icon: "◉",
+    description: "Understand correct tire pressure checks and warning indicators.",
+    descriptionAr: "تعرف على فحص ضغط الإطارات الصحيح ومؤشرات التحذير.",
+    cost: 3,
+    time: 10,
+    risk: "low",
+    keywords: "car tire tyre pressure warning low inflation",
+    diagnosis: ["Check all tire pressures when tires are cold.", "Compare readings with the vehicle placard or owner's manual.", "Inspect tires visually for damage or obvious deflation."],
+    diagnosisAr: ["افحص ضغط جميع الإطارات عندما تكون باردة.", "قارن القراءات بالقيم الموجودة على ملصق السيارة أو في دليل المالك.", "افحص الإطارات بصرياً بحثاً عن التلف أو انخفاض الهواء الواضح."],
+    actions: ["Inflate tires to the manufacturer's recommended cold pressure.", "Recheck the pressure after inflation.", "Have damaged or repeatedly losing-pressure tires inspected."],
+    actionsAr: ["اضبط ضغط الإطارات على القيمة الموصى بها وهي باردة.", "أعد فحص الضغط بعد النفخ.", "اطلب فحص الإطارات التالفة أو التي تفقد الهواء باستمرار."],
+    tools: ["Tire pressure gauge", "Suitable air pump"],
+    toolsAr: ["مقياس ضغط الإطارات", "مضخة هواء مناسبة"],
+    safety: "Do not drive on visibly damaged or severely underinflated tires.",
+    safetyAr: "لا تقد السيارة بإطارات تالفة بشكل واضح أو منخفضة الضغط بشدة."
+  },
+  {
+    id: 13,
+    name: "Engine air filter maintenance",
+    nameAr: "صيانة فلتر هواء المحرك",
+    category: "vehicle",
+    icon: "▤",
+    description: "Understand inspection intervals and filter replacement basics.",
+    descriptionAr: "تعرف على مواعيد الفحص وأساسيات استبدال الفلتر.",
+    cost: 18,
+    time: 20,
+    risk: "low",
+    keywords: "engine air filter car maintenance fuel efficiency",
+    diagnosis: ["Consult the service schedule for your vehicle.", "Check the filter housing location in the owner's manual.", "Inspect the filter condition only where user access is permitted."],
+    diagnosisAr: ["راجع جدول الصيانة الخاص بسيارتك.", "تعرف على مكان علبة الفلتر في دليل المالك.", "افحص حالة الفلتر فقط إذا كان الوصول إليه مسموحاً للمستخدم."],
+    actions: ["Purchase the exact specified replacement filter.", "Follow the manufacturer's replacement instructions.", "Ensure the housing is properly secured."],
+    actionsAr: ["اشترِ فلتر الاستبدال بالمواصفات الدقيقة المطلوبة.", "اتبع تعليمات الاستبدال الصادرة عن الشركة المصنعة.", "تأكد من تثبيت الغطاء بشكل صحيح."],
+    tools: ["Correct replacement filter", "Manual-specified basic tools"],
+    toolsAr: ["فلتر بديل مطابق للمواصفات", "الأدوات الأساسية المحددة في الدليل"],
+    safety: "Do not operate the vehicle with an incorrectly installed or missing air filter.",
+    safetyAr: "لا تشغل السيارة بفلتر هواء غير مثبت بشكل صحيح أو غير موجود."
+  },
+  {
+    id: 14,
+    name: "Windshield wipers leaving streaks",
+    nameAr: "مساحات الزجاج تترك خطوطاً",
+    category: "vehicle",
+    icon: "≋",
+    description: "Check rubber condition and windshield cleanliness.",
+    descriptionAr: "افحص حالة المطاط ونظافة الزجاج الأمامي.",
+    cost: 12,
+    time: 10,
+    risk: "low",
+    keywords: "car windshield wiper blades streaks rain visibility",
+    diagnosis: ["Inspect the rubber edges for cracks or wear.", "Check the windshield for dirt or oily residue.", "Observe whether streaking affects visibility."],
+    diagnosisAr: ["افحص حواف المطاط بحثاً عن تشققات أو تآكل.", "تحقق من وجود أوساخ أو طبقة دهنية على الزجاج.", "لاحظ ما إذا كانت الخطوط تؤثر في الرؤية."],
+    actions: ["Clean the windshield with a suitable glass cleaner.", "Wipe blades gently using a suitable cloth.", "Replace worn blades with compatible parts."],
+    actionsAr: ["نظف الزجاج بمنظف زجاج مناسب.", "امسح الشفرات برفق بقطعة قماش مناسبة.", "استبدل الشفرات التالفة بقطع متوافقة."],
+    tools: ["Glass cleaner", "Soft microfiber cloth", "Compatible wiper blades"],
+    toolsAr: ["منظف زجاج", "قطعة قماش ناعمة", "شفرات مساحات متوافقة"],
+    safety: "Do not drive if visibility is compromised by faulty wipers.",
+    safetyAr: "لا تقد السيارة إذا كانت الرؤية متأثرة بسبب تلف المساحات."
+  },
+  {
+    id: 15,
+    name: "Car coolant level warning",
+    nameAr: "تحذير مستوى سائل تبريد السيارة",
+    category: "vehicle",
+    icon: "♨",
+    description: "Understand coolant warnings and safe engine-cooling precautions.",
+    descriptionAr: "تعرف على تحذيرات سائل التبريد واحتياطات سلامة المحرك.",
+    cost: 20,
+    time: 15,
+    risk: "high",
+    keywords: "engine coolant antifreeze overheating radiator warning",
+    diagnosis: ["Observe the temperature warning on the dashboard.", "Look for visible leaks only when the engine is cold.", "Check the owner's manual for the correct coolant specification."],
+    diagnosisAr: ["راقب تحذير درجة الحرارة على لوحة القيادة.", "ابحث عن تسرب ظاهر عندما يكون المحرك بارداً فقط.", "راجع دليل المالك لمعرفة مواصفات سائل التبريد الصحيح."],
+    actions: ["Stop safely if the engine overheats.", "Allow the engine to cool completely.", "Arrange professional diagnosis for low coolant or repeated warnings."],
+    actionsAr: ["توقف في مكان آمن إذا ارتفعت حرارة المحرك.", "اترك المحرك حتى يبرد تماماً.", "اطلب تشخيصاً فنياً عند انخفاض سائل التبريد أو تكرار التحذير."],
+    tools: ["No DIY repair tools recommended"],
+    toolsAr: ["لا يوصى باستخدام أدوات إصلاح ذاتي"],
+    safety: "Never open a hot cooling system. Pressurized coolant can cause severe burns.",
+    safetyAr: "لا تفتح نظام التبريد وهو ساخن مطلقاً. فقد يتسبب سائل التبريد المضغوط في حروق شديدة."
+  },
+  {
+    id: 16,
+    name: "Car engine oil maintenance",
+    nameAr: "صيانة زيت محرك السيارة",
+    category: "vehicle",
+    icon: "◉",
+    description: "Understand oil specifications, maintenance intervals, and level monitoring.",
+    descriptionAr: "تعرف على مواصفات الزيت ومواعيد الصيانة ومراقبة المستوى.",
+    cost: 35,
+    time: 20,
+    risk: "medium",
+    keywords: "engine oil change level maintenance lubricant viscosity",
+    diagnosis: ["Check the oil level using the method specified by the manufacturer.", "Review the maintenance schedule and oil specification.", "Look for warning lights or unusual oil leaks."],
+    diagnosisAr: ["افحص مستوى الزيت بالطريقة التي تحددها الشركة المصنعة.", "راجع جدول الصيانة ومواصفات الزيت المطلوبة.", "ابحث عن أضواء التحذير أو تسرب الزيت غير المعتاد."],
+    actions: ["Use only oil meeting the required specification.", "Keep a record of oil changes and mileage.", "Arrange professional service if warning lights or leaks appear."],
+    actionsAr: ["استخدم زيتاً يطابق المواصفات المطلوبة فقط.", "احتفظ بسجل لتغييرات الزيت والمسافة المقطوعة.", "اطلب الصيانة المتخصصة عند ظهور أضواء تحذير أو تسرب."],
+    tools: ["Manufacturer-approved engine oil", "Clean cloth", "Owner's manual"],
+    toolsAr: ["زيت محرك معتمد وفق المواصفات", "قطعة قماش نظيفة", "دليل مالك السيارة"],
+    safety: "Avoid hot engine surfaces. Oil changes require proper lifting equipment and safe disposal procedures.",
+    safetyAr: "تجنب أسطح المحرك الساخنة. يتطلب تغيير الزيت معدات رفع مناسبة وطرقاً آمنة للتخلص من الزيت المستعمل."
+  }
+];
+
+/* ===========================
+   APPLICATION STATE
+=========================== */
+
+let language = "en";
+let activeFilter = "all";
+let currentCurrency = "USD";
+let searchTerm = "";
+let activeGuide = null;
+
+const rates = {
+  USD: 1,
+  EGP: 50,
+  EUR: 0.92
+};
+
+const currencySymbols = {
+  USD: "$",
+  EGP: "E£",
+  EUR: "€"
+};
+
+const riskOrder = {
+  low: 1,
+  medium: 2,
+  high: 3
+};
+
+const storageKey = "adawat_diy_saved_guides_v1";
+
+let savedIds = [];
+
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  if (Array.isArray(stored)) {
+    savedIds = stored.filter(id => guides.some(g => g.id === id));
+  }
+} catch (error) {
+  savedIds = [];
+}
+
+/* ===========================
+   DOM HELPERS
+=========================== */
+
+const $ = selector => document.querySelector(selector);
+
+function t(key) {
+  return translations[language][key] || key;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function localizeGuide(guide, field) {
+  return language === "ar"
+    ? (guide[field + "Ar"] || guide[field])
+    : guide[field];
+}
+
+function formatCost(value) {
+  const converted = value * rates[currentCurrency];
+  const amount = currentCurrency === "EGP"
+    ? Math.round(converted).toLocaleString("en-US")
+    : converted.toFixed(2);
+
+  return currencySymbols[currentCurrency] + amount;
+}
+
+function formatDuration(minutes) {
+  if (language === "ar") {
+    return minutes < 60
+      ? minutes + " " + t("minutes")
+      : (minutes / 60).toFixed(1) + " " + t("hours");
+  }
+
+  return minutes < 60
+    ? minutes + " " + t("minutes")
+    : (minutes / 60).toFixed(1) + " " + t("hours");
+}
+
+function persistSaved() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(savedIds));
+  } catch (error) {
+    console.warn("Local storage is unavailable.");
+  }
+}
+
+/* ===========================
+   INTERNATIONALIZATION
+=========================== */
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (translations[language][key]) {
+      element.textContent = translations[language][key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const key = element.dataset.i18nPlaceholder;
+    if (translations[language][key]) {
+      element.placeholder = translations[language][key];
+    }
+  });
+
+  $("#languageToggle").textContent = language === "en" ? "العربية" : "English";
+
+  const sortOptions = $("#sortSelect").options;
+  const sortKeys = ["sortDefault", "sortCost", "sortTime", "sortRisk", "sortName"];
+
+  Array.from(sortOptions).forEach((option, index) => {
+    option.textContent = t(sortKeys[index]);
+  });
+
+  renderGuides();
+  renderSaved();
+  renderStats();
+
+  if (activeGuide !== null) {
+    renderDetails(activeGuide);
+  }
+}
+
+$("#languageToggle").addEventListener("click", () => {
+  language = language === "en" ? "ar" : "en";
+  applyLanguage();
+});
+
+/* ===========================
+   FILTERING AND SORTING
+=========================== */
+
+function getFilteredGuides() {
+  let result = [...guides];
+
+  if (activeFilter === "appliance" || activeFilter === "vehicle") {
+    result = result.filter(g => g.category === activeFilter);
+  } else if (activeFilter === "low" || activeFilter === "medium") {
+    result = result.filter(g => g.risk === activeFilter);
+  }
+
+  if (searchTerm.trim()) {
+    const query = searchTerm.toLowerCase().trim();
+
+    result = result.filter(g => {
+      const searchable = [
+        g.name,
+        g.nameAr,
+        g.description,
+        g.descriptionAr,
+        g.keywords,
+        g.category
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(query);
+    });
+  }
+
+  const sort = $("#sortSelect").value;
+
+  if (sort === "cost") {
+    result.sort((a, b) => a.cost - b.cost);
+  } else if (sort === "time") {
+    result.sort((a, b) => a.time - b.time);
+  } else if (sort === "risk") {
+    result.sort((a, b) => riskOrder[a.risk] - riskOrder[b.risk]);
+  } else if (sort === "name") {
+    result.sort((a, b) => {
+      const nameA = language === "ar" ? a.nameAr : a.name;
+      const nameB = language === "ar" ? b.nameAr : b.name;
+      return nameA.localeCompare(nameB);
+    });
+  }
+
+  return result;
+}
+
+function renderGuides() {
+  const filtered = getFilteredGuides();
+  const grid = $("#guideGrid");
+
+  $("#resultCount").textContent =
+    t("showing") + " " + filtered.length + " " + t("guides");
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty">${escapeHTML(t("noResults"))}</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(guide => {
+    const saved = savedIds.includes(guide.id);
+    const category = guide.category === "appliance"
+      ? t("categoryAppliance")
+      : t("categoryVehicle");
+
+    return `
+      <article class="guide-card">
+        <div class="card-top">
+          <div class="card-icon">${guide.icon}</div>
+          <span class="category">${escapeHTML(category)}</span>
+        </div>
+
+        <h3>${escapeHTML(localizeGuide(guide, "name"))}</h3>
+
+        <p>${escapeHTML(localizeGuide(guide, "description"))}</p>
+
+        <div class="card-meta">
+          <span>${escapeHTML(t("estimatedCost"))}: <strong>${formatCost(guide.cost)}</strong></span>
+          <span>${escapeHTML(t("estimatedTime"))}: <strong>${formatDuration(guide.time)}</strong></span>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <span class="risk ${guide.risk}">
+            ${escapeHTML(t("risk" + guide.risk.charAt(0).toUpperCase() + guide.risk.slice(1)))}
+          </span>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn primary" type="button" data-view="${guide.id}">
+            ${escapeHTML(t("viewGuide"))}
+          </button>
+          <button class="btn ${saved ? "saved" : ""}" type="button" data-save="${guide.id}">
+            ${saved ? escapeHTML(t("saved")) : escapeHTML(t("save"))}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* ===========================
+   DETAILS
+=========================== */
+
+function renderDetails(id) {
+  const guide = guides.find(g => g.id === id);
+  if (!guide) return;
+
+  activeGuide = id;
+
+  const diagnosis = language === "ar" ? guide.diagnosisAr : guide.diagnosis;
+  const actions = language === "ar" ? guide.actionsAr : guide.actions;
+  const tools = language === "ar" ? guide.toolsAr : guide.tools;
+  const safety = localizeGuide(guide, "safety");
+
+  const list = (items) => items.map(item =>
+    `<li>${escapeHTML(item)}</li>`
+  ).join("");
+
+  $("#detailContent").innerHTML = `
+    <h3>${guide.icon} ${escapeHTML(localizeGuide(guide, "name"))}</h3>
+    <p style="font-size:13px;color:var(--muted)">
+      ${escapeHTML(localizeGuide(guide, "description"))}
+    </p>
+
+    <div class="example-grid">
+      <div>
+        <h4>${escapeHTML(t("diagnosis"))}</h4>
+        <ol class="detail-steps">${list(diagnosis)}</ol>
+      </div>
+      <div>
+        <h4>${escapeHTML(t("actions"))}</h4>
+        <ol class="detail-steps">${list(actions)}</ol>
+      </div>
+    </div>
+
+    <h4>${escapeHTML(t("tools"))}</h4>
+    <ul class="detail-steps">${list(tools)}</ul>
+
+    <div class="safety-box">
+      <strong>${escapeHTML(t("safety"))}</strong>
+      <p>${escapeHTML(safety)}</p>
+      ${guide.risk === "high" ? `<strong>${escapeHTML(t("warningTitle"))}: </strong>${escapeHTML(t("notRepairable"))}` : ""}
+    </div>
+
+    <p style="font-size:11px;color:var(--muted);margin-top:14px">
+      ${escapeHTML(t("estimatedCost"))}: ${formatCost(guide.cost)} ·
+      ${escapeHTML(t("estimatedTime"))}: ${formatDuration(guide.time)} ·
+      ${escapeHTML(t("currencyNote"))}
+    </p>
+  `;
+
+  $("#guideDetails").classList.add("open");
+  $("#guideDetails").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* ===========================
+   SAVED GUIDES
+=========================== */
+
+function toggleSaved(id) {
+  if (savedIds.includes(id)) {
+    savedIds = savedIds.filter(item => item !== id);
+  } else {
+    savedIds.push(id);
+  }
+
+  persistSaved();
+  renderGuides();
+  renderSaved();
+  renderStats();
+}
+
+function renderSaved() {
+  const list = $("#savedList");
+
+  if (!savedIds.length) {
+    list.innerHTML = `<div class="empty">${escapeHTML(t("noSaved"))}</div>`;
+    return;
+  }
+
+  list.innerHTML = savedIds.map(id => {
+    const guide = guides.find(g => g.id === id);
+    if (!guide) return "";
+
+    return `
+      <div class="saved-item">
+        <div>
+          <strong>${guide.icon} ${escapeHTML(localizeGuide(guide, "name"))}</strong>
+          <small>${escapeHTML(guide.category === "appliance" ? t("categoryAppliance") : t("categoryVehicle"))} · ${formatCost(guide.cost)}</small>
+        </div>
+        <div style="display:flex;gap:7px;flex-shrink:0">
+          <button class="btn" type="button" data-saved-view="${id}">${escapeHTML(t("viewGuide"))}</button>
+          <button class="btn danger" type="button" data-remove="${id}">${escapeHTML(t("remove"))}</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderStats() {
+  $("#totalGuides").textContent = guides.length;
+  $("#applianceCount").textContent = guides.filter(g => g.category === "appliance").length;
+  $("#vehicleCount").textContent = guides.filter(g => g.category === "vehicle").length;
+  $("#savedCount").textContent = savedIds.length;
+}
+
+/* ===========================
+   EVENT HANDLERS
+=========================== */
+
+$("#guideGrid").addEventListener("click", event => {
+  const viewButton = event.target.closest("[data-view]");
+  const saveButton = event.target.closest("[data-save]");
+
+  if (viewButton) {
+    renderDetails(Number(viewButton.dataset.view));
+  }
+
+  if (saveButton) {
+    toggleSaved(Number(saveButton.dataset.save));
+  }
+});
+
+$("#savedList").addEventListener("click", event => {
+  const viewButton = event.target.closest("[data-saved-view]");
+  const removeButton = event.target.closest("[data-remove]");
+
+  if (viewButton) {
+    renderDetails(Number(viewButton.dataset.savedView));
+  }
+
+  if (removeButton) {
+    toggleSaved(Number(removeButton.dataset.remove));
+  }
+});
+
+$("#searchInput").addEventListener("input", event => {
+  searchTerm = event.target.value;
+  renderGuides();
+});
+
+$("#sortSelect").addEventListener("change", renderGuides);
+
+$("#currencySelect").addEventListener("change", event => {
+  currentCurrency = event.target.value;
+  renderGuides();
+  renderSaved();
+
+  if (activeGuide !== null) {
+    renderDetails(activeGuide);
+  }
+});
+
+$("#filterTags").addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+
+  activeFilter = button.dataset.filter;
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn === button);
+  });
+
+  renderGuides();
+});
+
+$("#clearFilters").addEventListener("click", () => {
+  activeFilter = "all";
+  searchTerm = "";
+
+  $("#searchInput").value = "";
+  $("#sortSelect").value = "default";
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === "all");
+  });
+
+  renderGuides();
+});
+
+$("#clearSaved").addEventListener("click", () => {
+  if (!savedIds.length) return;
+
+  if (!confirm(t("confirmClear"))) return;
+
+  savedIds = [];
+  persistSaved();
+  renderSaved();
+  renderGuides();
+  renderStats();
+});
+
+$("#closeDetails").addEventListener("click", () => {
+  activeGuide = null;
+  $("#guideDetails").classList.remove("open");
+});
+
+/* ===========================
+   INITIALIZATION
+=========================== */
+
+function initialize() {
+  $("#year").textContent = new Date().getFullYear();
+
+  $("#lastUpdated").textContent = new Intl.DateTimeFormat(
+    language === "ar" ? "ar-EG" : "en-US",
+    {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    }
+  ).format(new Date());
+
+  applyLanguage();
+  renderStats();
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
