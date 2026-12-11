@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الخصوصية الرقمية الدفاعي</title>
+<style>
+  :root{
+    --ink:#251f21; --ink2:#585254; --hair:#eae9ea; --teal:#73a89a; --teal-ink:#3d6b60;
+    --red:#ed313e; --red-soft:#fdecee; --sand:#f4efec; --well:#faf8f7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#fff; color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;
+    font-size:15px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:18px 14px 64px}
+  header{padding:4px 0 2px}
+  .eyebrow{font-size:12px;color:var(--ink2);margin:0;letter-spacing:.06em}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 8px;letter-spacing:-.01em}
+  h2{font-size:18px;line-height:1.4;margin:0 0 2px}
+  h3{font-size:15px;margin:20px 0 8px}
+  p{margin:0 0 10px}
+  .lede{color:var(--ink2);font-size:14px;margin:0 0 8px}
+  .meta{font-size:12px;color:var(--ink2);margin:0}
+  .callout{
+    background:var(--well); border:1px solid var(--hair); border-radius:12px;
+    padding:12px 14px; margin:14px 0; font-size:13.5px; color:var(--ink2);
+  }
+  .callout strong{color:var(--ink)}
+  section{border:1px solid var(--hair);border-radius:14px;padding:14px;margin:14px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .sec-num{font-size:12px;color:var(--ink2);white-space:nowrap}
+  .row{
+    border-top:1px solid var(--hair); padding:10px 0;
+    display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between;
+  }
+  .row:first-of-type{border-top:0}
+  .row-main{display:flex;align-items:center;gap:10px;flex:1 1 190px;min-width:0}
+  .row-label{font-size:14px}
+  .inp{
+    font:inherit; font-size:15px; color:var(--ink); background:#fff;
+    border:1px solid #d9d6d7; border-radius:8px; padding:9px 10px; min-height:44px;
+    min-width:0; max-width:100%;
+  }
+  .inp:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .inp[type=date]{width:158px}
+  .inp[type=number]{width:110px}
+  .inp-sm{width:96px}
+  .field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+  .field > label{font-size:13px;color:var(--ink2)}
+  .inline{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0}
+  .chip{
+    display:inline-block; font-size:12px; line-height:1.5; padding:3px 9px; border-radius:999px;
+    border:1px solid var(--hair); color:var(--ink2); background:#fff; white-space:nowrap;
+  }
+  .chip-ok{border-color:#cfe3dd;background:#f1f7f5;color:var(--teal-ink)}
+  .chip-bad{border-color:#f6c9ce;background:var(--red-soft);color:#a5202a}
+  .chip-idle{color:var(--ink2)}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--hair);cursor:pointer}
+  .check:first-of-type{border-top:0}
+  .check input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--teal);flex:0 0 auto}
+  .check-label{display:block;font-size:14px}
+  .check-hint{display:block;font-size:12.5px;color:var(--ink2)}
+  .bar{height:8px;border-radius:999px;background:var(--sand);overflow:hidden;margin:6px 0 8px}
+  .bar > span{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .18s ease}
+  .progress-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2)}
+  .progress-line b{color:var(--ink);font-weight:600}
+  ul.tips{margin:6px 0 0;padding-inline-start:20px;color:var(--ink2);font-size:13.5px}
+  ul.tips li{margin:4px 0}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  button{
+    font:inherit;font-size:14px;min-height:44px;padding:10px 16px;border-radius:10px;
+    border:1px solid #d9d6d7;background:#fff;color:var(--ink);cursor:pointer
+  }
+  button:hover{border-color:var(--ink2)}
+  button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  textarea.out{
+    width:100%;font:inherit;font-size:13px;line-height:1.7;border:1px solid var(--hair);
+    border-radius:10px;padding:10px;background:var(--well);color:var(--ink);resize:vertical;min-height:120px
+  }
+  .note{font-size:12px;color:var(--ink2);margin:6px 0 0}
+  footer{border-top:1px solid var(--hair);margin-top:22px;padding-top:14px;font-size:12px;color:var(--ink2)}
+  .hide{display:none !important}
+  @media (max-width:420px){
+    h1{font-size:21px}
+    .inp[type=date]{width:100%}
+    .row{align-items:stretch}
+    .row .inp{flex:1 1 100%}
+  }
+  @media print{
+    body{font-size:12px}
+    section{break-inside:avoid;border-color:#ccc}
+    .no-print{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">دليل عملي قابل للتعديل</p>
+    <h1>دليل الخصوصية الرقمية الدفاعي</h1>
+    <p class="lede">تحديثات الأجهزة، النسخ الاحتياطي، وأمان الحساب. كل الحسابات والاختيارات بتتم جوه المتصفح على جهازك، بدون إنترنت وبدون إرسال أي بيانات.</p>
+    <p class="meta">آخر مراجعة للمحتوى: ١١ ديسمبر ٢٠٢٦ · يعمل بدون إنترنت · ملف واحد</p>
+  </header>
+
+  <div class="callout">
+    <p style="margin:0"><strong>نطاق الدليل:</strong> دفاعي فقط، بيغطي التحديثات والنسخ الاحتياطي وحماية الحساب. مفيش فيه أي خطوة لاستغلال ثغرة، أو تجاوز حماية، أو إخفاء نشاط أو هوية، ومفيش أي أداة بتفتح حساب مش بتاعك.</p>
+  </div>
+
+  <section aria-labelledby="prog-h">
+    <div class="sec-head">
+      <h2 id="prog-h">الخطة كاملة</h2>
+      <span class="sec-num" data-progress-count>٠ من ١٧</span>
+    </div>
+    <div class="bar"><span data-progress-bar></span></div>
+    <div class="progress-line"><span>بنود مكتملة</span><b data-progress-pct>٠٪</b></div>
+    <p class="note">البنود بتتعدّ مكتملة لما تسجّل تاريخ حديث للتحديث، وتكمّل خطة النسخ الاحتياطي والجدولة واختبار الاستعادة، وتعلّم على بنود أمان الحساب.</p>
+  </section>
+
+  <section aria-labelledby="upd-h">
+    <div class="sec-head">
+      <h2 id="upd-h">١) التحديثات</h2>
+      <span class="sec-num">٦ بنود</span>
+    </div>
+    <p class="lede">سجّل تاريخ آخر تحديث لكل جهاز أو برنامج، والدليل هيقولك المتأخر.</p>
+
+    <div class="inline">
+      <label for="upd-max" style="font-size:13px;color:var(--ink2)">أقصى مدة من غير تحديث (يوم)</label>
+      <input class="inp inp-sm" type="number" id="upd-max" min="1" max="365" step="1" value="30" data-upd-max inputmode="numeric">
+    </div>
+
+    <div class="row" data-upd="os-phone">
+      <div class="row-main"><label class="row-label" for="upd-os-phone">نظام تشغيل الموبايل</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-os-phone" data-upd-input>
+    </div>
+    <div class="row" data-upd="os-pc">
+      <div class="row-main"><label class="row-label" for="upd-os-pc">نظام تشغيل الكمبيوتر</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-os-pc" data-upd-input>
+    </div>
+    <div class="row" data-upd="browser">
+      <div class="row-main"><label class="row-label" for="upd-browser">المتصفح</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-browser" data-upd-input>
+    </div>
+    <div class="row" data-upd="office">
+      <div class="row-main"><label class="row-label" for="upd-office">برامج المكتب وقراءة الملفات</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-office" data-upd-input>
+    </div>
+    <div class="row" data-upd="apps">
+      <div class="row-main"><label class="row-label" for="upd-apps">تطبيقات العمل الأساسية</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-apps" data-upd-input>
+    </div>
+    <div class="row" data-upd="network">
+      <div class="row-main"><label class="row-label" for="upd-network">الراوتر وأجهزة الشبكة</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-network" data-upd-input>
+    </div>
+
+    <ul class="tips">
+      <li>فعّل التحديث التلقائي في نظام التشغيل والمتصفح، وخلي التحديث الأمني ياخد أولوية على أي شغل تاني.</li>
+      <li>راجع التحديثات مرة كل أسبوع، والتحديثات الحرجة فورًا.</li>
+      <li>الجهاز أو البرنامج اللي مابقاش بياخد تحديثات أمان بيتغيّر أو بيتشال من الشغل.</li>
+      <li>نزّل التحديث من داخل الجهاز أو من الموقع الرسمي للمنتج، مش من رابط في رسالة.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bak-h">
+    <div class="sec-head">
+      <h2 id="bak-h">٢) النسخ الاحتياطي</h2>
+      <span class="sec-num">٣ بنود</span>
+    </div>
+    <p class="lede">النسخة اللي ما اتجربتش استعادتها مش نسخة مؤكدة.</p>
+
+    <h3>خطة <span dir="ltr">3-2-1</span></h3>
+    <div class="inline">
+      <label for="bak-copies" style="font-size:13px;color:var(--ink2)">عدد النسخ</label>
+      <input class="inp inp-sm" type="number" id="bak-copies" min="0" max="20" step="1" value="1" data-bak-copies inputmode="numeric">
+      <label for="bak-media" style="font-size:13px;color:var(--ink2)">عدد أنواع الوسائط</label>
+      <input class="inp inp-sm" type="number" id="bak-media" min="0" max="10" step="1" value="1" data-bak-media inputmode="numeric">
+      <label class="check" style="border:0;padding:0;gap:8px">
+        <input type="checkbox" data-bak-offsite>
+        <span class="check-label">فيه نسخة خارج مكان الجهاز</span>
+      </label>
+    </div>
+    <p><span class="chip chip-idle" data-bak321-chip>مسجّلش</span> <span class="note" data-bak321-note style="display:inline"></span></p>
+
+    <h3>جدول النسخ</h3>
+    <div class="inline">
+      <label for="bak-last" style="font-size:13px;color:var(--ink2)">آخر نسخة احتياطية</label>
+      <input class="inp" type="date" id="bak-last" data-bak-last>
+      <label for="bak-every" style="font-size:13px;color:var(--ink2)">كل (يوم)</label>
+      <input class="inp inp-sm" type="number" id="bak-every" min="1" max="365" step="1" value="7" data-bak-every inputmode="numeric">
+    </div>
+    <p><span class="chip chip-idle" data-bak-sched-chip>مسجّلش</span> <span class="note" data-bak-sched-note style="display:inline"></span></p>
+
+    <h3>اختبار الاستعادة</h3>
+    <div class="inline">
+      <label for="bak-restore" style="font-size:13px;color:var(--ink2)">آخر اختبار استعادة</label>
+      <input class="inp" type="date" id="bak-restore" data-bak-restore>
+      <label for="bak-restore-every" style="font-size:13px;color:var(--ink2)">كل (يوم)</label>
+      <input class="inp inp-sm" type="number" id="bak-restore-every" min="1" max="730" step="1" value="90" data-bak-restore-every inputmode="numeric">
+    </div>
+    <p><span class="chip chip-idle" data-bak-test-chip>مسجّلش</span> <span class="note" data-bak-test-note style="display:inline"></span></p>
+
+    <ul class="tips">
+      <li>اختار ملف واحد مهم وجرّب استعادته فعليًا، مش مجرد إنك تشوف إن النسخة موجودة.</li>
+      <li>حدّد إيه اللي بيتنسخ (مستندات، صور، بيانات برامج) وإيه اللي مستبعد، وراجع القايمة كل شهر.</li>
+      <li>لو النسخة على حساب سحابي، فعّل المصادقة الثنائية عليه وخلي أكواد الاستعادة برّه الجهاز.</li>
+      <li>سجّل تاريخ اختبار الاستعادة هنا، وكرره على الأقل كل ٣ شهور.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sec-h">
+    <div class="sec-head">
+      <h2 id="sec-h">٣) أمان الحساب</h2>
+      <span class="sec-num">٨ بنود</span>
+    </div>
+    <p class="lede">الهدف إن حد ما يقدرش يدخل الحساب حتى لو عرف كلمة السر.</p>
+
+    <label class="check"><input type="checkbox" data-check="pm">
+      <span><span class="check-label">مدير كلمات مرور مستخدم، وكلمة سر مختلفة لكل حساب</span>
+      <span class="check-hint">مفتاح واحد قوي بيفتح الخزنة، ومش بيتكتب في رسالة ولا ملف.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="mfa-mail">
+      <span><span class="check-label">مصادقة ثنائية على البريد الإلكتروني</span>
+      <span class="check-hint">البريد هو مفتاح استرداد باقي الحسابات، فبيتأمّن الأول.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="mfa-money">
+      <span><span class="check-label">مصادقة ثنائية على الحسابات المالية وحسابات الدفع</span>
+      <span class="check-hint">الحساب اللي فيه فلوس أو بيانات دفع ليه أقوى خطوة تحقق متاحة.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="codes">
+      <span><span class="check-label">أكواد الاستعادة محفوظة أو مطبوعة برّه الجهاز</span>
+      <span class="check-hint">لو التليفون ضاع، الأكواد هي طريق الرجوع للحساب.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="devices">
+      <span><span class="check-label">مراجعة الأجهزة والجلسات النشطة، وخروج أي جهاز مش معروف</span>
+      <span class="check-hint">راجعها كل شهر، وبعد أي تغيير في فريق العمل.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="apps">
+      <span><span class="check-label">مراجعة التطبيقات والأذونات المرتبطة بالحساب</span>
+      <span class="check-hint">أي تطبيق مش مستخدم بيتشال، وأي إذن زيادة بيتراجع.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="recovery">
+      <span><span class="check-label">بريد ورقم استرداد محدّثين</span>
+      <span class="check-hint">رقم قديم أو بريد مقفول بيقفل طريق الاسترداد وقت المشكلة.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="alerts">
+      <span><span class="check-label">تنبيهات تسجيل الدخول والتغييرات الحساسة مفعّلة</span>
+      <span class="check-hint">التنبيه بيوصلك وقت المحاولة، مش بعد ما يحصل الضرر.</span></span></label>
+
+    <h3>كلمات السر — إرشاد سريع</h3>
+    <ul class="tips">
+      <li>كلمة سر مختلفة لكل حساب، ومفتاح واحد طويل لمدير كلمات المرور.</li>
+      <li>مفتاح المدير يفضل خاص بيك: مش بيتشارك مع حد، ومش بيتكتب في رسالة ولا ملف مكشوف.</li>
+      <li>لو محتاج وصول بديل، استخدم خاصية الاسترداد أو الوصول في حالات الطوارئ الرسمية في مدير كلمات المرور، لو موجودة.</li>
+      <li>الأداة دي مش بتطلب منك تكتب كلمة سر ولا كود استعادة في أي خانة، ومفيش فيها خانة من النوع ده.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="out-h" class="no-print">
+    <div class="sec-head"><h2 id="out-h">ملخص للطباعة أو للمشاركة داخليًا</h2></div>
+    <div class="actions">
+      <button type="button" class="primary" data-act-summary>تجهيز الملخص</button>
+      <button type="button" data-act-copy>نسخ الملخص</button>
+      <button type="button" data-act-print>طباعة</button>
+      <button type="button" data-act-reset>تصفير البيانات</button>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="out">الملخص بيتجمّع من البنود اللي علّمتها فوق</label>
+      <textarea class="out" id="out" readonly data-out></textarea>
+    </div>
+    <p class="note" data-save-note>الحفظ المحلي جاهز.</p>
+  </section>
+
+  <footer>
+    كل الاختيارات والتواريخ بتتحفظ في متصفحك على الجهاز ده بس (تخزين محلي). مفيش سيرفر، ولا مكتبات خارجية، ولا إرسال لأي بيانات. لو مسحت بيانات المتصفح، البيانات دي بتروح، والملف بيفضل شغال من غيرها.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "instinct.privacy.v1";
+  var DEFAULTS = {
+    upd:{}, updMax:30,
+    copies:1, media:1, offsite:false,
+    lastBackup:"", everyDays:7,
+    lastRestore:"", restoreEvery:90,
+    checks:{}
+  };
+  var UPD_IDS = ["os-phone","os-pc","browser","office","apps","network"];
+  var CHECK_IDS = ["pm","mfa-mail","mfa-money","codes","devices","apps","recovery","alerts"];
+  var TOTAL_ITEMS = UPD_IDS.length + 3 + CHECK_IDS.length;
+
+  var $ = function(sel, root){ return (root||document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+
+  function num(v, fallback){
+    var n = parseFloat(v);
+    return isFinite(n) ? n : fallback;
+  }
+  function todayMidnight(){
+    var d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function parseDate(str){
+    if(!str) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if(!m) return null;
+    var d = new Date(+m[1], +m[2]-1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDays(d, n){
+    var c = new Date(d.getTime());
+    c.setDate(c.getDate() + n);
+    return c;
+  }
+  function daysBetween(a, b){
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function fmtDate(d){
+    if(!d) return "—";
+    return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+  }
+  function ar(n){
+    return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+
+  var S = load();
+
+  function load(){
+    try{
+      var raw = window.localStorage.getItem(KEY);
+      if(!raw) return clone(DEFAULTS);
+      var p = JSON.parse(raw) || {};
+      var s = clone(DEFAULTS);
+      for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) s[k] = p[k]; }
+      if(!s.upd || typeof s.upd !== "object") s.upd = {};
+      if(!s.checks || typeof s.checks !== "object") s.checks = {};
+      return s;
+    }catch(e){
+      return clone(DEFAULTS);
+    }
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function save(){
+    try{
+      window.localStorage.setItem(KEY, JSON.stringify(S));
+      var note = $("[data-save-note]");
+      if(note) note.textContent = "الحفظ المحلي جاهز: الاختيارات هتفضل موجودة لما تفتح الملف تاني على نفس الجهاز.";
+    }catch(e){
+      var n2 = $("[data-save-note]");
+      if(n2) n2.textContent = "المتصفح ده مش بيسمح بالحفظ المحلي، فالبيانات هتفضل ظاهرة بس في الجلسة الحالية.";
+    }
+  }
+
+  /* ---------- التحديثات ---------- */
+  function renderUpdates(){
+    var maxDays = num(S.updMax, 30);
+    if(!(maxDays >= 1)) maxDays = 30;
+    var now = todayMidnight();
+    var okCount = 0;
+    $$("[data-upd]").forEach(function(row){
+      var id = row.getAttribute("data-upd");
+      var input = $("[data-upd-input]", row);
+      var chip = $("[data-upd-chip]", row);
+      var val = S.upd[id] || "";
+      if(input.value !== val) input.value = val;
+      var d = parseDate(val);
+      chip.className = "chip chip-idle";
+      if(!d){
+        chip.textContent = "مسجّلش";
+      }else{
+        var age = daysBetween(d, now);
+        if(age < 0){
+          chip.className = "chip chip-idle";
+          chip.textContent = "تاريخ في المستقبل";
+        }else if(age > maxDays){
+          chip.className = "chip chip-bad";
+          chip.textContent = "متأخر " + ar(age - maxDays) + " يوم";
+        }else{
+          chip.className = "chip chip-ok";
+          chip.textContent = "تمام (آخر تحديث " + ar(age) + " يوم)";
+          okCount++;
+        }
+      }
+    });
+    return okCount;
+  }
+
+  /* ---------- النسخ الاحتياطي ---------- */
+  function renderBackup(){
+    var ok = 0;
+    var copies = Math.max(0, Math.floor(num(S.copies, 0)));
+    var media = Math.max(0, Math.floor(num(S.media, 0)));
+    var offsite = !!S.offsite;
+    var missing = [];
+    if(copies < 3) missing.push("محتاج " + ar(3 - copies) + " نسخة كمان (الهدف ٣)");
+    if(media < 2) missing.push("محتاج نوع وسيط تاني (الهدف ٢)");
+    if(!offsite) missing.push("نسخة خارج مكان الجهاز");
+    var chip321 = $("[data-bak321-chip]");
+    var note321 = $("[data-bak321-note]");
+    if(missing.length === 0){
+      chip321.className = "chip chip-ok";
+      chip321.textContent = "مطابق لخطة \u20663-2-1\u2069";
+      note321.textContent = "٣ نسخ على وسيطين، وواحدة منهم برّه المكان.";
+      ok++;
+    }else{
+      chip321.className = "chip chip-bad";
+      chip321.textContent = "ناقص";
+      note321.textContent = missing.join(" · ");
+    }
+
+    var now = todayMidnight();
+    var last = parseDate(S.lastBackup);
+    var every = Math.max(1, Math.floor(num(S.everyDays, 7)));
+    var chipS = $("[data-bak-sched-chip]");
+    var noteS = $("[data-bak-sched-note]");
+    if(!last){
+      chipS.className = "chip chip-idle";
+      chipS.textContent = "مسجّلش";
+      noteS.textContent = "سجّل تاريخ آخر نسخة عشان الجدول يتحسب.";
+    }else{
+      var due = addDays(last, every);
+      var diff = daysBetween(now, due); /* موجب = لسه، سالب = متأخرة */
+      if(diff < 0){
+        chipS.className = "chip chip-bad";
+        chipS.textContent = "متأخرة " + ar(-diff) + " يوم";
+        noteS.textContent = "النسخة كانت مستحقة في " + fmtDate(due) + ".";
+      }else{
+        chipS.className = "chip chip-ok";
+        chipS.textContent = "النسخة الجاية " + fmtDate(due);
+        noteS.textContent = diff === 0 ? "النسخة مستحقة النهارده." : "باقي " + ar(diff) + " يوم على الميعاد.";
+        ok++;
+      }
+    }
+
+    var lastR = parseDate(S.lastRestore);
+    var everyR = Math.max(1, Math.floor(num(S.restoreEvery, 90)));
+    var chipT = $("[data-bak-test-chip]");
+    var noteT = $("[data-bak-test-note]");
+    if(!lastR){
+      chipT.className = "chip chip-idle";
+      chipT.textContent = "مسجّلش";
+      noteT.textContent = "اختبار الاستعادة هو اللي بيأكد إن النسخة تنفع.";
+    }else{
+      var dueR = addDays(lastR, everyR);
+      var diffR = daysBetween(now, dueR);
+      if(diffR < 0){
+        chipT.className = "chip chip-bad";
+        chipT.textContent = "اختبار متأخر " + ar(-diffR) + " يوم";
+        noteT.textContent = "آخر اختبار " + fmtDate(lastR) + "، والميعاد كان " + fmtDate(dueR) + ".";
+      }else{
+        chipT.className = "chip chip-ok";
+        chipT.textContent = "اختبار ساري";
+        noteT.textContent = "آخر اختبار " + fmtDate(lastR) + "، والاختبار الجاي " + fmtDate(dueR) + ".";
+        ok++;
+      }
+    }
+    return ok;
+  }
+
+  /* ---------- أمان الحساب ---------- */
+  function renderChecks(){
+    var ok = 0;
+    $$("[data-check]").forEach(function(box){
+      var id = box.getAttribute("data-check");
+      box.checked = !!S.checks[id];
+      if(box.checked) ok++;
+    });
+    return ok;
+  }
+
+  function renderProgress(){
+    var updOk = renderUpdates();
+    var bakOk = renderBackup();
+    var chkOk = renderChecks();
+    var done = updOk + bakOk + chkOk;
+    var pct = Math.round(done / TOTAL_ITEMS * 100);
+    $("[data-progress-bar]").style.width = pct + "%";
+    $("[data-progress-pct]").textContent = pct + "٪";
+    $("[data-progress-count]").textContent = ar(done) + " من " + ar(TOTAL_ITEMS);
+  }
+
+  function buildSummary(){
+    var now = todayMidnight();
+    var lines = [];
+    lines.push("ملخص دليل الخصوصية الرقمية — " + fmtDate(now));
+    lines.push("");
+    lines.push("التحديثات:");
+    $$("[data-upd]").forEach(function(row){
+      var id = row.getAttribute("data-upd");
+      var label = $(".row-label", row).textContent.trim();
+      var d = parseDate(S.upd[id]);
+      var chip = $("[data-upd-chip]", row).textContent.trim();
+      lines.push("- " + label + ": " + (d ? fmtDate(d) : "مفيش تاريخ") + " — " + chip);
+    });
+    lines.push("");
+    lines.push("النسخ الاحتياطي:");
+    lines.push("- خطة النسخ: " + $("[data-bak321-chip]").textContent.trim() + " — " + $("[data-bak321-note]").textContent.trim());
+    lines.push("- الجدول: " + $("[data-bak-sched-chip]").textContent.trim() + " — " + $("[data-bak-sched-note]").textContent.trim());
+    lines.push("- اختبار الاستعادة: " + $("[data-bak-test-chip]").textContent.trim() + " — " + $("[data-bak-test-note]").textContent.trim());
+    lines.push("");
+    lines.push("أمان الحساب:");
+    $$("[data-check]").forEach(function(box){
+      var label = $(".check-label", box.closest(".check")).textContent.trim();
+      lines.push((box.checked ? "[x] " : "[ ] ") + label);
+    });
+    lines.push("");
+    var done = renderCountOnly();
+    lines.push("الإجمالي: " + ar(done) + " من " + ar(TOTAL_ITEMS) + " بند مكتمل.");
+    lines.push("ملاحظة: الدليل دفاعي فقط، ومفيش فيه خطوات لاستغلال ثغرات أو تجاوز حماية أو إخفاء نشاط.");
+    return lines.join("\n");
+  }
+  function renderCountOnly(){
+    var ok = 0;
+    $$("[data-upd-chip]").forEach(function(c){ if(c.className.indexOf("chip-ok") > -1) ok++; });
+    if($("[data-bak321-chip]").className.indexOf("chip-ok") > -1) ok++;
+    if($("[data-bak-sched-chip]").className.indexOf("chip-ok") > -1) ok++;
+    if($("[data-bak-test-chip]").className.indexOf("chip-ok") > -1) ok++;
+    $$("[data-check]").forEach(function(b){ if(b.checked) ok++; });
+    return ok;
+  }
+
+  /* ---------- ربط الأحداث ---------- */
+  $$("[data-upd-input]").forEach(function(input){
+    input.addEventListener("change", function(){
+      var row = input.closest("[data-upd]");
+      S.upd[row.getAttribute("data-upd")] = input.value || "";
+      save(); renderProgress();
+    });
+  });
+  var updMax = $("[data-upd-max]");
+  updMax.value = num(S.updMax, 30);
+  updMax.addEventListener("input", function(){
+    S.updMax = num(updMax.value, 30);
+    save(); renderProgress();
+  });
+
+  var cCopies = $("[data-bak-copies]"), cMedia = $("[data-bak-media]"), cOff = $("[data-bak-offsite]");
+  var cLast = $("[data-bak-last]"), cEvery = $("[data-bak-every]");
+  var cRestore = $("[data-bak-restore]"), cRestoreEvery = $("[data-bak-restore-every]");
+  cCopies.value = num(S.copies, 1); cMedia.value = num(S.media, 1); cOff.checked = !!S.offsite;
+  cLast.value = S.lastBackup || ""; cEvery.value = num(S.everyDays, 7);
+  cRestore.value = S.lastRestore || ""; cRestoreEvery.value = num(S.restoreEvery, 90);
+
+  cCopies.addEventListener("input", function(){ S.copies = num(cCopies.value, 0); save(); renderProgress(); });
+  cMedia.addEventListener("input", function(){ S.media = num(cMedia.value, 0); save(); renderProgress(); });
+  cOff.addEventListener("change", function(){ S.offsite = cOff.checked; save(); renderProgress(); });
+  cLast.addEventListener("change", function(){ S.lastBackup = cLast.value || ""; save(); renderProgress(); });
+  cEvery.addEventListener("input", function(){ S.everyDays = num(cEvery.value, 7); save(); renderProgress(); });
+  cRestore.addEventListener("change", function(){ S.lastRestore = cRestore.value || ""; save(); renderProgress(); });
+  cRestoreEvery.addEventListener("input", function(){ S.restoreEvery = num(cRestoreEvery.value, 90); save(); renderProgress(); });
+
+  $$("[data-check]").forEach(function(box){
+    box.addEventListener("change", function(){
+      S.checks[box.getAttribute("data-check")] = box.checked;
+      save(); renderProgress();
+    });
+  });
+
+  $("[data-act-summary]").addEventListener("click", function(){
+    $("[data-out]").value = buildSummary();
+  });
+  $("[data-act-copy]").addEventListener("click", function(){
+    var out = $("[data-out]");
+    if(!out.value) out.value = buildSummary();
+    out.focus(); out.select();
+    var done = false;
+    try{ done = document.execCommand("copy"); }catch(e){ done = false; }
+    if(!done && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out.value).catch(function(){});
+    }
+    var note = $("[data-save-note]");
+    if(note) note.textContent = "الملخص اتجهّز في الصندوق؛ لو النسخ اتمنع من المتصفح، حدّد النص وانسخه يدويًا.";
+  });
+  $("[data-act-print]").addEventListener("click", function(){
+    var out = $("[data-out]");
+    if(!out.value) out.value = buildSummary();
+    window.print();
+  });
+  $("[data-act-reset]").addEventListener("click", function(){
+    if(!window.confirm("هتمسح كل التواريخ والاختيارات من المتصفح. نكمّل؟")) return;
+    S = clone(DEFAULTS);
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    updMax.value = 30;
+    cCopies.value = 1; cMedia.value = 1; cOff.checked = false;
+    cLast.value = ""; cEvery.value = 7; cRestore.value = ""; cRestoreEvery.value = 90;
+    $("[data-out]").value = "";
+    renderProgress();
+  });
+
+  renderProgress();
+
+  /* خطاف للاختبار الآلي فقط */
+  window.__privacyGuide = {
+    state: function(){ return clone(S); },
+    total: TOTAL_ITEMS,
+    completed: renderCountOnly,
+    summary: buildSummary
+  };
+})();
+</script>
+</body>
+</html>
