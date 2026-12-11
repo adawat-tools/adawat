@@ -1,383 +1,1724 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Household Food &amp; Water Preparedness Planner - offline</title>
-<!--
-  Offline planning tool. No network requests at runtime: no scripts, fonts, images, CSS or
-  data are loaded from anywhere. Guidance figures come from the civilian sources cited in
-  the Sources section and are quoted with the date they were read.
-  Localization seam: lang/dir on the root; dynamic strings in the L object.
--->
-<style>
-  :root{
-    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
-    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
-    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142b35">
+  <title>Emergency Preparedness & Family Food and Water Security Calculator | Adawat</title>
+  <meta name="description" content="Create a practical family emergency preparedness plan. Calculate water, food, medicine and power supplies, estimate costs, and print your emergency shopping list for free.">
+  <!-- Replace the placeholder domain with the real Adawat domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/preparedness-planner.html">
+  <meta property="og:title" content="Emergency Preparedness Calculator | Adawat">
+  <meta property="og:description" content="Build a family emergency plan, calculate essential supplies and prepare a printable shopping list.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat Emergency Preparedness Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "A free offline family emergency planning calculator for food, water, medicine and power supplies.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  .wrap{max-width:1080px;margin-inline:auto;padding:20px}
-  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
-  header.top .wrap{padding-block:16px}
-  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
-  .sub{color:var(--muted);font-size:13px;margin:0}
-  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
-  section.card > h2{font-size:15px;margin:0 0 4px}
-  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
-  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
-  .banner strong{color:var(--warn)}
-  .banner.alert{border:2px solid var(--bad);background:var(--bad-bg);color:var(--bad);font-size:14.5px}
-  .banner.alert strong{color:var(--bad)}
-  .banner.info{border-color:#c6d6f5;background:#eef4ff;color:#20468c}
-  .banner.info strong{color:#20468c}
-  input,select,button{font:inherit;color:inherit}
-  input[type=text],input[type=number],select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
-  input:focus,select:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
-  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
-  button:hover{background:#f3f5f8}
-  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
-  button.danger{color:var(--bad);border-color:#efc2c5}
-  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-  .fld{flex:1 1 140px;min-width:110px}
-  .fld.wide{flex:2 1 220px}
-  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
-  .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-  .stat{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fbfcfd}
-  .stat .n{font-size:24px;font-weight:700;font-family:var(--mono);line-height:1.1}
-  .stat .k{font-size:12.5px;color:var(--muted);margin-block-start:2px}
-  .stat .s{font-size:11.5px;color:var(--muted);margin-block-start:6px}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{padding:7px 8px;border-block-end:1px solid var(--line);text-align:start}
-  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:#fafbfc}
-  .mono{font-family:var(--mono)}
-  .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
-  .b-ok{background:var(--ok-bg);color:var(--ok)}
-  .b-warn{background:var(--warn-bg);color:var(--warn)}
-  .b-bad{background:var(--bad-bg);color:var(--bad)}
-  .b-neutral{background:#eef1f4;color:var(--muted)}
-  .check{display:grid;gap:6px}
-  .check label{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-  .check label:hover{background:#fbfcfd}
-  .check input{margin-block-start:3px;flex:0 0 auto}
-  .check .why{color:var(--muted);font-size:12px;display:block}
-  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
-  .src{font-size:13px;color:var(--muted)}
-  .src li{margin-block:7px}
-  .src a{color:var(--accent)}
-  .age-note{font-size:11.5px;color:var(--muted);display:block}
-  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
-  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
-  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} }
-</style>
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much water should I store per person?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A practical minimum planning guideline is 4 liters per person per day for drinking and basic food preparation. More may be necessary in hot climates, during illness, or with additional hygiene needs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many emergency food calories are needed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This calculator uses approximately 2,100 calories per adult per day as a general planning estimate. Individual needs vary with age, health, activity and pregnancy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this calculator without internet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The calculator works locally in your browser without an internet connection or paid API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the calculator include emergency medical supplies?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It includes a basic first-aid kit and medication planning reminders. Personal prescription medicines and specialized medical equipment should be added according to individual needs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the estimated shopping prices guaranteed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Prices are illustrative estimates stored locally in the calculator. Actual prices and availability vary by location and retailer."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --surface: #ffffff;
+      --surface-alt: #edf3f1;
+      --ink: #192e35;
+      --muted: #718187;
+      --primary: #167c72;
+      --primary-dark: #105d56;
+      --accent: #e7a94b;
+      --border: #dce6e2;
+      --danger: #c94c4c;
+      --success: #28865e;
+      --shadow: 0 10px 35px rgba(22, 49, 54, .07);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: #142b35;
+      color: white;
+      padding: 17px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: -.8px;
+    }
+
+    .brand span { color: #70c6b5; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-note {
+      color: #c0d2d2;
+      font-size: 12px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1px solid #6b8589;
+      color: white;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 45px 0 24px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.16;
+      letter-spacing: -1.5px;
+      max-width: 790px;
+      margin: 10px 0 13px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin: 25px 0;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      line-height: 1.3;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .ad-slot {
+      min-height: 86px;
+      border: 1px dashed #bdcbc5;
+      background: #eef2ef;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0 28px;
+      color: #81908a;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .ad-slot strong {
+      font-size: 13px;
+      color: #66766e;
+      margin-top: 3px;
+      letter-spacing: 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 0 0 5px;
+      letter-spacing: -.4px;
+    }
+
+    h3 { font-size: 17px; margin: 0 0 12px; }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 12px;
+      background: #fbfcfb;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22,124,114,.1);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 17px;
+      font-weight: 750;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: #fff0ef;
+      color: var(--danger);
+      border: 1px solid #f0d3d0;
+    }
+
+    .generate-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .result-number {
+      font-size: 26px;
+      font-weight: 850;
+      color: var(--primary);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 17px 0;
+    }
+
+    .metric {
+      background: var(--surface-alt);
+      border-radius: 11px;
+      padding: 13px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 19px;
+    }
+
+    .metric small { color: var(--muted); }
+
+    .progress-track {
+      height: 8px;
+      background: #e8efec;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 20px;
+      width: 0;
+      transition: width .3s;
+    }
+
+    .budget-box {
+      background: #f5f8f6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .budget-box .amount {
+      font-size: 28px;
+      font-weight: 850;
+      margin: 4px 0;
+    }
+
+    .items-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .items-toolbar input, .items-toolbar select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      color: var(--ink);
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .items-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .item-main {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .item-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 19px;
+    }
+
+    .item-name { font-weight: 750; font-size: 14px; }
+    .item-meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+    .item-side { text-align: end; }
+    .item-price { font-weight: 800; font-size: 14px; }
+
+    .priority {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+
+    .priority-high { background: #ffebe6; color: #b44b36; }
+    .priority-medium { background: #fff4dc; color: #94651b; }
+    .priority-low { background: #e6f3ec; color: #27744e; }
+
+    .save-btn {
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 7px;
+      padding: 6px 9px;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 750;
+      margin-top: 6px;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      text-align: center;
+      padding: 27px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .saved-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      align-items: center;
+    }
+
+    .saved-row:last-child { border-bottom: 0; }
+
+    .remove-btn {
+      background: transparent;
+      border: 0;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .plan-timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .plan-step {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 15px;
+      padding: 13px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    .plan-time {
+      color: var(--primary);
+      font-weight: 850;
+      font-size: 13px;
+    }
+
+    .plan-step p { margin: 0; font-size: 13px; }
+
+    .content-section {
+      padding: 27px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .content-section:last-of-type { border-bottom: 0; }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 13px;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      background: var(--primary);
+      color: white;
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-item h3 { font-size: 15px; }
+    .faq-item p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .related-card {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: white;
+      text-decoration: none;
+      color: var(--ink);
+      transition: .2s;
+    }
+
+    .related-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .related-card strong { display: block; font-size: 13px; }
+    .related-card span { color: var(--muted); font-size: 12px; }
+
+    .disclaimer {
+      background: #fff7e8;
+      border: 1px solid #f0dfbb;
+      border-radius: 10px;
+      padding: 14px;
+      color: #735b32;
+      font-size: 12px;
+      margin-top: 16px;
+    }
+
+    footer {
+      padding: 30px 0;
+      margin-top: 35px;
+      background: #142b35;
+      color: #c0d2d2;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    footer strong { color: white; }
+
+    [hidden] { display: none !important; }
+
+    @media(max-width: 800px) {
+      .results-grid { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 520px) {
+      .container { width: min(100% - 24px, 1160px); }
+      .hero { padding-top: 30px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+      .panel { padding: 17px; }
+      .header-note { display: none; }
+      .brand { font-size: 22px; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+      .item { grid-template-columns: 1fr; }
+      .item-side { text-align: start; padding-inline-start: 50px; }
+      .plan-step { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    [dir="rtl"] body { font-family: Tahoma, Arial, sans-serif; }
+    [dir="rtl"] .item-side { text-align: left; }
+    [dir="rtl"] .remove-btn { margin-right: auto; }
+    [dir="rtl"] .steps li { text-align: right; }
+    [dir="rtl"] .steps li::before { margin-left: 0; }
+    [dir="rtl"] .plan-step { text-align: right; }
+    [dir="rtl"] .related-card { text-align: right; }
+    [dir="rtl"] .faq-item { text-align: right; }
+    [dir="rtl"] .disclaimer { text-align: right; }
+    [dir="rtl"] .header-inner { direction: rtl; }
+  </style>
 </head>
+
 <body>
-<header class="top">
-  <div class="wrap">
-    <h1>Household Food &amp; Water Preparedness Planner</h1>
-    <p class="sub">Work out what your household needs for a few days at home, from published civilian guidance, and keep a checklist.</p>
+
+<header>
+  <div class="container header-inner">
+    <div class="brand">Adawat<span>.</span></div>
+    <div class="header-right">
+      <span class="header-note" data-i18n="headerNote">Free tools. Practical solutions.</span>
+      <button class="lang-btn" id="languageToggle" type="button">العربية</button>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<main class="container">
 
-  <div class="banner alert" role="alert">
-    <strong>This is planning for before an emergency, not help during one.</strong>
-    If there is an emergency happening now, or anyone is in danger, contact your local emergency number and follow the instructions
-    of your local authorities. Do not use this page to decide what to do in an active emergency, and do not delay calling for help to use it.
+  <section class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">Family preparedness</div>
+    <h1 data-i18n="heroTitle">Build Your Family Emergency Plan</h1>
+    <p data-i18n="heroDescription">Calculate essential water, food, medical and power supplies for your household. Create a practical emergency checklist and a printable shopping list in seconds.</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="statItems">16</strong>
+      <span data-i18n="statItems">Essential supply items</span>
+    </div>
+    <div class="stat">
+      <strong id="statWater">4 L</strong>
+      <span data-i18n="statWater">Daily water per person</span>
+    </div>
+    <div class="stat">
+      <strong id="statCalories">2,100</strong>
+      <span data-i18n="statCalories">Daily calories per adult</span>
+    </div>
+    <div class="stat">
+      <strong id="lastUpdated">Today</strong>
+      <span data-i18n="lastUpdated">Last updated</span>
+    </div>
   </div>
 
-  <div class="banner" role="note">
-    <strong>Where the numbers come from.</strong> The water figure is quoted from US federal guidance (FEMA / Ready.gov, read 2026-12-11):
-    "Store at least one gallon of water per person per day for several days, for drinking and sanitation." That same guidance gives no
-    number for food, only "a several-day supply of non-perishable food", so this page does not invent one: you enter what you have and it
-    counts it. Your local authority may publish different figures; if it does, use theirs.
+  <div class="ad-slot" aria-label="Advertisement">
+    <span data-i18n="adLabel">ADVERTISEMENT</span>
+    <strong data-i18n="adText">Advertisement space</strong>
   </div>
 
-  <section class="card no-print">
-    <h2>1. Your household</h2>
-    <div class="row">
-      <div class="fld">
-        <label class="f" for="adults">Adults</label>
-        <input id="adults" type="number" min="0" step="1" value="2">
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2 data-i18n="calculatorTitle">Emergency Plan Calculator</h2>
+        <div class="muted" data-i18n="calculatorDesc">Enter your household details to calculate your essential supplies.</div>
       </div>
-      <div class="fld">
-        <label class="f" for="children">Children</label>
-        <input id="children" type="number" min="0" step="1" value="0">
+      <span style="font-size:25px">⌂</span>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="familySize" data-i18n="familyLabel">Family members</label>
+        <input id="familySize" type="number" min="1" max="30" value="4">
       </div>
-      <div class="fld">
-        <label class="f" for="pets">Pets</label>
-        <input id="pets" type="number" min="0" step="1" value="0">
-      </div>
-      <div class="fld">
-        <label class="f" for="days">Days you want to cover</label>
+
+      <div class="field">
+        <label for="days" data-i18n="daysLabel">Preparation duration</label>
         <select id="days">
-          <option value="3" selected>3 days</option>
-          <option value="7">7 days</option>
-          <option value="14">14 days</option>
+          <option value="3" data-i18n="threeDays">3 days</option>
+          <option value="7" selected data-i18n="sevenDays">7 days</option>
+          <option value="14" data-i18n="fourteenDays">14 days</option>
+          <option value="30" data-i18n="thirtyDays">30 days</option>
         </select>
       </div>
-      <div class="fld">
-        <label class="f" for="gal">Gallons of water per person per day</label>
-        <input id="gal" type="number" min="0" step="0.1" value="1">
+
+      <div class="field">
+        <label for="currency" data-i18n="currencyLabel">Currency</label>
+        <select id="currency">
+          <option value="USD">USD ($)</option>
+          <option value="EGP">EGP (ج.م)</option>
+          <option value="SAR">SAR (ر.س)</option>
+          <option value="AED">AED (د.إ)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
       </div>
-      <div class="fld">
-        <label class="f" for="petGal">Gallons per pet per day</label>
-        <input id="petGal" type="number" min="0" step="0.1" value="0">
+
+      <div class="field">
+        <label for="budget" data-i18n="budgetLabel">Available budget</label>
+        <input id="budget" type="number" min="0" value="200" step="10">
+      </div>
+
+      <div class="field">
+        <label for="climate" data-i18n="climateLabel">Climate conditions</label>
+        <select id="climate">
+          <option value="normal" data-i18n="normalClimate">Normal</option>
+          <option value="hot" data-i18n="hotClimate">Hot climate</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="infants" data-i18n="specialLabel">Children under 5</label>
+        <input id="infants" type="number" min="0" max="30" value="0">
       </div>
     </div>
-    <p class="hint" style="margin-block:8px 0">The published figure is "at least one gallon per person per day for several days", which is why 1 is filled in.
-    Change it if your own circumstances call for more; the planner will follow your number. Ready.gov notes that a normally active person needs
-    about three quarters of a gallon of fluid a day from all drinks, and that needs vary with age, health, activity, diet and climate.
-    The per-pet figure has no published number in the sources cited here, so it starts at 0 and is yours to set.</p>
-  </section>
 
-  <section class="card">
-    <h2>2. What that adds up to</h2>
-    <div class="big" id="out"></div>
-    <p class="hint" style="margin-block-start:12px" id="calcNote"></p>
-  </section>
-
-  <section class="card">
-    <h2>3. Food you actually have</h2>
-    <p class="hint">Official guidance gives a duration but no servings or calories, so this table is your own inventory. Servings are whatever a serving means on the packet.
-    The planner only divides what you typed by the number of people, and shows the result as person-days.</p>
-    <form id="ff">
-      <div class="row">
-        <div class="fld wide">
-          <label class="f" for="iName">Item</label>
-          <input id="iName" type="text" maxlength="60" placeholder="e.g. canned beans, rice, peanut butter" required>
-        </div>
-        <div class="fld">
-          <label class="f" for="iServ">Servings</label>
-          <input id="iServ" type="number" min="0" step="1" placeholder="12" required>
-        </div>
-        <div class="fld">
-          <label class="f" for="iNote">Note</label>
-          <input id="iNote" type="text" maxlength="60" placeholder="needs no cooking, expires 2027">
-        </div>
-        <div class="fld" style="flex:0 1 auto">
-          <button class="primary" type="submit">Add item</button>
-        </div>
-      </div>
-    </form>
-    <div style="margin-block-start:12px">
-      <table id="tbl">
-        <thead><tr><th>Item</th><th style="width:100px">Servings</th><th style="width:140px">Person-days</th><th>Note</th><th style="width:70px"></th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-      <div id="fEmpty" class="empty">No food items yet.</div>
-    </div>
-    <div id="foodOut" style="margin-block-start:12px"></div>
-  </section>
-
-  <section class="card">
-    <h2>4. Kit checklist</h2>
-    <p class="hint">These are the items on the Ready.gov "Build a Kit" list I read on 2026-12-11, in the same words where the wording matters. Tick what your household already has.</p>
-    <div class="check" id="kit"></div>
-    <div id="kitOut" style="margin-block-start:12px"></div>
-    <div class="toolbar no-print">
-      <button id="btnPrint" type="button">Print / save as PDF</button>
-      <button id="btnReset" type="button" class="danger">Clear the plan</button>
+    <div class="generate-row">
+      <button class="btn btn-primary" id="generateBtn" data-i18n="generateBtn">Generate Emergency Plan →</button>
+      <button class="btn btn-secondary" id="resetBtn" data-i18n="resetBtn">Reset</button>
     </div>
   </section>
 
-  <section class="card">
-    <h2>Sources</h2>
-    <p class="hint">Civilian official guidance only. I opened each page on 2026-12-11 and confirmed it loaded; the quoted wording above is from these pages as they read that day. Pages change, and your country's guidance may differ.</p>
-    <ul class="src">
-      <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener noreferrer">Ready.gov - Water</a><span class="age-note">US FEMA public preparedness site. Source of the one-gallon-per-person-per-day figure and the three-quarters-of-a-gallon note. Checked 2026-12-11.</span></li>
-      <li><a href="https://www.ready.gov/food" target="_blank" rel="noopener noreferrer">Ready.gov - Food</a><span class="age-note">Source of "at least a several-day supply of non-perishable food" and the storage tips. Checked 2026-12-11.</span></li>
-      <li><a href="https://www.ready.gov/kit" target="_blank" rel="noopener noreferrer">Ready.gov - Build A Kit</a><span class="age-note">Source of the kit checklist items. Checked 2026-12-11.</span></li>
-      <li><a href="https://www.ready.gov/plan" target="_blank" rel="noopener noreferrer">Ready.gov - Make A Plan</a><span class="age-note">Household planning guidance. Checked 2026-12-11.</span></li>
-      <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html" target="_blank" rel="noopener noreferrer">American Red Cross - survival kit supplies</a><span class="age-note">Non-governmental humanitarian organisation; a second civilian list to compare against. Checked 2026-12-11.</span></li>
-      <li><a href="https://www.gov.uk/government/publications/preparing-for-emergencies/preparing-for-emergencies" target="_blank" rel="noopener noreferrer">UK Government - preparing for emergencies</a><span class="age-note">UK official household guidance. Checked 2026-12-11.</span></li>
-      <li><a href="https://getready.govt.nz/" target="_blank" rel="noopener noreferrer">Get Ready - New Zealand civil defence</a><span class="age-note">NZ official emergency preparedness site. Checked 2026-12-11.</span></li>
-      <li><a href="https://www.getprepared.gc.ca/index-en.aspx" target="_blank" rel="noopener noreferrer">Get Prepared - Canada</a><span class="age-note">Canadian federal preparedness guidance. Checked 2026-12-11.</span></li>
-      <li><a href="https://civil-protection-humanitarian-aid.ec.europa.eu/what/civil-protection_en" target="_blank" rel="noopener noreferrer">European Commission - Civil Protection</a><span class="age-note">EU civil protection overview. Checked 2026-12-11.</span></li>
-    </ul>
-    <p class="hint" style="margin-block-start:10px">If your own country's civil protection or emergency-management agency publishes household figures, use those instead of the ones quoted here.</p>
+  <div id="results" hidden>
+
+    <div class="results-grid">
+      <section class="panel">
+        <h2 data-i18n="overviewTitle">Your Household Supply Overview</h2>
+        <p class="muted" data-i18n="overviewDesc">Calculated quantities for your selected household and duration.</p>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <strong id="waterTotal">0 L</strong>
+            <small data-i18n="waterTotalLabel">Total water</small>
+          </div>
+          <div class="metric">
+            <strong id="foodTotal">0</strong>
+            <small data-i18n="foodTotalLabel">Food calories</small>
+          </div>
+          <div class="metric">
+            <strong id="familyTotal">0</strong>
+            <small data-i18n="familyTotalLabel">People covered</small>
+          </div>
+          <div class="metric">
+            <strong id="medicineTotal">0</strong>
+            <small data-i18n="medicineTotalLabel">First-aid kits</small>
+          </div>
+          <div class="metric">
+            <strong id="powerTotal">0</strong>
+            <small data-i18n="powerTotalLabel">Power bank capacity</small>
+          </div>
+          <div class="metric">
+            <strong id="daysTotal">0</strong>
+            <small data-i18n="daysTotalLabel">Days prepared</small>
+          </div>
+        </div>
+
+        <h3 data-i18n="budgetTitle">Budget planning</h3>
+        <div class="budget-box">
+          <div class="muted" data-i18n="estimatedCost">Estimated supply cost</div>
+          <div class="amount" id="estimatedCost">$0</div>
+          <div class="muted" id="budgetStatus"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="budgetProgress"></div>
+          </div>
+        </div>
+
+        <div class="disclaimer" data-i18n="calorieNote">Planning estimates only. Individual calorie, water and medical requirements may vary. Do not use this calculator as a substitute for medical or emergency-service advice.</div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="planTitle">First 72 Hours Action Plan</h2>
+        <p class="muted" data-i18n="planDesc">A practical starting sequence for your household.</p>
+
+        <div class="plan-timeline" id="timeline"></div>
+
+        <div class="generate-row">
+          <button class="btn btn-secondary" id="printPlanBtn" data-i18n="printBtn">Print Emergency Plan</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2 data-i18n="suppliesTitle">Recommended Emergency Supplies</h2>
+          <p class="muted" data-i18n="suppliesDesc">Search, filter, sort and save items to your personal shopping list.</p>
+        </div>
+      </div>
+
+      <div class="items-toolbar">
+        <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search supplies...">
+
+        <select id="categoryFilter">
+          <option value="all" data-i18n="allCategories">All categories</option>
+          <option value="water" data-i18n="waterCategory">Water</option>
+          <option value="food" data-i18n="foodCategory">Food</option>
+          <option value="medical" data-i18n="medicalCategory">Medical</option>
+          <option value="power" data-i18n="powerCategory">Power</option>
+          <option value="safety" data-i18n="safetyCategory">Safety & hygiene</option>
+        </select>
+
+        <select id="sortFilter">
+          <option value="priority" data-i18n="sortPriority">Sort by priority</option>
+          <option value="price" data-i18n="sortPrice">Lowest price</option>
+          <option value="name" data-i18n="sortName">Name</option>
+        </select>
+      </div>
+
+      <div class="items-list" id="itemsList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2 data-i18n="savedTitle">My Saved Shopping List</h2>
+          <p class="muted" data-i18n="savedDesc">Your selected items are stored in this browser.</p>
+        </div>
+        <span id="savedCount" class="badge"></span>
+      </div>
+
+      <div id="savedList"></div>
+
+      <div class="generate-row">
+        <button class="btn btn-primary" id="printShoppingBtn" data-i18n="printShopping">Print Shopping List</button>
+        <button class="btn btn-danger" id="clearSavedBtn" data-i18n="clearSaved">Clear Saved Items</button>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="panel content-section">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <p class="muted" data-i18n="howDesc">Create a household emergency checklist in a few simple steps.</p>
+
+    <ol class="steps">
+      <li data-i18n="step1">Enter the number of people in your household, including young children.</li>
+      <li data-i18n="step2">Choose how many days you want your emergency supplies to cover.</li>
+      <li data-i18n="step3">Select your currency, available budget and climate conditions.</li>
+      <li data-i18n="step4">Generate your plan to see calculated water, food, medical and power requirements.</li>
+      <li data-i18n="step5">Search and filter recommended items, then save the supplies you need.</li>
+      <li data-i18n="step6">Print your emergency plan and shopping list for offline reference.</li>
+    </ol>
+  </section>
+
+  <section class="panel content-section">
+    <h2 data-i18n="exampleTitle">Real example</h2>
+    <p class="muted" data-i18n="exampleDesc">A worked example showing how the calculator estimates family requirements.</p>
+
+    <div class="metric-grid">
+      <div class="metric">
+        <strong>4</strong>
+        <small data-i18n="examplePeople">Family members</small>
+      </div>
+      <div class="metric">
+        <strong>7</strong>
+        <small data-i18n="exampleDays">Preparation days</small>
+      </div>
+      <div class="metric">
+        <strong>112 L</strong>
+        <small data-i18n="exampleWater">Water requirement</small>
+      </div>
+    </div>
+
+    <p data-i18n="exampleText">For a household of four adults preparing for seven days, the calculator estimates 4 × 7 × 4 = 112 liters of water. At approximately 2,100 calories per adult per day, the household needs 58,800 calories for seven days. If the estimated food cost is $70 and water storage costs $25, the combined estimated cost for these two categories is $95, before adding medical, power and safety supplies.</p>
+  </section>
+
+  <section class="panel content-section">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ1">1. How much water should I store per person?</h3>
+      <p data-i18n="faqA1">A practical minimum planning guideline is 4 liters per person per day for drinking and basic food preparation. More may be necessary in hot climates, during illness, or with additional hygiene needs.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ2">2. How many emergency food calories are needed?</h3>
+      <p data-i18n="faqA2">This calculator uses approximately 2,100 calories per adult per day as a general planning estimate. Individual needs vary with age, health, activity and pregnancy.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ3">3. Can I use this calculator without internet?</h3>
+      <p data-i18n="faqA3">Yes. The calculator works locally in your browser without an internet connection or paid API.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ4">4. Does the calculator include emergency medical supplies?</h3>
+      <p data-i18n="faqA4">Yes. It includes a basic first-aid kit and medication planning reminders. Personal prescription medicines and specialized medical equipment should be added according to individual needs.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ5">5. Are the estimated shopping prices guaranteed?</h3>
+      <p data-i18n="faqA5">No. Prices are illustrative estimates stored locally in the calculator. Actual prices and availability vary by location and retailer.</p>
+    </div>
+  </section>
+
+  <section class="panel content-section">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <p class="muted" data-i18n="relatedDesc">Explore more practical tools available on Adawat.</p>
+
+    <div class="related-grid">
+      <a class="related-card" href="gold-currency-monitor.html">
+        <strong data-i18n="related1Title">Gold & Currency Tracker</strong>
+        <span data-i18n="related1Desc">Monitor gold and currency prices.</span>
+      </a>
+
+      <a class="related-card" href="frugal.html">
+        <strong data-i18n="related2Title">Saving & Frugal Living</strong>
+        <span data-i18n="related2Desc">Find practical ways to reduce expenses.</span>
+      </a>
+
+      <a class="related-card" href="temporary-stay-comparison.html">
+        <strong data-i18n="related3Title">Travel & Accommodation Comparison</strong>
+        <span data-i18n="related3Desc">Plan temporary stays and travel costs.</span>
+      </a>
+
+      <a class="related-card" href="service-status.html">
+        <strong data-i18n="related4Title">Service Outage Monitor</strong>
+        <span data-i18n="related4Desc">Understand internet and service disruptions.</span>
+      </a>
+    </div>
   </section>
 
 </main>
+
 <footer>
-  <div class="wrap">Runs entirely in this browser tab. No network requests, no analytics, no accounts, no fees. Your household numbers and checklist stay in this browser profile on this device.</div>
+  <div class="container">
+    <strong>Adawat.</strong>
+    <p data-i18n="footerText">Free browser tools for practical everyday decisions.</p>
+    <span>© <span id="year"></span> Adawat</span>
+  </div>
 </footer>
 
 <script>
-(function(){
+(function() {
   "use strict";
 
-  var L = {
-    waterFor: "Water to store",
-    litres: "litres",
-    perPerson: "per person per day",
-    food: "Food you have logged",
-    personDays: "person-days",
-    kitDone: "Kit items ticked",
-    daysCovered: "days",
-    needMore: "days short of your target",
-    enough: "days short of your target",
-    noPeople: "Enter at least one person.",
-    bottles: "For scale, that is about",
-    fiveLitre: "5-litre bottles",
-    calc: "Arithmetic: (adults + children) x gallons per person x days, plus pets x pet gallons x days.",
-    noItems: "No food items yet.",
-    removed: "Remove"
+  const translations = {
+    en: {
+      headerNote: "Free tools. Practical solutions.",
+      eyebrow: "Family preparedness",
+      heroTitle: "Build Your Family Emergency Plan",
+      heroDescription: "Calculate essential water, food, medical and power supplies for your household. Create a practical emergency checklist and a printable shopping list in seconds.",
+      statItems: "Essential supply items",
+      statWater: "Daily water per person",
+      statCalories: "Daily calories per adult",
+      lastUpdated: "Last updated",
+      adLabel: "ADVERTISEMENT",
+      adText: "Advertisement space",
+      calculatorTitle: "Emergency Plan Calculator",
+      calculatorDesc: "Enter your household details to calculate your essential supplies.",
+      familyLabel: "Family members",
+      daysLabel: "Preparation duration",
+      threeDays: "3 days",
+      sevenDays: "7 days",
+      fourteenDays: "14 days",
+      thirtyDays: "30 days",
+      currencyLabel: "Currency",
+      budgetLabel: "Available budget",
+      climateLabel: "Climate conditions",
+      normalClimate: "Normal",
+      hotClimate: "Hot climate",
+      specialLabel: "Children under 5",
+      generateBtn: "Generate Emergency Plan →",
+      resetBtn: "Reset",
+      overviewTitle: "Your Household Supply Overview",
+      overviewDesc: "Calculated quantities for your selected household and duration.",
+      waterTotalLabel: "Total water",
+      foodTotalLabel: "Food calories",
+      familyTotalLabel: "People covered",
+      medicineTotalLabel: "First-aid kits",
+      powerTotalLabel: "Power bank capacity",
+      daysTotalLabel: "Days prepared",
+      budgetTitle: "Budget planning",
+      estimatedCost: "Estimated supply cost",
+      calorieNote: "Planning estimates only. Individual calorie, water and medical requirements may vary. Do not use this calculator as a substitute for medical or emergency-service advice.",
+      planTitle: "First 72 Hours Action Plan",
+      planDesc: "A practical starting sequence for your household.",
+      printBtn: "Print Emergency Plan",
+      suppliesTitle: "Recommended Emergency Supplies",
+      suppliesDesc: "Search, filter, sort and save items to your personal shopping list.",
+      searchPlaceholder: "Search supplies...",
+      allCategories: "All categories",
+      waterCategory: "Water",
+      foodCategory: "Food",
+      medicalCategory: "Medical",
+      powerCategory: "Power",
+      safetyCategory: "Safety & hygiene",
+      sortPriority: "Sort by priority",
+      sortPrice: "Lowest price",
+      sortName: "Name",
+      savedTitle: "My Saved Shopping List",
+      savedDesc: "Your selected items are stored in this browser.",
+      printShopping: "Print Shopping List",
+      clearSaved: "Clear Saved Items",
+      howTitle: "How to use",
+      howDesc: "Create a household emergency checklist in a few simple steps.",
+      step1: "Enter the number of people in your household, including young children.",
+      step2: "Choose how many days you want your emergency supplies to cover.",
+      step3: "Select your currency, available budget and climate conditions.",
+      step4: "Generate your plan to see calculated water, food, medical and power requirements.",
+      step5: "Search and filter recommended items, then save the supplies you need.",
+      step6: "Print your emergency plan and shopping list for offline reference.",
+      exampleTitle: "Real example",
+      exampleDesc: "A worked example showing how the calculator estimates family requirements.",
+      examplePeople: "Family members",
+      exampleDays: "Preparation days",
+      exampleWater: "Water requirement",
+      exampleText: "For a household of four adults preparing for seven days, the calculator estimates 4 × 7 × 4 = 112 liters of water. At approximately 2,100 calories per adult per day, the household needs 58,800 calories for seven days. If the estimated food cost is $70 and water storage costs $25, the combined estimated cost for these two categories is $95, before adding medical, power and safety supplies.",
+      faqTitle: "Frequently Asked Questions",
+      faqQ1: "1. How much water should I store per person?",
+      faqA1: "A practical minimum planning guideline is 4 liters per person per day for drinking and basic food preparation. More may be necessary in hot climates, during illness, or with additional hygiene needs.",
+      faqQ2: "2. How many emergency food calories are needed?",
+      faqA2: "This calculator uses approximately 2,100 calories per adult per day as a general planning estimate. Individual needs vary with age, health, activity and pregnancy.",
+      faqQ3: "3. Can I use this calculator without internet?",
+      faqA3: "Yes. The calculator works locally in your browser without an internet connection or paid API.",
+      faqQ4: "4. Does the calculator include emergency medical supplies?",
+      faqA4: "Yes. It includes a basic first-aid kit and medication planning reminders. Personal prescription medicines and specialized medical equipment should be added according to individual needs.",
+      faqQ5: "5. Are the estimated shopping prices guaranteed?",
+      faqA5: "No. Prices are illustrative estimates stored locally in the calculator. Actual prices and availability vary by location and retailer.",
+      relatedTitle: "Related tools",
+      relatedDesc: "Explore more practical tools available on Adawat.",
+      related1Title: "Gold & Currency Tracker",
+      related1Desc: "Monitor gold and currency prices.",
+      related2Title: "Saving & Frugal Living",
+      related2Desc: "Find practical ways to reduce expenses.",
+      related3Title: "Travel & Accommodation Comparison",
+      related3Desc: "Plan temporary stays and travel costs.",
+      related4Title: "Service Outage Monitor",
+      related4Desc: "Understand internet and service disruptions.",
+      footerText: "Free browser tools for practical everyday decisions.",
+      priorityHigh: "HIGH PRIORITY",
+      priorityMedium: "MEDIUM PRIORITY",
+      priorityLow: "LOW PRIORITY",
+      addItem: "+ Save item",
+      addedItem: "✓ Saved",
+      noItems: "No matching supplies found.",
+      noSaved: "No saved items yet. Add supplies from the recommended list.",
+      remove: "Remove",
+      people: "people",
+      estimated: "Estimated",
+      budgetExceeded: "Your estimated cost exceeds your available budget.",
+      budgetRemaining: "Estimated remaining budget:",
+      budgetExactly: "Your estimated cost matches your budget.",
+      planBudget: "Budget:",
+      timeline1Title: "First 6 hours",
+      timeline1: "Check family safety, identify emergency contacts, collect essential documents and locate your emergency supplies.",
+      timeline2Title: "6–24 hours",
+      timeline2: "Secure drinking water, organize ready-to-eat food, check medical supplies and charge essential devices.",
+      timeline3Title: "24–48 hours",
+      timeline3: "Review supply quantities, reduce unnecessary power use, maintain communication and monitor reliable emergency information.",
+      timeline4Title: "48–72 hours",
+      timeline4: "Check remaining food and water, reassess family needs, update your household plan and prepare for a longer disruption if needed.",
+      printTitle: "Emergency Preparedness Plan",
+      printFamily: "Household members:",
+      printDays: "Preparation duration:",
+      printWater: "Total water requirement:",
+      printCalories: "Estimated calories:",
+      printCost: "Estimated cost:",
+      printBudget: "Available budget:",
+      printListTitle: "Shopping List",
+      printDate: "Prepared on:",
+      printReminder: "Keep this plan accessible offline. Follow local emergency guidance and use safe water treatment methods.",
+      currencyUSD: "USD",
+      currencyEGP: "EGP",
+      currencySAR: "SAR",
+      currencyAED: "AED",
+      currencyEUR: "EUR",
+      categoryWater: "Water",
+      categoryFood: "Food",
+      categoryMedical: "Medical",
+      categoryPower: "Power",
+      categorySafety: "Safety & hygiene",
+      quantity: "Quantity:",
+      invalidFamily: "Please enter a family size between 1 and 30.",
+      invalidBudget: "Please enter a valid non-negative budget.",
+      savedNotice: "Item saved to your shopping list.",
+      removedNotice: "Item removed.",
+      clearConfirm: "Remove all saved shopping items?",
+      updatedToday: "Today"
+    },
+
+    ar: {
+      headerNote: "أدوات مجانية. حلول عملية.",
+      eyebrow: "استعداد الأسرة للطوارئ",
+      heroTitle: "أنشئ خطة طوارئ متكاملة لأسرتك",
+      heroDescription: "احسب احتياجات منزلك الأساسية من المياه والغذاء والدواء والطاقة. أنشئ قائمة استعداد للطوارئ وقائمة مشتريات قابلة للطباعة خلال ثوانٍ.",
+      statItems: "مستلزمات أساسية",
+      statWater: "المياه اليومية للفرد",
+      statCalories: "السعرات اليومية للبالغ",
+      lastUpdated: "آخر تحديث",
+      adLabel: "إعلان",
+      adText: "مساحة إعلانية",
+      calculatorTitle: "حاسبة خطة الطوارئ",
+      calculatorDesc: "أدخل بيانات أسرتك لحساب المستلزمات الأساسية المطلوبة.",
+      familyLabel: "عدد أفراد الأسرة",
+      daysLabel: "مدة الاستعداد",
+      threeDays: "3 أيام",
+      sevenDays: "7 أيام",
+      fourteenDays: "14 يومًا",
+      thirtyDays: "30 يومًا",
+      currencyLabel: "العملة",
+      budgetLabel: "الميزانية المتاحة",
+      climateLabel: "الظروف المناخية",
+      normalClimate: "مناخ معتدل",
+      hotClimate: "مناخ حار",
+      specialLabel: "الأطفال دون 5 سنوات",
+      generateBtn: "إنشاء خطة الطوارئ ←",
+      resetBtn: "إعادة ضبط",
+      overviewTitle: "ملخص احتياجات منزلك",
+      overviewDesc: "الكميات المحسوبة حسب عدد أفراد الأسرة والمدة المحددة.",
+      waterTotalLabel: "إجمالي المياه",
+      foodTotalLabel: "السعرات الغذائية",
+      familyTotalLabel: "عدد الأشخاص",
+      medicineTotalLabel: "حقائب الإسعافات",
+      powerTotalLabel: "سعة البطاريات",
+      daysTotalLabel: "أيام الاستعداد",
+      budgetTitle: "تخطيط الميزانية",
+      estimatedCost: "التكلفة التقديرية للمستلزمات",
+      calorieNote: "هذه تقديرات للتخطيط فقط. قد تختلف احتياجات السعرات والمياه والرعاية الطبية من شخص لآخر. لا تستخدم هذه الحاسبة بديلًا عن الإرشادات الطبية أو تعليمات خدمات الطوارئ.",
+      planTitle: "خطة العمل خلال أول 72 ساعة",
+      planDesc: "تسلسل عملي للخطوات الأولى التي يمكن لأسرتك اتخاذها.",
+      printBtn: "طباعة خطة الطوارئ",
+      suppliesTitle: "مستلزمات الطوارئ المقترحة",
+      suppliesDesc: "ابحث عن المنتجات وصنّفها ورتبها واحفظ ما تحتاجه في قائمة مشترياتك.",
+      searchPlaceholder: "ابحث عن المستلزمات...",
+      allCategories: "جميع الفئات",
+      waterCategory: "المياه",
+      foodCategory: "الغذاء",
+      medicalCategory: "الطب والإسعافات",
+      powerCategory: "الطاقة",
+      safetyCategory: "السلامة والنظافة",
+      sortPriority: "الترتيب حسب الأولوية",
+      sortPrice: "الأقل سعرًا",
+      sortName: "الاسم",
+      savedTitle: "قائمة مشترياتي المحفوظة",
+      savedDesc: "يتم حفظ العناصر التي تختارها داخل هذا المتصفح.",
+      printShopping: "طباعة قائمة المشتريات",
+      clearSaved: "مسح العناصر المحفوظة",
+      howTitle: "كيفية الاستخدام",
+      howDesc: "أنشئ قائمة استعداد للطوارئ لمنزلك في خطوات بسيطة.",
+      step1: "أدخل عدد أفراد الأسرة، مع احتساب الأطفال الصغار.",
+      step2: "اختر عدد الأيام التي تريد أن تكفيها مستلزمات الطوارئ.",
+      step3: "حدد العملة والميزانية المتاحة والظروف المناخية.",
+      step4: "أنشئ الخطة لمعرفة احتياجات المياه والغذاء والدواء والطاقة.",
+      step5: "ابحث عن المستلزمات المقترحة وصفّها، ثم احفظ العناصر التي تحتاج إليها.",
+      step6: "اطبع خطة الطوارئ وقائمة المشتريات للاحتفاظ بنسخة دون إنترنت.",
+      exampleTitle: "مثال عملي",
+      exampleDesc: "مثال حسابي يوضح طريقة تقدير احتياجات الأسرة.",
+      examplePeople: "أفراد الأسرة",
+      exampleDays: "أيام الاستعداد",
+      exampleWater: "احتياج المياه",
+      exampleText: "لأسرة مكونة من أربعة بالغين تستعد لمدة سبعة أيام، تحسب الأداة الاحتياج المائي كالتالي: 4 × 7 × 4 = 112 لترًا من المياه. وبمعدل تقريبي يبلغ 2100 سعر حراري للفرد البالغ يوميًا، تحتاج الأسرة إلى 58800 سعر حراري خلال سبعة أيام. إذا كانت التكلفة التقديرية للغذاء 70 دولارًا وتكلفة تخزين المياه 25 دولارًا، يصبح إجمالي هاتين الفئتين 95 دولارًا، قبل إضافة مستلزمات الدواء والطاقة والسلامة.",
+      faqTitle: "الأسئلة الشائعة",
+      faqQ1: "1. ما كمية المياه التي ينبغي تخزينها لكل فرد؟",
+      faqA1: "يمكن استخدام 4 لترات للفرد يوميًا كحد أدنى عملي للتخطيط للشرب وإعداد الطعام الأساسي. وقد تحتاج إلى كمية أكبر في الطقس الحار أو أثناء المرض أو عند الحاجة إلى مياه إضافية للنظافة.",
+      faqQ2: "2. ما عدد السعرات الحرارية الغذائية المطلوبة للطوارئ؟",
+      faqA2: "تستخدم الحاسبة نحو 2100 سعر حراري للبالغ يوميًا كتقدير عام للتخطيط. تختلف الاحتياجات حسب العمر والصحة والنشاط والحمل.",
+      faqQ3: "3. هل يمكن استخدام الحاسبة دون إنترنت؟",
+      faqA3: "نعم. تعمل الحاسبة محليًا داخل المتصفح دون الحاجة إلى اتصال بالإنترنت أو واجهة برمجية مدفوعة.",
+      faqQ4: "4. هل تشمل الحاسبة المستلزمات الطبية للطوارئ؟",
+      faqA4: "نعم. تشمل حقيبة إسعافات أولية أساسية وتذكيرات بالتخطيط للأدوية. يجب إضافة الأدوية الموصوفة والمعدات الطبية المتخصصة وفق احتياجات كل فرد.",
+      faqQ5: "5. هل أسعار المشتريات التقديرية مضمونة؟",
+      faqA5: "لا. الأسعار تقديرية لأغراض التخطيط ومخزنة داخل الحاسبة. تختلف الأسعار الفعلية وتوافر المنتجات حسب الموقع والمتجر.",
+      relatedTitle: "أدوات ذات صلة",
+      relatedDesc: "اكتشف المزيد من الأدوات العملية المتاحة على موقع أدوات.",
+      related1Title: "متتبع الذهب والعملات",
+      related1Desc: "تابع أسعار الذهب والعملات.",
+      related2Title: "التوفير وترشيد الإنفاق",
+      related2Desc: "اكتشف طرقًا عملية لتقليل المصروفات.",
+      related3Title: "مقارنة السفر والإقامة",
+      related3Desc: "خطط للإقامة المؤقتة وتكاليف السفر.",
+      related4Title: "متتبع انقطاع الخدمات",
+      related4Desc: "تابع اضطرابات الإنترنت والخدمات.",
+      footerText: "أدوات مجانية عبر المتصفح لاتخاذ قرارات يومية عملية.",
+      priorityHigh: "أولوية قصوى",
+      priorityMedium: "أولوية متوسطة",
+      priorityLow: "أولوية منخفضة",
+      addItem: "+ حفظ العنصر",
+      addedItem: "✓ محفوظ",
+      noItems: "لا توجد مستلزمات تطابق البحث.",
+      noSaved: "لا توجد عناصر محفوظة حتى الآن. أضف المستلزمات من القائمة المقترحة.",
+      remove: "حذف",
+      people: "أشخاص",
+      estimated: "تقديري",
+      budgetExceeded: "التكلفة التقديرية تتجاوز الميزانية المتاحة.",
+      budgetRemaining: "المبلغ المتبقي تقديريًا:",
+      budgetExactly: "التكلفة التقديرية تساوي ميزانيتك.",
+      planBudget: "الميزانية:",
+      timeline1Title: "أول 6 ساعات",
+      timeline1: "تحقق من سلامة أفراد الأسرة، وحدد جهات الاتصال في الطوارئ، واجمع الوثائق المهمة وتأكد من مكان مستلزمات الطوارئ.",
+      timeline2Title: "من 6 إلى 24 ساعة",
+      timeline2: "أمّن مياه الشرب، ونظم الأغذية الجاهزة للأكل، وافحص المستلزمات الطبية واشحن الأجهزة الأساسية.",
+      timeline3Title: "من 24 إلى 48 ساعة",
+      timeline3: "راجع كميات المستلزمات، وقلل استهلاك الطاقة غير الضروري، وحافظ على التواصل وتابع مصادر المعلومات الرسمية.",
+      timeline4Title: "من 48 إلى 72 ساعة",
+      timeline4: "تحقق من كميات الغذاء والمياه المتبقية، وأعد تقييم احتياجات الأسرة، وحدّث خطتك واستعد لاحتمال استمرار الانقطاع.",
+      printTitle: "خطة الاستعداد للطوارئ",
+      printFamily: "عدد أفراد الأسرة:",
+      printDays: "مدة الاستعداد:",
+      printWater: "إجمالي احتياج المياه:",
+      printCalories: "السعرات التقديرية:",
+      printCost: "التكلفة التقديرية:",
+      printBudget: "الميزانية المتاحة:",
+      printListTitle: "قائمة المشتريات",
+      printDate: "تاريخ الإعداد:",
+      printReminder: "احتفظ بالخطة في مكان يسهل الوصول إليه دون إنترنت. اتبع تعليمات الطوارئ المحلية واستخدم طرق معالجة المياه الآمنة.",
+      currencyUSD: "دولار أمريكي",
+      currencyEGP: "جنيه مصري",
+      currencySAR: "ريال سعودي",
+      currencyAED: "درهم إماراتي",
+      currencyEUR: "يورو",
+      categoryWater: "المياه",
+      categoryFood: "الغذاء",
+      categoryMedical: "الطب والإسعافات",
+      categoryPower: "الطاقة",
+      categorySafety: "السلامة والنظافة",
+      quantity: "الكمية:",
+      invalidFamily: "يرجى إدخال عدد أفراد بين 1 و30.",
+      invalidBudget: "يرجى إدخال ميزانية صحيحة لا تقل عن صفر.",
+      savedNotice: "تم حفظ العنصر في قائمة مشترياتك.",
+      removedNotice: "تم حذف العنصر.",
+      clearConfirm: "هل تريد حذف جميع عناصر قائمة المشتريات المحفوظة؟",
+      updatedToday: "اليوم"
+    }
   };
 
-  var KEY = "prep.v1";
-  var GAL_TO_L = 3.785411784;
-
-  var KIT = [
-    { id:"water", t:"Water: one gallon per person per day for several days, for drinking and sanitation" },
-    { id:"food", t:"Food: at least a several-day supply of non-perishable food" },
-    { id:"radio", t:"Battery-powered or hand-crank radio, with a tone-alert weather radio where that service exists" },
-    { id:"flash", t:"Flashlight" },
-    { id:"firstaid", t:"First aid kit" },
-    { id:"whistle", t:"Whistle, to signal for help" },
-    { id:"mask", t:"Dust mask, to help filter contaminated air" },
-    { id:"sheet", t:"Plastic sheeting, scissors and duct tape, to shelter in place" },
-    { id:"can", t:"Manual can opener for food" },
-    { id:"rx", t:"Prescription medications, organised and protected" },
-    { id:"otc", t:"Non-prescription medications such as pain relievers, anti-diarrhoea medication, antacids" },
-    { id:"pet", t:"Pet food and extra water for your pet" },
-    { id:"docs", t:"Copies of important family documents, kept dry and portable" },
-    { id:"matches", t:"Matches in a waterproof container" }
+  const items = [
+    {id:"water",name:"Drinking water",ar:"مياه الشرب",category:"water",icon:"💧",unit:"liters",base:4,price:0.35,priority:1},
+    {id:"filter",name:"Water filter",ar:"فلتر مياه",category:"water",icon:"🚰",unit:"unit",base:1,price:18,priority:1},
+    {id:"tablets",name:"Water purification tablets",ar:"أقراص تنقية المياه",category:"water",icon:"🧪",unit:"pack",base:1,price:5,priority:1},
+    {id:"rice",name:"Rice and grains",ar:"الأرز والحبوب",category:"food",icon:"🌾",unit:"kg",base:0.15,price:2.2,priority:1},
+    {id:"beans",name:"Dried beans and lentils",ar:"البقوليات والعدس المجفف",category:"food",icon:"🥫",unit:"kg",base:0.12,price:2.5,priority:1},
+    {id:"canned",name:"Canned food",ar:"الأطعمة المعلبة",category:"food",icon:"🥫",unit:"cans",base:2,price:1.5,priority:1},
+    {id:"nuts",name:"Nuts and dried fruits",ar:"المكسرات والفواكه المجففة",category:"food",icon:"🥜",unit:"kg",base:0.05,price:8,priority:2},
+    {id:"oats",name:"Oats and cereal",ar:"الشوفان والحبوب",category:"food",icon:"🥣",unit:"kg",base:0.08,price:3,priority:2},
+    {id:"firstaid",name:"First aid kit",ar:"حقيبة إسعافات أولية",category:"medical",icon:"🩹",unit:"kit",base:1,price:15,priority:1},
+    {id:"meds",name:"Personal medications",ar:"الأدوية الشخصية",category:"medical",icon:"💊",unit:"days of supply",base:1,price:10,priority:1},
+    {id:"hygiene",name:"Hygiene supplies",ar:"مستلزمات النظافة",category:"safety",icon:"🧼",unit:"kit",base:1,price:8,priority:2},
+    {id:"sanitizer",name:"Hand sanitizer",ar:"معقم اليدين",category:"safety",icon:"🧴",unit:"bottles",base:0.25,price:3,priority:2},
+    {id:"powerbank",name:"Power bank",ar:"بطارية شحن متنقلة",category:"power",icon:"🔋",unit:"units",base:1,price:20,priority:2},
+    {id:"solar",name:"Portable solar charger",ar:"شاحن شمسي محمول",category:"power",icon:"☀️",unit:"unit",base:0.25,price:35,priority:3},
+    {id:"flashlight",name:"LED flashlight",ar:"مصباح يدوي يعمل بالبطارية",category:"power",icon:"🔦",unit:"units",base:1,price:7,priority:1},
+    {id:"batteries",name:"Spare batteries",ar:"بطاريات احتياطية",category:"power",icon:"🔋",unit:"packs",base:0.5,price:6,priority:2},
+    {id:"radio",name:"Battery or hand-crank radio",ar:"راديو بالبطارية أو يدوي",category:"safety",icon:"📻",unit:"unit",base:0.25,price:22,priority:2},
+    {id:"blanket",name:"Emergency blanket",ar:"بطانية طوارئ",category:"safety",icon:"🧣",unit:"units",base:1,price:4,priority:2}
   ];
 
-  var state = { adults:2, children:0, pets:0, days:3, gal:1, petGal:0, items:[], kit:{} };
-  var $ = function(s, r){ return (r || document).querySelector(s); };
-  var esc = function(s){
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
-      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
-    });
+  const $ = id => document.getElementById(id);
+  let language = "en";
+  let currentPlan = null;
+  let calculatedItems = [];
+  let savedItems = loadSaved();
+
+  const categoryNames = {
+    water:"categoryWater",
+    food:"categoryFood",
+    medical:"categoryMedical",
+    power:"categoryPower",
+    safety:"categorySafety"
   };
-  var n = function(v){ var x = parseFloat(v); return isFinite(x) && x >= 0 ? x : 0; };
-  var fmt = function(v, d){ return new Intl.NumberFormat(undefined, { maximumFractionDigits: d == null ? 1 : d }).format(v); };
 
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
-  function load(){
+  function t(key) {
+    return translations[language][key] || translations.en[key] || key;
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[char]);
+  }
+
+  function loadSaved() {
     try {
-      var raw = localStorage.getItem(KEY);
-      if(!raw) return;
-      var d = JSON.parse(raw);
-      if(d && typeof d === "object"){
-        ["adults","children","pets","days","gal","petGal"].forEach(function(k){ if(d[k] != null) state[k] = d[k]; });
-        state.items = Array.isArray(d.items) ? d.items : [];
-        state.kit = d.kit && typeof d.kit === "object" ? d.kit : {};
+      const parsed = JSON.parse(localStorage.getItem("adawat_emergency_saved") || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch(e) {
+      return [];
+    }
+  }
+
+  function persistSaved() {
+    try {
+      localStorage.setItem("adawat_emergency_saved", JSON.stringify(savedItems));
+    } catch(e) {}
+  }
+
+  function money(value) {
+    const currency = $("currency").value;
+    const symbols = {USD:"$",EGP:"ج.م",SAR:"ر.س",AED:"د.إ",EUR:"€"};
+    const formatted = new Intl.NumberFormat(language === "ar" ? "ar" : "en", {
+      maximumFractionDigits: 2
+    }).format(value);
+
+    return currency === "EGP" || currency === "SAR" || currency === "AED"
+      ? formatted + " " + symbols[currency]
+      : symbols[currency] + formatted;
+  }
+
+  function formatQuantity(value) {
+    if (value >= 1000) return Math.ceil(value).toLocaleString();
+    return Number.isInteger(value) ? value.toString() : value.toFixed(1);
+  }
+
+  function calculate() {
+    const family = Math.floor(Number($("familySize").value));
+    const days = Number($("days").value);
+    const budget = Number($("budget").value);
+    const infants = Math.min(family, Math.max(0, Number($("infants").value) || 0));
+    const climate = $("climate").value;
+
+    if (!Number.isFinite(family) || family < 1 || family > 30) {
+      alert(t("invalidFamily"));
+      return;
+    }
+
+    if (!Number.isFinite(budget) || budget < 0) {
+      alert(t("invalidBudget"));
+      return;
+    }
+
+    const hotMultiplier = climate === "hot" ? 1.5 : 1;
+    const adultEquivalent = Math.max(0, family - infants) + infants * 0.6;
+    const calories = Math.round(adultEquivalent * days * 2100);
+    const water = Math.ceil(family * days * 4 * hotMultiplier);
+
+    currentPlan = {
+      family, days, budget, infants, climate,
+      water, calories,
+      power: family * 10000
+    };
+
+    calculatedItems = items.map(item => {
+      let quantity;
+
+      if (item.id === "water") {
+        quantity = water;
+      } else if (item.id === "filter") {
+        quantity = Math.max(1, Math.ceil(family / 4));
+      } else if (item.id === "tablets") {
+        quantity = Math.max(1, Math.ceil(water / 50));
+      } else if (item.id === "rice" || item.id === "beans" || item.id === "canned" || item.id === "nuts" || item.id === "oats") {
+        quantity = item.base * adultEquivalent * days;
+      } else if (item.id === "firstaid") {
+        quantity = Math.max(1, Math.ceil(family / 4));
+      } else if (item.id === "meds") {
+        quantity = days;
+      } else if (item.id === "hygiene") {
+        quantity = Math.max(1, Math.ceil(family / 4)) * Math.ceil(days / 7);
+      } else if (item.id === "sanitizer") {
+        quantity = Math.ceil(family * days / 7);
+      } else if (item.id === "powerbank") {
+        quantity = Math.max(1, Math.ceil(family / 2));
+      } else if (item.id === "solar") {
+        quantity = Math.max(1, Math.ceil(family / 4));
+      } else if (item.id === "flashlight") {
+        quantity = family;
+      } else if (item.id === "batteries") {
+        quantity = Math.ceil(family * days / 7);
+      } else if (item.id === "radio") {
+        quantity = 1;
+      } else {
+        quantity = family;
       }
-    } catch(e){}
+
+      quantity = Math.max(1, Math.ceil(quantity * 10) / 10);
+
+      const price = item.price * quantity;
+
+      return {
+        ...item,
+        quantity,
+        totalPrice: price
+      };
+    });
+
+    renderOverview();
+    renderItems();
+    renderTimeline();
+
+    $("results").hidden = false;
+    $("results").scrollIntoView({behavior:"smooth", block:"start"});
   }
 
-  function people(){ return n($("#adults").value) + n($("#children").value); }
+  function renderOverview() {
+    const totalCost = calculatedItems.reduce((sum, item) => sum + item.totalPrice, 0);
+    const plan = currentPlan;
 
-  function renderOut(){
-    var p = people(), pets = n($("#pets").value), days = n($("#days").value), gal = n($("#gal").value), petGal = n($("#petGal").value);
-    var galTotal = p * gal * days + pets * petGal * days;
-    var litres = galTotal * GAL_TO_L;
-    var bottles = Math.ceil(litres / 5);
-    $("#out").innerHTML =
-      '<div class="stat"><div class="n">' + fmt(galTotal, 1) + '</div><div class="k">' + esc(L.waterFor) + " (US gallons)</div>" +
-        '<div class="s">' + fmt(litres, 0) + " " + esc(L.litres) + " &middot; about " + bottles + " x " + esc(L.fiveLitre) + "</div></div>" +
-      '<div class="stat"><div class="n">' + fmt(p, 0) + '</div><div class="k">People counted</div><div class="s">' + fmt(days, 0) + " " + esc(L.daysCovered) + " target</div></div>" +
-      '<div class="stat"><div class="n">' + fmt(gal, 1) + '</div><div class="k">' + esc(L.perPerson) + '</div><div class="s">' + (gal === 1 ? "the figure published by Ready.gov" : "your own figure, not the published one") + "</div></div>";
-    $("#calcNote").textContent = L.calc + (p === 0 ? " " + L.noPeople : "");
+    $("waterTotal").textContent = formatQuantity(plan.water) + " L";
+    $("foodTotal").textContent = plan.calories.toLocaleString();
+    $("familyTotal").textContent = plan.family;
+    $("medicineTotal").textContent = Math.max(1, Math.ceil(plan.family / 4));
+    $("powerTotal").textContent = plan.power.toLocaleString() + " mAh";
+    $("daysTotal").textContent = plan.days;
+
+    $("estimatedCost").textContent = money(totalCost);
+
+    const percentage = plan.budget === 0 ? 100 : Math.min(100, totalCost / plan.budget * 100);
+    $("budgetProgress").style.width = percentage + "%";
+
+    if (totalCost > plan.budget) {
+      $("budgetStatus").textContent = t("budgetExceeded");
+    } else if (totalCost === plan.budget) {
+      $("budgetStatus").textContent = t("budgetExactly");
+    } else {
+      $("budgetStatus").textContent = t("budgetRemaining") + " " + money(plan.budget - totalCost);
+    }
   }
 
-  function renderFood(){
-    var p = people(), days = n($("#days").value);
-    var total = state.items.reduce(function(s, i){ return s + n(i.serv); }, 0);
-    var personDays = p > 0 ? total / p : 0;
-    $("#tbody").innerHTML = state.items.map(function(i, idx){
-      var pd = p > 0 ? n(i.serv) / p : 0;
-      return "<tr>" +
-        "<td>" + esc(i.name) + "</td>" +
-        '<td class="mono">' + fmt(n(i.serv), 0) + "</td>" +
-        '<td class="mono">' + fmt(pd, 1) + "</td>" +
-        "<td>" + esc(i.note || "") + "</td>" +
-        '<td><button class="tiny danger" type="button" data-del="' + idx + '">' + esc(L.removed) + "</button></td>" +
-      "</tr>";
+  function priorityLabel(priority) {
+    return priority === 1 ? t("priorityHigh") :
+      priority === 2 ? t("priorityMedium") : t("priorityLow");
+  }
+
+  function renderItems() {
+    const query = $("searchInput").value.trim().toLowerCase();
+    const category = $("categoryFilter").value;
+    const sort = $("sortFilter").value;
+
+    let filtered = calculatedItems.filter(item => {
+      const name = language === "ar" ? item.ar : item.name;
+      const matchesSearch = name.toLowerCase().includes(query) ||
+        item.name.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query);
+      const matchesCategory = category === "all" || item.category === category;
+      return matchesSearch && matchesCategory;
+    });
+
+    if (sort === "price") filtered.sort((a,b) => a.totalPrice - b.totalPrice);
+    else if (sort === "name") filtered.sort((a,b) => {
+      const aName = language === "ar" ? a.ar : a.name;
+      const bName = language === "ar" ? b.ar : b.name;
+      return aName.localeCompare(bName);
+    });
+    else filtered.sort((a,b) => a.priority - b.priority);
+
+    if (!filtered.length) {
+      $("itemsList").innerHTML = '<div class="empty-state">' + escapeHTML(t("noItems")) + '</div>';
+      return;
+    }
+
+    $("itemsList").innerHTML = filtered.map(item => {
+      const saved = savedItems.some(x => x.id === item.id);
+      const name = language === "ar" ? item.ar : item.name;
+      const categoryName = t(categoryNames[item.category]);
+      const quantityText = t("quantity");
+
+      return `
+        <div class="item">
+          <div class="item-main">
+            <div class="item-icon">${item.icon}</div>
+            <div>
+              <div class="item-name">${escapeHTML(name)}</div>
+              <div class="item-meta">${escapeHTML(categoryName)} · ${escapeHTML(quantityText)} ${formatQuantity(item.quantity)} ${escapeHTML(item.unit)}</div>
+              <span class="priority ${item.priority === 1 ? "priority-high" : item.priority === 2 ? "priority-medium" : "priority-low"}">${escapeHTML(priorityLabel(item.priority))}</span>
+            </div>
+          </div>
+          <div class="item-side">
+            <div class="item-price">${money(item.totalPrice)}</div>
+            <button class="save-btn" data-save="${item.id}" ${saved ? "disabled" : ""}>${saved ? escapeHTML(t("addedItem")) : escapeHTML(t("addItem"))}</button>
+          </div>
+        </div>`;
     }).join("");
-    $("#tbl").hidden = state.items.length === 0;
-    $("#fEmpty").hidden = state.items.length > 0;
-    var gap = days - personDays;
-    $("#foodOut").innerHTML =
-      '<div class="big">' +
-        '<div class="stat"><div class="n">' + fmt(personDays, 1) + '</div><div class="k">' + esc(L.food) + " (" + esc(L.personDays) + ")</div>" +
-          '<div class="s">' + fmt(total, 0) + " servings divided by " + fmt(p, 0) + " people</div></div>" +
-        '<div class="stat"><div class="n">' + fmt(days, 0) + '</div><div class="k">Your target, in days</div></div>' +
-        '<div class="stat"><div class="n">' + (gap > 0 ? fmt(gap, 1) : "0") + '</div><div class="k">' + esc(L.needMore) + "</div>" +
-          '<div class="s">' + (gap > 0 ? "This is a count of your own servings, not a calorie assessment." : "Your own servings count covers the target. Not an official measure.") + "</div></div>" +
-      "</div>";
+
+    document.querySelectorAll("[data-save]").forEach(button => {
+      button.addEventListener("click", () => saveItem(button.dataset.save));
+    });
   }
 
-  function renderKit(){
-    var done = KIT.filter(function(k){ return state.kit[k.id]; }).length;
-    $("#kit").innerHTML = KIT.map(function(k){
-      return '<label><input type="checkbox" data-kit="' + k.id + '"' + (state.kit[k.id] ? " checked" : "") + "><span>" + esc(k.t) + "</span></label>";
+  function saveItem(id) {
+    if (savedItems.some(item => item.id === id)) return;
+
+    const item = calculatedItems.find(x => x.id === id);
+    if (!item) return;
+
+    savedItems.push({
+      id:item.id,
+      name:item.name,
+      ar:item.ar,
+      category:item.category,
+      icon:item.icon,
+      quantity:item.quantity,
+      unit:item.unit,
+      totalPrice:item.totalPrice
+    });
+
+    persistSaved();
+    renderItems();
+    renderSaved();
+  }
+
+  function renderSaved() {
+    $("savedCount").textContent = savedItems.length;
+
+    if (!savedItems.length) {
+      $("savedList").innerHTML = '<div class="empty-state">' + escapeHTML(t("noSaved")) + '</div>';
+      return;
+    }
+
+    $("savedList").innerHTML = savedItems.map(item => {
+      const name = language === "ar" ? item.ar : item.name;
+      return `
+        <div class="saved-row">
+          <span>${item.icon} <strong>${escapeHTML(name)}</strong> · ${formatQuantity(item.quantity)} ${escapeHTML(item.unit)}</span>
+          <span>
+            ${money(item.totalPrice)}
+            <button class="remove-btn" data-remove="${item.id}">${escapeHTML(t("remove"))}</button>
+          </span>
+        </div>`;
     }).join("");
-    $("#kitOut").innerHTML = '<div class="big"><div class="stat"><div class="n">' + done + " / " + KIT.length + '</div><div class="k">' + esc(L.kitDone) +
-      '</div><div class="s">' + Math.round((done / KIT.length) * 100) + "% of the published list</div></div></div>";
+
+    document.querySelectorAll("[data-remove]").forEach(button => {
+      button.addEventListener("click", () => {
+        savedItems = savedItems.filter(x => x.id !== button.dataset.remove);
+        persistSaved();
+        renderSaved();
+        if (currentPlan) renderItems();
+      });
+    });
   }
 
-  function sync(){
-    state.adults = n($("#adults").value);
-    state.children = n($("#children").value);
-    state.pets = n($("#pets").value);
-    state.days = n($("#days").value);
-    state.gal = n($("#gal").value);
-    state.petGal = n($("#petGal").value);
-    save();
+  function renderTimeline() {
+    const steps = [
+      ["timeline1Title","timeline1"],
+      ["timeline2Title","timeline2"],
+      ["timeline3Title","timeline3"],
+      ["timeline4Title","timeline4"]
+    ];
+
+    $("timeline").innerHTML = steps.map(([title,desc]) => `
+      <div class="plan-step">
+        <div class="plan-time">${escapeHTML(t(title))}</div>
+        <p>${escapeHTML(t(desc))}</p>
+      </div>`).join("");
   }
 
-  function renderAll(){ renderOut(); renderFood(); renderKit(); }
+  function printDocument(shoppingOnly) {
+    if (!currentPlan && !shoppingOnly) {
+      calculate();
+      if (!currentPlan) return;
+    }
 
-  ["#adults","#children","#pets","#days","#gal","#petGal"].forEach(function(sel){
-    $(sel).addEventListener("input", function(){ sync(); renderOut(); renderFood(); });
-    $(sel).addEventListener("change", function(){ sync(); renderOut(); renderFood(); });
+    const plan = currentPlan;
+    const total = calculatedItems.reduce((sum, item) => sum + item.totalPrice, 0);
+
+    const list = shoppingOnly ? savedItems : calculatedItems;
+    const heading = shoppingOnly ? t("printListTitle") : t("printTitle");
+
+    const html = `
+      <!DOCTYPE html>
+      <html lang="${language}" dir="${language === "ar" ? "rtl" : "ltr"}">
+      <head>
+        <meta charset="UTF-8">
+        <title>${escapeHTML(heading)}</title>
+        <style>
+          body{font-family:Arial,Tahoma,sans-serif;color:#192e35;padding:30px;line-height:1.7}
+          h1{color:#167c72;border-bottom:2px solid #167c72;padding-bottom:12px}
+          .summary{background:#eef3f1;padding:15px;border-radius:10px;margin:20px 0}
+          table{width:100%;border-collapse:collapse;margin-top:15px}
+          td,th{padding:10px;border-bottom:1px solid #ddd;text-align:start}
+          th{background:#edf3f1}
+          .note{margin-top:25px;padding:12px;background:#fff7e8}
+          @media print{body{padding:0}}
+        </style>
+      </head>
+      <body>
+        <h1>Adawat — ${escapeHTML(heading)}</h1>
+        ${!shoppingOnly ? `
+          <div class="summary">
+            <p><strong>${escapeHTML(t("printFamily"))}</strong> ${plan.family}</p>
+            <p><strong>${escapeHTML(t("printDays"))}</strong> ${plan.days}</p>
+            <p><strong>${escapeHTML(t("printWater"))}</strong> ${plan.water} L</p>
+            <p><strong>${escapeHTML(t("printCalories"))}</strong> ${plan.calories.toLocaleString()}</p>
+            <p><strong>${escapeHTML(t("printCost"))}</strong> ${money(total)}</p>
+            <p><strong>${escapeHTML(t("printBudget"))}</strong> ${money(plan.budget)}</p>
+          </div>` : ""}
+        <h2>${escapeHTML(t("printListTitle"))}</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>${language === "ar" ? "العنصر" : "Item"}</th>
+              <th>${language === "ar" ? "الكمية" : "Quantity"}</th>
+              <th>${language === "ar" ? "السعر التقديري" : "Estimated cost"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(item => `
+              <tr>
+                <td>${escapeHTML(language === "ar" ? item.ar : item.name)}</td>
+                <td>${formatQuantity(item.quantity)} ${escapeHTML(item.unit)}</td>
+                <td>${money(item.totalPrice)}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+        <p>${escapeHTML(t("printDate"))} ${new Date().toLocaleDateString()}</p>
+        <div class="note">${escapeHTML(t("printReminder"))}</div>
+        <script>window.onload=function(){window.print()}<\/script>
+      </body>
+      </html>`;
+
+    const popup = window.open("", "_blank");
+
+    if (!popup) {
+      alert(language === "ar"
+        ? "يرجى السماح بالنوافذ المنبثقة لطباعة القائمة."
+        : "Please allow pop-ups to print your list.");
+      return;
+    }
+
+    popup.document.open();
+    popup.document.write(html);
+    popup.document.close();
+  }
+
+  function setLanguage(lang) {
+    language = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("languageToggle").textContent = lang === "ar" ? "English" : "العربية";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      if (translations[lang][key]) element.textContent = translations[lang][key];
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+      const key = element.dataset.i18nPlaceholder;
+      if (translations[lang][key]) element.placeholder = translations[lang][key];
+    });
+
+    if (currentPlan) {
+      renderOverview();
+      renderItems();
+      renderTimeline();
+    }
+
+    renderSaved();
+  }
+
+  $("languageToggle").addEventListener("click", () => {
+    setLanguage(language === "en" ? "ar" : "en");
   });
 
-  $("#ff").addEventListener("submit", function(e){
-    e.preventDefault();
-    var name = $("#iName").value.trim();
-    var serv = n($("#iServ").value);
-    if(!name) return;
-    state.items.push({ name: name, serv: serv, note: $("#iNote").value.trim() });
-    save();
-    $("#iName").value = ""; $("#iServ").value = ""; $("#iNote").value = "";
-    renderFood();
+  $("generateBtn").addEventListener("click", calculate);
+
+  $("resetBtn").addEventListener("click", () => {
+    $("familySize").value = 4;
+    $("days").value = 7;
+    $("currency").value = "USD";
+    $("budget").value = 200;
+    $("climate").value = "normal";
+    $("infants").value = 0;
+    $("searchInput").value = "";
+    $("categoryFilter").value = "all";
+    $("sortFilter").value = "priority";
+    $("results").hidden = true;
+    currentPlan = null;
   });
 
-  $("#tbody").addEventListener("click", function(e){
-    var b = e.target.closest("[data-del]");
-    if(!b) return;
-    state.items.splice(parseInt(b.getAttribute("data-del"), 10), 1);
-    save(); renderFood();
+  $("searchInput").addEventListener("input", renderItems);
+  $("categoryFilter").addEventListener("change", renderItems);
+  $("sortFilter").addEventListener("change", renderItems);
+
+  $("currency").addEventListener("change", () => {
+    if (currentPlan) {
+      renderOverview();
+      renderItems();
+    }
+    renderSaved();
   });
 
-  $("#kit").addEventListener("change", function(e){
-    var t = e.target;
-    if(!t.getAttribute || !t.getAttribute("data-kit")) return;
-    state.kit[t.getAttribute("data-kit")] = t.checked;
-    save(); renderKit();
+  $("printPlanBtn").addEventListener("click", () => printDocument(false));
+  $("printShoppingBtn").addEventListener("click", () => printDocument(true));
+
+  $("clearSavedBtn").addEventListener("click", () => {
+    if (!confirm(t("clearConfirm"))) return;
+    savedItems = [];
+    persistSaved();
+    renderSaved();
+    if (currentPlan) renderItems();
   });
 
-  $("#btnPrint").addEventListener("click", function(){ window.print(); });
-  $("#btnReset").addEventListener("click", function(){
-    state = { adults:2, children:0, pets:0, days:3, gal:1, petGal:0, items:[], kit:{} };
-    $("#adults").value = 2; $("#children").value = 0; $("#pets").value = 0; $("#days").value = "3"; $("#gal").value = 1; $("#petGal").value = 0;
-    save(); renderAll();
-  });
+  $("lastUpdated").textContent = new Intl.DateTimeFormat(
+    language === "ar" ? "ar" : "en",
+    {day:"numeric",month:"short",year:"numeric"}
+  ).format(new Date());
 
-  load();
-  $("#adults").value = state.adults; $("#children").value = state.children; $("#pets").value = state.pets;
-  $("#days").value = String(state.days); $("#gal").value = state.gal; $("#petGal").value = state.petGal;
-  renderAll();
+  $("year").textContent = new Date().getFullYear();
+
+  renderSaved();
+  setLanguage("en");
+
+  // Generate an initial plan so the calculator is immediately useful.
+  calculate();
+
 })();
 </script>
+
 </body>
 </html>
