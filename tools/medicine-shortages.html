@@ -1,317 +1,1167 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نشرات نقص الأدوية الرسمية: كيف تجدها وكيف تقرأ تاريخها ونطاقها</title>
-<style>
-  :root{
-    --ink:#16181a; --muted:#5a6068; --line:#d9d6cf; --bg:#fbfaf6; --card:#ffffff;
-    --accent:#0b5f4a; --warn:#7a4a00; --warnbg:#fff5e3; --warnline:#e3b168;
-    --stop:#8a1c1c; --stopbg:#fdeeee; --stopline:#d99a9a;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
-    font-size:17px; line-height:1.9;
-    -webkit-text-size-adjust:100%;
-  }
-  .wrap{max-width:880px;margin:0 auto;padding:22px 18px 64px}
-  header.doc{
-    background:var(--card); border:1px solid var(--line);
-    border-inline-start:7px solid var(--accent);
-    border-radius:10px; padding:18px 18px 14px; margin-bottom:18px;
-  }
-  header.doc h1{font-size:1.4rem; line-height:1.55; margin:0 0 10px}
-  .kicker{color:var(--accent); font-weight:700; font-size:.86rem; letter-spacing:.02em; margin:0 0 6px}
-  .headgrid{display:grid; gap:10px; grid-template-columns:1fr; margin-top:12px}
-  @media(min-width:700px){ .headgrid{grid-template-columns:1fr 1fr} }
-  .headbox{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fcfcfa}
-  .headbox h2{font-size:.9rem; margin:0 0 4px; color:var(--muted); font-weight:700}
-  .headbox p{margin:0; font-size:.95rem}
-  .datebar{margin-top:12px; font-size:.9rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:10px}
-  .stop{background:var(--stopbg); border:2px solid var(--stopline); border-radius:10px; padding:14px 16px; margin:0 0 20px}
-  .stop h2{margin:0 0 6px; font-size:1.05rem; color:var(--stop)}
-  .stop p{margin:0 0 8px}
-  .stop p:last-child{margin:0}
-  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:22px}
-  nav.toc h2{font-size:1rem;margin:0 0 8px}
-  nav.toc ol{margin:0;padding-inline-start:22px}
-  nav.toc li{margin:2px 0}
-  nav.toc a{color:var(--accent);text-decoration:none}
-  nav.toc a:hover{text-decoration:underline}
-  section{margin:0 0 26px}
-  h2.sec{font-size:1.18rem; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line)}
-  h3{font-size:1.02rem; margin:18px 0 6px}
-  p{margin:0 0 10px}
-  ul,ol{margin:0 0 12px; padding-inline-start:24px}
-  li{margin:4px 0}
-  a{color:#0a5b8a; word-break:break-word; overflow-wrap:anywhere}
-  .note{background:var(--warnbg); border:1px solid var(--warnline); border-radius:10px; padding:12px 14px; margin:0 0 18px}
-  .note strong{color:var(--warn)}
-  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; background:var(--card)}
-  table{border-collapse:collapse; width:100%; min-width:640px; font-size:.9rem}
-  th,td{text-align:start; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line)}
-  th{background:#f2f0e9; font-size:.85rem; white-space:nowrap}
-  tr:last-child td{border-bottom:0}
-  .u{font-size:.82rem; line-height:1.55; color:#0a4f7a}
-  .u span{display:block; color:var(--muted); font-size:.78rem; margin-top:2px}
-  ul.check{list-style:none; padding-inline-start:0}
-  ul.check li{position:relative; padding-inline-start:30px; margin:7px 0}
-  ul.check li::before{content:"\2610"; position:absolute; inset-inline-start:0; top:0; color:var(--accent); font-size:1.1rem}
-  .unk{background:#f6f4ee;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-  .unk h3{margin-top:0}
-  .say{background:var(--card); border:1px solid var(--line); border-inline-start:5px solid var(--accent); border-radius:8px; padding:12px 14px; margin:0 0 12px}
-  footer{margin-top:34px; padding-top:14px; border-top:2px solid var(--line); color:var(--muted); font-size:.86rem}
-  .tag{display:inline-block; font-size:.76rem; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); background:#f7f6f1}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c35">
+<title>Medicine Shortage & Generic Finder | Adawat</title>
+<meta name="description" content="Search medicine alternatives by active ingredient, compare generic options, review indicative prices, and learn what to ask your pharmacist. Free offline medicine reference tool.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/medicine-shortages.html">
+<!-- Replace the placeholder canonical domain with the real Adawat domain before publishing. -->
+<meta property="og:title" content="Medicine Shortage & Generic Finder | Adawat">
+<meta property="og:description" content="Find medicines with matching active ingredients, explore generic alternatives, and compare indicative prices. Always consult a pharmacist before changing medication.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adawat">
 
-  @media (max-width:620px){
-    .tblwrap{border:0; background:transparent; overflow:visible; border-radius:0}
-    table{min-width:0; display:block; width:100%}
-    thead{display:none}
-    tbody{display:block}
-    tr{display:block; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin:0 0 10px}
-    td{display:block; border:0; padding:3px 0; font-size:.92rem}
-    td::before{content:attr(data-l); display:block; font-size:.74rem; color:var(--muted); font-weight:700}
-    td.u{font-size:.86rem}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Medicine Shortage & Generic Finder",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "description": "An offline medicine reference tool for searching active ingredients and illustrative generic alternatives.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  @media print{
-    body{background:#fff; font-size:11.5pt; line-height:1.6}
-    .wrap{max-width:none; padding:0}
-    nav.toc{display:none}
-    a{color:#000; text-decoration:none}
-    .tblwrap{overflow:visible; border:0}
-    table{min-width:0; font-size:8.5pt}
-    th{background:#eee}
-    section{break-inside:avoid}
-  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a generic medicine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A generic medicine contains the same active ingredient as a reference medicine. Its strength, dosage form, release characteristics and approved uses must be checked before considering it as an alternative."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I replace my prescribed medicine myself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Always consult your pharmacist or prescribing doctor before changing a medicine. Some medicines require specific formulations, monitoring or individual medical assessment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the prices in this tool accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prices are illustrative demonstration data, not live pharmacy prices. Check current prices and availability with a licensed pharmacy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the same active ingredient guarantee an identical medicine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Strength, dosage form, release mechanism, route of administration, combination ingredients and regulatory approval must also be checked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool provide medical advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is an educational medicine reference with demonstration data. It does not diagnose conditions, prescribe treatment or authorize medicine substitutions."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --bg:#f3f7f7;
+  --surface:#ffffff;
+  --ink:#17343b;
+  --muted:#71858a;
+  --primary:#087e80;
+  --primary-dark:#066568;
+  --accent:#d8f1ed;
+  --line:#e2ebeb;
+  --warning:#fff3dc;
+  --warning-ink:#94601b;
+  --danger:#bd5353;
+  --shadow:0 10px 35px rgba(23,52,59,.065);
+  --radius:17px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:#102c35;
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#69d1c3}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-note{font-size:12px;color:#b5cbd0}
+.lang-btn{
+  border:1px solid #527078;
+  color:white;
+  background:#20434c;
+  border-radius:9px;
+  padding:8px 15px;
+  font-weight:700;
+}
+.container{width:min(1120px,92%);margin:auto}
+.hero{padding:43px 0 25px}
+.eyebrow{
+  color:var(--primary);
+  font-weight:800;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+}
+h1{
+  font-size:clamp(27px,4vw,40px);
+  line-height:1.18;
+  margin:10px 0;
+  letter-spacing:-1px;
+}
+.hero p{color:var(--muted);max-width:700px;margin:10px 0 22px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:25px 0;
+}
+.stat{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:15px 18px;
+  border-radius:13px;
+}
+.stat strong{display:block;font-size:23px;color:var(--primary)}
+.stat span{font-size:12px;color:var(--muted)}
+.ad-slot{
+  border:1px dashed #b9caca;
+  background:#edf3f3;
+  border-radius:12px;
+  text-align:center;
+  padding:17px;
+  margin:20px 0 25px;
+  color:#829497;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.ad-slot strong{display:block;color:#73878a;font-size:12px}
+.main-card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+.card-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+.card-heading h2{font-size:21px;margin:0}
+.updated{font-size:11px;color:var(--muted)}
+.search-wrap{position:relative;margin-bottom:15px}
+.search-wrap input{
+  width:100%;
+  padding:15px 45px 15px 16px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  outline:none;
+  background:#fbfdfd;
+  color:var(--ink);
+}
+.search-wrap input:focus,.filters select:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(8,126,128,.09);
+}
+.search-icon{
+  position:absolute;
+  right:15px;
+  top:11px;
+  font-size:20px;
+  color:var(--muted);
+}
+.filters{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:12px;
+  margin-bottom:20px;
+}
+.filters select{
+  width:100%;
+  padding:11px;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:9px;
+  color:var(--ink);
+  outline:none;
+}
+.btn{
+  border:0;
+  background:var(--primary);
+  color:white;
+  border-radius:9px;
+  padding:11px 17px;
+  font-weight:700;
+}
+.btn:hover{background:var(--primary-dark)}
+.btn-secondary{
+  color:var(--ink);
+  background:#edf3f3;
+}
+.btn-secondary:hover{background:#e1ebeb}
+.btn-danger{background:#fff0f0;color:var(--danger)}
+.btn-danger:hover{background:#ffe2e2}
+.results-info{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size:12px;
+  padding:10px 0;
+  border-top:1px solid var(--line);
+}
+.medicine-list{display:grid;gap:12px}
+.medicine{
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:17px;
+  transition:.2s;
+}
+.medicine:hover{border-color:#9acac4}
+.med-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+}
+.med-name{font-size:17px;font-weight:800}
+.med-brand{font-size:12px;color:var(--muted)}
+.tag{
+  display:inline-block;
+  font-size:10px;
+  padding:4px 9px;
+  border-radius:20px;
+  background:var(--accent);
+  color:var(--primary-dark);
+  font-weight:700;
+  white-space:nowrap;
+}
+.med-details{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:15px 0;
+  padding:12px 0;
+  border-top:1px solid #edf1f1;
+  border-bottom:1px solid #edf1f1;
+}
+.detail small{display:block;color:var(--muted);font-size:10px}
+.detail strong{font-size:12px}
+.med-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.price{font-size:19px;font-weight:800;color:var(--primary)}
+.price small{font-size:10px;font-weight:400;color:var(--muted)}
+.med-actions{display:flex;gap:7px}
+.small-btn{
+  background:#edf5f4;
+  color:var(--primary-dark);
+  border:0;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:700;
+}
+.small-btn:hover{background:#d8eeea}
+.warning{
+  background:var(--warning);
+  color:var(--warning-ink);
+  padding:13px 16px;
+  border-radius:10px;
+  margin:20px 0;
+  font-size:12px;
+}
+.warning strong{display:block;margin-bottom:3px}
+.saved-section{margin-top:24px}
+.saved-list{display:grid;gap:9px}
+.saved-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 14px;
+}
+.saved-item strong{font-size:13px}
+.saved-item small{display:block;color:var(--muted);font-size:11px}
+.remove-btn{
+  background:#fff0f0;
+  color:var(--danger);
+  border:0;
+  border-radius:7px;
+  padding:7px 10px;
+  font-size:11px;
+}
+.empty{
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  background:#f8fbfb;
+  border-radius:10px;
+}
+.content-section{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:25px;
+  margin-top:22px;
+}
+.content-section h2{font-size:22px;margin:0 0 17px}
+.content-section h3{font-size:15px;margin-bottom:5px}
+.content-section p,.content-section li{
+  color:#61777c;
+  font-size:14px;
+}
+.content-section ol{padding-left:22px}
+.content-section li{margin-bottom:11px;padding-left:4px}
+.example{
+  background:#eff8f6;
+  border:1px solid #d8ebe7;
+  padding:18px;
+  border-radius:12px;
+}
+.example-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:13px;
+}
+.example-box{
+  background:white;
+  border-radius:9px;
+  padding:12px;
+}
+.example-box small{display:block;color:var(--muted);font-size:10px}
+.example-box strong{font-size:17px;color:var(--primary)}
+.faq-item{border-bottom:1px solid var(--line);padding:14px 0}
+.faq-item:last-child{border-bottom:0}
+.faq-item h3{margin:0 0 6px;font-size:14px}
+.faq-item p{margin:0}
+.related{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.related a{
+  display:block;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:15px;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:700;
+  font-size:13px;
+}
+.related a:hover{border-color:var(--primary);background:#f5fbfa}
+.related span{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:5px}
+footer{
+  background:#102c35;
+  color:#b9cbd0;
+  padding:28px 5%;
+  text-align:center;
+  margin-top:35px;
+  font-size:11px;
+}
+footer strong{color:white}
+.hidden{display:none!important}
+[dir="rtl"]{text-align:right}
+[dir="rtl"] .search-wrap input{padding:15px 16px 15px 45px}
+[dir="rtl"] .search-icon{right:auto;left:15px}
+[dir="rtl"] .content-section ol{padding-left:0;padding-right:22px}
+[dir="rtl"] .content-section li{padding-left:0;padding-right:4px}
+[dir="rtl"] .med-top,[dir="rtl"] .med-bottom,[dir="rtl"] .saved-item{flex-direction:row}
+@media(max-width:700px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .filters{grid-template-columns:1fr 1fr}
+  .filters button{grid-column:span 2}
+  .main-card,.content-section{padding:17px}
+  .med-details{grid-template-columns:1fr 1fr}
+  .example-grid{grid-template-columns:1fr}
+  .related{grid-template-columns:1fr}
+  .header-note{display:none}
+}
+@media(max-width:420px){
+  .med-top{flex-direction:column}
+  .med-bottom{align-items:flex-start;flex-direction:column}
+  .med-actions{width:100%}
+  .med-actions button{flex:1}
+}
 </style>
 </head>
-<body>
-<div class="wrap">
 
-<header class="doc">
-  <p class="kicker">دليل قراءة وثائق رسمية: ليس نصيحة طبية</p>
-  <h1>نشرات نقص الأدوية الرسمية: كيف تجدها، وكيف تقرأ تاريخها ونطاقها</h1>
-  <div class="headgrid">
-    <div class="headbox">
-      <h2>ما هذا المستند</h2>
-      <p>دليل للوصول إلى النشرات التي تصدرها الجهة التنظيمية للدواء، ولقراءة التاريخ والنطاق فيها، ولتمييز ما تقوله النشرة عمّا لا تقوله.</p>
-    </div>
-    <div class="headbox">
-      <h2>ما ليس هذا المستند</h2>
-      <p>ليس نصيحة طبية، ولا يقترح بديلًا أو بدائل، ولا يقول إن أي مستحضر متوفر أو غير متوفر، ولا يساعد في اختيار دواء. لا يقرر شيئًا عن حالتك.</p>
-    </div>
+<body>
+
+<header>
+  <div class="logo">Adawat<span>.</span></div>
+  <div class="header-right">
+    <span class="header-note" data-i18n="headerNote">Free medicine reference tool</span>
+    <button class="lang-btn" id="languageToggle" type="button">العربية</button>
   </div>
-  <p class="datebar">تواريخ قراءة المصادر: <strong>11 ديسمبر 2026</strong>. الروابط فُتحت في هذا التاريخ، وقد تتغير بعده. النشرة الرسمية نفسها هي المرجع، وهذا المستند دليل وصول إليها.</p>
 </header>
 
-<div class="stop">
-  <h2>اقرأ هذا أولًا</h2>
-  <p>هذا المستند <strong>ليس نصيحة طبية</strong>، ولا يحتوي أي اقتراح بديل أو بدائل، ولا أي كلام عن دواء بعينه أو عن توفّره. وجود اسم مستحضر في نشرة رسمية لا يعني أنك تحتاجه، ولا يعني أنك لا تحتاجه، ولا يعني شيئًا عن حالتك.</p>
-  <p><strong>أي سؤال عن بديل أو تغيير دواء أو جرعة: الصيدلي أو الطبيب هو المسار الصحيح الوحيد.</strong> لا يوجد في هذا المستند، ولن يكون فيه، ما يصلح بديلًا لتلك الخطوة.</p>
+<main class="container">
+
+<section class="hero">
+  <div class="eyebrow" data-i18n="eyebrow">HEALTH INFORMATION & MEDICINE REFERENCE</div>
+  <h1 data-i18n="mainTitle">Medicine Shortage & Generic Finder</h1>
+  <p data-i18n="intro">Search medicines by name or active ingredient, explore illustrative generic options, and compare reference prices. This tool helps you prepare better questions for your pharmacist.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="medicineCount">16</strong>
+      <span data-i18n="statMedicines">Demo medicines</span>
+    </div>
+    <div class="stat">
+      <strong id="ingredientCount">12</strong>
+      <span data-i18n="statIngredients">Active ingredients</span>
+    </div>
+    <div class="stat">
+      <strong id="genericCount">12</strong>
+      <span data-i18n="statOptions">Generic options</span>
+    </div>
+    <div class="stat">
+      <strong id="savedCount">0</strong>
+      <span data-i18n="statSaved">Saved medicines</span>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <strong data-i18n="adLabel">ADVERTISEMENT</strong>
+  <span data-i18n="adText">Advertisement placement – Health-related advertising must comply with applicable regulations.</span>
 </div>
 
-<nav class="toc" aria-label="المحتويات">
-  <h2>المحتويات</h2>
+<section class="main-card">
+  <div class="card-heading">
+    <h2 data-i18n="searchHeading">Find a medicine</h2>
+    <span class="updated" id="updatedLabel">Last updated: December 11, 2026</span>
+  </div>
+
+  <div class="search-wrap">
+    <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search medicine, brand or active ingredient..." autocomplete="off">
+    <span class="search-icon">⌕</span>
+  </div>
+
+  <div class="filters">
+    <select id="categoryFilter" aria-label="Medicine category">
+      <option value="all" data-i18n="allCategories">All categories</option>
+      <option value="Pain relief" data-i18n="catPain">Pain relief</option>
+      <option value="Cardiovascular" data-i18n="catCardio">Cardiovascular</option>
+      <option value="Digestive" data-i18n="catDigestive">Digestive health</option>
+      <option value="Antibiotic" data-i18n="catAntibiotic">Antibiotics</option>
+      <option value="Diabetes" data-i18n="catDiabetes">Diabetes</option>
+      <option value="Respiratory" data-i18n="catRespiratory">Respiratory</option>
+      <option value="Allergy" data-i18n="catAllergy">Allergy</option>
+      <option value="Other" data-i18n="catOther">Other</option>
+    </select>
+
+    <select id="sortFilter" aria-label="Sort medicines">
+      <option value="name" data-i18n="sortName">Sort: Name</option>
+      <option value="priceAsc" data-i18n="sortLow">Price: Low to high</option>
+      <option value="priceDesc" data-i18n="sortHigh">Price: High to low</option>
+      <option value="ingredient" data-i18n="sortIngredient">Active ingredient</option>
+    </select>
+
+    <button class="btn btn-secondary" id="clearButton" type="button" data-i18n="clearButton">Clear filters</button>
+  </div>
+
+  <div class="results-info">
+    <span id="resultsCount">Showing 16 medicines</span>
+    <span data-i18n="demoNotice">Illustrative data only</span>
+  </div>
+
+  <div class="medicine-list" id="medicineList"></div>
+
+  <div class="warning">
+    <strong data-i18n="warningTitle">! Important medical safety notice</strong>
+    <span data-i18n="warningText">Never replace, stop, or change a prescribed medicine based solely on this tool. Ask a licensed pharmacist or your prescribing doctor to verify the active ingredient, strength, formulation, release type, dosage and suitability for your condition.</span>
+  </div>
+
+  <section class="saved-section">
+    <div class="card-heading">
+      <h2 data-i18n="savedHeading">Your saved medicines</h2>
+      <button class="btn btn-danger" id="clearSaved" type="button" data-i18n="clearSaved">Remove all</button>
+    </div>
+    <div class="saved-list" id="savedList"></div>
+  </section>
+</section>
+
+<section class="content-section">
+  <h2 data-i18n="howTitle">How to use</h2>
   <ol>
-    <li><a href="#why">لماذا هذا المستند ضيّق بهذا الشكل</a></li>
-    <li><a href="#who">من ينشر النشرة الرسمية</a></li>
-    <li><a href="#find">كيف تجد النشرة</a></li>
-    <li><a href="#read">كيف تقرأ التاريخ والنطاق</a></li>
-    <li><a href="#does">ما تفعله النشرة وما لا تفعله</a></li>
-    <li><a href="#current">كيف تتحقق أنك تقرأ النسخة السارية</a></li>
-    <li><a href="#sources">المصادر الرسمية وتواريخ القراءة</a></li>
-    <li><a href="#unknown">ما لم أتحقق منه</a></li>
+    <li data-i18n="step1">Enter the medicine's brand name or active ingredient in the search box.</li>
+    <li data-i18n="step2">Use the category filter to narrow down the displayed medicines.</li>
+    <li data-i18n="step3">Compare the active ingredient, strength, dosage form and illustrative reference price.</li>
+    <li data-i18n="step4">Save medicines you want to discuss with your pharmacist. Your selections remain in your browser.</li>
+    <li data-i18n="step5">Show your pharmacist the original prescription and ask whether an approved equivalent is suitable.</li>
   </ol>
-</nav>
-
-<section id="why">
-  <h2 class="sec">1. لماذا هذا المستند ضيّق بهذا الشكل</h2>
-  <p>نشرة النقص وثيقة تنظيمية عن سوق الدواء: هل يوجد نقص مُبلَّغ عنه في مستحضر، وبأي شكل وتركيز، وفي أي نطاق جغرافي، وفي أي تاريخ. هي ليست وثيقة عن مريض.</p>
-  <p>الخطر في هذا الموضوع محدد وواضح: إذا تحولت قراءة النشرة إلى «إذن» بتغيير دواء، صار المستند خطرًا. لذلك:</p>
-  <ul>
-    <li>لا يذكر هذا المستند اسم أي مستحضر، ولا يقارن بين مستحضرين.</li>
-    <li>لا يقول إن شيئًا متوفر أو غير متوفر في أي صيدلية أو أي بلد.</li>
-    <li>لا يفسّر النشرة على أنها توصية لأحد.</li>
-    <li>لا يجيب عن سؤال «ماذا آخذ بدلًا من هذا؟». هذا السؤال مكانه الصيدلي أو الطبيب، لا مستند.</li>
-  </ul>
 </section>
 
-<section id="who">
-  <h2 class="sec">2. من ينشر النشرة الرسمية</h2>
-  <p>النشرة الرسمية تصدر عن الجهة التنظيمية للدواء في البلد. ما يلي الجهات التي تحققت من صفحاتها.</p>
+<section class="content-section">
+  <h2 data-i18n="exampleTitle">Real example</h2>
+  <div class="example">
+    <h3 data-i18n="exampleHeading">Comparing illustrative paracetamol options</h3>
+    <p data-i18n="exampleIntro">Suppose someone is checking two tablet products containing paracetamol at the same stated strength. Here is an example of how price comparison works, using fictional demonstration prices.</p>
 
-  <h3>مصر: هيئة الدواء المصرية (EDA)</h3>
-  <p>الهيئة هي الجهة التنظيمية للدواء في مصر، ولها موقع رسمي منشور بالعربية والإنجليزية. الموقع يفصل بين أبواب مختلفة، والتمييز بينها هو نصف القراءة الصحيحة:</p>
-  <ul>
-    <li>باب <strong>الإعلانات</strong> في المركز الإعلامي: تُنشر فيه إعلانات مؤرخة، ومنها إعلانات تخص «نواقص المستحضرات المحلية» وقوائم مرتبطة بها.</li>
-    <li>باب <strong>اشعارات متلقى الخدمة</strong> في المرجع التنظيمي: جداول إشعارات بأعمدة تاريخ ووصف ورقم إصدار، موجّهة أساسًا إلى الشركات والمستوردين.</li>
-    <li>باب <strong>منشورات السحب والغش الدوائي</strong>: هذا باب مختلف تمامًا عن النقص، ويخص السحب والغش، لا التوفّر.</li>
-    <li>خدمة إلكترونية منفصلة للاستعلام عن <strong>طلبات</strong> توافر المستحضرات، وهي استعلام عن طلبات لا نشرة نقص.</li>
-  </ul>
-  <p>وفي إعلان منشور على موقع الهيئة بتاريخ 2 يناير 2024، تشير الهيئة إلى «قائمة النواقص السارية والصادرة عن الهيئة»، وإلى قرار رئيس الهيئة رقم 450 لسنة 2023 في هذا الشأن. هذا يثبت وجود قائمة رسمية سارية، ولا يثبت أن لها فهرسًا ثابتًا يسهل الوصول إليه (انظر البند 8).</p>
-
-  <h3>الاتحاد الأوروبي: وكالة الأدوية الأوروبية (EMA)</h3>
-  <p>صفحة الوكالة تشرح حدود دورها بوضوح: تنشر معلومات عن النقص الذي يؤثر أو قد يؤثر على أكثر من دولة أوروبية، حيث تكون قد قيّمت النقص وقدّمت توصياتها، وتنشر أيضًا معلومات عن النقص الحرج. وتضيف أن الجهات الوطنية هي التي تتولى عادة نقص المنتجات المرخّصة وطنيًا، وأن من يجد صعوبة في الحصول على دواء موصوف له يتحدث إلى طبيبه أو الصيدلي. وفي الصفحة كتالوج للنقص.</p>
-
-  <h3>الولايات المتحدة: إدارة الغذاء والدواء (FDA)</h3>
-  <p>قاعدة بيانات رسمية للنقص الحالي والمحلول وللإيقافات المُبلَّغ عنها. الصفحة تعرض حالة كل بند (مثل «نقص حالي» أو «محلول»)، وتشرح أن الحالة «محلول» تُمنح عندما ترى الجهة أن السوق مغطّى استنادًا إلى معلومات جميع المصنّعين، وأن بعض المصنّعين قد لا تتوفر لديه كل الأشكال.</p>
-</section>
-
-<section id="find">
-  <h2 class="sec">3. كيف تجد النشرة</h2>
-  <p>المبدأ: ابدأ من موقع الجهة نفسها، لا من محرك بحث ولا من مواقع وسيطة. هذه مسارات تحققت منها:</p>
-  <h3>على موقع هيئة الدواء المصرية</h3>
-  <ol>
-    <li>افتح الصفحة الرئيسية <a href="https://edaegypt.gov.eg/ar/">edaegypt.gov.eg/ar</a>.</li>
-    <li>من القائمة: <strong>المركز الإعلامي ← الإعلانات</strong> (<a href="https://edaegypt.gov.eg/ar/المركز-الإعلامي/الإعلانات/">رابط الباب</a>). اقرأ العناوين والتواريخ.</li>
-    <li>ومن القائمة: <strong>المرجع التنظيمي ← اشعارات متلقى الخدمة</strong> (<a href="https://edaegypt.gov.eg/ar/المرجع-التنظيمي-لهيئة-الدواء-المصرية/اشعارات-متلقى-الخدمة/">رابط الباب</a>).</li>
-    <li>تجنّب الخلط: <strong>التوعية ← منشورات السحب والغش الدوائي</strong> باب آخر، لا يخص النقص.</li>
-  </ol>
-  <h3>على مواقع أخرى</h3>
-  <ul>
-    <li>EMA: <a href="https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/public-information-medicine-shortages">المعلومات العامة عن نقص الأدوية</a>، الكتالوج في نفس الصفحة.</li>
-    <li>FDA: <a href="https://www.accessdata.fda.gov/scripts/drugshortages/">قاعدة بيانات نقص الأدوية</a>، وفيها تبويبات للنقص الحالي/المحلول، وللإيقافات، وللتصنيفات العلاجية، وللجديد والمحدَّث.</li>
-  </ul>
-  <div class="note">
-    <p><strong>قاعدة عملية:</strong> إذا وجدت صفحة تتحدث عن «نقص» وليست على نطاق الجهة التنظيمية، فهي ليست النشرة. لا تعتمد على صيدلية أو شركة أو موقع وسيط في تحديد نطاق النشرة وتاريخها.</p>
+    <div class="example-grid">
+      <div class="example-box">
+        <small data-i18n="exampleOriginal">Reference product – 20 tablets</small>
+        <strong>EGP 80</strong>
+      </div>
+      <div class="example-box">
+        <small data-i18n="exampleGeneric">Generic product – 20 tablets</small>
+        <strong>EGP 45</strong>
+      </div>
+      <div class="example-box">
+        <small data-i18n="exampleDifference">Illustrative difference</small>
+        <strong>EGP 35</strong>
+      </div>
+    </div>
+    <p><strong data-i18n="exampleCaution">Important:</strong> <span data-i18n="exampleCautionText">The lower price does not automatically establish suitability. The pharmacist must verify the formulation, strength, pack size, registration and patient-specific considerations. These are not live market prices.</span></p>
   </div>
 </section>
 
-<section id="read">
-  <h2 class="sec">4. كيف تقرأ التاريخ والنطاق</h2>
-  <p>نشرة بلا تاريخ ولا نطاق ليست معلومة. اقرأ هذه الستة في كل وثيقة قبل أن تقرأ أي شيء آخر:</p>
-  <div class="tblwrap">
-    <table>
-      <thead><tr><th>ما تقرأه</th><th>لماذا يهم</th><th>أين يظهر عادة</th></tr></thead>
-      <tbody>
-        <tr><td data-l="ما تقرأه">تاريخ الإصدار أو آخر تحديث</td><td data-l="لماذا يهم">النشرة تصف لحظة، لا حالة دائمة.</td><td data-l="أين يظهر عادة">أعلى الإعلان أو في جدول الإشعارات (عمود التاريخ).</td></tr>
-        <tr><td data-l="ما تقرأه">الجهة المُصدِرة</td><td data-l="لماذا يهم">لأن النطاق يتبع الجهة: نقص وطني ليس نقصًا أوروبيًا، والعكس.</td><td data-l="أين يظهر عادة">ترويسة الوثيقة أو نطاق الموقع.</td></tr>
-        <tr><td data-l="ما تقرأه">النطاق الجغرافي</td><td data-l="لماذا يهم">نشرة تغطي دولة واحدة أو عدة دول أو منطقة واحدة. لا تعمّم.</td><td data-l="أين يظهر عادة">نص تمهيدي في الصفحة أو الوثيقة.</td></tr>
-        <tr><td data-l="ما تقرأه">ماذا تصف بالضبط</td><td data-l="لماذا يهم">مستحضر باسمه؟ شكل دوائي؟ تركيز؟ شركة مصنّعة؟ النقص قد يخص شكلًا لا آخر.</td><td data-l="أين يظهر عادة">أعمدة/صفوف الجدول داخل النشرة.</td></tr>
-        <tr><td data-l="ما تقرأه">نوع الوثيقة</td><td data-l="لماذا يهم">نقص ≠ سحب ≠ إيقاف استيراد ≠ إيقاف تسجيل. كل واحد باب مختلف وله معنى مختلف.</td><td data-l="أين يظهر عادة">عنوان الباب على موقع الجهة.</td></tr>
-        <tr><td data-l="ما تقرأه">رقم الإصدار إن وُجد</td><td data-l="لماذا يهم">يفيد في المقارنة بين نسختين ومعرفة الأحدث.</td><td data-l="أين يظهر عادة">عمود «رقم الإصدار» في جداول الإشعارات.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>وفي المواقع التي تحمل حقل «الحالة»، اقرأ تعريف الحالة من الجهة نفسها بدل تفسيره: FDA مثلًا تعرّف «محلول» بأنه عندما ترى الجهة أن السوق مغطّى استنادًا إلى معلومات جميع المصنّعين، وتنبّه إلى أن بعض المصنّعين قد لا تتوفر لديه كل الأشكال. التعريف جزء من القراءة.</p>
-</section>
+<section class="content-section">
+  <h2 data-i18n="faqTitle">Frequently asked questions</h2>
 
-<section id="does">
-  <h2 class="sec">5. ما تفعله النشرة وما لا تفعله</h2>
-  <h3>تفعل</h3>
-  <ul>
-    <li>تسجّل أن الجهة التنظيمية تلقت بلاغًا بنقص في مستحضر بنطاق معيّن، بتاريخ معيّن.</li>
-    <li>تسمح لك بمقارنة نطاق النقص بما تحتاجه <em>في وثيقة</em>، لا بما تحتاجه <em>أنت</em> طبيًا.</li>
-    <li>تعطيك مرجعًا رسميًا يمكن ذكره عند سؤال الصيدلي أو الطبيب.</li>
-  </ul>
-  <h3>لا تفعل</h3>
-  <ul>
-    <li>لا تخبرك بما تأخذه، ولا بما يصلح لك، ولا بما هو مكافئ لك.</li>
-    <li>لا تعني أن كل صيدلية في النطاق خالية من المستحضر، ولا أن أي صيدلية خارجه لديها منه.</li>
-    <li>لا تعني أن نقصًا مسجّلًا في تاريخ قديم ما زال قائمًا اليوم.</li>
-    <li>لا تعني أن دواءً غير مذكور فيها متوفر، ولا أن المذكور فيها هو الدواء المناسب لحالتك.</li>
-    <li>لا تُغني عن قراءة نشرة المستحضر نفسها ولا عن استشارة.</li>
-  </ul>
-  <div class="note">
-    <p><strong>الحد الفاصل:</strong> إذا وجدت نفسك تستخدم النشرة لتقرر «ماذا آخذ الآن»، فقد خرجت من حدود هذا المستند ومن حدود النشرة. عند هذه النقطة تحديدًا: توقف، واسأل الصيدلي أو الطبيب.</p>
+  <div class="faq-item">
+    <h3 data-i18n="faqQ1">1. What is a generic medicine?</h3>
+    <p data-i18n="faqA1">A generic medicine contains the same active ingredient as a reference medicine. Its strength, dosage form, release characteristics and approved uses must be checked before considering it as an alternative.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="faqQ2">2. Can I replace my prescribed medicine myself?</h3>
+    <p data-i18n="faqA2">No. Always consult your pharmacist or prescribing doctor before changing a medicine. Some medicines require specific formulations, monitoring or individual medical assessment.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="faqQ3">3. Are the prices in this tool accurate?</h3>
+    <p data-i18n="faqA3">Prices are illustrative demonstration data, not live pharmacy prices. Check current prices and availability with a licensed pharmacy.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="faqQ4">4. Does the same active ingredient guarantee an identical medicine?</h3>
+    <p data-i18n="faqA4">No. Strength, dosage form, release mechanism, route of administration, combination ingredients and regulatory approval must also be checked.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="faqQ5">5. Does this tool provide medical advice?</h3>
+    <p data-i18n="faqA5">No. This is an educational medicine reference with demonstration data. It does not diagnose conditions, prescribe treatment or authorize medicine substitutions.</p>
   </div>
 </section>
 
-<section id="current">
-  <h2 class="sec">6. كيف تتحقق أنك تقرأ النسخة السارية</h2>
-  <ul class="check">
-    <li>افتح الوثيقة من صفحة الجهة نفسها في كل مرة، لا من رابط محفوظ عندك.</li>
-    <li>سجّل تاريخ اليوم الذي قرأت فيه، بجانب تاريخ الوثيقة. الاثنان مختلفان دائمًا.</li>
-    <li>قارن رقم الإصدار أو تاريخ آخر تحديث بأي نسخة سابقة لديك؛ الأحدث هو المرجع.</li>
-    <li>احفظ نسخة من الوثيقة كما هي (PDF) مع تاريخ التنزيل، حتى تستطيع أنت أو غيرك مراجعة ما قرأته.</li>
-    <li>إذا كانت الوثيقة قديمة جدًا، تعامل معها كسجل تاريخي، لا كحالة اليوم.</li>
-    <li>لا تعتمد على ملخص أو لقطة شاشة أرسلها لك أحد؛ اذهب إلى الأصل.</li>
-  </ul>
-</section>
-
-<section id="sources">
-  <h2 class="sec">7. المصادر الرسمية وتواريخ القراءة</h2>
-  <p>كلها جهات تنظيمية رسمية. لم يُستخدم أي مدونة أو وكالة أو منتدى أو خبر أو صفحة تسويق. تاريخ القراءة للجميع: 11 ديسمبر 2026.</p>
-  <div class="tblwrap">
-    <table>
-      <thead><tr><th>المصدر</th><th>النطاق</th><th>الرابط</th><th>ما يثبته</th></tr></thead>
-      <tbody>
-        <tr>
-          <td data-l="المصدر">هيئة الدواء المصرية: الصفحة الرئيسية</td>
-          <td data-l="النطاق">مصر</td>
-          <td class="u" data-l="الرابط"><a href="https://edaegypt.gov.eg/ar/">https://edaegypt.gov.eg/ar/</a></td>
-          <td data-l="ما يثبته">الجهة التنظيمية وبنية الموقع (المركز الإعلامي، المرجع التنظيمي، التوعية).</td>
-        </tr>
-        <tr>
-          <td data-l="المصدر">هيئة الدواء المصرية: الإعلانات</td>
-          <td data-l="النطاق">مصر</td>
-          <td class="u" data-l="الرابط"><a href="https://edaegypt.gov.eg/ar/المركز-الإعلامي/الإعلانات/">https://edaegypt.gov.eg/ar/المركز-الإعلامي/الإعلانات/</a></td>
-          <td data-l="ما يثبته">باب الإعلانات المؤرخة الذي تُنشر فيه إعلانات تخص النواقص.</td>
-        </tr>
-        <tr>
-          <td data-l="المصدر">هيئة الدواء المصرية: إعلان 2 يناير 2024</td>
-          <td data-l="النطاق">مصر</td>
-          <td class="u" data-l="الرابط"><a href="https://edaegypt.gov.eg/ar/المركز-الاعلامى/الإعلانات/إعلان-توضيحي-بشأن-المستحضرات-البشرية-التي-تخضع-للتسجيل-غير-الاعتيادي-والتي-كانت-مدرجة-ضمن-نواقص-المستحضرات-المحلية/">https://edaegypt.gov.eg/ar/المركز-الاعلامى/الإعلانات/إعلان-توضيحي-بشأن-المستحضرات-البشرية-التي-تخضع-للتسجيل-غير-الاعتيادي-والتي-كانت-مدرجة-ضمن-نواقص-المستحضرات-المحلية/</a><span>تاريخ الإعلان: 2 يناير 2024</span></td>
-          <td data-l="ما يثبته">وجود «قائمة النواقص السارية والصادرة عن الهيئة»، والإشارة إلى قرار رئيس الهيئة رقم 450 لسنة 2023.</td>
-        </tr>
-        <tr>
-          <td data-l="المصدر">هيئة الدواء المصرية: اشعارات متلقى الخدمة</td>
-          <td data-l="النطاق">مصر</td>
-          <td class="u" data-l="الرابط"><a href="https://edaegypt.gov.eg/ar/المرجع-التنظيمي-لهيئة-الدواء-المصرية/اشعارات-متلقى-الخدمة/">https://edaegypt.gov.eg/ar/المرجع-التنظيمي-لهيئة-الدواء-المصرية/اشعارات-متلقى-الخدمة/</a></td>
-          <td data-l="ما يثبته">شكل جداول الإشعارات (تاريخ / وصف / رقم إصدار) والجهات داخلها.</td>
-        </tr>
-        <tr>
-          <td data-l="المصدر">هيئة الدواء المصرية: خدمة استعلام التوافر</td>
-          <td data-l="النطاق">مصر</td>
-          <td class="u" data-l="الرابط">http://eservices.edaegypt.gov.eg/Tawafer/Tawafer_inquiry.aspx</td>
-          <td data-l="ما يثبته">وجود خدمة إلكترونية للاستعلام عن طلبات التوافر، وهي ليست نشرة نقص.</td>
-        </tr>
-        <tr>
-          <td data-l="المصدر">EMA: المعلومات العامة عن نقص الأدوية</td>
-          <td data-l="النطاق">الاتحاد الأوروبي</td>
-          <td class="u" data-l="الرابط"><a href="https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/public-information-medicine-shortages">https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/public-information-medicine-shortages</a></td>
-          <td data-l="ما يثبته">حدود دور الوكالة، والكتالوج، وإحالة النقص الوطني إلى الجهات الوطنية، وإحالة من يجد صعوبة إلى الطبيب أو الصيدلي.</td>
-        </tr>
-        <tr>
-          <td data-l="المصدر">FDA: قاعدة بيانات نقص الأدوية</td>
-          <td data-l="النطاق">الولايات المتحدة</td>
-          <td class="u" data-l="الرابط"><a href="https://www.accessdata.fda.gov/scripts/drugshortages/">https://www.accessdata.fda.gov/scripts/drugshortages/</a></td>
-          <td data-l="ما يثبته">تبويبات النقص/الإيقاف/التصنيفات/الجديد، وتعريف حالة «محلول».</td>
-        </tr>
-      </tbody>
-    </table>
+<section class="content-section">
+  <h2 data-i18n="relatedTitle">Related tools</h2>
+  <div class="related">
+    <a href="gold-currency-monitor.html">
+      <span data-i18n="related1Title">Currency & Exchange Calculator</span>
+      <span data-i18n="related1Desc">Calculate currency conversions and compare exchange values.</span>
+    </a>
+    <a href="customs-guide.html">
+      <span data-i18n="related2Title">Customs Restrictions Tracker</span>
+      <span data-i18n="related2Desc">Explore restrictions on carrying medicines and other goods across borders.</span>
+    </a>
+    <a href="ppp-calculator.html">
+      <span data-i18n="related3Title">Purchasing Power Calculator</span>
+      <span data-i18n="related3Desc">Compare real purchasing power across different countries.</span>
+    </a>
+    <a href="privacy-kit.html">
+      <span data-i18n="related4Title">Digital Privacy Guide</span>
+      <span data-i18n="related4Desc">Learn practical ways to protect personal information online.</span>
+    </a>
   </div>
 </section>
 
-<section id="unknown">
-  <h2 class="sec">8. ما لم أتحقق منه</h2>
-  <div class="unk">
-    <h3>نقاط أُعلنها بدل أن أملأها</h3>
-    <ul>
-      <li><strong>فهرس ثابت مخصص للنواقص على موقع هيئة الدواء المصرية:</strong> تصفّحت الصفحة الرئيسية وأبواب الإعلانات والإشعارات والقوائم الدورية، ولم أجد صفحة فهرس واحدة ثابتة بعنوان «نواقص». الإعلانات المؤرخة والجداول هي ما تحققت منه. <span class="tag">غير محدد</span></li>
-      <li><strong>نص قرار رئيس الهيئة رقم 450 لسنة 2023:</strong> لم أقرأ نصه كاملًا؛ ما تحققت منه هو إشارة الهيئة إليه في إعلانها. <span class="tag">غير مقروء</span></li>
-      <li><strong>حالة أي مستحضر اليوم:</strong> لم أتحقق منها ولا أزعمها، ولا يذكر هذا المستند أي مستحضر. الخدمة الإلكترونية التي فتحتها لم تُظهر بيانات عند فتحها. <span class="tag">غير محدد</span></li>
-      <li><strong>النطاق التفصيلي لحقول كتالوج EMA:</strong> الصفحة تذكر وجود الكتالوج ودوره؛ لم أفتح كل بنود الكتالوج لوصف حقوله حقولًا. <span class="tag">جزئي</span></li>
-      <li><strong>الجهات التنظيمية في بلدان أخرى:</strong> لم تُقرأ ولم تُغطَّ. المستند يغطي ما قرأته فقط. <span class="tag">غير مغطى</span></li>
-    </ul>
-  </div>
-</section>
-
-<section id="ask">
-  <h2 class="sec">9. الجملة الوحيدة التي ينتهي بها هذا المستند</h2>
-  <div class="say">
-    <p>إذا كان عندك سؤال عن دواء تتناوله أو عن بديل له، فالمسار هو: <strong>الصيدلي أو الطبيب</strong>. خذ معك ما لديك من وثائق رسمية، واترك القرار لمن يفحص حالتك. لا شيء في هذا المستند يصلح لأن يُبنى عليه قرار دوائي.</p>
-  </div>
-</section>
+</main>
 
 <footer>
-  <p>أُعدّ هذا المستند بتاريخ 11 ديسمبر 2026، ومصادره الرسمية مذكورة بروابطها وتواريخ قراءتها. ليس نصيحة طبية، ولا يقترح بدائل، ولا يقرر توفّر أي مستحضر، ولا يقدم أي توصية علاجية. عند التعارض بين أي سطر هنا والنص الرسمي، فالنص الرسمي هو المرجع، والطبيب أو الصيدلي هو المرجع في أي سؤال دوائي.</p>
+  <strong>Adawat</strong>
+  <p data-i18n="footerText">Free browser tools for everyday decisions.</p>
+  <p data-i18n="footerDisclaimer">Educational information only. Not a substitute for professional medical advice.</p>
+  <p>© 2026 Adawat</p>
 </footer>
 
-</div>
+<script>
+"use strict";
+
+const medicines = [
+  {
+    id:1,name:"Panadol",brand:"Reference brand",ingredient:"Paracetamol",
+    strength:"500 mg",form:"Tablet",category:"Pain relief",price:80,
+    generic:true,origin:"Illustrative reference"
+  },
+  {
+    id:2,name:"Paracetamol Generic A",brand:"Generic option",ingredient:"Paracetamol",
+    strength:"500 mg",form:"Tablet",category:"Pain relief",price:45,
+    generic:true,origin:"Illustrative example"
+  },
+  {
+    id:3,name:"Brufen",brand:"Reference brand",ingredient:"Ibuprofen",
+    strength:"400 mg",form:"Tablet",category:"Pain relief",price:75,
+    generic:true,origin:"Illustrative reference"
+  },
+  {
+    id:4,name:"Ibuprofen Generic A",brand:"Generic option",ingredient:"Ibuprofen",
+    strength:"400 mg",form:"Tablet",category:"Pain relief",price:50,
+    generic:true,origin:"Illustrative example"
+  },
+  {
+    id:5,name:"Augmentin",brand:"Reference brand",ingredient:"Amoxicillin + Clavulanic acid",
+    strength:"625 mg",form:"Tablet",category:"Antibiotic",price:180,
+    generic:false,origin:"Illustrative reference"
+  },
+  {
+    id:6,name:"Amoxicillin/Clavulanate Generic",brand:"Generic option",ingredient:"Amoxicillin + Clavulanic acid",
+    strength:"625 mg",form:"Tablet",category:"Antibiotic",price:120,
+    generic:false,origin:"Illustrative example"
+  },
+  {
+    id:7,name:"Lipitor",brand:"Reference brand",ingredient:"Atorvastatin",
+    strength:"20 mg",form:"Tablet",category:"Cardiovascular",price:150,
+    generic:true,origin:"Illustrative reference"
+  },
+  {
+    id:8,name:"Atorvastatin Generic A",brand:"Generic option",ingredient:"Atorvastatin",
+    strength:"20 mg",form:"Tablet",category:"Cardiovascular",price:85,
+    generic:true,origin:"Illustrative example"
+  },
+  {
+    id:9,name:"Glucophage",brand:"Reference brand",ingredient:"Metformin",
+    strength:"500 mg",form:"Tablet",category:"Diabetes",price:65,
+    generic:true,origin:"Illustrative reference"
+  },
+  {
+    id:10,name:"Metformin Generic A",brand:"Generic option",ingredient:"Metformin",
+    strength:"500 mg",form:"Tablet",category:"Diabetes",price:38,
+    generic:true,origin:"Illustrative example"
+  },
+  {
+    id:11,name:"Nexium",brand:"Reference brand",ingredient:"Esomeprazole",
+    strength:"40 mg",form:"Delayed-release capsule",category:"Digestive",price:145,
+    generic:true,origin:"Illustrative reference"
+  },
+  {
+    id:12,name:"Esomeprazole Generic A",brand:"Generic option",ingredient:"Esomeprazole",
+    strength:"40 mg",form:"Delayed-release capsule",category:"Digestive",price:90,
+    generic:true,origin:"Illustrative example"
+  },
+  {
+    id:13,name:"Zyrtec",brand:"Reference brand",ingredient:"Cetirizine",
+    strength:"10 mg",form:"Tablet",category:"Allergy",price:70,
+    generic:true,origin:"Illustrative reference"
+  },
+  {
+    id:14,name:"Cetirizine Generic A",brand:"Generic option",ingredient:"Cetirizine",
+    strength:"10 mg",form:"Tablet",category:"Allergy",price:35,
+    generic:true,origin:"Illustrative example"
+  },
+  {
+    id:15,name:"Ventolin",brand:"Reference brand",ingredient:"Salbutamol",
+    strength:"100 mcg/dose",form:"Metered-dose inhaler",category:"Respiratory",price:110,
+    generic:false,origin:"Illustrative reference"
+  },
+  {
+    id:16,name:"Salbutamol Inhaler Generic",brand:"Generic option",ingredient:"Salbutamol",
+    strength:"100 mcg/dose",form:"Metered-dose inhaler",category:"Respiratory",price:85,
+    generic:false,origin:"Illustrative example"
+  }
+];
+
+const translations = {
+  en:{
+    headerNote:"Free medicine reference tool",
+    eyebrow:"HEALTH INFORMATION & MEDICINE REFERENCE",
+    mainTitle:"Medicine Shortage & Generic Finder",
+    intro:"Search medicines by name or active ingredient, explore illustrative generic options, and compare reference prices. This tool helps you prepare better questions for your pharmacist.",
+    statMedicines:"Demo medicines",
+    statIngredients:"Active ingredients",
+    statOptions:"Generic options",
+    statSaved:"Saved medicines",
+    adLabel:"ADVERTISEMENT",
+    adText:"Advertisement placement – Health-related advertising must comply with applicable regulations.",
+    searchHeading:"Find a medicine",
+    searchPlaceholder:"Search medicine, brand or active ingredient...",
+    allCategories:"All categories",
+    catPain:"Pain relief",
+    catCardio:"Cardiovascular",
+    catDigestive:"Digestive health",
+    catAntibiotic:"Antibiotics",
+    catDiabetes:"Diabetes",
+    catRespiratory:"Respiratory",
+    catAllergy:"Allergy",
+    catOther:"Other",
+    sortName:"Sort: Name",
+    sortLow:"Price: Low to high",
+    sortHigh:"Price: High to low",
+    sortIngredient:"Active ingredient",
+    clearButton:"Clear filters",
+    demoNotice:"Illustrative data only",
+    warningTitle:"! Important medical safety notice",
+    warningText:"Never replace, stop, or change a prescribed medicine based solely on this tool. Ask a licensed pharmacist or your prescribing doctor to verify the active ingredient, strength, formulation, release type, dosage and suitability for your condition.",
+    savedHeading:"Your saved medicines",
+    clearSaved:"Remove all",
+    howTitle:"How to use",
+    step1:"Enter the medicine's brand name or active ingredient in the search box.",
+    step2:"Use the category filter to narrow down the displayed medicines.",
+    step3:"Compare the active ingredient, strength, dosage form and illustrative reference price.",
+    step4:"Save medicines you want to discuss with your pharmacist. Your selections remain in your browser.",
+    step5:"Show your pharmacist the original prescription and ask whether an approved equivalent is suitable.",
+    exampleTitle:"Real example",
+    exampleHeading:"Comparing illustrative paracetamol options",
+    exampleIntro:"Suppose someone is checking two tablet products containing paracetamol at the same stated strength. Here is an example of how price comparison works, using fictional demonstration prices.",
+    exampleOriginal:"Reference product – 20 tablets",
+    exampleGeneric:"Generic product – 20 tablets",
+    exampleDifference:"Illustrative difference",
+    exampleCaution:"Important:",
+    exampleCautionText:"The lower price does not automatically establish suitability. The pharmacist must verify the formulation, strength, pack size, registration and patient-specific considerations. These are not live market prices.",
+    faqTitle:"Frequently asked questions",
+    faqQ1:"1. What is a generic medicine?",
+    faqA1:"A generic medicine contains the same active ingredient as a reference medicine. Its strength, dosage form, release characteristics and approved uses must be checked before considering it as an alternative.",
+    faqQ2:"2. Can I replace my prescribed medicine myself?",
+    faqA2:"No. Always consult your pharmacist or prescribing doctor before changing a medicine. Some medicines require specific formulations, monitoring or individual medical assessment.",
+    faqQ3:"3. Are the prices in this tool accurate?",
+    faqA3:"Prices are illustrative demonstration data, not live pharmacy prices. Check current prices and availability with a licensed pharmacy.",
+    faqQ4:"4. Does the same active ingredient guarantee an identical medicine?",
+    faqA4:"No. Strength, dosage form, release mechanism, route of administration, combination ingredients and regulatory approval must also be checked.",
+    faqQ5:"5. Does this tool provide medical advice?",
+    faqA5:"No. This is an educational medicine reference with demonstration data. It does not diagnose conditions, prescribe treatment or authorize medicine substitutions.",
+    relatedTitle:"Related tools",
+    related1Title:"Currency & Exchange Calculator",
+    related1Desc:"Calculate currency conversions and compare exchange values.",
+    related2Title:"Customs Restrictions Tracker",
+    related2Desc:"Explore restrictions on carrying medicines and other goods across borders.",
+    related3Title:"Purchasing Power Calculator",
+    related3Desc:"Compare real purchasing power across different countries.",
+    related4Title:"Digital Privacy Guide",
+    related4Desc:"Learn practical ways to protect personal information online.",
+    footerText:"Free browser tools for everyday decisions.",
+    footerDisclaimer:"Educational information only. Not a substitute for professional medical advice.",
+    lastUpdated:"Last updated:",
+    showing:"Showing",
+    medicines:"medicines",
+    noResults:"No medicines found. Try another search or change the filters.",
+    ingredient:"Active ingredient",
+    strength:"Strength",
+    form:"Dosage form",
+    category:"Category",
+    price:"Reference price",
+    save:"Save",
+    saved:"Saved",
+    remove:"Remove",
+    noSaved:"You have not saved any medicines yet.",
+    savedMessage:"Medicine saved successfully.",
+    alreadySaved:"This medicine is already saved.",
+    removedMessage:"Medicine removed.",
+    allRemoved:"All saved medicines have been removed.",
+    clearMessage:"Filters cleared.",
+    currency:"EGP",
+    genericLabel:"Generic example",
+    referenceLabel:"Reference example",
+    demoPrice:"Illustrative price",
+    categoryNames:{
+      "Pain relief":"Pain relief",
+      "Cardiovascular":"Cardiovascular",
+      "Digestive":"Digestive health",
+      "Antibiotic":"Antibiotic",
+      "Diabetes":"Diabetes",
+      "Respiratory":"Respiratory",
+      "Allergy":"Allergy",
+      "Other":"Other"
+    }
+  },
+  ar:{
+    headerNote:"أداة مجانية مرجعية للأدوية",
+    eyebrow:"معلومات صحية ومرجع للأدوية",
+    mainTitle:"مرصد نقص الأدوية والبدائل المثيلة",
+    intro:"ابحث عن الأدوية بالاسم التجاري أو المادة الفعالة، واستعرض أمثلة للبدائل الجنيسة وقارن الأسعار الاسترشادية. تساعدك هذه الأداة على تجهيز أسئلتك للصيدلي.",
+    statMedicines:"أدوية تجريبية",
+    statIngredients:"مواد فعالة",
+    statOptions:"خيارات مثيلة",
+    statSaved:"أدوية محفوظة",
+    adLabel:"مساحة إعلانية",
+    adText:"موضع مخصص للإعلانات، ويجب أن تلتزم الإعلانات الصحية بالقوانين واللوائح المعمول بها.",
+    searchHeading:"ابحث عن دواء",
+    searchPlaceholder:"ابحث باسم الدواء أو العلامة التجارية أو المادة الفعالة...",
+    allCategories:"جميع الفئات",
+    catPain:"مسكنات الألم",
+    catCardio:"أدوية القلب والأوعية الدموية",
+    catDigestive:"أدوية الجهاز الهضمي",
+    catAntibiotic:"مضادات حيوية",
+    catDiabetes:"أدوية السكري",
+    catRespiratory:"أدوية الجهاز التنفسي",
+    catAllergy:"أدوية الحساسية",
+    catOther:"أخرى",
+    sortName:"الترتيب: الاسم",
+    sortLow:"السعر: من الأقل للأعلى",
+    sortHigh:"السعر: من الأعلى للأقل",
+    sortIngredient:"المادة الفعالة",
+    clearButton:"مسح الفلاتر",
+    demoNotice:"بيانات توضيحية فقط",
+    warningTitle:"! تنبيه طبي مهم",
+    warningText:"لا تستبدل أو توقف أو تغير دواءً موصوفاً اعتماداً على هذه الأداة وحدها. اطلب من صيدلي مرخص أو الطبيب المعالج التحقق من المادة الفعالة والتركيز والشكل الصيدلي ونوع التحرر والجرعة ومدى ملاءمة الدواء لحالتك.",
+    savedHeading:"الأدوية المحفوظة",
+    clearSaved:"حذف الكل",
+    howTitle:"كيفية الاستخدام",
+    step1:"أدخل الاسم التجاري للدواء أو المادة الفعالة في مربع البحث.",
+    step2:"استخدم فلتر الفئات لتضييق نطاق الأدوية المعروضة.",
+    step3:"قارن المادة الفعالة والتركيز والشكل الصيدلي والسعر الاسترشادي.",
+    step4:"احفظ الأدوية التي ترغب في مناقشتها مع الصيدلي. تظل اختياراتك محفوظة داخل متصفحك.",
+    step5:"اعرض الروشتة الأصلية على الصيدلي واسأله عما إذا كان هناك بديل معتمد مناسب لحالتك.",
+    exampleTitle:"مثال عملي",
+    exampleHeading:"مقارنة توضيحية لخيارات الباراسيتامول",
+    exampleIntro:"لنفترض أن شخصاً يقارن بين منتجين على هيئة أقراص يحتويان على الباراسيتامول بالتركيز نفسه. يوضح المثال التالي طريقة مقارنة الأسعار باستخدام أسعار افتراضية لأغراض الشرح.",
+    exampleOriginal:"المنتج المرجعي – 20 قرصاً",
+    exampleGeneric:"المنتج المثيل – 20 قرصاً",
+    exampleDifference:"فرق السعر التوضيحي",
+    exampleCaution:"تنبيه مهم:",
+    exampleCautionText:"السعر الأقل لا يعني تلقائياً أن الدواء مناسب. يجب على الصيدلي التحقق من التركيبة والتركيز وحجم العبوة والتسجيل والاعتبارات الخاصة بالمريض. هذه ليست أسعار السوق الحالية.",
+    faqTitle:"الأسئلة الشائعة",
+    faqQ1:"1. ما المقصود بالدواء الجنيس أو المثيل؟",
+    faqA1:"الدواء الجنيس يحتوي على المادة الفعالة نفسها الموجودة في الدواء المرجعي. ويجب التحقق من التركيز والشكل الصيدلي وخصائص التحرر والاستعمالات المعتمدة قبل اعتباره بديلاً.",
+    faqQ2:"2. هل يمكنني استبدال الدواء الموصوف بنفسي؟",
+    faqA2:"لا. استشر الصيدلي أو الطبيب المعالج دائماً قبل تغيير الدواء. بعض الأدوية تحتاج إلى تركيبات محددة أو متابعة طبية أو تقييم فردي للحالة.",
+    faqQ3:"3. هل الأسعار الموجودة في الأداة دقيقة؟",
+    faqA3:"الأسعار بيانات توضيحية افتراضية وليست أسعار صيدليات مباشرة. تحقق من الأسعار والتوافر الحاليين لدى صيدلية مرخصة.",
+    faqQ4:"4. هل تطابق المادة الفعالة يضمن تطابق الدواء تماماً؟",
+    faqA4:"لا. يجب أيضاً التحقق من التركيز والشكل الصيدلي وآلية التحرر وطريقة الاستخدام والمواد المصاحبة والموافقة التنظيمية.",
+    faqQ5:"5. هل تقدم الأداة استشارات طبية؟",
+    faqA5:"لا. هذه أداة تعليمية مرجعية للأدوية تحتوي على بيانات تجريبية. لا تشخص الأمراض ولا تصف العلاج ولا تسمح باستبدال الأدوية.",
+    relatedTitle:"أدوات ذات صلة",
+    related1Title:"حاسبة العملات وأسعار الصرف",
+    related1Desc:"احسب تحويل العملات وقارن قيم أسعار الصرف.",
+    related2Title:"متتبع القيود الجمركية",
+    related2Desc:"تعرف على القيود المفروضة على حمل الأدوية والسلع الأخرى عبر الحدود.",
+    related3Title:"حاسبة القوة الشرائية",
+    related3Desc:"قارن القوة الشرائية الفعلية بين الدول المختلفة.",
+    related4Title:"دليل الخصوصية الرقمية",
+    related4Desc:"تعرف على طرق عملية لحماية معلوماتك الشخصية عبر الإنترنت.",
+    footerText:"أدوات مجانية عبر المتصفح لمساعدتك في قراراتك اليومية.",
+    footerDisclaimer:"معلومات تعليمية فقط، ولا تغني عن استشارة المختصين في المجال الطبي.",
+    lastUpdated:"آخر تحديث:",
+    showing:"عرض",
+    medicines:"أدوية",
+    noResults:"لم يتم العثور على أدوية. جرب بحثاً آخر أو غيّر الفلاتر.",
+    ingredient:"المادة الفعالة",
+    strength:"التركيز",
+    form:"الشكل الصيدلي",
+    category:"الفئة",
+    price:"السعر الاسترشادي",
+    save:"حفظ",
+    saved:"محفوظ",
+    remove:"حذف",
+    noSaved:"لم تقم بحفظ أي أدوية حتى الآن.",
+    savedMessage:"تم حفظ الدواء بنجاح.",
+    alreadySaved:"هذا الدواء محفوظ بالفعل.",
+    removedMessage:"تم حذف الدواء.",
+    allRemoved:"تم حذف جميع الأدوية المحفوظة.",
+    clearMessage:"تم مسح الفلاتر.",
+    currency:"جنيه",
+    genericLabel:"مثيل توضيحي",
+    referenceLabel:"دواء مرجعي توضيحي",
+    demoPrice:"سعر توضيحي",
+    categoryNames:{
+      "Pain relief":"مسكنات الألم",
+      "Cardiovascular":"القلب والأوعية الدموية",
+      "Digestive":"الجهاز الهضمي",
+      "Antibiotic":"مضاد حيوي",
+      "Diabetes":"السكري",
+      "Respiratory":"الجهاز التنفسي",
+      "Allergy":"الحساسية",
+      "Other":"أخرى"
+    }
+  }
+};
+
+let currentLanguage="en";
+let savedIds=loadSaved();
+
+function loadSaved(){
+  try{
+    const stored=JSON.parse(localStorage.getItem("adawatMedicineSaved")||"[]");
+    return Array.isArray(stored)?stored.filter(Number.isInteger):[];
+  }catch(error){
+    return [];
+  }
+}
+
+function saveToStorage(){
+  try{
+    localStorage.setItem("adawatMedicineSaved",JSON.stringify(savedIds));
+  }catch(error){
+    console.warn("Local storage is unavailable.");
+  }
+}
+
+function t(key){
+  return translations[currentLanguage][key] || translations.en[key] || key;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
+}
+
+function formatPrice(price){
+  return price.toLocaleString(currentLanguage==="ar"?"ar-EG":"en-US")+" "+t("currency");
+}
+
+function updateLanguage(){
+  document.documentElement.lang=currentLanguage;
+  document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element=>{
+    const key=element.dataset.i18n;
+    if(t(key)!==key) element.textContent=t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element=>{
+    element.placeholder=t(element.dataset.i18nPlaceholder);
+  });
+
+  document.getElementById("languageToggle").textContent=
+    currentLanguage==="en"?"العربية":"English";
+
+  document.getElementById("updatedLabel").textContent=
+    t("lastUpdated")+" December 11, 2026";
+
+  renderMedicines();
+  renderSaved();
+}
+
+function getFilteredMedicines(){
+  const query=document.getElementById("searchInput").value.trim().toLowerCase();
+  const category=document.getElementById("categoryFilter").value;
+  const sort=document.getElementById("sortFilter").value;
+
+  let result=medicines.filter(medicine=>{
+    const matchesQuery=[
+      medicine.name,
+      medicine.brand,
+      medicine.ingredient,
+      medicine.strength,
+      medicine.form
+    ].some(value=>value.toLowerCase().includes(query));
+
+    const matchesCategory=category==="all"||medicine.category===category;
+    return matchesQuery&&matchesCategory;
+  });
+
+  if(sort==="priceAsc") result.sort((a,b)=>a.price-b.price);
+  else if(sort==="priceDesc") result.sort((a,b)=>b.price-a.price);
+  else if(sort==="ingredient") result.sort((a,b)=>a.ingredient.localeCompare(b.ingredient));
+  else result.sort((a,b)=>a.name.localeCompare(b.name));
+
+  return result;
+}
+
+function renderMedicines(){
+  const list=document.getElementById("medicineList");
+  const result=getFilteredMedicines();
+
+  document.getElementById("resultsCount").textContent=
+    t("showing")+" "+result.length+" "+t("medicines");
+
+  if(!result.length){
+    list.innerHTML='<div class="empty">'+escapeHTML(t("noResults"))+'</div>';
+    return;
+  }
+
+  list.innerHTML=result.map(medicine=>{
+    const isSaved=savedIds.includes(medicine.id);
+    const categoryName=translations[currentLanguage].categoryNames[medicine.category]||medicine.category;
+
+    return `
+      <article class="medicine">
+        <div class="med-top">
+          <div>
+            <div class="med-name">${escapeHTML(medicine.name)}</div>
+            <div class="med-brand">${escapeHTML(medicine.brand)}</div>
+          </div>
+          <span class="tag">${medicine.generic?escapeHTML(t("genericLabel")):escapeHTML(t("referenceLabel"))}</span>
+        </div>
+
+        <div class="med-details">
+          <div class="detail">
+            <small>${escapeHTML(t("ingredient"))}</small>
+            <strong>${escapeHTML(medicine.ingredient)}</strong>
+          </div>
+          <div class="detail">
+            <small>${escapeHTML(t("strength"))}</small>
+            <strong>${escapeHTML(medicine.strength)}</strong>
+          </div>
+          <div class="detail">
+            <small>${escapeHTML(t("form"))}</small>
+            <strong>${escapeHTML(medicine.form)}</strong>
+          </div>
+          <div class="detail">
+            <small>${escapeHTML(t("category"))}</small>
+            <strong>${escapeHTML(categoryName)}</strong>
+          </div>
+          <div class="detail">
+            <small>${escapeHTML(t("price"))}</small>
+            <strong>${escapeHTML(t("demoPrice"))}</strong>
+          </div>
+          <div class="detail">
+            <small>${escapeHTML(t("price"))}</small>
+            <strong class="price">${escapeHTML(formatPrice(medicine.price))}</strong>
+          </div>
+        </div>
+
+        <div class="med-bottom">
+          <span class="price">${escapeHTML(formatPrice(medicine.price))} <small>${escapeHTML(t("demoPrice"))}</small></span>
+          <div class="med-actions">
+            <button class="small-btn" type="button" data-save="${medicine.id}" ${isSaved?"disabled":""}>
+              ${isSaved?"✓ "+escapeHTML(t("saved")):escapeHTML(t("save"))}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  list.querySelectorAll("[data-save]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      addSaved(Number(button.dataset.save));
+    });
+  });
+}
+
+function addSaved(id){
+  if(savedIds.includes(id)){
+    alert(t("alreadySaved"));
+    return;
+  }
+
+  savedIds.push(id);
+  saveToStorage();
+  renderMedicines();
+  renderSaved();
+}
+
+function removeSaved(id){
+  savedIds=savedIds.filter(savedId=>savedId!==id);
+  saveToStorage();
+  renderMedicines();
+  renderSaved();
+}
+
+function renderSaved(){
+  const list=document.getElementById("savedList");
+  const savedMedicines=savedIds
+    .map(id=>medicines.find(medicine=>medicine.id===id))
+    .filter(Boolean);
+
+  document.getElementById("savedCount").textContent=savedMedicines.length;
+
+  if(!savedMedicines.length){
+    list.innerHTML='<div class="empty">'+escapeHTML(t("noSaved"))+'</div>';
+    return;
+  }
+
+  list.innerHTML=savedMedicines.map(medicine=>`
+    <div class="saved-item">
+      <div>
+        <strong>${escapeHTML(medicine.name)}</strong>
+        <small>${escapeHTML(medicine.ingredient)} · ${escapeHTML(medicine.strength)}</small>
+      </div>
+      <button class="remove-btn" type="button" data-remove="${medicine.id}">
+        ${escapeHTML(t("remove"))}
+      </button>
+    </div>
+  `).join("");
+
+  list.querySelectorAll("[data-remove]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      removeSaved(Number(button.dataset.remove));
+    });
+  });
+}
+
+function clearFilters(){
+  document.getElementById("searchInput").value="";
+  document.getElementById("categoryFilter").value="all";
+  document.getElementById("sortFilter").value="name";
+  renderMedicines();
+}
+
+document.getElementById("searchInput").addEventListener("input",renderMedicines);
+document.getElementById("categoryFilter").addEventListener("change",renderMedicines);
+document.getElementById("sortFilter").addEventListener("change",renderMedicines);
+
+document.getElementById("clearButton").addEventListener("click",clearFilters);
+
+document.getElementById("clearSaved").addEventListener("click",()=>{
+  if(!savedIds.length)return;
+  savedIds=[];
+  saveToStorage();
+  renderMedicines();
+  renderSaved();
+});
+
+document.getElementById("languageToggle").addEventListener("click",()=>{
+  currentLanguage=currentLanguage==="en"?"ar":"en";
+  updateLanguage();
+});
+
+function initialize(){
+  const ingredients=new Set(medicines.map(medicine=>medicine.ingredient));
+  document.getElementById("medicineCount").textContent=medicines.length;
+  document.getElementById("ingredientCount").textContent=ingredients.size;
+  document.getElementById("genericCount").textContent=medicines.filter(medicine=>medicine.generic).length;
+
+  updateLanguage();
+}
+
+initialize();
+</script>
+
 </body>
 </html>
