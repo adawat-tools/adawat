@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أجرة ساعة العمل الحر — حاسبات</title>
+<meta name="description" content="حاسبة سعر ساعتك في العمل الحر على أساس الدخل المطلوب ومصاريف الشغل ونسبة الوقت المدفوع.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / أجرة ساعة العمل الحر</div>
+  <h1>أجرة ساعة العمل الحر</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">أدخل الدخل اللي عايزه والمصاريف وأيام وساعات شغلك، والأداة تحسب سعر الساعة واليوم والأسبوع اللي توصلك للرقم ده.</p>
+<div class="grid">
+<div><label>الدخل الشهري اللي عايزه (جنيه)</label><input id="target" type="number" value="20000" min="0"></div>
+<div><label>مصاريف الشغل في الشهر</label><input id="exp" type="number" value="3000" min="0"></div>
+<div><label>أيام العمل في الشهر</label><input id="days" type="number" value="22" min="1" max="31"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>ساعات العمل في اليوم</label><input id="hours" type="number" value="8" step="0.5" min="1" max="16"></div>
+<div><label>نسبة الوقت المدفوع (%)</label><input id="bill" type="number" value="60" step="1" min="10" max="100"></div>
+<div><label>أيام إجازة في الشهر</label><input id="off" type="number" value="4" min="0" max="20"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">أهم رقم في الحساب هو نسبة الوقت المدفوع. لو بتشتغل 8 ساعات، مش كلهم مدفوعين: فيه تسويق ومراجعات وإيميلات. قلّل النسبة دي في الحساب وانت هتشوف سعر ساعتك بيطلع أعلى.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const target=+$('target').value||0, exp=+$('exp').value||0;
+  const days=Math.max(1,+$('days').value||1), hours=+$('hours').value||1;
+  const bill=Math.max(0.1,(+$('bill').value||0)/100), off=+$('off').value||0;
+  const workDays=Math.max(1,days-off);
+  const billableHours=workDays*hours*bill;
+  const need=target+exp;
+  const perHour=billableHours>0?need/billableHours:0;
+  const perDay=perHour*hours;
+  const perWeek=perDay*(workDays/4.33);
+  $('o').innerHTML=`
+   <div>سعر ساعة شغلك</div>
+   <div class="big">${nf2(perHour)}</div>
+   <div style="margin-top:6px">يعني ${nf2(perDay)} جنيه في اليوم، وحوالي ${nf(perWeek)} جنيه في الأسبوع.</div>
+   <table>
+    <tr><th>البند</th><th>القيمة</th></tr>
+    <tr><td>المطلوب شهريًا (دخل + مصاريف)</td><td>${nf(need)}</td></tr>
+    <tr><td>أيام شغل فعلية</td><td>${nf(workDays)} يوم</td></tr>
+    <tr><td>ساعات مدفوعة في الشهر</td><td>${nf2(billableHours)} ساعة</td></tr>
+    <tr><td>سعر الساعة</td><td>${nf2(perHour)}</td></tr>
+    <tr><td>سعر اليوم</td><td>${nf2(perDay)}</td></tr>
+    <tr><td>سعر الأسبوع (تقديري)</td><td>${nf(perWeek)}</td></tr>
+   </table>
+   <div style="margin-top:12px">لو حسابك على ${nf2(bill*100)}% وقت مدفوع، معناها ${nf2(100-bill*100)}% من وقتك بيروح في تسويق ومراجعات وإيميلات. لو النسبة دي نزلت، سعر ساعتك لازم يزيد عشان توصل لنفس الدخل.</div>`;
+}
+['target','exp','days','hours','bill','off'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
