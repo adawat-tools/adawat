@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ربح المتجر للأوردر — حاسبات</title>
+<meta name="description" content="حاسبة ربح الأوردر بعد تكلفة المنتج والشحن وعمولة المنصة والإعلان، مع أثر المرتجعات.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / ربح المتجر للأوردر</div>
+  <h1>ربح المتجر للأوردر</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">أدخل سعر البيع والتكاليف، والأداة تقولك صافي ربح الأوردر، والهامش، وأقل عائد إعلاني تكسب عنده.</p>
+<div class="grid">
+<div><label>سعر البيع للعميل</label><input id="price" type="number" value="450" min="0"></div>
+<div><label>تكلفة المنتج</label><input id="cost" type="number" value="200" min="0"></div>
+<div><label>تكلفة الشحن عليك</label><input id="ship" type="number" value="60" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>عمولة المنصة (%)</label><input id="fee" type="number" value="5" step="0.1" min="0"></div>
+<div><label>تكلفة الإعلان لكل أوردر</label><input id="ad" type="number" value="50" min="0"></div>
+<div><label>نسبة المرتجعات (%)</label><input id="ret" type="number" value="10" step="0.1" min="0" max="90"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">الحساب على أوردر واحد. العمولة والإعلان والمرتجعات كلها أرقام بتدخلها إنت، والنسب الفعلية بتختلف من منصة لمنصة ومن حملة لحملة.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const price=+$('price').value||0, cost=+$('cost').value||0, ship=+$('ship').value||0;
+  const fee=(+$('fee').value||0)/100, ad=+$('ad').value||0, ret=(+$('ret').value||0)/100;
+  const feeAmt=price*fee;
+  const profit=price-cost-ship-feeAmt-ad;
+  const margin=price>0?profit/price*100:0;
+  const breakEvenAd=price-cost-ship-feeAmt;
+  const roasNeeded=breakEvenAd>0?price/breakEvenAd:0;
+  const netAfterReturns=profit*(1-ret)-cost*ret;
+  $('o').innerHTML=`
+   <div>الربح من الأوردر الواحد</div>
+   <div class="big">${nf2(profit)}</div>
+   <div style="margin-top:6px">هامش ${nf2(margin)}% من سعر البيع.</div>
+   <table>
+    <tr><th>البند</th><th>المبلغ</th></tr>
+    <tr><td>سعر البيع</td><td>${nf2(price)}</td></tr>
+    <tr><td>المنتج</td><td>-${nf2(cost)}</td></tr>
+    <tr><td>الشحن</td><td>-${nf2(ship)}</td></tr>
+    <tr><td>عمولة المنصة (${nf2(fee*100)}%)</td><td>-${nf2(feeAmt)}</td></tr>
+    <tr><td>الإعلان</td><td>-${nf2(ad)}</td></tr>
+    <tr><td><b>الصافي</b></td><td><b>${nf2(profit)}</b></td></tr>
+   </table>
+   <div style="margin-top:12px">مع مرتجعات ${nf2(ret*100)}%، متوسط ربحك للأوردر بيبقى حوالي ${nf2(netAfterReturns)}، لأن المرتجع بيرجّعلك الشحن والتغليف ومش بيرجّع تكلفة الإعلان.</div>
+   <div style="margin-top:6px">لو بتعلن، أقل عائد إعلاني (ROAS) تقدر تشتغل عنده من غير خسارة = ${nf2(roasNeeded)} جنيه مبيعات لكل جنيه إعلان. أقل من كده بتخسر.</div>`;
+}
+['price','cost','ship','fee','ad','ret'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

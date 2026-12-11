@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سعر الشحن للعميل — حاسبات</title>
+<meta name="description" content="حاسبة سعر الشحن اللي تحسبه على العميل عشان يغطي التكلفة ويحقق هامش.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / سعر الشحن للعميل</div>
+  <h1>سعر الشحن للعميل</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">اجمع تكلفة الشحن والتغليف والتجهيز، وحدد الهامش، والأداة تقولك السعر اللي تحسبه، وحد الشحن المجاني الآمن.</p>
+<div class="grid">
+<div><label>تكلفة الشحن الفعلية</label><input id="ship" type="number" value="60" min="0"></div>
+<div><label>التغليف</label><input id="pack" type="number" value="10" min="0"></div>
+<div><label>وقت التجهيز والتسليم (قيمة تقديرية)</label><input id="hand" type="number" value="15" min="0"></div>
+<div><label>هامش إضافي على الشحن (%)</label><input id="mar" type="number" value="0" step="1" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">القاعدة المكتوبة (الشحن المجاني آمن لو تكلفته أقل من ثلث هامش الأوردر) تقريب إداري شائع، مش قاعدة محاسبية. عدّلها على أرقامك.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const ship=+$('ship').value||0, pack=+$('pack').value||0, hand=+$('hand').value||0, mar=(+$('mar').value||0)/100;
+  const base=ship+pack+hand;
+  const charge=base*(1+mar);
+  const hidden=charge-base;
+  $('o').innerHTML=`
+   <div>الشحن اللي تحسبه على العميل</div>
+   <div class="big">${nf2(charge)}</div>
+   <div style="margin-top:6px">${mar>0?'منها '+nf2(hidden)+' جنيه هامش ليك.':'من غير هامش، يعني الشحن مش بيغطي أكتر من تكلفته.'}</div>
+   <table>
+    <tr><th>البند</th><th>المبلغ</th></tr>
+    <tr><td>الشحن الفعلي</td><td>${nf2(ship)}</td></tr>
+    <tr><td>التغليف</td><td>${nf2(pack)}</td></tr>
+    <tr><td>التجهيز والتسليم</td><td>${nf2(hand)}</td></tr>
+    <tr><td>التكلفة قبل الهامش</td><td>${nf2(base)}</td></tr>
+    <tr><td><b>المطلوب من العميل</b></td><td><b>${nf2(charge)}</b></td></tr>
+   </table>
+   <div style="margin-top:12px">لو هتعمل شحن مجاني فوق مبلغ معين، اطلب من العميل مش أقل من ${nf2(base*3)} عشان الشحن المجاني ميبلعش الربح. القاعدة التقريبية: الشحن المجاني آمن لو تكلفته أقل من ثلث هامش الأوردر.</div>`;
+}
+['ship','pack','hand','mar'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
