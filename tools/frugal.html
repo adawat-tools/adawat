@@ -1,192 +1,166 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أدلة التوفير وحاسبات الفواتير — صندوق الأدوات</title>
-<meta name="description" content="احسب فاتورة الكهرباء من أجهزتك، واعرف الجهاز الجديد بيسترجع تمنه امتى، واحسب تكلفة المياه — مع أدلة توفير وصيانة قبل ما تشتري.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<title>Electricity, water and appliance payback calculators — Adawat</title>
+<meta name="description" content="Work out what your appliances cost on your own tariff, whether a new appliance pays for itself, and what water costs your household — plus short repair-before-buying guides.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/frugal.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' anchor='middle' fill='white'>T</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do I type the price per kWh myself?","acceptedAnswer":{"@type":"Answer","text":"Tariffs change by band, provider and country, so a stored number would be wrong somewhere. Take the total from your last bill and divide it by the kWh on it."}},{"@type":"Question","name":"How is the payback period worked out?","acceptedAnswer":{"@type":"Answer","text":"The difference in watts between the old and new appliance, times hours per day and days per month, gives the kWh saved; multiply by your tariff for the monthly saving, then divide the purchase price by it."}},{"@type":"Question","name":"Is the bill estimate exact?","acceptedAnswer":{"@type":"Answer","text":"No. Fixed charges, tiered bands and taxes are not modelled, so treat the figure as a guide for comparing appliances rather than a prediction of the bill."}},{"@type":"Question","name":"How much water does a person use?","acceptedAnswer":{"@type":"Answer","text":"The calculator defaults to 120 litres per person per day, a common household estimate. Replace it with your own figure if your bill shows one."}},{"@type":"Question","name":"Do these tools store my numbers?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is calculated in the page and nothing is sent anywhere."}}]}</script>
 </head>
-<body>
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<body data-title-ar="أدلة التوفير وحاسبات الفواتير — صندوق الأدوات" data-title-en="Frugal guides and bill calculators — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
 <main class="wrap">
-  <a class="back" href="../index.html">→ كل الأدوات</a>
-  <h1>أدلة التوفير وحاسبات الفواتير</h1>
-  <p class="lead">اعرف فلوسك بتروح فين: احسب استهلاك أجهزتك بالكيلوواط وسعر الشريحة اللي انت فيها، شوف الجهاز الجديد بيسترجع تمنه امتى، واحسب المية. وتحت كل حاسبة دليل مختصر للصيانة والتوفير قبل ما تشتري حاجة جديدة.</p>
+  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
+  <h1 data-ar="أدلة التوفير وحاسبات الفواتير" data-en="Electricity, water and appliance payback calculators">Electricity, water and appliance payback calculators</h1>
+  <p class="lead" data-ar="اعرف فلوسك بتروح فين: احسب استهلاك أجهزتك بالكيلوواط وبسعر الشريحة اللي انت فيها، شوف الجهاز الجديد بيسترجع تمنه امتى، واحسب المية — وتحت كل حاسبة دليل مختصر للصيانة والتوفير." data-en="See where the money goes: work out your appliances in kWh at your own tariff, check when a new appliance pays for itself, and price your household water. Short repair-before-buying guides sit under the calculators.">Work out appliance cost, payback and water, at your own prices.</p>
 
   <div class="tabs">
-    <button data-tab="power" class="active">فاتورة الكهرباء</button>
-    <button data-tab="payback">جهاز جديد يستاهل؟</button>
-    <button data-tab="water">فاتورة المياه</button>
-    <button data-tab="guides">أدلة التوفير</button>
+    <button data-tab="power" class="active" data-ar="فاتورة الكهرباء" data-en="Electricity">Electricity</button>
+    <button data-tab="payback" data-ar="جهاز جديد يستاهل؟" data-en="New appliance">New appliance</button>
+    <button data-tab="water" data-ar="فاتورة المياه" data-en="Water">Water</button>
+    <button data-tab="guides" data-ar="أدلة التوفير" data-en="Guides">Guides</button>
   </div>
 
   <section class="tabpane active" id="pane-power">
-    <div class="panel">
-      <div class="row">
-        <div class="field sm"><label for="tariff">سعر الكيلوواط/ساعة (جنيه)</label><input type="number" id="tariff" value="0" min="0" step="0.01"></div>
-        <div class="field sm"><label for="days">أيام الشهر</label><input type="number" id="days" value="30" min="1" max="31"></div>
-        <button id="calcPower">احسب</button>
-      </div>
-      <div class="help">سعر الكيلوواط بيختلف حسب الشريحة والشركة، ومش بنخزنه هنا لأنه بيتغير. خده من آخر فاتورة عندك (الإجمالي ÷ عدد الكيلوواط في الفاتورة).</div>
+    <div class="panel"><div class="row">
+      <div class="field sm"><label for="tariff" data-ar="سعر الكيلوواط/ساعة" data-en="Price per kWh">Price per kWh</label><input type="number" id="tariff" value="0" min="0" step="0.01"></div>
+      <div class="field sm"><label for="days" data-ar="أيام الشهر" data-en="Days in month">Days in month</label><input type="number" id="days" value="30" min="1" max="31"></div>
+      <button id="calcPower" data-ar="احسب" data-en="Calculate">Calculate</button>
     </div>
-    <div class="panel">
-      <table id="appTable">
-        <thead><tr><th>الجهاز</th><th>القدرة (واط)</th><th>ساعات/يوم</th><th>ك.و.س/شهر</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <div class="row" style="margin-top:12px"><button id="addApp" class="ghost small">أضف جهاز</button></div>
-    </div>
+    <div class="help" data-ar="سعر الكيلوواط بيختلف بالشريحة والشركة — خده من آخر فاتورة (الإجمالي ÷ عدد الكيلوواط)." data-en="The price per kWh differs by band and provider — take it from your last bill (total divided by kWh).">Take the price from your last bill.</div></div>
+    <div class="panel"><table id="appTable"><thead><tr><th data-ar="الجهاز" data-en="Appliance">Appliance</th><th data-ar="القدرة (واط)" data-en="Watts">Watts</th><th data-ar="ساعات/يوم" data-en="Hours/day">Hours/day</th><th data-ar="ك.و.س/شهر" data-en="kWh/month">kWh/month</th></tr></thead><tbody></tbody></table>
+      <div class="row" style="margin-top:12px"><button id="addApp" class="ghost small" data-ar="أضف جهاز" data-en="Add appliance">Add appliance</button></div></div>
     <div class="panel" id="powerOut" hidden><div class="kv" id="powerKpis"></div><p class="mini" id="powerNote"></p></div>
   </section>
 
   <section class="tabpane" id="pane-payback">
-    <div class="panel">
-      <div class="row">
-        <div class="field"><label for="newPrice">سعر الجهاز الجديد (جنيه)</label><input type="number" id="newPrice" value="15000" min="0" step="100"></div>
-        <div class="field sm"><label for="oldW">القديم (واط)</label><input type="number" id="oldW" value="2000" min="0" step="10"></div>
-        <div class="field sm"><label for="newW">الجديد (واط)</label><input type="number" id="newW" value="1200" min="0" step="10"></div>
-        <div class="field sm"><label for="hrs">ساعات/يوم</label><input type="number" id="hrs" value="3" min="0" max="24" step="0.5"></div>
-        <div class="field sm"><label for="tariff2">سعر الكيلوواط (جنيه)</label><input type="number" id="tariff2" value="0" min="0" step="0.01"></div>
-        <button id="calcPayback">احسب</button>
-      </div>
-    </div>
+    <div class="panel"><div class="row">
+      <div class="field"><label for="newPrice" data-ar="سعر الجهاز الجديد" data-en="New appliance price">New appliance price</label><input type="number" id="newPrice" value="15000" min="0" step="100"></div>
+      <div class="field sm"><label for="oldW" data-ar="القديم (واط)" data-en="Old (watts)">Old (watts)</label><input type="number" id="oldW" value="2000" min="0" step="10"></div>
+      <div class="field sm"><label for="newW" data-ar="الجديد (واط)" data-en="New (watts)">New (watts)</label><input type="number" id="newW" value="1200" min="0" step="10"></div>
+      <div class="field sm"><label for="hrs" data-ar="ساعات/يوم" data-en="Hours/day">Hours/day</label><input type="number" id="hrs" value="3" min="0" max="24" step="0.5"></div>
+      <div class="field sm"><label for="tariff2" data-ar="سعر الكيلوواط" data-en="Price per kWh">Price per kWh</label><input type="number" id="tariff2" value="0" min="0" step="0.01"></div>
+      <button id="calcPayback" data-ar="احسب" data-en="Calculate">Calculate</button>
+    </div></div>
     <div class="panel" id="paybackOut" hidden><div class="kv" id="paybackKpis"></div><p class="mini" id="paybackNote"></p></div>
   </section>
 
   <section class="tabpane" id="pane-water">
-    <div class="panel">
-      <div class="row">
-        <div class="field sm"><label for="people">عدد الأفراد</label><input type="number" id="people" value="4" min="1" max="30"></div>
-        <div class="field sm"><label for="lpp">لتر/فرد/يوم</label><input type="number" id="lpp" value="120" min="10" max="600" step="10"></div>
-        <div class="field sm"><label for="m3">سعر المتر المكعب (جنيه)</label><input type="number" id="m3" value="0" min="0" step="0.25"></div>
-        <button id="calcWater">احسب</button>
-      </div>
-      <div class="help">لتر/فرد/يوم تقدير: ١٢٠ لتر رقم شائع للاستخدام المنزلي. عدّله على استهلاكك الحقيقي من الفاتورة لو تعرفه.</div>
+    <div class="panel"><div class="row">
+      <div class="field sm"><label for="people" data-ar="عدد الأفراد" data-en="People">People</label><input type="number" id="people" value="4" min="1" max="30"></div>
+      <div class="field sm"><label for="lpp" data-ar="لتر/فرد/يوم" data-en="Litres/person/day">Litres/person/day</label><input type="number" id="lpp" value="120" min="10" max="600" step="10"></div>
+      <div class="field sm"><label for="m3" data-ar="سعر المتر المكعب" data-en="Price per m³">Price per m³</label><input type="number" id="m3" value="0" min="0" step="0.25"></div>
+      <button id="calcWater" data-ar="احسب" data-en="Calculate">Calculate</button>
     </div>
+    <div class="help" data-ar="١٢٠ لتر رقم شائع للاستخدام المنزلي — عدّله على استهلاكك الحقيقي." data-en="120 litres is a common household estimate — adjust it to your own usage.">120 litres is a common estimate.</div></div>
     <div class="panel" id="waterOut" hidden><div class="kv" id="waterKpis"></div><p class="mini" id="waterNote"></p></div>
   </section>
 
   <section class="tabpane" id="guides">
     <div class="panel">
-      <h2>قبل ما تشتري جهاز جديد</h2>
+      <h2 data-ar="قبل ما تشتري جهاز جديد" data-en="Before you buy a new appliance">Before you buy a new appliance</h2>
       <ul>
-        <li>نضّف الفلاتر والمراوح وسدادات الهوا الأول — جهاز مسدود بيستهلك أكتر وبيسخّن.</li>
-        <li>شوف الجوان والخراطيم: تسريب صغير في الغسالة أو السخان بيكلّف أكتر من قطعة الغيار.</li>
-        <li>الجهاز اللي بيفصل كتير أو بيعمل صوت جديد محتاج صيانة، مش استبدال فوري.</li>
-        <li>لو هتشتري، قارن القدرة بالواط مش بالاسم: فرق ٥٠٠ واط على ٣ ساعات في اليوم بيفرق في آخر الشهر — احسبه في حاسبة «جهاز جديد يستاهل؟».</li>
-        <li>قبل الشراء اسأل عن توفر قطع الغيار والضمان المحلي؛ الجهاز الرخيص من غير قطع غيار بيطلع أغلى.</li>
+        <li data-ar="نضّف الفلاتر والمراوح الأول — جهاز مسدود بيستهلك أكتر وبيسخّن." data-en="Clean filters and fans first — a blocked appliance draws more power and runs hotter.">Clean filters and fans first.</li>
+        <li data-ar="شوف الجوان والخراطيم: تسريب صغير بيكلّف أكتر من قطعة الغيار." data-en="Check seals and hoses: a small leak costs more than the part.">Check seals and hoses.</li>
+        <li data-ar="قارن بالواط مش بالاسم، واحسب الفرق في حاسبة الجهاز الجديد." data-en="Compare watts, not names, and put the difference through the payback calculator.">Compare watts, then run the numbers.</li>
+        <li data-ar="اسأل عن توفر قطع الغيار والضمان المحلي قبل الشراء." data-en="Ask about spare parts and local warranty before buying.">Ask about parts and warranty.</li>
       </ul>
-      <h2>الكهرباء</h2>
+      <h2 data-ar="الكهرباء" data-en="Electricity">Electricity</h2>
       <ul>
-        <li>لمبات LED بتسحب جزء بسيط من لمبة الهالوجين لنفس الإضاءة.</li>
-        <li>السخان الكهربائي والتكييف هما أكبر بندين عادةً — ثرموستات أقل بدرجة ووقت تشغيل أقصر بيفرقوا.</li>
-        <li>افصل الأجهزة اللي على وضع الاستعداد لو مش بتستخدمها كتير (رسيفر، شاحنات، شاشة).</li>
-        <li>الغلاية بتسخن الكمية اللي فيها بس — املاها على قد حاجتك بدل ما تغلي لتر كامل.</li>
-        <li>شغّل الغسالة بحمولة كاملة، وعلى برنامج اقتصادي لو متاح.</li>
+        <li data-ar="لمبات LED بتسحب جزء بسيط من لمبة الهالوجين لنفس الإضاءة." data-en="LED bulbs draw a fraction of a halogen bulb for the same light.">LED bulbs use far less.</li>
+        <li data-ar="السخان والتكييف أكبر بندين عادةً — ثرموستات أقل بدرجة ووقت تشغيل أقصر بيفرقوا." data-en="Water heaters and air conditioners are usually the two biggest items — one degree less and shorter runs make a difference.">Heating and cooling dominate the bill.</li>
+        <li data-ar="افصل الأجهزة اللي على وضع الاستعداد لو مش بتستخدمها كتير." data-en="Unplug devices left on standby if you rarely use them.">Unplug standby devices.</li>
+        <li data-ar="شغّل الغسالة بحمولة كاملة وعلى برنامج اقتصادي." data-en="Run the washing machine full and on an eco programme.">Run full loads.</li>
       </ul>
-      <h2>المياه</h2>
+      <h2 data-ar="المياه" data-en="Water">Water</h2>
       <ul>
-        <li>اقفل كل الصنابير وسجّل العداد، وبعد ساعة شوفه اتحرك ولا لأ — لو اتحرك في تسريب.</li>
-        <li>قطعة تدفق على الصنابير والدش بتقلل التصريف من غير ما تحس.</li>
-        <li>اسقي الزرع الصبح بدري أو بعد المغرب عشان المية متتبخرش.</li>
-        <li>غطّي خزان المية — الشمس والتراب بيعملوا طحالب وبتخليك تغسل الخزان أكتر.</li>
+        <li data-ar="اقفل كل الصنابير وسجّل العداد، وبعد ساعة شوفه اتحرك ولا لأ." data-en="Close every tap, note the meter, and check it again an hour later.">Test for leaks with the meter.</li>
+        <li data-ar="قطعة تدفق على الصنابير والدش بتقلل التصريف من غير ما تحس." data-en="A flow restrictor on taps and the shower cuts use without noticing.">Fit flow restrictors.</li>
+        <li data-ar="اسقي الزرع الصبح بدري أو بعد المغرب." data-en="Water plants early or after sunset.">Water plants early or late.</li>
       </ul>
-      <p class="mini">الأدلة دي نصايح عامة مجانية، مش تقييم فني لجهاز معين. أي رقم مالي بيطلع من الحاسبات فوق بناءً على اللي بتكتبه انت.</p>
+      <p class="mini" data-ar="الأدلة دي نصايح عامة، مش تقييم فني لجهاز معين." data-en="These are general tips, not a technical assessment of any particular appliance.">General tips.</p>
     </div>
   </section>
 
-  <div class="note">كل الحساب في متصفحك، ومفيش أسعار شرائح مخزّنة هنا لأنها بتتغير — بتكتب سعر الكيلوواط أو المتر من فاتورتك. النتيجة تقديرية وبتفرق عن الفاتورة الحقيقية بسبب الشرائح والرسوم الثابتة.</div>
+  <h2 data-ar="طريقة الاستخدام" data-en="How to use it">How to use it</h2>
+  <ol>
+    <li data-ar="افتح تبويب الكهرباء، واكتب سعر الكيلوواط من فاتورتك، وعدّل الواط والساعات لكل جهاز." data-en="Open the electricity tab, type the price per kWh from your bill, and adjust watts and hours per appliance.">Start with the electricity tab.</li>
+    <li data-ar="في تبويب الجهاز الجديد، اكتب سعره وقدرته وقدرة القديم وعدد ساعات التشغيل." data-en="In the new-appliance tab, enter its price and watts, the old one's watts, and the hours it runs.">Then the payback tab.</li>
+    <li data-ar="في تبويب المياه، اكتب عدد الأفراد وسعر المتر المكعب." data-en="In the water tab, enter the number of people and the price per cubic metre.">Then water.</li>
+  </ol>
+
+  <h2 data-ar="مثال حقيقي" data-en="A worked example">A worked example</h2>
+  <p data-ar="تكييف ١٢٠٠ واط شغال ٦ ساعات في اليوم = ٢١٦ كيلوواط/ساعة في الشهر. لو الكيلوواط بـ٢ جنيه، ده ٤٣٢ ج في الشهر للتكييف لوحده. استبدال سخان ٢٠٠٠ واط بواحد ١٢٠٠ واط بـ١٥٬٠٠٠ ج وسعر كيلوواط ٢ ج: الوفر ٤٨ كيلوواط/ساعة شهريًا يعني ٩٦ ج، والاسترداد حوالي ١٥٦ شهر — يعني مش مستاهل." data-en="A 1,200 W air conditioner running six hours a day uses 216 kWh a month; at 2 per kWh that is 432 a month for that unit alone. Replacing a 2,000 W heater with a 1,200 W one costing 15,000 at the same tariff saves 48 kWh a month (96), so payback takes about 156 months — not worth it.">A 1,200 W air conditioner at six hours a day uses 216 kWh a month; a heater swap that saves 48 kWh a month would take over 12 years to pay back its 15,000 price.</p>
+
+  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
+  <details><summary data-ar="ليه بكتب سعر الكيلوواط بنفسي؟" data-en="Why do I type the price per kWh myself?">Why do I type the price per kWh myself?</summary><p data-ar="لأن الشرائح والأسعار بتختلف بالبلد والشركة، فأي رقم مخزّن هيبقى غلط في مكان ما. خده من آخر فاتورة." data-en="Because bands and prices differ by country and provider, so any stored number would be wrong somewhere. Take it from your last bill.">Because tariffs differ everywhere.</p></details>
+  <details><summary data-ar="مدة الاسترداد بتتحسب إزاي؟" data-en="How is payback worked out?">How is payback worked out?</summary><p data-ar="فرق الواط × الساعات × أيام الشهر = كيلوواط/ساعة موفرة، × سعر الكيلوواط = الوفر الشهري، وسعر الجهاز ÷ الوفر = عدد الشهور." data-en="Watts saved times hours and days gives kWh; times the tariff gives the monthly saving; the price divided by that saving gives the months.">Watts saved times hours, then price divided by the monthly saving.</p></details>
+  <details><summary data-ar="تقدير الفاتورة دقيق؟" data-en="Is the bill estimate exact?">Is the bill estimate exact?</summary><p data-ar="لأ. الرسوم الثابتة والشرائح والضرائب مش داخلة، فاستخدمه للمقارنة بين الأجهزة مش لتوقع الفاتورة." data-en="No. Fixed charges, bands and taxes are not modelled, so use it to compare appliances rather than to predict the bill.">No, it is for comparison.</p></details>
+  <details><summary data-ar="الفرد بيستهلك كام مية؟" data-en="How much water does a person use?">How much water does a person use?</summary><p data-ar="الحاسبة بتبدأ بـ١٢٠ لتر للفرد في اليوم كتقدير شائع. غيّرها بالرقم الحقيقي لو فاتورتك بتوضحه." data-en="It starts from 120 litres per person per day, a common estimate. Replace it with your own figure if your bill shows one.">120 litres is a starting estimate.</p></details>
+  <details><summary data-ar="الأرقام بتتخزن؟" data-en="Are my numbers stored?">Are my numbers stored?</summary><p data-ar="لأ. كل حاجة بتتحسب في الصفحة ومفيش حاجة بتتبعت لأي مكان." data-en="No. Everything is calculated in the page and nothing is sent anywhere.">No.</p></details>
+
+  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
+  <p><a href="../calculators/fuel-energy.html" data-ar="حاسبة البنزين والكهرباء" data-en="Fuel and electricity">Fuel and electricity</a> · <a href="../calculators/gas-water.html" data-ar="استهلاك الغاز والمياه" data-en="Gas and water usage">Gas and water usage</a> · <a href="unit-price.html" data-ar="سعر الوحدة ومقارنة العبوات" data-en="Unit price comparison">Unit price comparison</a> · <a href="gold-hedge.html" data-ar="حاسبة التحوط بالذهب" data-en="Gold vs cash">Gold vs cash</a></p>
+
+  <div class="note" data-ar="كل الحساب في متصفحك، ومفيش أسعار شرائح مخزّنة هنا لأنها بتتغير. النتيجة تقديرية وبتفرق عن الفاتورة الحقيقية بسبب الشرائح والرسوم الثابتة." data-en="Everything is calculated in your browser, and no tariff is stored here because they change. The result differs from the real bill because of bands and fixed charges.">Everything is calculated in your browser.</div>
 </main>
-<footer class="site"><div class="wrap">صندوق الأدوات — حاسبات وأدلة توفير تعمل بدون سيرفر.</div></footer>
+<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
 <script>
+(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
+function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
+Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
+var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
+try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
+window.ADW={lang:lang,apply:apply};
+document.addEventListener('DOMContentLoaded',function(){apply(lang());
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
 (function(){
-  var apps=[["تكييف",1200,6],["سخان كهربائي",2000,1.5],["ثلاجة",150,24],["غسالة",500,1],["مروحة",60,8],["تلفزيون",100,5],["لمبات LED",60,6],["راوتر",10,24]];
-  var tbody=document.querySelector('#appTable tbody');
-  var tariff=document.getElementById('tariff'), days=document.getElementById('days');
-
-  function money(n){ return isFinite(n) ? Math.round(n).toLocaleString('ar-EG')+' ج' : '—'; }
-
-  function row(a){
-    var tr=document.createElement('tr');
-    tr.innerHTML='<td><input type="text" value="'+a[0]+'" style="min-width:120px"></td>'+
-      '<td><input type="number" value="'+a[1]+'" min="0" step="10" style="width:100px"></td>'+
-      '<td><input type="number" value="'+a[2]+'" min="0" max="24" step="0.5" style="width:90px"></td>'+
-      '<td class="kwh">—</td>';
-    tbody.appendChild(tr);
-  }
-  apps.forEach(row);
-
-  function readRows(){
-    return Array.prototype.map.call(tbody.querySelectorAll('tr'),function(tr){
-      var ins=tr.querySelectorAll('input');
-      return {name:ins[0].value, w:Number(ins[1].value)||0, h:Number(ins[2].value)||0, cell:tr.querySelector('.kwh')};
-    });
-  }
-
-  function calcPower(){
-    var d=Number(days.value)||30, price=Number(tariff.value)||0;
-    var rows=readRows(), total=0;
-    rows.forEach(function(r){
-      var kwh=r.w*r.h*d/1000;
-      total+=kwh;
-      r.cell.textContent=kwh.toFixed(1);
-    });
-    document.getElementById('powerOut').hidden=false;
-    var kp=document.getElementById('powerKpis');
-    kp.innerHTML='<div class="box"><span class="n">'+total.toFixed(1)+'</span><span class="l">كيلوواط/ساعة في '+d+' يوم</span></div>'+
-      '<div class="box"><span class="n">'+(price?money(total*price):'—')+'</span><span class="l">التكلفة التقديرية</span></div>'+
-      '<div class="box"><span class="n">'+(price?money(total*price/d*30):'—')+'</span><span class="l">متوسط شهري (٣٠ يوم)</span></div>';
-    var biggest=rows.slice().sort(function(a,b){return (b.w*b.h)-(a.w*a.h);})[0];
-    document.getElementById('powerNote').textContent = price ? ('أكبر بند عندك: '+biggest.name+' — ابدأ بيه لو عايز تقلل.' ) :
-      'اكتب سعر الكيلوواط من فاتورتك عشان يطلعلك مبلغ بالجنيه؛ الكيلوواط/ساعة اتحسب بالفعل فوق.';
-  }
-
-  function calcPayback(){
-    var price=Number(document.getElementById('newPrice').value)||0,
-        ow=Number(document.getElementById('oldW').value)||0,
-        nw=Number(document.getElementById('newW').value)||0,
-        h=Number(document.getElementById('hrs').value)||0,
-        t=Number(document.getElementById('tariff2').value)||0;
-    var diff=(ow-nw)*h*30/1000;              // ك.و.س موفرة في الشهر
-    var out=document.getElementById('paybackOut'), kp=document.getElementById('paybackKpis'), note=document.getElementById('paybackNote');
-    out.hidden=false;
-    if(diff<=0){ kp.innerHTML='<div class="box"><span class="n">—</span><span class="l">الجديد مش أقل استهلاكاً من القديم بالأرقام دي</span></div>'; note.textContent='راجع القدرة أو الساعات؛ لو الجديد بنفس الاستهلاك أو أعلى مفيش استرداد.'; return; }
-    var saveMoney=diff*t;
-    var months = (t>0 && saveMoney>0) ? price/saveMoney : Infinity;
-    kp.innerHTML='<div class="box"><span class="n">'+diff.toFixed(1)+'</span><span class="l">ك.و.س موفرة شهرياً</span></div>'+
-      '<div class="box"><span class="n">'+(t?money(saveMoney):'—')+'</span><span class="l">وفر شهري</span></div>'+
-      '<div class="box"><span class="n">'+(isFinite(months)? (months<1?'أقل من شهر':Math.round(months)+' شهر') : '—')+'</span><span class="l">مدة استرداد التكلفة</span></div>';
-    note.textContent = t ? 'الحساب على أساس '+h+' ساعة شغل في اليوم وسعر كيلوواط '+t+' ج. لو الاسترداد أطول من عمر الجهاز المتوقع، الشراء مش موفّر.' :
-      'اكتب سعر الكيلوواط عشان يطلعلك الوفر بالجنيه ومدة الاسترداد.';
-  }
-
-  function calcWater(){
-    var p=Number(document.getElementById('people').value)||0,
-        l=Number(document.getElementById('lpp').value)||0,
-        price=Number(document.getElementById('m3').value)||0;
-    var m3=p*l*30/1000;
-    document.getElementById('waterOut').hidden=false;
-    document.getElementById('waterKpis').innerHTML='<div class="box"><span class="n">'+m3.toFixed(1)+'</span><span class="l">متر مكعب شهرياً</span></div>'+
-      '<div class="box"><span class="n">'+Math.round(m3*1000)+'</span><span class="l">لتر شهرياً</span></div>'+
-      '<div class="box"><span class="n">'+(price?money(m3*price):'—')+'</span><span class="l">التكلفة التقديرية</span></div>';
-    document.getElementById('waterNote').textContent = price ? 'الأسعار بتختلف بالشرائح والرسوم الثابتة، فاعتبرها تقدير.' : 'اكتب سعر المتر المكعب من فاتورتك عشان يطلعلك مبلغ.';
-  }
-
-  document.getElementById('calcPower').addEventListener('click',calcPower);
-  document.getElementById('calcPayback').addEventListener('click',calcPayback);
-  document.getElementById('calcWater').addEventListener('click',calcWater);
-  document.getElementById('addApp').addEventListener('click',function(){ row(['جهاز جديد',100,2]); });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){
-    b.addEventListener('click',function(){
-      Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.remove('active');});
-      Array.prototype.forEach.call(document.querySelectorAll('.tabpane'),function(x){x.classList.remove('active');});
-      b.classList.add('active');
-      document.getElementById('pane-'+b.getAttribute('data-tab')).classList.add('active');
-    });
-  });
+var apps=[["Air conditioner / تكييف",1200,6],["Water heater / سخان",2000,1.5],["Fridge / ثلاجة",150,24],["Washing machine / غسالة",500,1],["Fan / مروحة",60,8],["TV / تلفاز",100,5],["LED lights / لمبات",60,6],["Router / راوتر",10,24]];
+var tbody=document.querySelector('#appTable tbody');
+var tariff=document.getElementById('tariff'),days=document.getElementById('days');
+function EN(){return !window.ADW||window.ADW.lang()==='en';}
+function money(n){return isFinite(n)?(EN()?'':'')+Math.round(n).toLocaleString(EN()?'en-US':'ar-EG')+(EN()?'':' ج'):'—';}
+function row(a){var tr=document.createElement('tr');
+tr.innerHTML='<td><input type="text" value="'+a[0]+'" style="min-width:130px"></td><td><input type="number" value="'+a[1]+'" min="0" step="10" style="width:100px"></td><td><input type="number" value="'+a[2]+'" min="0" max="24" step="0.5" style="width:90px"></td><td class="kwh">—</td>';
+tbody.appendChild(tr);}
+apps.forEach(row);
+function readRows(){return Array.prototype.map.call(tbody.querySelectorAll('tr'),function(tr){var ins=tr.querySelectorAll('input');
+return{name:ins[0].value,w:Number(ins[1].value)||0,h:Number(ins[2].value)||0,cell:tr.querySelector('.kwh')};});}
+function calcPower(){var d=Number(days.value)||30,price=Number(tariff.value)||0,rows=readRows(),total=0;
+rows.forEach(function(r){var kwh=r.w*r.h*d/1000;total+=kwh;r.cell.textContent=kwh.toFixed(1);});
+document.getElementById('powerOut').hidden=false;
+document.getElementById('powerKpis').innerHTML='<div class="box"><span class="n">'+total.toFixed(1)+'</span><span class="l">'+(EN()?'kWh in '+d+' days':'كيلوواط/ساعة في '+d+' يوم')+'</span></div>'+
+'<div class="box"><span class="n">'+(price?money(total*price):'—')+'</span><span class="l">'+(EN()?'Estimated cost':'التكلفة التقديرية')+'</span></div>'+
+'<div class="box"><span class="n">'+(price?money(total*price/d*30):'—')+'</span><span class="l">'+(EN()?'Monthly average (30d)':'متوسط شهري')+'</span></div>';
+var big=rows.slice().sort(function(a,b){return (b.w*b.h)-(a.w*a.h);})[0];
+document.getElementById('powerNote').textContent=price?((EN()?'Biggest item: ':'أكبر بند: ')+big.name):(EN()?'Type your price per kWh to see money; the kWh are already calculated above.':'اكتب سعر الكيلوواط عشان يطلعلك مبلغ.');}
+function calcPayback(){var price=Number(document.getElementById('newPrice').value)||0,ow=Number(document.getElementById('oldW').value)||0,
+nw=Number(document.getElementById('newW').value)||0,h=Number(document.getElementById('hrs').value)||0,t=Number(document.getElementById('tariff2').value)||0;
+var diff=(ow-nw)*h*30/1000;document.getElementById('paybackOut').hidden=false;
+if(diff<=0){document.getElementById('paybackKpis').innerHTML='<div class="box"><span class="n">—</span><span class="l">'+(EN()?'No saving at these numbers':'مفيش وفر بالأرقام دي')+'</span></div>';document.getElementById('paybackNote').textContent='';return;}
+var save=diff*t,months=(t>0&&save>0)?price/save:Infinity;
+document.getElementById('paybackKpis').innerHTML='<div class="box"><span class="n">'+diff.toFixed(1)+'</span><span class="l">'+(EN()?'kWh saved / month':'ك.و.س موفرة شهرياً')+'</span></div>'+
+'<div class="box"><span class="n">'+(t?money(save):'—')+'</span><span class="l">'+(EN()?'Saved / month':'وفر شهري')+'</span></div>'+
+'<div class="box"><span class="n">'+(isFinite(months)?(months<1?(EN()?'under a month':'أقل من شهر'):Math.round(months)+(EN()?' months':' شهر')):'—')+'</span><span class="l">'+(EN()?'Payback':'مدة الاسترداد')+'</span></div>';
+document.getElementById('paybackNote').textContent=t?(EN()?'Based on '+h+' hours a day at '+t+' per kWh. If payback is longer than the appliance will last, it is not a saving.':'على أساس '+h+' ساعة في اليوم وسعر '+t+' للكيلوواط.'):(EN()?'Type the price per kWh for money and payback.':'اكتب سعر الكيلوواط.');}
+function calcWater(){var p=Number(document.getElementById('people').value)||0,l=Number(document.getElementById('lpp').value)||0,price=Number(document.getElementById('m3').value)||0;
+var m3=p*l*30/1000;document.getElementById('waterOut').hidden=false;
+document.getElementById('waterKpis').innerHTML='<div class="box"><span class="n">'+m3.toFixed(1)+'</span><span class="l">'+(EN()?'m³ / month':'متر مكعب شهرياً')+'</span></div>'+
+'<div class="box"><span class="n">'+Math.round(m3*1000)+'</span><span class="l">'+(EN()?'litres / month':'لتر شهرياً')+'</span></div>'+
+'<div class="box"><span class="n">'+(price?money(m3*price):'—')+'</span><span class="l">'+(EN()?'Estimated cost':'التكلفة التقديرية')+'</span></div>';
+document.getElementById('waterNote').textContent=price?(EN()?'Bands and fixed charges differ, so treat it as an estimate.':'الشرائح والرسوم بتختلف، فاعتبرها تقدير.'):(EN()?'Type the price per m³ from your bill.':'اكتب سعر المتر المكعب.');}
+document.getElementById('calcPower').addEventListener('click',calcPower);
+document.getElementById('calcPayback').addEventListener('click',calcPayback);
+document.getElementById('calcWater').addEventListener('click',calcWater);
+document.getElementById('addApp').addEventListener('click',function(){row(['New appliance / جهاز جديد',100,2]);});
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.remove('active');});
+Array.prototype.forEach.call(document.querySelectorAll('.tabpane'),function(x){x.classList.remove('active');});
+b.classList.add('active');document.getElementById('pane-'+b.getAttribute('data-tab')).classList.add('active');});});
 })();
 </script>
 </body>
