@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b35">
+  <meta name="description" content="Discover humanitarian grants, emergency assistance, scholarships, small business funding and relief programs. Search eligibility, deadlines and official application links in one free tool.">
+  <meta property="og:title" content="Humanitarian Aid & Emergency Grants Monitor | Adawat">
+  <meta property="og:description" content="Find humanitarian assistance, emergency grants, scholarships and small business funding opportunities with searchable eligibility details and official application links.">
+  <meta property="og:type" content="website">
+  <!-- Replace the placeholder domain with the real domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/aid-grants.html">
+  <title>Humanitarian Aid & Emergency Grants Monitor | Adawat</title>
+
+  <script type="application/ld+json" id="application-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "A free browser-based directory demonstration for exploring humanitarian aid, grants, scholarships and emergency funding opportunities.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json" id="faq-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are these funding opportunities verified?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The included opportunities are demonstration records. Always verify availability, eligibility and deadlines through the official organization website before applying."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this tool free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Searching, filtering and saving opportunities in this browser tool are free."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can individuals apply for humanitarian assistance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Some programs accept applications from individuals, families, students or displaced people, while others are exclusively for registered organizations or businesses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I know whether I qualify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Read the eligibility summary, check the target country and applicant category, and confirm all requirements on the official application page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool submit applications for me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It organizes funding information and provides official application links. Applicants must complete submissions directly with the funding organization."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface2: #edf3f1;
+      --text: #19343b;
+      --muted: #71838a;
+      --primary: #087e78;
+      --primary-dark: #06635e;
+      --border: #e0e9e6;
+      --gold: #e6a744;
+      --danger: #c65b55;
+      --shadow: 0 8px 28px rgba(24, 54, 59, .055);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    button, input, select { font: inherit; }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    a { color: var(--primary); }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: #102b35;
+      color: white;
+      padding: 17px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+
+    .logo span { color: #5dd1b4; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .language-button {
+      color: white;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 9px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #102b35, #126b68);
+      color: white;
+      padding: 55px 0 76px;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.17);
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: .5px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(29px, 5vw, 46px);
+      line-height: 1.15;
+      margin: 0 0 17px;
+      letter-spacing: -1.2px;
+    }
+
+    .hero p {
+      color: #d3e7e2;
+      font-size: 16px;
+      max-width: 670px;
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: -35px;
+      position: relative;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 19px;
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 27px;
+      color: var(--primary);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .main { padding-top: 28px; }
+
+    .ad-slot {
+      border: 1px dashed #bdcbc7;
+      background: #edf2f0;
+      color: #82918c;
+      border-radius: 11px;
+      min-height: 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 27px;
+      text-align: center;
+      font-size: 12px;
+      gap: 4px;
+    }
+
+    .ad-slot strong {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 0;
+      letter-spacing: -.4px;
+    }
+
+    h3 { margin-top: 0; }
+
+    .muted { color: var(--muted); }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 11px;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      outline: none;
+      color: var(--text);
+      background: white;
+      min-width: 0;
+    }
+
+    .field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(8,126,120,.1);
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #52676c;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 19px 0;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .button-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .button-primary:hover { background: var(--primary-dark); }
+
+    .button-light {
+      background: #eaf3f0;
+      color: var(--primary-dark);
+    }
+
+    .button-danger {
+      background: #fff0ee;
+      color: var(--danger);
+    }
+
+    .results-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .grant-card {
+      border: 1px solid var(--border);
+      padding: 19px;
+      border-radius: 12px;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+      transition: .2s;
+    }
+
+    .grant-card:hover {
+      border-color: #9bcac0;
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .category {
+      font-size: 11px;
+      background: #e9f5f1;
+      color: #087e78;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .status {
+      font-size: 11px;
+      color: #8a6423;
+      background: #fff5df;
+      padding: 5px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .grant-card h3 {
+      font-size: 17px;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .organization {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .description {
+      font-size: 13px;
+      color: #52666a;
+      margin: 0;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f6f9f8;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .detail span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 3px;
+    }
+
+    .detail strong {
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    .deadline {
+      font-size: 12px;
+      color: #687c80;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .saved-section { margin-top: 25px; }
+
+    .saved-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: #f5f8f7;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .saved-item strong { display: block; }
+
+    .empty {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+      background: #f7faf9;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .last-updated {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .info-section {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 25px;
+      margin: 23px 0;
+    }
+
+    .info-section h2 { margin-bottom: 16px; }
+
+    .steps {
+      padding-inline-start: 22px;
+      margin-bottom: 0;
+    }
+
+    .steps li { margin-bottom: 12px; padding-inline-start: 5px; }
+
+    .example-box {
+      background: #eff7f4;
+      border-inline-start: 4px solid var(--primary);
+      padding: 17px;
+      border-radius: 7px;
+    }
+
+    .example-numbers {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .example-number {
+      background: white;
+      border-radius: 8px;
+      padding: 13px;
+    }
+
+    .example-number strong {
+      display: block;
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .example-number span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:last-child { border-bottom: 0; }
+
+    .faq-item h3 {
+      font-size: 15px;
+      margin: 0 0 7px;
+    }
+
+    .faq-item p {
+      color: #687b80;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+    }
+
+    .related-link {
+      display: block;
+      text-decoration: none;
+      background: #f3f8f6;
+      padding: 15px;
+      border-radius: 9px;
+      color: var(--text);
+      border: 1px solid transparent;
+    }
+
+    .related-link:hover { border-color: #9bcac0; }
+
+    .related-link strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .related-link span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #102b35;
+      color: #c6d8d5;
+      padding: 29px 0;
+      margin-top: 35px;
+      font-size: 12px;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    [dir="rtl"] .steps { padding-inline-start: 22px; }
+
+    [dir="rtl"] .details { text-align: right; }
+
+    @media(max-width: 800px) {
+      .filters { grid-template-columns: 1fr 1fr; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width: 600px) {
+      .container { width: calc(100% - 24px); }
+      .hero { padding: 40px 0 65px; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .stat { padding: 13px; }
+      .stat strong { font-size: 23px; }
+      .cards { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr; }
+      .panel { padding: 15px; }
+      .info-section { padding: 18px; }
+      .example-numbers { grid-template-columns: 1fr; }
+      .header-inner { flex-wrap: wrap; }
+      .logo { font-size: 22px; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">Adawat<span>.</span></div>
+    <div class="header-actions">
+      <span style="font-size:12px;color:#c6d8d5" data-i18n="freeLabel">Free browser tool</span>
+      <button class="language-button" id="languageToggle" type="button">العربية</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <span class="eyebrow" data-i18n="eyebrow">HUMANITARIAN FUNDING DIRECTORY</span>
+    <h1 data-i18n="heroTitle">Find Aid, Grants & Emergency Funding Opportunities</h1>
+    <p data-i18n="heroDescription">Explore humanitarian assistance, emergency grants, scholarships and small business support programs in one searchable directory. Review eligibility requirements, deadlines and application information before visiting official sources.</p>
+  </div>
+</section>
+
+<main class="container main">
+
+  <section class="stats" aria-label="Statistics">
+    <div class="stat">
+      <strong id="totalCount">16</strong>
+      <span data-i18n="statOpportunities">Demo opportunities</span>
+    </div>
+    <div class="stat">
+      <strong id="categoryCount">5</strong>
+      <span data-i18n="statCategories">Funding categories</span>
+    </div>
+    <div class="stat">
+      <strong id="countryCount">12</strong>
+      <span data-i18n="statCountries">Countries and regions</span>
+    </div>
+    <div class="stat">
+      <strong id="savedCount">0</strong>
+      <span data-i18n="statSaved">Saved opportunities</span>
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-label="Advertisement placeholder">
+    <strong data-i18n="adLabel">ADVERTISEMENT</strong>
+    <span data-i18n="adText">Advertisement placement – available for advertising partners</span>
+  </div>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2 data-i18n="exploreTitle">Explore funding opportunities</h2>
+        <div class="muted" style="font-size:12px" data-i18n="exploreSubtitle">Search the demonstration directory</div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div>
+        <label class="filter-label" for="searchInput" data-i18n="searchLabel">Search</label>
+        <input class="field" id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search grants, organizations, countries...">
+      </div>
+      <div>
+        <label class="filter-label" for="categoryFilter" data-i18n="categoryLabel">Category</label>
+        <select class="field" id="categoryFilter">
+          <option value="all" data-i18n="allCategories">All categories</option>
+          <option value="Humanitarian Aid" data-i18n="humanitarian">Humanitarian aid</option>
+          <option value="Small Business" data-i18n="business">Small business</option>
+          <option value="Education" data-i18n="education">Education</option>
+          <option value="Emergency Relief" data-i18n="emergency">Emergency relief</option>
+          <option value="Agriculture" data-i18n="agriculture">Agriculture</option>
+        </select>
+      </div>
+      <div>
+        <label class="filter-label" for="regionFilter" data-i18n="regionLabel">Country / Region</label>
+        <select class="field" id="regionFilter">
+          <option value="all" data-i18n="allRegions">All regions</option>
+          <option value="Egypt">Egypt</option>
+          <option value="Jordan">Jordan</option>
+          <option value="Lebanon">Lebanon</option>
+          <option value="Global">Global</option>
+          <option value="Africa">Africa</option>
+          <option value="Europe">Europe</option>
+          <option value="Yemen">Yemen</option>
+          <option value="Sudan">Sudan</option>
+          <option value="Palestine">Palestine</option>
+          <option value="Syria">Syria</option>
+          <option value="Iraq">Iraq</option>
+          <option value="Somalia">Somalia</option>
+        </select>
+      </div>
+      <div>
+        <label class="filter-label" for="sortFilter" data-i18n="sortLabel">Sort by</label>
+        <select class="field" id="sortFilter">
+          <option value="deadline" data-i18n="sortDeadline">Nearest deadline</option>
+          <option value="amount" data-i18n="sortAmount">Highest funding</option>
+          <option value="name" data-i18n="sortName">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="results-meta" id="resultsMeta" aria-live="polite">Showing 16 opportunities</div>
+      <button class="button button-light" id="clearFilters" type="button" data-i18n="clearFilters">Clear filters</button>
+    </div>
+
+    <div class="cards" id="results"></div>
+    <div class="last-updated"><span data-i18n="lastUpdated">Last updated</span>: <strong id="lastUpdatedValue">December 11, 2026</strong></div>
+    <p class="muted" style="font-size:11px;margin-bottom:0" data-i18n="demoDisclaimer">Demo records only. Funding details, availability and deadlines are illustrative and must be independently verified.</p>
+  </section>
+
+  <section class="panel saved-section">
+    <div class="panel-heading">
+      <div>
+        <h2 data-i18n="savedTitle">Your saved opportunities</h2>
+        <div class="muted" style="font-size:12px" data-i18n="savedSubtitle">Keep track of programs you want to review.</div>
+      </div>
+      <button class="button button-danger" id="clearSaved" type="button" data-i18n="clearSaved">Clear all</button>
+    </div>
+    <div class="saved-list" id="savedList"></div>
+  </section>
+
+  <section class="info-section">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <ol class="steps">
+      <li data-i18n="step1">Search for a funding opportunity using keywords such as business grants, emergency assistance, scholarships or humanitarian aid.</li>
+      <li data-i18n="step2">Filter results by funding category and target country or region.</li>
+      <li data-i18n="step3">Review the amount, eligibility requirements, intended beneficiaries and application deadline.</li>
+      <li data-i18n="step4">Save interesting opportunities to your personal list using the Save button.</li>
+      <li data-i18n="step5">Open the official organization website to confirm current details and complete your application.</li>
+    </ol>
+  </section>
+
+  <section class="info-section">
+    <h2 data-i18n="exampleTitle">Real example</h2>
+    <div class="example-box">
+      <strong data-i18n="exampleHeading">Illustrative small business emergency grant</strong>
+      <p data-i18n="exampleDescription">Imagine a small food-processing business in Egypt looking for financial support to recover from a supply-chain disruption. The business finds a hypothetical grant with a maximum award of $5,000.</p>
+      <div class="example-numbers">
+        <div class="example-number">
+          <strong>$5,000</strong>
+          <span data-i18n="exampleAmount">Maximum grant</span>
+        </div>
+        <div class="example-number">
+          <strong>$3,500</strong>
+          <span data-i18n="exampleRequest">Requested funding</span>
+        </div>
+        <div class="example-number">
+          <strong>70%</strong>
+          <span data-i18n="exampleRatio">Of maximum available</span>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#687b80;margin-bottom:0" data-i18n="exampleDisclaimer">This is a mathematical illustration, not an actual funding offer or confirmed application opportunity.</p>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ1">Are these funding opportunities verified?</h3>
+      <p data-i18n="faqA1">The included opportunities are demonstration records. Always verify availability, eligibility and deadlines through the official organization website before applying.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ2">Is this tool free to use?</h3>
+      <p data-i18n="faqA2">Yes. Searching, filtering and saving opportunities in this browser tool are free.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ3">Can individuals apply for humanitarian assistance?</h3>
+      <p data-i18n="faqA3">Some programs accept applications from individuals, families, students or displaced people, while others are exclusively for registered organizations or businesses.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ4">How do I know whether I qualify?</h3>
+      <p data-i18n="faqA4">Read the eligibility summary, check the target country and applicant category, and confirm all requirements on the official application page.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ5">Does this tool submit applications for me?</h3>
+      <p data-i18n="faqA5">No. It organizes funding information and provides official application links. Applicants must complete submissions directly with the funding organization.</p>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <div class="related-grid">
+      <a class="related-link" href="gold-currency-monitor.html">
+        <strong data-i18n="related1Title">Gold & Currency Monitor</strong>
+        <span data-i18n="related1Desc">Explore gold prices and currency rates.</span>
+      </a>
+      <a class="related-link" href="../index.html">
+        <strong data-i18n="related2Title">Migration & Visa Guides</strong>
+        <span data-i18n="related2Desc">Explore legal migration and work visa information.</span>
+      </a>
+      <a class="related-link" href="preparedness-planner.html">
+        <strong data-i18n="related3Title">Economic Survival Guides</strong>
+        <span data-i18n="related3Desc">Discover practical ways to reduce everyday expenses.</span>
+      </a>
+      <a class="related-link" href="document-organizer.html">
+        <strong data-i18n="related4Title">Document Analyzer</strong>
+        <span data-i18n="related4Desc">Understand important documents and their conditions.</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Adawat. <span data-i18n="footerRights">All rights reserved.</span></span>
+    <span data-i18n="footerNote">Free tools for informed decisions. Always verify funding information at its original source.</span>
+  </div>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  const opportunities = [
+    {
+      id: 1,
+      title: "Emergency Household Assistance",
+      organization: "Illustrative Humanitarian Relief Program",
+      category: "Humanitarian Aid",
+      region: "Egypt",
+      amount: 1200,
+      currency: "USD",
+      deadline: "2027-01-15",
+      target: "Low-income families",
+      eligibility: "Households affected by economic hardship; proof of residence and income may be required.",
+      description: "Example of emergency financial support for vulnerable households facing increased living costs.",
+      url: "https://www.unhcr.org/"
+    },
+    {
+      id: 2,
+      title: "Small Business Recovery Grant",
+      organization: "Illustrative Enterprise Support Program",
+      category: "Small Business",
+      region: "Jordan",
+      amount: 5000,
+      currency: "USD",
+      deadline: "2027-02-10",
+      target: "Micro and small businesses",
+      eligibility: "Existing small businesses with a recovery plan and basic financial records.",
+      description: "Illustrative support for small enterprises rebuilding operations after economic disruption.",
+      url: "https://www.worldbank.org/"
+    },
+    {
+      id: 3,
+      title: "Emergency Student Scholarship",
+      organization: "Illustrative Education Support Program",
+      category: "Education",
+      region: "Lebanon",
+      amount: 3000,
+      currency: "USD",
+      deadline: "2027-01-30",
+      target: "University students",
+      eligibility: "Enrolled students experiencing financial hardship with academic documentation.",
+      description: "Example of tuition and educational expense assistance for students.",
+      url: "https://www.unesco.org/"
+    },
+    {
+      id: 4,
+      title: "Emergency Food Security Support",
+      organization: "Illustrative Food Assistance Program",
+      category: "Emergency Relief",
+      region: "Yemen",
+      amount: 800,
+      currency: "USD",
+      deadline: "2027-01-20",
+      target: "Food-insecure households",
+      eligibility: "Households meeting vulnerability and food insecurity assessment criteria.",
+      description: "Illustrative emergency support focused on basic food needs.",
+      url: "https://www.wfp.org/"
+    },
+    {
+      id: 5,
+      title: "Agricultural Resilience Funding",
+      organization: "Illustrative Agricultural Development Program",
+      category: "Agriculture",
+      region: "Africa",
+      amount: 10000,
+      currency: "USD",
+      deadline: "2027-03-05",
+      target: "Smallholder farmers",
+      eligibility: "Small agricultural producers with a sustainable production proposal.",
+      description: "Example funding for irrigation improvements, seeds and agricultural resilience.",
+      url: "https://www.fao.org/"
+    },
+    {
+      id: 6,
+      title: "Displaced Families Emergency Assistance",
+      organization: "Illustrative Displacement Support Program",
+      category: "Humanitarian Aid",
+      region: "Sudan",
+      amount: 1500,
+      currency: "USD",
+      deadline: "2027-01-25",
+      target: "Displaced families",
+      eligibility: "Displaced households subject to assessment by the relevant humanitarian organization.",
+      description: "Illustrative assistance for families affected by displacement.",
+      url: "https://www.unhcr.org/"
+    },
+    {
+      id: 7,
+      title: "Youth Entrepreneurship Seed Grant",
+      organization: "Illustrative Youth Development Program",
+      category: "Small Business",
+      region: "Egypt",
+      amount: 4000,
+      currency: "USD",
+      deadline: "2027-02-18",
+      target: "Young entrepreneurs",
+      eligibility: "Applicants with a business concept, basic budget and eligible age range.",
+      description: "Example of startup support for young entrepreneurs developing viable business ideas.",
+      url: "https://www.undp.org/"
+    },
+    {
+      id: 8,
+      title: "Education Access for Refugees",
+      organization: "Illustrative Education Opportunity",
+      category: "Education",
+      region: "Global",
+      amount: 6000,
+      currency: "USD",
+      deadline: "2027-03-12",
+      target: "Refugee students",
+      eligibility: "Students meeting program residency, enrollment and financial need requirements.",
+      description: "Illustrative educational assistance for students facing displacement.",
+      url: "https://www.unhcr.org/"
+    },
+    {
+      id: 9,
+      title: "Community Emergency Response Grant",
+      organization: "Illustrative Community Recovery Program",
+      category: "Emergency Relief",
+      region: "Palestine",
+      amount: 7500,
+      currency: "USD",
+      deadline: "2027-02-05",
+      target: "Community organizations",
+      eligibility: "Eligible local organizations with an emergency response proposal.",
+      description: "Example of funding for community-level emergency response activities.",
+      url: "https://www.unocha.org/"
+    },
+    {
+      id: 10,
+      title: "Women-Owned Business Development",
+      organization: "Illustrative Enterprise Development Program",
+      category: "Small Business",
+      region: "Global",
+      amount: 8500,
+      currency: "USD",
+      deadline: "2027-04-01",
+      target: "Women entrepreneurs",
+      eligibility: "Women-led enterprises meeting program size and business plan requirements.",
+      description: "Illustrative funding for business growth, equipment and training.",
+      url: "https://www.ifc.org/"
+    },
+    {
+      id: 11,
+      title: "Agricultural Recovery Support",
+      organization: "Illustrative Rural Development Program",
+      category: "Agriculture",
+      region: "Somalia",
+      amount: 4500,
+      currency: "USD",
+      deadline: "2027-02-22",
+      target: "Rural farming communities",
+      eligibility: "Small farmers and eligible community agricultural groups.",
+      description: "Example assistance for restoring agricultural activities and livelihoods.",
+      url: "https://www.fao.org/"
+    },
+    {
+      id: 12,
+      title: "Emergency Medical Expense Assistance",
+      organization: "Illustrative Vulnerable Household Program",
+      category: "Humanitarian Aid",
+      region: "Syria",
+      amount: 2000,
+      currency: "USD",
+      deadline: "2027-01-18",
+      target: "Vulnerable individuals",
+      eligibility: "Applicants with documented emergency needs and eligible residence status.",
+      description: "Illustrative financial assistance for urgent essential household needs.",
+      url: "https://www.who.int/"
+    },
+    {
+      id: 13,
+      title: "Small Enterprise Digital Transformation",
+      organization: "Illustrative Business Innovation Program",
+      category: "Small Business",
+      region: "Europe",
+      amount: 12000,
+      currency: "EUR",
+      deadline: "2027-04-15",
+      target: "Small enterprises",
+      eligibility: "Eligible small businesses with a digital improvement project.",
+      description: "Example support for digital tools, online operations and business modernization.",
+      url: "https://european-union.europa.eu/"
+    },
+    {
+      id: 14,
+      title: "Higher Education Emergency Scholarship",
+      organization: "Illustrative International Scholarship Program",
+      category: "Education",
+      region: "Iraq",
+      amount: 4000,
+      currency: "USD",
+      deadline: "2027-02-28",
+      target: "Undergraduate students",
+      eligibility: "Students with academic records and documented financial need.",
+      description: "Illustrative scholarship for tuition and academic expenses.",
+      url: "https://www.unesco.org/"
+    },
+    {
+      id: 15,
+      title: "Small Farmer Emergency Recovery",
+      organization: "Illustrative Food Security Initiative",
+      category: "Agriculture",
+      region: "Africa",
+      amount: 3200,
+      currency: "USD",
+      deadline: "2027-03-20",
+      target: "Smallholder farmers",
+      eligibility: "Farmers affected by climate or economic disruptions.",
+      description: "Example of assistance for seeds, tools and essential agricultural inputs.",
+      url: "https://www.ifad.org/"
+    },
+    {
+      id: 16,
+      title: "Local Community Livelihood Grant",
+      organization: "Illustrative Livelihood Recovery Program",
+      category: "Emergency Relief",
+      region: "Lebanon",
+      amount: 2500,
+      currency: "USD",
+      deadline: "2027-03-01",
+      target: "Community groups and individuals",
+      eligibility: "Applicants demonstrating local economic needs and a feasible livelihood plan.",
+      description: "Illustrative funding for rebuilding income-generating activities.",
+      url: "https://www.undp.org/"
+    }
+  ];
+
+  const translations = {
+    en: {
+      freeLabel: "Free browser tool",
+      eyebrow: "HUMANITARIAN FUNDING DIRECTORY",
+      heroTitle: "Find Aid, Grants & Emergency Funding Opportunities",
+      heroDescription: "Explore humanitarian assistance, emergency grants, scholarships and small business support programs in one searchable directory. Review eligibility requirements, deadlines and application information before visiting official sources.",
+      statOpportunities: "Demo opportunities",
+      statCategories: "Funding categories",
+      statCountries: "Countries and regions",
+      statSaved: "Saved opportunities",
+      adLabel: "ADVERTISEMENT",
+      adText: "Advertisement placement – available for advertising partners",
+      exploreTitle: "Explore funding opportunities",
+      exploreSubtitle: "Search the demonstration directory",
+      searchLabel: "Search",
+      searchPlaceholder: "Search grants, organizations, countries...",
+      categoryLabel: "Category",
+      allCategories: "All categories",
+      humanitarian: "Humanitarian aid",
+      business: "Small business",
+      education: "Education",
+      emergency: "Emergency relief",
+      agriculture: "Agriculture",
+      regionLabel: "Country / Region",
+      allRegions: "All regions",
+      sortLabel: "Sort by",
+      sortDeadline: "Nearest deadline",
+      sortAmount: "Highest funding",
+      sortName: "Name A–Z",
+      clearFilters: "Clear filters",
+      savedTitle: "Your saved opportunities",
+      savedSubtitle: "Keep track of programs you want to review.",
+      clearSaved: "Clear all",
+      howTitle: "How to use",
+      step1: "Search for a funding opportunity using keywords such as business grants, emergency assistance, scholarships or humanitarian aid.",
+      step2: "Filter results by funding category and target country or region.",
+      step3: "Review the amount, eligibility requirements, intended beneficiaries and application deadline.",
+      step4: "Save interesting opportunities to your personal list using the Save button.",
+      step5: "Open the official organization website to confirm current details and complete your application.",
+      exampleTitle: "Real example",
+      exampleHeading: "Illustrative small business emergency grant",
+      exampleDescription: "Imagine a small food-processing business in Egypt looking for financial support to recover from a supply-chain disruption. The business finds a hypothetical grant with a maximum award of $5,000.",
+      exampleAmount: "Maximum grant",
+      exampleRequest: "Requested funding",
+      exampleRatio: "Of maximum available",
+      exampleDisclaimer: "This is a mathematical illustration, not an actual funding offer or confirmed application opportunity.",
+      faqTitle: "Frequently asked questions",
+      faqQ1: "Are these funding opportunities verified?",
+      faqA1: "The included opportunities are demonstration records. Always verify availability, eligibility and deadlines through the official organization website before applying.",
+      faqQ2: "Is this tool free to use?",
+      faqA2: "Yes. Searching, filtering and saving opportunities in this browser tool are free.",
+      faqQ3: "Can individuals apply for humanitarian assistance?",
+      faqA3: "Some programs accept applications from individuals, families, students or displaced people, while others are exclusively for registered organizations or businesses.",
+      faqQ4: "How do I know whether I qualify?",
+      faqA4: "Read the eligibility summary, check the target country and applicant category, and confirm all requirements on the official application page.",
+      faqQ5: "Does this tool submit applications for me?",
+      faqA5: "No. It organizes funding information and provides official application links. Applicants must complete submissions directly with the funding organization.",
+      relatedTitle: "Related tools",
+      related1Title: "Gold & Currency Monitor",
+      related1Desc: "Explore gold prices and currency rates.",
+      related2Title: "Migration & Visa Guides",
+      related2Desc: "Explore legal migration and work visa information.",
+      related3Title: "Economic Survival Guides",
+      related3Desc: "Discover practical ways to reduce everyday expenses.",
+      related4Title: "Document Analyzer",
+      related4Desc: "Understand important documents and their conditions.",
+      footerRights: "All rights reserved.",
+      footerNote: "Free tools for informed decisions. Always verify funding information at its original source.",
+      lastUpdated: "Last updated",
+      noResults: "No opportunities match your search. Try changing your filters.",
+      save: "Save",
+      saved: "Saved",
+      remove: "Remove",
+      apply: "Official website",
+      deadline: "Deadline",
+      amount: "Funding amount",
+      target: "Target beneficiaries",
+      eligibility: "Eligibility",
+      all: "All",
+      results: "opportunities found",
+      clearConfirm: "Remove all saved opportunities?",
+      saveNotice: "This opportunity has been saved.",
+      categoryNames: {
+        "Humanitarian Aid": "Humanitarian aid",
+        "Small Business": "Small business",
+        "Education": "Education",
+        "Emergency Relief": "Emergency relief",
+        "Agriculture": "Agriculture"
+      },
+      noSaved: "You have not saved any opportunities yet.",
+      illustrative: "Illustrative example",
+      recordNotice: "Demo record – verify independently"
+    },
+    ar: {
+      freeLabel: "أداة مجانية عبر المتصفح",
+      eyebrow: "دليل التمويل والمساعدات الإنسانية",
+      heroTitle: "اكتشف المساعدات والمنح وفرص التمويل الطارئ",
+      heroDescription: "استكشف المساعدات الإنسانية والمنح الطارئة والمنح الدراسية وبرامج دعم المشروعات الصغيرة من خلال دليل قابل للبحث. راجع شروط الأهلية والمواعيد النهائية ومعلومات التقديم قبل زيارة المصادر الرسمية.",
+      statOpportunities: "فرص تجريبية",
+      statCategories: "فئات التمويل",
+      statCountries: "دول ومناطق",
+      statSaved: "الفرص المحفوظة",
+      adLabel: "مساحة إعلانية",
+      adText: "مساحة مخصصة للإعلانات والشركاء الإعلانيين",
+      exploreTitle: "استكشف فرص التمويل",
+      exploreSubtitle: "ابحث في الدليل التجريبي",
+      searchLabel: "البحث",
+      searchPlaceholder: "ابحث عن المنح أو المؤسسات أو الدول...",
+      categoryLabel: "الفئة",
+      allCategories: "كل الفئات",
+      humanitarian: "مساعدات إنسانية",
+      business: "مشروعات صغيرة",
+      education: "تعليم",
+      emergency: "إغاثة طارئة",
+      agriculture: "زراعة",
+      regionLabel: "الدولة / المنطقة",
+      allRegions: "كل المناطق",
+      sortLabel: "ترتيب حسب",
+      sortDeadline: "أقرب موعد نهائي",
+      sortAmount: "أعلى قيمة تمويل",
+      sortName: "الاسم أبجدياً",
+      clearFilters: "مسح عوامل التصفية",
+      savedTitle: "الفرص المحفوظة",
+      savedSubtitle: "احتفظ بالبرامج التي ترغب في مراجعتها.",
+      clearSaved: "مسح الكل",
+      howTitle: "كيفية الاستخدام",
+      step1: "ابحث عن فرصة تمويل باستخدام كلمات مثل منح المشروعات أو المساعدات الطارئة أو المنح الدراسية أو الإغاثة الإنسانية.",
+      step2: "صفِّ النتائج حسب فئة التمويل والدولة أو المنطقة المستهدفة.",
+      step3: "راجع قيمة التمويل وشروط الأهلية والفئات المستفيدة والموعد النهائي للتقديم.",
+      step4: "احفظ الفرص التي تهمك في قائمتك الشخصية باستخدام زر الحفظ.",
+      step5: "افتح الموقع الرسمي للجهة المانحة للتحقق من التفاصيل الحالية وإكمال طلب التقديم.",
+      exampleTitle: "مثال عملي",
+      exampleHeading: "منحة افتراضية طارئة لمشروع صغير",
+      exampleDescription: "تخيل مشروعاً صغيراً لتصنيع الأغذية في مصر يبحث عن دعم مالي للتعافي من اضطراب سلاسل الإمداد. يعثر المشروع على منحة افتراضية تبلغ قيمتها القصوى 5000 دولار.",
+      exampleAmount: "الحد الأقصى للمنحة",
+      exampleRequest: "قيمة التمويل المطلوبة",
+      exampleRatio: "من الحد الأقصى المتاح",
+      exampleDisclaimer: "هذا مثال حسابي توضيحي وليس عرض تمويل حقيقياً أو فرصة تقديم مؤكدة.",
+      faqTitle: "الأسئلة الشائعة",
+      faqQ1: "هل فرص التمويل المعروضة موثقة؟",
+      faqA1: "الفرص المدرجة عبارة عن بيانات تجريبية. تحقق دائماً من توافر الفرصة وشروط الأهلية والمواعيد عبر الموقع الرسمي للجهة المانحة قبل التقديم.",
+      faqQ2: "هل استخدام هذه الأداة مجاني؟",
+      faqA2: "نعم. البحث والتصفية وحفظ الفرص باستخدام هذه الأداة مجاني بالكامل.",
+      faqQ3: "هل يمكن للأفراد التقديم للحصول على مساعدات إنسانية؟",
+      faqA3: "تقبل بعض البرامج طلبات الأفراد والأسر والطلاب والنازحين، بينما تقتصر برامج أخرى على المؤسسات أو الشركات المسجلة.",
+      faqQ4: "كيف أعرف ما إذا كنت مستوفياً للشروط؟",
+      faqA4: "اقرأ ملخص شروط الأهلية، وتحقق من الدولة المستهدفة وفئة المتقدمين، ثم راجع جميع المتطلبات على صفحة التقديم الرسمية.",
+      faqQ5: "هل تقدم الأداة طلبات التمويل نيابة عني؟",
+      faqA5: "لا. تنظم الأداة معلومات التمويل وتوفر روابط الجهات الرسمية. يجب على المتقدمين إرسال طلباتهم مباشرة إلى المؤسسة المانحة.",
+      relatedTitle: "أدوات ذات صلة",
+      related1Title: "متابعة الذهب والعملات",
+      related1Desc: "استكشف أسعار الذهب وأسعار صرف العملات.",
+      related2Title: "أدلة الهجرة والتأشيرات",
+      related2Desc: "استكشف معلومات الهجرة القانونية وتأشيرات العمل.",
+      related3Title: "أدلة التوفير والبقاء الاقتصادي",
+      related3Desc: "اكتشف طرقاً عملية لتقليل النفقات اليومية.",
+      related4Title: "محلل الوثائق",
+      related4Desc: "افهم المستندات المهمة وشروطها.",
+      footerRights: "جميع الحقوق محفوظة.",
+      footerNote: "أدوات مجانية لاتخاذ قرارات واعية. تحقق دائماً من معلومات التمويل من مصدرها الأصلي.",
+      lastUpdated: "آخر تحديث",
+      noResults: "لا توجد فرص تطابق بحثك. حاول تغيير عوامل التصفية.",
+      save: "حفظ",
+      saved: "تم الحفظ",
+      remove: "إزالة",
+      apply: "الموقع الرسمي",
+      deadline: "الموعد النهائي",
+      amount: "قيمة التمويل",
+      target: "الفئات المستهدفة",
+      eligibility: "شروط الأهلية",
+      all: "الكل",
+      results: "فرص متاحة",
+      clearConfirm: "هل تريد إزالة جميع الفرص المحفوظة؟",
+      saveNotice: "تم حفظ هذه الفرصة.",
+      categoryNames: {
+        "Humanitarian Aid": "مساعدات إنسانية",
+        "Small Business": "مشروعات صغيرة",
+        "Education": "تعليم",
+        "Emergency Relief": "إغاثة طارئة",
+        "Agriculture": "زراعة"
+      },
+      noSaved: "لم تحفظ أي فرص حتى الآن.",
+      illustrative: "مثال توضيحي",
+      recordNotice: "بيانات تجريبية – تحقق من المصدر"
+    }
+  };
+
+  let language = "en";
+  let savedIds = [];
+
+  try {
+    const stored = JSON.parse(localStorage.getItem("adawat_aid_saved") || "[]");
+    if (Array.isArray(stored)) savedIds = stored.filter(id => opportunities.some(o => o.id === id));
+  } catch(e) {
+    savedIds = [];
+  }
+
+  const $ = id => document.getElementById(id);
+  const t = key => translations[language][key] || key;
+
+  function safeText(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[c]);
+  }
+
+  function money(amount, currency) {
+    return new Intl.NumberFormat(language === "ar" ? "ar-EG" : "en-US", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0
+    }).format(amount);
+  }
+
+  function formatDate(date) {
+    return new Date(date + "T00:00:00").toLocaleDateString(
+      language === "ar" ? "ar-EG" : "en-US",
+      {year:"numeric", month:"short", day:"numeric"}
+    );
+  }
+
+  function translateStatic() {
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (t(key)) el.textContent = t(key);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+
+    $("languageToggle").textContent = language === "en" ? "العربية" : "English";
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }
+
+  function renderStats() {
+    $("totalCount").textContent = opportunities.length;
+    $("categoryCount").textContent = new Set(opportunities.map(o => o.category)).size;
+    $("countryCount").textContent = new Set(opportunities.map(o => o.region)).size;
+    $("savedCount").textContent = savedIds.length;
+  }
+
+  function renderCards() {
+    const query = $("searchInput").value.trim().toLowerCase();
+    const category = $("categoryFilter").value;
+    const region = $("regionFilter").value;
+    const sort = $("sortFilter").value;
+
+    let filtered = opportunities.filter(item => {
+      const searchable = [
+        item.title,
+        item.organization,
+        item.region,
+        item.category,
+        item.target,
+        item.description,
+        item.eligibility
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(query) &&
+        (category === "all" || item.category === category) &&
+        (region === "all" || item.region === region);
+    });
+
+    filtered.sort((a,b) => {
+      if (sort === "amount") return b.amount - a.amount;
+      if (sort === "name") return a.title.localeCompare(b.title);
+      return a.deadline.localeCompare(b.deadline);
+    });
+
+    $("resultsMeta").textContent = filtered.length + " " + t("results");
+
+    if (!filtered.length) {
+      $("results").innerHTML = '<div class="empty" style="grid-column:1/-1">' + safeText(t("noResults")) + '</div>';
+      return;
+    }
+
+    $("results").innerHTML = filtered.map(item => {
+      const saved = savedIds.includes(item.id);
+      const categoryName = translations[language].categoryNames[item.category];
+
+      return `
+        <article class="grant-card">
+          <div class="card-top">
+            <span class="category">${safeText(categoryName)}</span>
+            <span class="status">${safeText(t("illustrative"))}</span>
+          </div>
+          <div>
+            <h3>${safeText(item.title)}</h3>
+            <div class="organization">${safeText(item.organization)} · ${safeText(item.region)}</div>
+          </div>
+          <p class="description">${safeText(item.description)}</p>
+          <div class="details">
+            <div class="detail">
+              <span>${safeText(t("amount"))}</span>
+              <strong>${safeText(money(item.amount,item.currency))}</strong>
+            </div>
+            <div class="detail">
+              <span>${safeText(t("target"))}</span>
+              <strong>${safeText(item.target)}</strong>
+            </div>
+            <div class="detail">
+              <span>${safeText(t("deadline"))}</span>
+              <strong>${safeText(formatDate(item.deadline))}</strong>
+            </div>
+            <div class="detail">
+              <span>${safeText(t("eligibility"))}</span>
+              <strong>${safeText(item.eligibility)}</strong>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="deadline">${safeText(t("recordNotice"))}</span>
+            <div class="card-actions">
+              <button class="button ${saved ? "button-light" : "button-primary"}" data-save="${item.id}" type="button">
+                ${safeText(saved ? t("saved") : t("save"))}
+              </button>
+              <a class="button button-light" href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
+                ${safeText(t("apply"))}
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function persistSaved() {
+    try {
+      localStorage.setItem("adawat_aid_saved", JSON.stringify(savedIds));
+    } catch(e) {}
+  }
+
+  function renderSaved() {
+    const list = $("savedList");
+    $("savedCount").textContent = savedIds.length;
+
+    if (!savedIds.length) {
+      list.innerHTML = '<div class="empty">' + safeText(t("noSaved")) + '</div>';
+      return;
+    }
+
+    list.innerHTML = savedIds.map(id => {
+      const item = opportunities.find(o => o.id === id);
+      if (!item) return "";
+      return `
+        <div class="saved-item">
+          <div>
+            <strong>${safeText(item.title)}</strong>
+            <span class="muted">${safeText(item.organization)} · ${safeText(item.region)}</span>
+          </div>
+          <button class="button button-danger" type="button" data-remove="${id}">${safeText(t("remove"))}</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function toggleSave(id) {
+    if (savedIds.includes(id)) {
+      savedIds = savedIds.filter(value => value !== id);
+    } else {
+      savedIds.push(id);
+    }
+    persistSaved();
+    renderStats();
+    renderCards();
+    renderSaved();
+  }
+
+  $("results").addEventListener("click", event => {
+    const button = event.target.closest("[data-save]");
+    if (!button) return;
+    toggleSave(Number(button.dataset.save));
+  });
+
+  $("savedList").addEventListener("click", event => {
+    const button = event.target.closest("[data-remove]");
+    if (!button) return;
+    toggleSave(Number(button.dataset.remove));
+  });
+
+  ["searchInput","categoryFilter","regionFilter","sortFilter"].forEach(id => {
+    $(id).addEventListener(id === "searchInput" ? "input" : "change", renderCards);
+  });
+
+  $("clearFilters").addEventListener("click", () => {
+    $("searchInput").value = "";
+    $("categoryFilter").value = "all";
+    $("regionFilter").value = "all";
+    $("sortFilter").value = "deadline";
+    renderCards();
+  });
+
+  $("clearSaved").addEventListener("click", () => {
+    if (!savedIds.length) return;
+    if (!confirm(t("clearConfirm"))) return;
+    savedIds = [];
+    persistSaved();
+    renderStats();
+    renderCards();
+    renderSaved();
+  });
+
+  $("languageToggle").addEventListener("click", () => {
+    language = language === "en" ? "ar" : "en";
+    translateStatic();
+    renderStats();
+    renderCards();
+    renderSaved();
+  });
+
+  function init() {
+    translateStatic();
+    renderStats();
+    renderCards();
+    renderSaved();
+
+    $("lastUpdatedValue").textContent = new Date(
+      "2026-12-11T00:00:00"
+    ).toLocaleDateString(language === "ar" ? "ar-EG" : "en-US", {
+      year:"numeric", month:"long", day:"numeric"
+    });
+  }
+
+  init();
+})();
+</script>
+
+</body>
+</html>
