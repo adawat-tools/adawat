@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة سعر الوحدة ومقارنة العبوات — تصغير العبوة</title>
+<style>
+:root{
+  --ink:#12211f; --muted:#5b6b68; --line:#dfe7e4; --bg:#f5f8f7; --card:#ffffff;
+  --accent:#0f766e; --accent-soft:#e6f4f1; --warn:#7a4d00; --warn-bg:#fff5df;
+  --bad:#9b2323; --bad-bg:#fdeaea; --ok:#14603f; --ok-bg:#e8f6ee;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"DejaVu Sans",Arial,sans-serif;
+  line-height:1.75;font-size:16px}
+.wrap{max-width:940px;margin:0 auto;padding:18px 14px 40px}
+header.top{margin-bottom:14px}
+h1{font-size:1.45rem;margin:0 0 6px;line-height:1.4}
+.sub{margin:0;color:var(--muted);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card h2{font-size:1.1rem;margin:0 0 4px}
+.card p.lead{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #c8d5d1;border-radius:10px;
+  font:inherit;font-size:.95rem;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{font:inherit;font-size:.93rem;font-weight:600;border-radius:10px;padding:9px 16px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--accent)}
+button.small{padding:6px 10px;font-size:.85rem}
+button.danger{border-color:#c98d8d;background:#fff;color:var(--bad)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row-opt{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr auto;gap:8px;align-items:end;
+  padding:10px 0;border-bottom:1px dashed var(--line)}
+@media (max-width:620px){.row-opt{grid-template-columns:1fr 1fr;}.row-opt .kill{grid-column:1/-1}}
+.row-opt .fld label{font-size:.8rem;font-weight:500;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+caption{text-align:right;font-weight:600;font-size:.92rem;padding:6px 0;color:var(--ink)}
+th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+thead th{background:var(--accent-soft);font-size:.85rem;border-bottom:1px solid #cfe3de}
+tbody tr.best td{background:var(--ok-bg)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:right;unicode-bidi:isolate}
+.print-only{display:none}
+.note{background:var(--warn-bg);border:1px solid #f0d9a8;color:var(--warn);
+  border-radius:10px;padding:10px 12px;font-size:.88rem;margin:12px 0 0}
+.err{background:var(--bad-bg);border:1px solid #f0bcbc;color:var(--bad);
+  border-radius:10px;padding:10px 12px;font-size:.88rem;margin:12px 0 0}
+.err:empty,.note:empty{display:none}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:12px}
+.kpi div{background:#f8fbfa;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:.78rem;color:var(--muted)}
+.kpi strong{font-size:1.02rem}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:.9rem}
+ul,ol{padding-inline-start:20px;margin:8px 0}
+li{margin:3px 0;font-size:.9rem}
+footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
+.badge{display:inline-block;background:var(--accent-soft);color:#0b5d56;border-radius:999px;
+  padding:1px 9px;font-size:.76rem;font-weight:600}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .no-print{display:none !important}
+  .print-only{display:block !important}
+  .card{border:1px solid #999;break-inside:avoid;page-break-inside:avoid;margin-bottom:10px}
+  thead th{background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tbody tr.best td{background:#f2f2f2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>حاسبة سعر الوحدة ومقارنة العبوات</h1>
+  <p class="sub">تعرف سعر الجرام أو المليلتر أو القطعة، تقارن أكتر من عبوة، وتشوف الزيادة الحقيقية لما العبوة تصغر والسعر يفضل زي ما هو.</p>
+</header>
+
+<section class="card">
+  <h2>إزاي تستخدمها</h2>
+  <ol>
+    <li><strong>مقارنة عبوات:</strong> اكتب سعر كل عبوة وحجمها ووحدتها. الأداة تحوّل كل حاجة لوحدة واحدة وتحسب سعر الوحدة، وترتب العبوات من الأرخص لكل وحدة.</li>
+    <li><strong>تصغير العبوة:</strong> اكتب الحجم والسعر قبل وبعد التغيير. الأداة تطلع نسبة تغيّر السعر الظاهر، ونسبة تغيّر سعر الوحدة، والفرق بينهم.</li>
+    <li>النتائج بتتحدّث لما تدوس «احسب». تقدر تطبع الصفحة أو تحفظها PDF من المتصفح.</li>
+  </ol>
+</section>
+
+<section class="card" id="compare-card">
+  <h2>١) مقارنة عبوات</h2>
+  <p class="lead">أضف العبوات اللي بتقارنها. نفس الوحدة أو وحدات من نفس النوع (جم/كجم، مل/لتر) بتتقارن مع بعض.</p>
+  <div class="no-print">
+  <div id="rows"></div>
+  <div class="actions">
+    <button type="button" id="addRow" class="ghost small">+ أضف عبوة</button>
+    <button type="button" id="calcCompare">احسب المقارنة</button>
+    <button type="button" id="clearCompare" class="danger small">امسح الكل</button>
+    <button type="button" id="printPage" class="ghost small">اطبع</button>
+  </div>
+  </div>
+  <div class="err no-print" id="cmpErr" role="alert"></div>
+  <div id="cmpOut"></div>
+</section>
+
+<section class="card">
+  <h2>٢) تصغير العبوة</h2>
+  <p class="lead no-print">نفس المنتج قبل وبعد: الحجم قل والسعر اتغيّر أو ما اتغيّرش.</p>
+  <div class="print-only" id="shrPrintInputs"></div>
+  <div class="grid no-print">
+    <div><label for="sUnit">الوحدة</label>
+      <select id="sUnit">
+        <option value="g">جرام (جم)</option>
+        <option value="kg">كيلوجرام (كجم)</option>
+        <option value="ml">مليلتر (مل)</option>
+        <option value="l">لتر</option>
+        <option value="piece">قطعة / عدد</option>
+      </select></div>
+    <div><label for="oldSize">الحجم القديم</label><input id="oldSize" inputmode="decimal" placeholder="مثال: 500"></div>
+    <div><label for="oldPrice">السعر القديم (جنيه)</label><input id="oldPrice" inputmode="decimal" placeholder="مثال: 25"></div>
+    <div><label for="newSize">الحجم الجديد</label><input id="newSize" inputmode="decimal" placeholder="مثال: 450"></div>
+    <div><label for="newPrice">السعر الجديد (جنيه)</label><input id="newPrice" inputmode="decimal" placeholder="مثال: 25"></div>
+  </div>
+  <div class="actions no-print">
+    <button type="button" id="calcShrink">احسب التغيير</button>
+    <button type="button" id="clearShrink" class="danger small">امسح</button>
+  </div>
+  <div class="err no-print" id="shrErr" role="alert"></div>
+  <div id="shrOut"></div>
+</section>
+
+<section class="card">
+  <h2>الحدود والافتراضات</h2>
+  <ul>
+    <li>سعر الوحدة هنا = السعر ÷ الحجم (أو العدد). المقارنة بتفترض إن المنتجين نفس الجودة ونفس الاستخدام، وده مش مضمون دايمًا.</li>
+    <li>التحويلات المستخدمة قياسية: ١ كجم = ١٠٠٠ جم، ١ لتر = ١٠٠٠ مل. مفيش تحويل بين الوزن والحجم، لأن ده بيعتمد على كثافة المنتج.</li>
+    <li>العبوات بوحدات مختلفة النوع (وزن مع حجم، أو عدد مع وزن) بتتعرض من غير ترتيب، لأن المقارنة بينها مش صحيحة.</li>
+    <li>الأداة مش بتشمل العروض المركّبة (اشتري ٢ والتالتة مجانًا)، ولا الخصومات على الكمية، ولا تكلفة الشحن، ولا فرق الجودة.</li>
+    <li>مفيش أرقام جاهزة من عندنا: كل النتائج محسوبة من الأرقام اللي بتدخلها انت، ومفيش أي اتصال بالإنترنت.</li>
+    <li>لو عايز تعرف هل الغلاء حقيقي ولا لأ، الأداة دي بتقولك الأرقام؛ القرار بيفضل ليك.</li>
+  </ul>
+  <p class="hint">الملف ده بيعمل كل حاجة على جهازك، ومفيش أي بيانات بتطلع منه.</p>
+</section>
+
+<footer>حاسبة سعر الوحدة وتصغير العبوة — ملف واحد يعمل بدون إنترنت.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var UNITS = {
+    g:      {label:"جرام", base:1,    dim:"mass",  baseLabel:"100 جم", baseQty:100, per:"100 جم"},
+    kg:     {label:"كجم",  base:1000, dim:"mass",  baseLabel:"100 جم", baseQty:100, per:"100 جم"},
+    ml:     {label:"مل",   base:1,    dim:"vol",   baseLabel:"100 مل", baseQty:100, per:"100 مل"},
+    l:      {label:"لتر",  base:1000, dim:"vol",   baseLabel:"100 مل", baseQty:100, per:"100 مل"},
+    piece:  {label:"قطعة", base:1,    dim:"count", baseLabel:"قطعة",   baseQty:1,   per:"قطعة"}
+  };
+  var DIM_AR = {mass:"وزن", vol:"حجم", count:"عدد"};
+
+  var rowsEl = document.getElementById("rows");
+  var cmpErr = document.getElementById("cmpErr");
+  var cmpOut = document.getElementById("cmpOut");
+  var shrErr = document.getElementById("shrErr");
+  var shrOut = document.getElementById("shrOut");
+
+  function num(v){
+    var s = String(v == null ? "" : v).trim();
+    if (s === "") return null;
+    s = s.replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+    s = s.replace(/[,\u066C\u060C\s]/g, "").replace(/٫/g, ".");
+    if (!/^-?\d*\.?\d+$/.test(s)) return NaN;
+    var n = parseFloat(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function fmt(n, d){
+    if (!isFinite(n)) return "—";
+    var x = Math.abs(n) >= 1e15 ? n.toExponential(3) : n.toFixed(d == null ? 2 : d);
+    var parts = x.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+  function pct(n, d){
+    if (!isFinite(n)) return "—";
+    var s = fmt(Math.abs(n), d == null ? 1 : d);
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + s + "%";
+  }
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  function td(txt, cls){ var c = el("td", cls || "", txt); return c; }
+
+  /* ---------- rows ---------- */
+  var rowCount = 0;
+  function addRow(name, price, size, unit){
+    rowCount++;
+    var row = el("div", "row-opt");
+    row.dataset.id = String(rowCount);
+
+    var f1 = el("div","fld");
+    var l1 = el("label", null, "اسم العبوة (اختياري)");
+    var i1 = el("input"); i1.type="text"; i1.placeholder="مثال: عبوة ٥٠٠ جم";
+    i1.value = name || ""; i1.setAttribute("aria-label","اسم العبوة");
+    f1.appendChild(l1); f1.appendChild(i1);
+
+    var f2 = el("div","fld");
+    var l2 = el("label", null, "السعر (جنيه)");
+    var i2 = el("input"); i2.type="text"; i2.inputMode="decimal"; i2.placeholder="0";
+    i2.value = price == null ? "" : price; i2.className="price"; i2.setAttribute("aria-label","السعر");
+    f2.appendChild(l2); f2.appendChild(i2);
+
+    var f3 = el("div","fld");
+    var l3 = el("label", null, "الحجم / العدد");
+    var i3 = el("input"); i3.type="text"; i3.inputMode="decimal"; i3.placeholder="0";
+    i3.value = size == null ? "" : size; i3.className="size"; i3.setAttribute("aria-label","الحجم");
+    f3.appendChild(l3); f3.appendChild(i3);
+
+    var f4 = el("div","fld");
+    var l4 = el("label", null, "الوحدة");
+    var s4 = document.createElement("select"); s4.className="unit"; s4.setAttribute("aria-label","الوحدة");
+    ["g","kg","ml","l","piece"].forEach(function(k){
+      var o = document.createElement("option"); o.value=k; o.textContent=UNITS[k].label; s4.appendChild(o);
+    });
+    s4.value = unit || "g";
+    f4.appendChild(l4); f4.appendChild(s4);
+
+    var kill = el("button", "danger small kill", "حذف");
+    kill.type = "button";
+    kill.addEventListener("click", function(){
+      if (rowsEl.children.length <= 1){ return; }
+      rowsEl.removeChild(row);
+    });
+
+    row.appendChild(f1); row.appendChild(f2); row.appendChild(f3); row.appendChild(f4); row.appendChild(kill);
+    rowsEl.appendChild(row);
+  }
+
+  function readRows(){
+    var out = [], problems = [];
+    var nodes = rowsEl.children;
+    for (var i = 0; i < nodes.length; i++){
+      var n = nodes[i];
+      var name = n.querySelector("input[type=text]").value.trim();
+      var priceRaw = n.querySelector(".price").value;
+      var sizeRaw = n.querySelector(".size").value;
+      var unit = n.querySelector(".unit").value;
+      var empty = (priceRaw.trim()==="" && sizeRaw.trim()==="");
+      if (empty){
+        if (name !== "") problems.push("الصف " + (i+1) + ": فيه اسم بس من غير سعر وحجم.");
+        continue;
+      }
+      var p = num(priceRaw), s = num(sizeRaw);
+      if (p === null || s === null){
+        problems.push("الصف " + (i+1) + ": السعر والحجم مطلوبين.");
+        continue;
+      }
+      if (isNaN(p) || isNaN(s)){ problems.push("الصف " + (i+1) + ": اكتب أرقام بس في السعر والحجم."); continue; }
+      if (p < 0){ problems.push("الصف " + (i+1) + ": السعر مينفعش يكون سالب."); continue; }
+      if (s < 0){ problems.push("الصف " + (i+1) + ": الحجم مينفعش يكون سالب."); continue; }
+      if (s === 0){ problems.push("الصف " + (i+1) + ": الحجم لازم يكون أكبر من صفر."); continue; }
+      if (p === 0){ problems.push("الصف " + (i+1) + ": السعر صفر، سعر الوحدة هيطلع صفر. اكتب السعر الحقيقي."); continue; }
+      if (p > 1e12 || s > 1e12){ problems.push("الصف " + (i+1) + ": الرقم كبير جدًا للمقارنة."); continue; }
+      out.push({
+        idx: i + 1,
+        name: name || ("عبوة " + (i+1)),
+        price: p, size: s, unit: unit,
+        base: s * UNITS[unit].base,
+        dim: UNITS[unit].dim,
+        unitLabel: UNITS[unit].label
+      });
+    }
+    return {items: out, problems: problems};
+  }
+
+  function renderCompare(){
+    cmpErr.textContent = "";
+    cmpOut.textContent = "";
+    var r = readRows();
+    if (r.problems.length){
+      var box = el("div", "err");
+      box.textContent = r.problems.join(" ");
+      cmpOut.appendChild(box);
+    }
+    if (!r.items.length){
+      if (!r.problems.length){
+        cmpOut.appendChild(el("p","hint","مفيش عبوات مكتملة. اكتب السعر والحجم لعبوة واحدة على الأقل."));
+      }
+      return;
+    }
+
+    var groups = {mass:[], vol:[], count:[]};
+    r.items.forEach(function(it){ groups[it.dim].push(it); });
+    var dims = Object.keys(groups).filter(function(d){ return groups[d].length > 0; });
+
+    if (dims.length > 1){
+      cmpOut.appendChild(el("p","hint","فيه وحدات من أنواع مختلفة (" + dims.map(function(d){return DIM_AR[d];}).join(" / ") + "). كل نوع بيتقارن لوحده، ومفيش ترتيب بين الأنواع."));
+    }
+
+    dims.forEach(function(dim){
+      var list = groups[dim];
+      // price per base quantity of the dimension (100 g / 100 ml / 1 piece)
+      list.forEach(function(it){ it.per = it.price / (it.base / (dim === "count" ? 1 : 100)); });
+      var sorted = list.slice().sort(function(a,b){ return a.per - b.per; });
+      var cheapest = sorted[0].per;
+
+      var t = el("table");
+      var cap = el("caption", null, "مقارنة " + DIM_AR[dim] + " — سعر الوحدة لكل " + (dim === "count" ? "قطعة" : (dim === "mass" ? "١٠٠ جم" : "١٠٠ مل")));
+      t.appendChild(cap);
+      var thead = el("thead"); var tr = el("tr");
+      ["العبوة","السعر","الحجم","سعر الوحدة","الفرق عن الأرخص"].forEach(function(h){ tr.appendChild(el("th", null, h)); });
+      thead.appendChild(tr); t.appendChild(thead);
+
+      var tb = el("tbody");
+      sorted.forEach(function(it){
+        var tr2 = el("tr");
+        if (it.per === cheapest) tr2.className = "best";
+        tr2.appendChild(td(it.name));
+        tr2.appendChild(td(fmt(it.price) + " جنيه", "num"));
+        tr2.appendChild(td(fmt(it.size, (it.size % 1 === 0 ? 0 : 2)) + " " + it.unitLabel, "num"));
+        tr2.appendChild(td(fmt(it.per) + " جنيه", "num"));
+        var diff = cheapest > 0 ? ((it.per - cheapest) / cheapest) * 100 : 0;
+        tr2.appendChild(td(it.per === cheapest ? "الأرخص" : pct(diff), "num"));
+        tb.appendChild(tr2);
+      });
+      t.appendChild(tb);
+      cmpOut.appendChild(t);
+
+      var bestItem = sorted[0];
+      var kpi = el("div","kpi");
+      var d1 = el("div"); d1.appendChild(el("span", null, "الأرخص لكل " + (dim==="count"?"قطعة":"١٠٠ " + (dim==="mass"?"جم":"مل"))));
+      d1.appendChild(el("strong", null, bestItem.name)); kpi.appendChild(d1);
+      var d2 = el("div"); d2.appendChild(el("span", null, "سعر وحدته")); d2.appendChild(el("strong", null, fmt(bestItem.per) + " جنيه")); kpi.appendChild(d2);
+      if (sorted.length > 1){
+        var worst = sorted[sorted.length - 1];
+        var gap = cheapest > 0 ? ((worst.per - cheapest) / cheapest) * 100 : 0;
+        var d3 = el("div"); d3.appendChild(el("span", null, "أغلى عبوة لكل وحدة"));
+        d3.appendChild(el("strong", null, worst.name + " — أغلى بـ " + fmt(gap, 1) + "%")); kpi.appendChild(d3);
+      }
+      cmpOut.appendChild(kpi);
+    });
+
+    if (r.problems.length){ /* errors already shown above */ }
+  }
+
+  function renderShrink(){
+    shrErr.textContent = "";
+    shrOut.textContent = "";
+    var unit = document.getElementById("sUnit").value;
+    var oS = num(document.getElementById("oldSize").value);
+    var oP = num(document.getElementById("oldPrice").value);
+    var nS = num(document.getElementById("newSize").value);
+    var nP = num(document.getElementById("newPrice").value);
+    var probs = [];
+    function check(v, label){
+      if (v === null) { probs.push(label + " مطلوب."); return false; }
+      if (isNaN(v)) { probs.push(label + ": اكتب رقم صحيح."); return false; }
+      if (v < 0) { probs.push(label + " مينفعش يكون سالب."); return false; }
+      if (v > 1e12) { probs.push(label + ": الرقم كبير جدًا."); return false; }
+      return true;
+    }
+    var okS1 = check(oS, "الحجم القديم"), okP1 = check(oP, "السعر القديم");
+    var okS2 = check(nS, "الحجم الجديد"), okP2 = check(nP, "السعر الجديد");
+    if (okS1 && oS === 0) probs.push("الحجم القديم لازم يكون أكبر من صفر.");
+    if (okS2 && nS === 0) probs.push("الحجم الجديد لازم يكون أكبر من صفر.");
+    if (okP1 && oP === 0) probs.push("السعر القديم صفر، النسبة مش هتتحسب.");
+    if (okP2 && nP === 0) probs.push("السعر الجديد صفر، النسبة مش هتتحسب.");
+
+    if (probs.length){
+      var b = el("div","err"); b.textContent = probs.join(" "); shrOut.appendChild(b); return;
+    }
+
+    var u = UNITS[unit];
+    var oldBase = oS * u.base, newBase = nS * u.base;
+    var perQty = (u.dim === "count") ? 1 : 100;
+    var oldUnit = oP / (oldBase / perQty);
+    var newUnit = nP / (newBase / perQty);
+    var perLabel = (u.dim === "count") ? "قطعة" : "١٠٠ " + (u.dim === "mass" ? "جم" : "مل");
+
+    var sizeChange = ((newBase - oldBase) / oldBase) * 100;
+    var priceChange = ((nP - oP) / oP) * 100;
+    var unitChange = ((newUnit - oldUnit) / oldUnit) * 100;
+    var hidden = unitChange - priceChange;
+    var sameQtyCost = newUnit * (oldBase / perQty);
+    var sameQtyExtra = sameQtyCost - oP;
+    var sameQtyPct = (sameQtyExtra / oP) * 100;
+
+    var pi = document.getElementById("shrPrintInputs");
+    if (pi){
+      pi.textContent = "";
+      pi.appendChild(el("p", "hint", "المدخلات: الوحدة " + u.label + " — قبل: " + fmt(oS, (oS % 1 === 0 ? 0 : 2)) + " بسعر " + fmt(oP) + " جنيه — بعد: " + fmt(nS, (nS % 1 === 0 ? 0 : 2)) + " بسعر " + fmt(nP) + " جنيه."));
+    }
+    var t = el("table");
+    t.appendChild(el("caption", null, "النتيجة لكل " + perLabel));
+    var tb = el("tbody");
+    function line(k, v, cls){
+      var tr = el("tr");
+      tr.appendChild(td(k));
+      var c = td(v, "num"); if (cls) c.style.fontWeight = "700";
+      tr.appendChild(c);
+      tb.appendChild(tr);
+    }
+    line("سعر الوحدة قبل", fmt(oldUnit) + " جنيه");
+    line("سعر الوحدة بعد", fmt(newUnit) + " جنيه");
+    line("تغيّر الحجم", pct(sizeChange));
+    line("تغيّر السعر الظاهر", pct(priceChange));
+    line("تغيّر سعر الوحدة (الحقيقي)", pct(unitChange), true);
+    line("الفرق بين تغيّر الوحدة وتغيّر السعر الظاهر", (hidden > 0 ? "+" : hidden < 0 ? "−" : "") + fmt(Math.abs(hidden), 1) + " نقطة مئوية");
+    line("نفس الكمية القديمة بالسعر الجديد", fmt(sameQtyCost) + " جنيه بدل " + fmt(oP) + " جنيه");
+    var sg = function(v){ return Math.abs(v) < 0.005 ? "" : (v > 0 ? "+" : "−"); };
+    line("الزيادة على نفس الكمية", sg(sameQtyExtra) + fmt(Math.abs(sameQtyExtra)) + " جنيه (" + sg(sameQtyPct) + fmt(Math.abs(sameQtyPct), 1) + "%)");
+    t.appendChild(tb);
+    shrOut.appendChild(t);
+
+    var msg;
+    if (Math.abs(unitChange) < 0.005){
+      msg = "سعر الوحدة ما اتغيرش: الحجم والسعر اتحركوا بنفس النسبة.";
+    } else if (unitChange > 0){
+      msg = "سعر الوحدة زاد بنسبة " + fmt(unitChange, 1) + "%. " +
+        (Math.abs(priceChange) < 0.005 ? "السعر الظاهر ثابت، فالزيادة كلها جاية من تصغير العبوة." :
+         (hidden > 0.05 ? "جزء من الزيادة جاي من تصغير العبوة، مش من السعر الظاهر بس." : "الزيادة أغلبها في السعر الظاهر."));
+    } else {
+      msg = "سعر الوحدة قل بنسبة " + fmt(Math.abs(unitChange), 1) + "%. العبوة الجديدة أرخص لكل " + perLabel + ".";
+    }
+    var note = el("div","note", msg);
+    shrOut.appendChild(note);
+  }
+
+  document.getElementById("addRow").addEventListener("click", function(){ addRow(); });
+  document.getElementById("calcCompare").addEventListener("click", renderCompare);
+  document.getElementById("clearCompare").addEventListener("click", function(){
+    rowsEl.textContent = ""; cmpOut.textContent = ""; cmpErr.textContent = "";
+    addRow(); addRow();
+  });
+  document.getElementById("calcShrink").addEventListener("click", renderShrink);
+  document.getElementById("clearShrink").addEventListener("click", function(){
+    ["oldSize","oldPrice","newSize","newPrice"].forEach(function(id){ document.getElementById(id).value = ""; });
+    shrOut.textContent = "";
+  });
+  document.getElementById("printPage").addEventListener("click", function(){ window.print(); });
+
+  document.getElementById("sUnit").addEventListener("change", function(){
+    if (shrOut.childElementCount) renderShrink();
+  });
+
+  addRow("", "", "", "g");
+  addRow("", "", "", "g");
+  addRow("", "", "", "g");
+})();
+</script>
+</body>
+</html>
