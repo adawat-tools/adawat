@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبات المال: التضخم، تكلفة المعيشة، الذهب، العملات</title>
+<meta name="description" content="حاسبات تفاعلية لقياس تآكل المدخرات ومقارنة تكلفة المعيشة والتحوط بالذهب وتحويل العملات.">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1b2430;--mut:#64707f;--pri:#0f766e;--pri2:#115e59;--gold:#b7791f;--red:#c0392b;--line:#e1e6ee;--r:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#18202a;--ink:#e8edf3;--mut:#93a0b0;--pri:#2dd4bf;--pri2:#5eead4;--gold:#f6ad3c;--red:#ff7b6b;--line:#2a3441}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;padding:28px 16px 56px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(1.3rem,4vw,2rem)}
+header p{margin:0;opacity:.9;font-size:.95rem}
+main{max-width:980px;margin:-34px auto 40px;padding:0 14px}
+.warn{background:#fff7e0;color:#7a5200;border:1px solid #f1d58a;border-radius:var(--r);padding:10px 14px;font-size:.88rem;margin-bottom:14px}
+@media(prefers-color-scheme:dark){.warn{background:#3a2f12;color:#f6dd9b;border-color:#6b5420}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:12px}
+.bar button{margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{flex:1 1 150px;padding:11px 8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer;font:inherit;font-weight:700}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+@media(prefers-color-scheme:dark){.tab.on{color:#062e2a}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.panel{display:none}.panel.on{display:block}
+h2{margin:0 0 4px;font-size:1.2rem}
+.sub{margin:0 0 14px;color:var(--mut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--pri);outline-offset:1px}
+
+button{font:inherit;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--red);border:1px solid var(--red);padding:6px 12px;font-weight:400}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--mut);font-size:.8rem}
+.kpi b{font-size:1.25rem}
+.neg{color:var(--red)}.pos{color:var(--pri)}.gld{color:var(--gold)}
+svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--mut);font-weight:600}
+.wrap{overflow-x:auto}
+.ad{margin:16px 0;border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mut);font-size:.85rem}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
+.ref a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ref a b{color:var(--pri)}
+.arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.arts article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.arts h3{margin:0 0 6px;font-size:1rem}.arts p{margin:0;color:var(--mut);font-size:.88rem}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:10px 14px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧮 حاسبات المال الذكية</h1>
+  <p>اعرف القيمة الحقيقية لأموالك، وقارن تكلفة المعيشة، وجرّب التحوط بالذهب</p>
+</header>
+<main>
+  <div class="warn">⚠️ تنبيه: كل الأسعار والمؤشرات هنا <b>أرقام تجريبية إرشادية</b> للتوضيح فقط، وليست نصيحة مالية أو استثمارية. راجع مصادر رسمية قبل أي قرار.</div>
+  <div class="bar">
+    <span>📅 تاريخ بيانات الجداول: <b id="dataDate"></b> &nbsp;|&nbsp; 💾 آخر حفظ لسيناريوك: <b id="lastSave">لا يوجد</b></span>
+
+    <button class="btn ghost" id="clearBtn" type="button">🗑️ مسح السيناريو المحفوظ</button>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-t="p1">📉 تآكل المدخرات</button>
+    <button class="tab" data-t="p2">🏙️ تكلفة المعيشة</button>
+    <button class="tab" data-t="p3">🪙 التحوط بالذهب</button>
+    <button class="tab" data-t="p4">💱 تحويل العملات</button>
+  </div>
+
+  <!-- 1 -->
+  <section class="card panel on" id="p1">
+    <h2>حاسبة تآكل المدخرات</h2>
+    <p class="sub">كم ستساوي مدخراتك فعلياً بعد سنوات من التضخم؟</p>
+    <div class="grid">
+      <div><label for="a1">المبلغ</label><input id="a1" type="number" min="0" value="100000"></div>
+      <div><label for="r1">التضخم السنوي (%)</label><input id="r1" type="number" min="0" step="0.1" value="25"></div>
+      <div><label for="y1">عدد السنوات (1–40)</label><input id="y1" type="number" min="1" max="40" value="10"></div>
+      <div><label for="c1">العملة (للعرض)</label><select id="c1" class="cur"></select></div>
+    </div>
+    <div class="res" id="o1"></div>
+    <svg id="ch1" viewBox="0 0 640 280" role="img" aria-label="رسم بياني لتآكل القيمة"></svg>
+  </section>
+
+  <!-- 2 -->
+  <section class="card panel" id="p2">
+    <h2>مقارنة تكلفة المعيشة</h2>
+    <p class="sub">كم تحتاج من الدخل في مدينة أخرى لتحافظ على نفس مستوى معيشتك؟ (المؤشر: نيويورك = 100)</p>
+    <div class="grid">
+      <div><label for="f2">من مدينة</label><select id="f2" class="city"></select></div>
+      <div><label for="t2">إلى مدينة</label><select id="t2" class="city"></select></div>
+      <div><label for="s2">دخلك الشهري (دولار)</label><input id="s2" type="number" min="0" value="1500"></div>
+
+    </div>
+    <div class="res" id="o2"></div>
+    <div class="wrap"><table><thead><tr><th>المدينة</th><th>الدولة</th><th>المؤشر</th><th>مقابل مدينتك الأولى</th></tr></thead><tbody id="tb2"></tbody></table></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card panel" id="p3">
+    <h2>حاسبة التحوط بالذهب</h2>
+    <p class="sub">حوّل جزءاً من مدخراتك إلى ذهب وشاهد النتيجة تحت عدة سيناريوهات.</p>
+    <div class="grid">
+      <div><label for="a3">المبلغ المراد تحويله للذهب</label><input id="a3" type="number" min="0" value="50000"></div>
+      <div><label for="c3">العملة</label><select id="c3" class="cur"></select></div>
+      <div><label for="p3a">سعر جرام الذهب الحالي</label><input id="p3a" type="number" min="0" step="any" value="6250"></div>
+      <div><label for="p3b">السعر المتوقع بعد المدة</label><input id="p3b" type="number" min="0" step="any" value="7500"></div>
+      <div><label for="i3">تضخم العملة السنوي (%)</label><input id="i3" type="number" min="0" step="0.1" value="25"></div>
+      <div><label for="y3">المدة (سنوات)</label><input id="y3" type="number" min="1" max="40" value="1"></div>
+    </div>
+    <p style="margin:10px 0 0"><button class="btn" type="button" id="fillGold">استخدم السعر التجريبي للعملة المختارة</button></p>
+    <div class="res" id="o3"></div>
+    <div class="wrap"><table><thead><tr><th>السيناريو</th><th>سعر الجرام</th><th>قيمة الذهب</th><th>الربح/الخسارة</th><th>مقابل التضخم</th></tr></thead><tbody id="tb3"></tbody></table></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card panel" id="p4">
+    <h2>محوّل العملات</h2>
+    <p class="sub">تحويل سريع بالأسعار التجريبية المضمّنة.</p>
+    <div class="grid">
+      <div><label for="a4">المبلغ</label><input id="a4" type="number" min="0" value="1000"></div>
+      <div><label for="f4">من</label><select id="f4" class="cur"></select></div>
+      <div><label for="t4">إلى</label><select id="t4" class="cur"></select></div>
+    </div>
+    <div class="res" id="o4"></div>
+
+    <div class="wrap"><table><thead><tr><th>العملة</th><th>الرمز</th><th>لكل 1 دولار</th><th>جرام ذهب عيار 24 (تقريبي)</th></tr></thead><tbody id="tb4"></tbody></table></div>
+  </section>
+
+  <div class="ad">📢 مساحة إعلانية (ضع هنا كود الإعلان)</div>
+  <div class="ref">
+    <a href="#" rel="sponsored nofollow"><b>🪙 منصة تداول الذهب</b><br><small>رابط إحالة تجريبي: استبدله برابطك</small></a>
+    <a href="#" rel="sponsored nofollow"><b>👛 محفظة رقمية</b><br><small>رابط إحالة تجريبي: استبدله برابطك</small></a>
+  </div>
+
+  <div class="arts">
+    <article><h3>لماذا تتآكل المدخرات بصمت؟</h3><p>التضخم لا يخصم من رصيدك، لكنه يقلّل ما يشتريه كل جنيه فيه. جرّب الحاسبة الأولى لترى أثره عبر السنوات.</p></article>
+    <article><h3>الذهب: تحوّط أم مضاربة؟</h3><p>الذهب يحفظ القيمة على المدى الطويل غالباً، لكنه يتذبذب. لا تضع كل مدخراتك في أصل واحد.</p></article>
+    <article><h3>راتبك في مدينة أخرى</h3><p>الراتب الأعلى لا يعني معيشة أفضل. قارن تكلفة الإيجار والغذاء قبل أي انتقال.</p></article>
+  </div>
+</main>
+<footer>الأرقام إرشادية فقط وتُحدَّث يدوياً داخل الملف. لا يُعد المحتوى استشارة مالية.</footer>
+
+<script>
+(function(){
+"use strict";
+var DATA_DATE="2026-12-01", KEY="moneyCalcState_v1";
+// عملات: لكل 1 دولار (أرقام تجريبية)
+var CUR={USD:["دولار أمريكي",1],EGP:["جنيه مصري",50],SAR:["ريال سعودي",3.75],AED:["درهم إماراتي",3.6725],KWD:["دينار كويتي",0.307],EUR:["يورو",0.92],GBP:["جنيه إسترليني",0.79],TRY:["ليرة تركية",40],JPY:["ين ياباني",150]};
+var GOLD_USD_G=125; // سعر جرام ذهب 24 بالدولار (تجريبي)
+// مدن: [الاسم، الدولة، المؤشر]
+var CITIES=[["القاهرة","مصر",33],["الرياض","السعودية",58],["دبي","الإمارات",78],["الدوحة","قطر",68],["الكويت","الكويت",60],["عمّان","الأردن",50],["بيروت","لبنان",55],["تونس","تونس",30],["الدار البيضاء","المغرب",42],["إسطنبول","تركيا",40],["لندن","بريطانيا",85],["باريس","فرنسا",82],["برلين","ألمانيا",72],["نيويورك","أمريكا",100],["كوالالمبور","ماليزيا",38]];
+
+var $=function(i){return document.getElementById(i)};
+function fmt(n,d){if(!isFinite(n))return "—";return n.toLocaleString("en-US",{maximumFractionDigits:d==null?2:d})}
+function pct(n){return (n>=0?"+":"")+fmt(n,1)+"%"}
+function kpi(l,v,c){return '<div class="kpi"><small>'+l+'</small><b class="'+(c||"")+'">'+v+'</b></div>'}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
+
+
+// تعبئة القوائم
+var curOpts=Object.keys(CUR).map(function(k){return '<option value="'+k+'">'+CUR[k][0]+' ('+k+')</option>'}).join("");
+document.querySelectorAll(".cur").forEach(function(s){s.innerHTML=curOpts});
+$("c1").value="EGP";$("c3").value="EGP";$("f4").value="USD";$("t4").value="EGP";
+var cityOpts=CITIES.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>'}).join("");
+document.querySelectorAll(".city").forEach(function(s){s.innerHTML=cityOpts});
+$("f2").value=0;$("t2").value=2;
+$("dataDate").textContent=DATA_DATE;
+
+// 1) التآكل
+function calc1(){
+  var a=num("a1"),r=num("r1")/100,y=Math.max(1,Math.min(40,Math.round(num("y1"))||1)),c=$("c1").value;
+  var real=a/Math.pow(1+r,y),loss=a-real,lp=a?loss/a*100:0,need=a*Math.pow(1+r,y);
+  $("o1").innerHTML=kpi("القيمة الحقيقية بعد "+y+" سنة",fmt(real,0)+" "+c,"neg")+kpi("الخسارة في القوة الشرائية",fmt(loss,0)+" "+c+" ("+fmt(lp,1)+"%)","neg")+kpi("تحتاج مبلغاً اسمياً قدره لتحافظ على قيمتك",fmt(need,0)+" "+c,"gld");
+  var W=640,H=280,L=50,R=14,T=16,B=36,pw=W-L-R,ph=H-T-B,pts=[],i,v;
+  for(i=0;i<=y;i++){v=a/Math.pow(1+r,i);pts.push([L+pw*i/y,T+ph*(1-(a?v/a:0))])}
+  var line=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ");
+  var area=L+","+(T+ph)+" "+line+" "+(L+pw)+","+(T+ph);
+  var s='';
+  for(i=0;i<=4;i++){var yy=T+ph*i/4;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="currentColor" opacity=".12"/><text x="'+(L-6)+'" y="'+(yy+4)+'" font-size="11" text-anchor="end" fill="currentColor" opacity=".6">'+(100-i*25)+'%</text>'}
+  var step=Math.max(1,Math.ceil(y/8));
+  for(i=0;i<=y;i+=step){s+='<text x="'+(L+pw*i/y)+'" y="'+(H-12)+'" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">'+i+'</text>'}
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+T+'" y2="'+T+'" stroke="#0f766e" stroke-dasharray="5 4" stroke-width="2"/>';
+  s+='<polygon points="'+area+'" fill="#c0392b" opacity=".15"/><polyline points="'+line+'" fill="none" stroke="#c0392b" stroke-width="3"/>';
+  var e=pts[pts.length-1];s+='<circle cx="'+e[0]+'" cy="'+e[1]+'" r="5" fill="#c0392b"/>';
+  s+='<text x="'+(W-R)+'" y="'+(T-3)+'" font-size="11" text-anchor="end" fill="#0f766e">القيمة الاسمية</text><text x="'+(W/2)+'" y="'+(H-1)+'" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">السنوات</text>';
+  $("ch1").innerHTML=s;$("ch1").style.color="var(--ink)";
+}
+
+// 2) تكلفة المعيشة
+function calc2(){
+
+  var A=CITIES[+$("f2").value],B=CITIES[+$("t2").value],s=num("s2");
+  var ratio=B[2]/A[2],need=s*ratio,diff=(ratio-1)*100;
+  $("o2").innerHTML=kpi("الأغلى/الأرخص",A[0]+" ← "+B[0],"")+kpi("فرق التكلفة",pct(diff),diff>0?"neg":"pos")+kpi("الدخل المكافئ في "+B[0],"$"+fmt(need,0),"gld")+kpi("القوة الشرائية لدخلك الحالي هناك","$"+fmt(s/ratio,0)+" بمقياس "+A[0],"");
+  $("tb2").innerHTML=CITIES.map(function(c){var d=(c[2]/A[2]-1)*100;return "<tr><td>"+c[0]+"</td><td>"+c[1]+"</td><td>"+c[2]+"</td><td class='"+(d>0?"neg":"pos")+"'>"+(c===A?"—":pct(d))+"</td></tr>"}).join("");
+}
+
+// 3) الذهب
+function calc3(){
+  var a=num("a3"),c=$("c3").value,p0=num("p3a"),p1=num("p3b"),inf=num("i3")/100,y=Math.max(1,Math.min(40,Math.round(num("y3"))||1));
+  var g=p0>0?a/p0:0,infTotal=Math.pow(1+inf,y)-1,infVal=a*(1+infTotal);
+  var val1=g*p1,pl=val1-a,plp=a?pl/a*100:0;
+  $("o3").innerHTML=kpi("كمية الذهب المشتراة",fmt(g,2)+" جرام","gld")+kpi("قيمتها بالسعر المتوقع",fmt(val1,0)+" "+c,pl>=0?"pos":"neg")+kpi("الربح/الخسارة",fmt(pl,0)+" "+c+" ("+fmt(plp,1)+"%)",pl>=0?"pos":"neg")+kpi("التضخم التراكمي خلال "+y+" سنة",fmt(infTotal*100,1)+"%","neg");
+  var sc=[["متشائم (انخفاض 10%)",p0*0.9],["ثابت (بلا تغيّر)",p0],["متوقع",p1],["متفائل (أعلى 15% من المتوقع)",p1*1.15]];
+  $("tb3").innerHTML=sc.map(function(x){var v=g*x[1],d=v-a,beat=v-infVal;return "<tr><td>"+x[0]+"</td><td>"+fmt(x[1],2)+"</td><td>"+fmt(v,0)+"</td><td class='"+(d>=0?"pos":"neg")+"'>"+fmt(d,0)+" ("+fmt(a?d/a*100:0,1)+"%)</td><td class='"+(beat>=0?"pos":"neg")+"'>"+(beat>=0?"يتفوق بـ ":"يتأخر بـ ")+fmt(Math.abs(beat),0)+"</td></tr>"}).join("");
+}
+$("fillGold").onclick=function(){var p=GOLD_USD_G*CUR[$("c3").value][1];$("p3a").value=Math.round(p*100)/100;$("p3b").value=Math.round(p*1.1*100)/100;save();calc3()};
+
+// 4) العملات
+function calc4(){
+  var a=num("a4"),f=$("f4").value,t=$("t4").value,out=a/CUR[f][1]*CUR[t][1],rate=CUR[t][1]/CUR[f][1];
+  $("o4").innerHTML=kpi("النتيجة",fmt(out,2)+" "+t,"gld")+kpi("سعر الصرف","1 "+f+" = "+fmt(rate,4)+" "+t,"");
+  $("tb4").innerHTML=Object.keys(CUR).map(function(k){return "<tr><td>"+CUR[k][0]+"</td><td>"+k+"</td><td>"+fmt(CUR[k][1],4)+"</td><td>"+fmt(GOLD_USD_G*CUR[k][1],2)+"</td></tr>"}).join("");
+}
+
+function all(){calc1();calc2();calc3();calc4()}
+
+// التبويبات
+function showTab(id){
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===id)});
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.t===id)});
+}
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){showTab(b.dataset.t);save()}});
+
+
+// الحفظ في localStorage
+function activeTab(){var p=document.querySelector(".panel.on");return p?p.id:"p1"}
+function save(){
+  try{
+    var st={tab:activeTab(),v:{},t:new Date().toLocaleString("ar-EG")};
+    document.querySelectorAll("main input,main select").forEach(function(e){if(e.id)st.v[e.id]=e.value});
+    localStorage.setItem(KEY,JSON.stringify(st));
+    $("lastSave").textContent=st.t;
+  }catch(e){$("lastSave").textContent="التخزين غير متاح"}
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);if(!raw)return;
+    var st=JSON.parse(raw);
+    Object.keys(st.v||{}).forEach(function(k){var e=$(k);if(e)e.value=st.v[k]});
+    if(st.tab)showTab(st.tab);
+    if(st.t)$("lastSave").textContent=st.t;
+  }catch(e){}
+}
+document.querySelectorAll("main input,main select").forEach(function(e){
+  e.addEventListener("input",function(){all();save()});
+  e.addEventListener("change",function(){all();save()});
+});
+$("clearBtn").onclick=function(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  $("lastSave").textContent="لا يوجد";
+  location.reload();
+};
+load();all();
+})();
+</script>
+
+</body>
+</html>
