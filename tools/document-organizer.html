@@ -1,575 +1,760 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local Document Organizer, Reviewer &amp; Text Comparison - offline</title>
-<!--
-  Offline tool for sensitive documents. This file makes no network requests of any kind and
-  uses no browser storage: no fetch, no XMLHttpRequest, no WebSocket, no <link>, no <img src>,
-  no @font-face, no analytics, no localStorage, no sessionStorage, no cookies, no IndexedDB.
-  Documents stay in this tab's memory and are gone when it closes.
-  There is no translation feature and no machine translation of any kind.
-  Localization seam: lang/dir on the root; dynamic strings in the L object.
--->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Adawat – Free Document Translator & Contract Risk Analyzer</title>
+<meta name="description" content="Analyze contracts, invoices, rental agreements and official documents offline. Extract clauses, detect risky terms, search documents and save important findings for free.">
+<!-- Replace the placeholder domain with the real domain before publishing. -->
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/document-organizer.html">
+<meta property="og:title" content="Adawat – Document Translator & Risk Analyzer">
+<meta property="og:description" content="A free offline document analysis tool for contracts, invoices and official paperwork.">
+<meta property="og:type" content="website">
 <style>
-  :root{
-    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
-    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
-    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  .wrap{max-width:1180px;margin-inline:auto;padding:20px}
-  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
-  header.top .wrap{padding-block:16px}
-  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
-  .sub{color:var(--muted);font-size:13px;margin:0}
-  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
-  section.card > h2{font-size:15px;margin:0 0 4px}
-  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
-  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
-  .banner strong{color:var(--warn)}
-  .banner.privacy{border:2px solid #1f5fd0;background:#eef4ff;color:#123a7d;font-size:14px}
-  .banner.privacy strong{color:#123a7d}
-  .banner.privacy ul{margin:8px 0 0;padding-inline-start:18px}
-  .banner.privacy li{margin-block:2px}
-  input,select,button,textarea{font:inherit;color:inherit}
-  input[type=text],input[type=date],select,textarea{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
-  input:focus,select:focus,textarea:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
-  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
-  button:hover{background:#f3f5f8}
-  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
-  button.danger{color:var(--bad);border-color:#efc2c5}
-  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-  .fld{flex:1 1 140px;min-width:110px}
-  .fld.wide{flex:2 1 240px}
-  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
-  .tabs{display:flex;gap:6px;border-block-end:1px solid var(--line);margin-block:16px 0}
-  .tab{border:1px solid var(--line);border-block-end:0;background:#eef1f4;border-start-start-radius:8px;border-start-end-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;color:var(--muted)}
-  .tab[aria-selected=true]{background:var(--panel);color:var(--ink);font-weight:600;position:relative;top:1px}
-  .panel{display:none}
-  .panel.on{display:block}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{padding:7px 8px;border-block-end:1px solid var(--line);text-align:start;vertical-align:top}
-  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:#fafbfc;white-space:nowrap}
-  .mono{font-family:var(--mono)}
-  .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap}
-  .b-ok{background:var(--ok-bg);color:var(--ok)}
-  .b-warn{background:var(--warn-bg);color:var(--warn)}
-  .b-bad{background:var(--bad-bg);color:var(--bad)}
-  .b-neutral{background:#eef1f4;color:var(--muted)}
-  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
-  .scroll{overflow-x:auto}
-  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
-  .rev{display:grid;gap:8px}
-  .rev .item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px}
-  .rev .opts{display:flex;gap:4px;flex-wrap:wrap}
-  .rev .opts label{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer;color:var(--muted)}
-  .rev .opts input{display:none}
-  .rev .opts input:checked + span{font-weight:700}
-  .rev .opts label.sel-yes{background:var(--ok-bg);border-color:#bfe3cd;color:var(--ok)}
-  .rev .opts label.sel-no{background:var(--bad-bg);border-color:#efb6b9;color:var(--bad)}
-  .rev .opts label.sel-unclear{background:var(--warn-bg);border-color:#f0c98a;color:var(--warn)}
-  .rev .opts label.sel-na{background:#eef1f4;color:var(--muted)}
-  .bar{background:#eef1f4;border-radius:999px;height:12px;overflow:hidden;margin-block:8px}
-  .bar > span{display:block;height:100%;background:var(--accent)}
-  .diff{font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-wrap:break-word;border:1px solid var(--line);border-radius:8px;padding:12px;background:#fcfcfd;max-height:460px;overflow:auto}
-  .diff ins{background:#d8f3e2;text-decoration:none;border-radius:3px;padding:0 1px}
-  .diff del{background:#fbdcdd;text-decoration:line-through;border-radius:3px;padding:0 1px}
-  .diff .ln{display:block}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-block-end:10px}
-  .stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-  .stat .n{font-size:20px;font-weight:700;font-family:var(--mono);line-height:1.15}
-  .stat .k{font-size:12px;color:var(--muted)}
-  .checks{display:flex;flex-wrap:wrap;gap:14px;margin-block:8px 0}
-  .checks label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
-  textarea{min-height:150px;resize:vertical;font-family:var(--mono);font-size:12.5px}
-  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
-  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} .diff{max-height:none} }
+:root{
+--bg:#f4f6fa;
+--surface:#ffffff;
+--surface2:#f8fafc;
+--text:#172337;
+--muted:#718096;
+--primary:#315ee8;
+--primary-dark:#2449c5;
+--border:#e4e9f1;
+--green:#16865b;
+--green-bg:#e9f8f0;
+--red:#c33e48;
+--red-bg:#fff0f0;
+--orange:#bd7417;
+--orange-bg:#fff6e8;
+--shadow:0 8px 30px rgba(25,42,70,.055);
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+header{
+background:#101827;color:white;padding:17px 0;
+border-bottom:1px solid rgba(255,255,255,.1)
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#79a1ff}
+.header-right{display:flex;align-items:center;gap:12px}
+.language-btn{
+background:#26344c;color:white;border:1px solid #46536b;
+border-radius:9px;padding:8px 15px;font-weight:700
+}
+.hero{padding:40px 0 25px}
+.eyebrow{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.2;margin:10px 0}
+.hero p{color:var(--muted);max-width:720px;margin:10px 0}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0
+}
+.stat{
+background:var(--surface);border:1px solid var(--border);
+border-radius:13px;padding:15px 18px;box-shadow:var(--shadow)
+}
+.stat strong{display:block;font-size:24px;line-height:1.4}
+.stat small{color:var(--muted);font-size:12px}
+.ad-slot{
+min-height:92px;border:1px dashed #c4ccd9;background:#edf0f5;
+border-radius:12px;display:flex;align-items:center;justify-content:center;
+text-align:center;color:#8792a3;font-size:12px;margin:22px 0 25px;
+padding:15px
+}
+.panel{
+background:var(--surface);border:1px solid var(--border);
+border-radius:16px;padding:23px;box-shadow:var(--shadow);margin-bottom:20px
+}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.section-heading h2{font-size:19px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+textarea{
+width:100%;min-height:190px;resize:vertical;padding:15px;
+border:1px solid var(--border);border-radius:11px;
+background:var(--surface2);color:var(--text);outline:none;
+}
+textarea:focus,input:focus,select:focus{border-color:var(--primary);outline:2px solid #315ee822}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{
+border:0;border-radius:9px;padding:10px 17px;font-weight:700;
+transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px
+}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{background:#edf1f8;color:#34435b}
+.btn-danger{background:var(--red-bg);color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{
+background:#eef4ff;border:1px solid #dce7ff;
+border-radius:10px;padding:12px 14px;color:#455d8c;
+font-size:12px;margin-top:14px
+}
+.results{display:none}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}
+.summary-card{background:var(--surface2);padding:13px;border-radius:10px}
+.summary-card strong{display:block;font-size:22px}
+.summary-card small{font-size:12px;color:var(--muted)}
+.summary-text{background:#f5f8ff;border-left:3px solid var(--primary);padding:14px;border-radius:7px;margin:15px 0;font-size:14px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-bottom:15px}
+.filters input,.filters select{
+width:100%;padding:10px 12px;border:1px solid var(--border);
+border-radius:9px;background:white;color:var(--text);min-width:0
+}
+.clause-list{display:flex;flex-direction:column;gap:10px}
+.clause{
+border:1px solid var(--border);border-radius:11px;padding:14px;
+background:white
+}
+.clause-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.clause-number{font-weight:800;font-size:13px}
+.clause p{font-size:13px;margin:0;overflow-wrap:anywhere}
+.tag{font-size:10px;font-weight:800;border-radius:20px;padding:4px 9px;white-space:nowrap}
+.tag-high{background:var(--red-bg);color:var(--red)}
+.tag-medium{background:var(--orange-bg);color:var(--orange)}
+.tag-low{background:var(--green-bg);color:var(--green)}
+mark{background:#ffedab;color:#644900;padding:1px 3px;border-radius:3px}
+.clause-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.saved-list{display:flex;flex-direction:column;gap:9px}
+.saved-item{border:1px solid var(--border);border-radius:9px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.saved-item p{font-size:12px;margin:3px 0;color:var(--muted)}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.last-updated{font-size:11px;color:var(--muted)}
+.content-section{padding:15px 0 30px}
+.content-section h2{font-size:23px;margin-bottom:17px}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.step{background:white;border:1px solid var(--border);border-radius:12px;padding:17px}
+.step:before{
+counter-increment:step;content:counter(step);
+display:inline-flex;width:27px;height:27px;align-items:center;
+justify-content:center;background:#eaf0ff;color:var(--primary);
+border-radius:8px;font-weight:800;margin-bottom:9px
+}
+.step strong{display:block;font-size:14px}
+.step p{font-size:13px;color:var(--muted);margin:5px 0}
+.example{background:white;border:1px solid var(--border);border-radius:13px;padding:20px}
+.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.example-box{background:var(--surface2);padding:15px;border-radius:10px}
+.example-box strong{display:block;margin-bottom:8px}
+.example-box p{font-size:13px;margin:5px 0}
+.faq-item{background:white;border:1px solid var(--border);border-radius:10px;padding:15px;margin-bottom:9px}
+.faq-item h3{font-size:14px;margin:0 0 7px}
+.faq-item p{font-size:13px;color:var(--muted);margin:0}
+.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.related{
+display:block;text-decoration:none;color:var(--text);
+background:white;border:1px solid var(--border);border-radius:12px;padding:15px;
+transition:.2s
+}
+.related:hover{border-color:var(--primary);transform:translateY(-2px)}
+.related strong{display:block;color:var(--primary);font-size:14px}
+.related small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+footer{background:#101827;color:#aeb9ca;padding:25px 0;margin-top:30px;font-size:12px}
+footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.warning{color:var(--red);font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:700px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.filters{grid-template-columns:1fr}
+.summary-grid{grid-template-columns:repeat(3,1fr)}
+.related-grid{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:1fr}
+.example-grid{grid-template-columns:1fr}
+.panel{padding:16px}
+}
+@media(max-width:400px){
+.summary-grid{grid-template-columns:1fr}
+.related-grid{grid-template-columns:1fr}
+}
+[dir="rtl"]{font-family:Tahoma,Arial,sans-serif}
+[dir="rtl"] .summary-text{border-left:0;border-right:3px solid var(--primary)}
+[dir="rtl"] .step:before{margin-left:8px}
+[dir="rtl"] .clause-actions{justify-content:flex-start}
+[dir="rtl"] mark{unicode-bidi:plaintext}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <h1>Local Document Organizer, Reviewer &amp; Text Comparison</h1>
-    <p class="sub">Keep an index of official documents, run your own consistency checks, and compare two texts. All of it inside this tab.</p>
-  </div>
+
+<header>
+<div class="container header-inner">
+<div class="logo">Adawat<span>.</span></div>
+<div class="header-right">
+<button class="language-btn" id="languageToggle" type="button">العربية</button>
+</div>
+</div>
 </header>
 
-<main class="wrap">
+<main class="container">
+<section class="hero">
+<div class="eyebrow" data-i18n="eyebrow">FREE OFFLINE DOCUMENT TOOL</div>
+<h1 data-i18n="title">Document Analyzer & Contract Risk Checker</h1>
+<p data-i18n="subtitle">Understand official documents, rental agreements, invoices and contracts. Extract numbered clauses, identify potentially risky wording and create a simple summary directly in your browser.</p>
+</section>
 
-  <div class="banner privacy" role="note">
-    <strong>Nothing leaves this device.</strong> This page has no network calls of any kind and no storage outside the page:
-    <ul>
-      <li>no upload, no fetch, no analytics, no telemetry, no accounts;</li>
-      <li>no fonts, images or scripts loaded from anywhere, so it works with the network switched off;</li>
-      <li>no browser storage either: nothing is written to localStorage, cookies or IndexedDB. Everything you type is in this tab's memory and is gone when the tab closes;</li>
-      <li>a text file you pick is read by your own browser from your disk into this tab only. Use Export if you want to keep the index as a file you control.</li>
-    </ul>
-  </div>
+<section class="stats" aria-label="Document statistics">
+<div class="stat"><strong id="statClauses">0</strong><small data-i18n="statClauses">Extracted clauses</small></div>
+<div class="stat"><strong id="statRisks">0</strong><small data-i18n="statRisks">Risk indicators</small></div>
+<div class="stat"><strong id="statSaved">0</strong><small data-i18n="statSaved">Saved items</small></div>
+<div class="stat"><strong id="statDocs">0</strong><small data-i18n="statDocs">Documents analyzed</small></div>
+</section>
 
-  <div class="banner" role="note">
-    <strong>No translation, anywhere.</strong> This tool does not translate and has no translation feature. It compares text in the language it is already in.
-    If a document needs a translation for an official purpose, that translation has to come from a qualified translator or the authority's own requirements.
-    <br><br>
-    <strong>It also does not verify anything.</strong> The review tab is a checklist you fill in by hand. It is not an official check, not a legal opinion,
-    and not a statement that a document is valid or accepted. Only the issuing authority or the receiving office can tell you that.
-  </div>
+<div class="ad-slot" aria-label="Advertisement">
+<span data-i18n="adLabel">ADVERTISEMENT SPACE — Ad banner placement</span>
+</div>
 
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-reg" aria-selected="true" aria-controls="p-reg" type="button">1. Organize</button>
-    <button class="tab" role="tab" id="tab-rev" aria-selected="false" aria-controls="p-rev" type="button">2. Review</button>
-    <button class="tab" role="tab" id="tab-cmp" aria-selected="false" aria-controls="p-cmp" type="button">3. Compare text</button>
-  </div>
+<section class="panel">
+<div class="section-heading">
+<h2 data-i18n="analyzerTitle">Document analysis workspace</h2>
+<span class="last-updated" id="lastUpdated"></span>
+</div>
 
-  <div class="panel on" id="p-reg" role="tabpanel" aria-labelledby="tab-reg">
-    <section class="card no-print">
-      <h2>Add a document to the index</h2>
-      <p class="hint">The index holds what you type about a document, not the document itself. Nothing is copied into this page unless you paste it in the Compare tab.</p>
-      <form id="f">
-        <div class="row">
-          <div class="fld wide">
-            <label class="f" for="dTitle">Title / what it is</label>
-            <input id="dTitle" type="text" maxlength="70" placeholder="e.g. passport, tenancy contract, degree certificate" required>
-          </div>
-          <div class="fld">
-            <label class="f" for="dIssuer">Issuing authority</label>
-            <input id="dIssuer" type="text" maxlength="60" placeholder="Who issued it">
-          </div>
-          <div class="fld">
-            <label class="f" for="dRef">Reference number</label>
-            <input id="dRef" type="text" maxlength="40" placeholder="Document number">
-          </div>
-        </div>
-        <div class="row" style="margin-block-start:10px">
-          <div class="fld" style="flex:0 1 170px">
-            <label class="f" for="dIssued">Issue date</label>
-            <input id="dIssued" type="date">
-          </div>
-          <div class="fld" style="flex:0 1 170px">
-            <label class="f" for="dExpiry">Expiry date</label>
-            <input id="dExpiry" type="date">
-          </div>
-          <div class="fld">
-            <label class="f" for="dTags">Where the original is</label>
-            <input id="dTags" type="text" maxlength="60" placeholder="e.g. folder at home, bank safe">
-          </div>
-          <div class="fld wide">
-            <label class="f" for="dNote">Note</label>
-            <input id="dNote" type="text" maxlength="120" placeholder="Anything you want to remember">
-          </div>
-          <div class="fld" style="flex:0 1 auto">
-            <button class="primary" type="submit">Add to index</button>
-          </div>
-        </div>
-        <p class="hint" id="err" style="margin-block:8px 0"></p>
-      </form>
-    </section>
+<label for="documentText"><strong data-i18n="pasteLabel">Paste your contract, invoice or official document</strong></label>
+<p class="muted" data-i18n="pasteHelp">Paste plain text below. You can use the included sample document to test the tool.</p>
+<textarea id="documentText" data-i18n-placeholder="placeholder" placeholder="Paste your document text here..."></textarea>
+<div class="controls">
+<button class="btn btn-primary" id="analyzeBtn" type="button" data-i18n="analyze">Analyze document</button>
+<button class="btn btn-secondary" id="sampleBtn" type="button" data-i18n="sample">Load sample</button>
+<button class="btn btn-secondary" id="clearBtn" type="button" data-i18n="clear">Clear</button>
+</div>
+<div class="note" data-i18n="privacyNote">Privacy: All analysis happens locally in your browser. Your pasted text is not uploaded or sent to an external server. This offline tool does not provide certified translation or legal advice.</div>
+</section>
 
-    <section class="card">
-      <h2>The index</h2>
-      <div class="row no-print">
-        <div class="fld" style="flex:2 1 240px">
-          <label class="f" for="q">Search</label>
-          <input id="q" type="search" placeholder="Title, authority, reference, place">
-        </div>
-      </div>
-      <div class="scroll" style="margin-block-start:12px">
-        <table id="tbl">
-          <thead><tr><th>Document</th><th>Authority</th><th>Reference</th><th>Issued</th><th>Expires</th><th>Status</th><th>Where the original is</th><th>Note</th><th></th></tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-      <div id="empty" class="empty">The index is empty. Add the first document above.</div>
-      <div class="toolbar no-print">
-        <button id="btnExport" type="button">Export index to a file</button>
-        <button id="btnImport" type="button">Import an index file</button>
-        <input id="importFile" type="file" accept=".json,application/json" hidden>
-        <button id="btnPrint" type="button">Print / save as PDF</button>
-        <button id="btnClear" type="button" class="danger">Clear the index</button>
-      </div>
-      <p class="hint" style="margin-block-start:10px">Expiry status is arithmetic on the dates you typed, against this machine's clock. It is not a legal validity check.</p>
-    </section>
-  </div>
+<section class="panel results" id="resultsSection">
+<div class="section-heading">
+<h2 data-i18n="resultsTitle">Analysis results</h2>
+<span class="last-updated" id="resultTime"></span>
+</div>
+<div class="summary-grid">
+<div class="summary-card"><strong id="resultCount">0</strong><small data-i18n="clausesFound">Clauses found</small></div>
+<div class="summary-card"><strong id="riskCount">0</strong><small data-i18n="riskFound">Risk indicators</small></div>
+<div class="summary-card"><strong id="highCount">0</strong><small data-i18n="highFound">High-risk clauses</small></div>
+</div>
+<div class="summary-text" id="summaryText" aria-live="polite"></div>
 
-  <div class="panel" id="p-rev" role="tabpanel" aria-labelledby="tab-rev">
-    <section class="card">
-      <h2>Consistency checks you run by hand</h2>
-      <p class="hint">Pick a document from your index, then answer each line yourself. "Unclear" is a real answer: it means you could not confirm it from the document. Nothing here is scored against a standard or sent anywhere.</p>
-      <div class="row">
-        <div class="fld" style="flex:0 1 320px">
-          <label class="f" for="revDoc">Document</label>
-          <select id="revDoc"></select>
-        </div>
-      </div>
-      <div id="revBody" style="margin-block-start:14px"></div>
-    </section>
-  </div>
+<div class="section-heading">
+<h2 data-i18n="clauseTitle">Extracted clauses</h2>
+<span class="muted" id="visibleCount"></span>
+</div>
+<div class="filters">
+<input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search clauses or keywords...">
+<select id="riskFilter" aria-label="Filter by risk">
+<option value="all" data-i18n="allRisks">All risk levels</option>
+<option value="high" data-i18n="highRisk">High risk</option>
+<option value="medium" data-i18n="mediumRisk">Medium risk</option>
+<option value="low" data-i18n="lowRisk">Low risk</option>
+</select>
+<select id="sortSelect" aria-label="Sort clauses">
+<option value="original" data-i18n="sortOriginal">Original order</option>
+<option value="risk" data-i18n="sortRisk">Highest risk first</option>
+<option value="number" data-i18n="sortNumber">Clause number</option>
+</select>
+</div>
+<div class="clause-list" id="clauseList"></div>
+</section>
 
-  <div class="panel" id="p-cmp" role="tabpanel" aria-labelledby="tab-cmp">
-    <section class="card">
-      <h2>Compare two texts</h2>
-      <p class="hint">Paste text, or pick two plain-text files from your disk. PDFs and scans are not read here, because doing that offline would need a library this page does not have; copy the text out and paste it instead.</p>
-      <div class="row">
-        <div class="fld">
-          <label class="f" for="fileA">Text A from a file (.txt, .md, .csv)</label>
-          <input id="fileA" type="file" accept=".txt,.md,.csv,text/plain">
-        </div>
-        <div class="fld">
-          <label class="f" for="fileB">Text B from a file (.txt, .md, .csv)</label>
-          <input id="fileB" type="file" accept=".txt,.md,.csv,text/plain">
-        </div>
-      </div>
-      <div class="row" style="margin-block-start:12px;align-items:flex-start">
-        <div class="fld" style="flex:1 1 320px">
-          <label class="f" for="a">Text A</label>
-          <textarea id="a" placeholder="Paste the first text here"></textarea>
-        </div>
-        <div class="fld" style="flex:1 1 320px">
-          <label class="f" for="b">Text B</label>
-          <textarea id="b" placeholder="Paste the second text here"></textarea>
-        </div>
-      </div>
-      <div class="checks">
-        <label><input type="checkbox" id="optCase" checked> ignore letter case</label>
-        <label><input type="checkbox" id="optSpace" checked> ignore repeated spaces</label>
-        <label><input type="checkbox" id="optLines"> compare line by line instead of word by word</label>
-      </div>
-      <div class="toolbar">
-        <button class="primary" id="btnDiff" type="button">Compare</button>
-        <button id="btnSwap" type="button">Swap A and B</button>
-        <button id="btnClearText" type="button" class="danger">Clear both texts</button>
-      </div>
-      <div id="diffOut" style="margin-block-start:14px"></div>
-    </section>
-  </div>
+<section class="panel">
+<div class="section-heading">
+<h2 data-i18n="savedTitle">Saved clauses</h2>
+<button class="btn btn-danger" id="clearSavedBtn" type="button" data-i18n="removeAll">Remove all</button>
+</div>
+<p class="muted" data-i18n="savedHelp">Your saved items remain in this browser using local storage.</p>
+<div class="saved-list" id="savedList"></div>
+</section>
 
+<section class="content-section">
+<h2 data-i18n="howTitle">How to use</h2>
+<div class="steps">
+<div class="step"><strong data-i18n="step1Title">Paste your document</strong><p data-i18n="step1">Copy text from a rental agreement, invoice, employment contract or official document and paste it into the workspace.</p></div>
+<div class="step"><strong data-i18n="step2Title">Run the analysis</strong><p data-i18n="step2">Click Analyze document. The tool identifies numbered clauses and scans for potentially concerning expressions.</p></div>
+<div class="step"><strong data-i18n="step3Title">Review the results</strong><p data-i18n="step3">Check the summary, risk indicators and highlighted wording. Search, filter and sort the extracted clauses.</p></div>
+<div class="step"><strong data-i18n="step4Title">Save important clauses</strong><p data-i18n="step4">Save individual clauses to your personal list so you can review them again later.</p></div>
+<div class="step"><strong data-i18n="step5Title">Verify before signing</strong><p data-i18n="step5">Ask a qualified translator or legal professional to review important documents before making a decision.</p></div>
+</div>
+</section>
+
+<section class="content-section">
+<h2 data-i18n="exampleTitle">Real example</h2>
+<div class="example">
+<p data-i18n="exampleIntro">Consider this simplified rental agreement with three numbered clauses:</p>
+<div class="example-grid">
+<div class="example-box">
+<strong data-i18n="exampleDocument">Example document</strong>
+<p>1. Monthly rent: $800.</p>
+<p>2. Late payment penalty: $50 per day.</p>
+<p>3. Agreement automatically renews for 12 months unless notice is given 60 days before expiry.</p>
+</div>
+<div class="example-box">
+<strong data-i18n="exampleAnalysis">Analysis</strong>
+<p><span class="warning" data-i18n="exampleRisk">2 potential risk indicators.</span></p>
+<p data-i18n="exampleRent">Monthly rent: $800.</p>
+<p data-i18n="examplePenalty">Late penalty: $50 per day. If payment is 5 days late, the additional charge would be $250.</p>
+<p data-i18n="exampleRenewal">Automatic renewal: 12 months, with a 60-day advance notice requirement.</p>
+</div>
+</div>
+<p class="muted" data-i18n="exampleDisclaimer">This example illustrates keyword detection and basic arithmetic. It does not establish whether any clause is unlawful or enforceable.</p>
+</div>
+</section>
+
+<section class="content-section">
+<h2 data-i18n="faqTitle">Frequently asked questions</h2>
+<div class="faq-item"><h3 data-i18n="faq1q">1. Does this tool upload my documents?</h3><p data-i18n="faq1a">No. Text analysis takes place entirely inside your browser. The tool does not send your document to a server.</p></div>
+<div class="faq-item"><h3 data-i18n="faq2q">2. Can it translate an entire document?</h3><p data-i18n="faq2a">The offline version identifies clauses and flags selected English and Arabic risk terms. It does not perform full machine translation. You can use a separate translation service for complete translations.</p></div>
+<div class="faq-item"><h3 data-i18n="faq3q">3. Does a risk warning mean a clause is illegal?</h3><p data-i18n="faq3a">No. A warning only indicates potentially important wording. Legality depends on the applicable country, local laws and the full agreement.</p></div>
+<div class="faq-item"><h3 data-i18n="faq4q">4. Can I use it without an internet connection?</h3><p data-i18n="faq4a">Yes. Once this HTML file is saved on your device, its built-in analysis functions work offline, including when opened directly from your computer.</p></div>
+<div class="faq-item"><h3 data-i18n="faq5q">5. Where are my saved clauses stored?</h3><p data-i18n="faq5a">Saved clauses are stored in your browser's local storage on your device. Clearing browser data may remove them, so keep separate copies of important documents.</p></div>
+</section>
+
+<section class="content-section">
+<h2 data-i18n="relatedTitle">Related tools</h2>
+<div class="related-grid">
+<a class="related" href="gold-currency-monitor.html"><strong data-i18n="related1">Gold & Currency Monitor</strong><small data-i18n="related1d">Track gold prices and currency exchange rates.</small></a>
+<a class="related" href="../index.html"><strong data-i18n="related2">Economic Survival Guides</strong><small data-i18n="related2d">Explore practical ways to reduce household expenses.</small></a>
+<a class="related" href="preparedness-planner.html"><strong data-i18n="related3">Emergency Planning Tools</strong><small data-i18n="related3d">Build household food, water and energy plans.</small></a>
+<a class="related" href="temporary-stay-comparison.html"><strong data-i18n="related4">Travel & Accommodation Comparison</strong><small data-i18n="related4d">Compare travel and long-stay accommodation options.</small></a>
+</div>
+</section>
 </main>
+
 <footer>
-  <div class="wrap">No network, no storage, no accounts, no fees. Closing this tab discards everything you entered; export the index if you want to keep it.</div>
+<div class="container">
+<span>Adawat © 2026</span>
+<span data-i18n="footerText">Free browser tools. Privacy-focused. No account required.</span>
+</div>
 </footer>
 
 <script>
-(function(){
-  "use strict";
+"use strict";
 
-  var L = {
-    expired: "expired",
-    today: "expires today",
-    soon: "expires within 90 days",
-    later: "more than 90 days left",
-    noExpiry: "no expiry recorded",
-    days: "days",
-    empty: "The index is empty. Add the first document above.",
-    needTitle: "Give the document a title.",
-    pickDoc: "Add a document in the Organize tab first, then come back here.",
-    yes: "Yes", no: "No", unclear: "Unclear", na: "Not applicable",
-    scoreLabel: "checks confirmed",
-    confirmed: "confirmed",
-    notConfirmed: "to look at",
-    removed: "Delete",
-    noDiff: "Paste two texts and press Compare.",
-    same: "The two texts are identical after the chosen options.",
-    added: "words added in B",
-    removedWords: "words removed from A",
-    unchanged: "words unchanged",
-    tooBig: "Those texts are too large to compare word by word in this page. Switch to line-by-line, or compare a shorter section.",
-    addedL: "lines added in B",
-    removedL: "lines removed from A",
-    unchangedL: "lines unchanged"
-  };
+const translations = {
+en:{
+eyebrow:"FREE OFFLINE DOCUMENT TOOL",
+title:"Document Analyzer & Contract Risk Checker",
+subtitle:"Understand official documents, rental agreements, invoices and contracts. Extract numbered clauses, identify potentially risky wording and create a simple summary directly in your browser.",
+statClauses:"Extracted clauses",statRisks:"Risk indicators",statSaved:"Saved items",statDocs:"Documents analyzed",
+adLabel:"ADVERTISEMENT SPACE — Ad banner placement",
+analyzerTitle:"Document analysis workspace",
+pasteLabel:"Paste your contract, invoice or official document",
+pasteHelp:"Paste plain text below. You can use the included sample document to test the tool.",
+placeholder:"Paste your document text here...",
+analyze:"Analyze document",sample:"Load sample",clear:"Clear",
+privacyNote:"Privacy: All analysis happens locally in your browser. Your pasted text is not uploaded or sent to an external server. This offline tool does not provide certified translation or legal advice.",
+resultsTitle:"Analysis results",clausesFound:"Clauses found",riskFound:"Risk indicators",highFound:"High-risk clauses",
+clauseTitle:"Extracted clauses",searchPlaceholder:"Search clauses or keywords...",
+allRisks:"All risk levels",highRisk:"High risk",mediumRisk:"Medium risk",lowRisk:"Low risk",
+sortOriginal:"Original order",sortRisk:"Highest risk first",sortNumber:"Clause number",
+savedTitle:"Saved clauses",removeAll:"Remove all",savedHelp:"Your saved items remain in this browser using local storage.",
+howTitle:"How to use",step1Title:"Paste your document",step1:"Copy text from a rental agreement, invoice, employment contract or official document and paste it into the workspace.",
+step2Title:"Run the analysis",step2:"Click Analyze document. The tool identifies numbered clauses and scans for potentially concerning expressions.",
+step3Title:"Review the results",step3:"Check the summary, risk indicators and highlighted wording. Search, filter and sort the extracted clauses.",
+step4Title:"Save important clauses",step4:"Save individual clauses to your personal list so you can review them again later.",
+step5Title:"Verify before signing",step5:"Ask a qualified translator or legal professional to review important documents before making a decision.",
+exampleTitle:"Real example",exampleIntro:"Consider this simplified rental agreement with three numbered clauses:",
+exampleDocument:"Example document",exampleAnalysis:"Analysis",
+exampleRisk:"2 potential risk indicators.",exampleRent:"Monthly rent: $800.",
+examplePenalty:"Late penalty: $50 per day. If payment is 5 days late, the additional charge would be $250.",
+exampleRenewal:"Automatic renewal: 12 months, with a 60-day advance notice requirement.",
+exampleDisclaimer:"This example illustrates keyword detection and basic arithmetic. It does not establish whether any clause is unlawful or enforceable.",
+faqTitle:"Frequently asked questions",
+faq1q:"1. Does this tool upload my documents?",faq1a:"No. Text analysis takes place entirely inside your browser. The tool does not send your document to a server.",
+faq2q:"2. Can it translate an entire document?",faq2a:"The offline version identifies clauses and flags selected English and Arabic risk terms. It does not perform full machine translation. You can use a separate translation service for complete translations.",
+faq3q:"3. Does a risk warning mean a clause is illegal?",faq3a:"No. A warning only indicates potentially important wording. Legality depends on the applicable country, local laws and the full agreement.",
+faq4q:"4. Can I use it without an internet connection?",faq4a:"Yes. Once this HTML file is saved on your device, its built-in analysis functions work offline, including when opened directly from your computer.",
+faq5q:"5. Where are my saved clauses stored?",faq5a:"Saved clauses are stored in your browser's local storage on your device. Clearing browser data may remove them, so keep separate copies of important documents.",
+relatedTitle:"Related tools",
+related1:"Gold & Currency Monitor",related1d:"Track gold prices and currency exchange rates.",
+related2:"Economic Survival Guides",related2d:"Explore practical ways to reduce household expenses.",
+related3:"Emergency Planning Tools",related3d:"Build household food, water and energy plans.",
+related4:"Travel & Accommodation Comparison",related4d:"Compare travel and long-stay accommodation options.",
+footerText:"Free browser tools. Privacy-focused. No account required.",
+noClauses:"No numbered clauses were detected. Try pasting text with numbered sections.",
+summaryStart:"Analysis complete. Found",summaryMiddle:"clauses and",
+summaryEnd:"potential risk indicators. Review highlighted clauses carefully before signing.",
+save:"Save clause",saved:"Saved",remove:"Remove",emptySaved:"No saved clauses yet. Save important findings from the analysis.",
+noResults:"No clauses match your current filters.",updated:"Last updated:",
+high:"High risk",medium:"Review",low:"Low risk",
+riskPenalty:"Penalty / fine",riskEviction:"Eviction / termination",riskRenewal:"Automatic renewal",riskFees:"Additional fees",
+riskDeposit:"Deposit / refund",riskLiability:"Liability / waiver",riskDeadline:"Strict deadline",
+documentEmpty:"Please paste some document text first.",confirmClear:"Clear the document and current results?",
+confirmRemove:"Remove all saved clauses?",
+riskCountLabel:"risk indicator(s)"
+},
+ar:{
+eyebrow:"أداة مجانية لتحليل المستندات دون إنترنت",
+title:"محلل المستندات وكاشف مخاطر العقود",
+subtitle:"افهم المستندات الرسمية وعقود الإيجار والفواتير والاتفاقيات. استخرج البنود المرقمة، واكتشف العبارات التي قد تستدعي الانتباه، واحصل على ملخص مبسط مباشرة من متصفحك.",
+statClauses:"البنود المستخرجة",statRisks:"مؤشرات المخاطر",statSaved:"العناصر المحفوظة",statDocs:"المستندات المحللة",
+adLabel:"مساحة إعلانية — موضع بانر الإعلان",
+analyzerTitle:"مساحة تحليل المستندات",
+pasteLabel:"الصق العقد أو الفاتورة أو المستند الرسمي",
+pasteHelp:"الصق النص أدناه. يمكنك استخدام المستند التجريبي المرفق لاختبار الأداة.",
+placeholder:"الصق نص المستند هنا...",
+analyze:"تحليل المستند",sample:"تحميل نموذج تجريبي",clear:"مسح",
+privacyNote:"الخصوصية: تتم جميع عمليات التحليل محلياً داخل متصفحك. لا يتم رفع النص أو إرساله إلى خادم خارجي. هذه الأداة لا تقدم ترجمة معتمدة أو استشارات قانونية.",
+resultsTitle:"نتائج التحليل",clausesFound:"البنود المكتشفة",riskFound:"مؤشرات المخاطر",highFound:"البنود عالية الخطورة",
+clauseTitle:"البنود المستخرجة",searchPlaceholder:"ابحث في البنود أو الكلمات...",
+allRisks:"كل مستويات المخاطر",highRisk:"مخاطر مرتفعة",mediumRisk:"تحتاج مراجعة",lowRisk:"مخاطر منخفضة",
+sortOriginal:"الترتيب الأصلي",sortRisk:"الأعلى خطورة أولاً",sortNumber:"رقم البند",
+savedTitle:"البنود المحفوظة",removeAll:"حذف الكل",savedHelp:"تظل العناصر المحفوظة في هذا المتصفح باستخدام التخزين المحلي.",
+howTitle:"كيفية الاستخدام",step1Title:"الصق المستند",step1:"انسخ النص من عقد إيجار أو فاتورة أو عقد عمل أو مستند رسمي، ثم الصقه في مساحة العمل.",
+step2Title:"ابدأ التحليل",step2:"اضغط على تحليل المستند. ستتعرف الأداة على البنود المرقمة وتبحث عن العبارات التي قد تستدعي الانتباه.",
+step3Title:"راجع النتائج",step3:"افحص الملخص ومؤشرات المخاطر والعبارات المميزة. استخدم البحث والتصفية والترتيب لمراجعة البنود.",
+step4Title:"احفظ البنود المهمة",step4:"احفظ البنود بشكل منفصل في قائمتك الشخصية حتى تتمكن من مراجعتها لاحقاً.",
+step5Title:"تحقق قبل التوقيع",step5:"اطلب من مترجم معتمد أو متخصص قانوني مراجعة المستندات المهمة قبل اتخاذ القرار.",
+exampleTitle:"مثال عملي",exampleIntro:"افترض وجود عقد إيجار مبسط يحتوي على ثلاثة بنود مرقمة:",
+exampleDocument:"المستند التجريبي",exampleAnalysis:"نتيجة التحليل",
+exampleRisk:"تم اكتشاف مؤشري مخاطر محتملين.",exampleRent:"الإيجار الشهري: 800 دولار.",
+examplePenalty:"غرامة التأخير: 50 دولاراً يومياً. إذا تأخر السداد 5 أيام، فستبلغ الغرامة الإضافية 250 دولاراً.",
+exampleRenewal:"التجديد التلقائي: 12 شهراً، مع اشتراط إرسال إشعار قبل 60 يوماً.",
+exampleDisclaimer:"يوضح هذا المثال اكتشاف الكلمات والحسابات الأساسية فقط، ولا يحدد ما إذا كان أي بند مخالفاً للقانون أو واجب التنفيذ.",
+faqTitle:"الأسئلة الشائعة",
+faq1q:"1. هل ترفع الأداة مستنداتي إلى الإنترنت؟",faq1a:"لا. تتم عملية تحليل النص بالكامل داخل متصفحك، ولا ترسل الأداة المستند إلى أي خادم.",
+faq2q:"2. هل تستطيع ترجمة المستند بالكامل؟",faq2a:"تتعرف النسخة التي تعمل دون إنترنت على البنود وتحدد بعض مصطلحات المخاطر باللغتين الإنجليزية والعربية. لكنها لا تنفذ ترجمة آلية كاملة. يمكنك استخدام خدمة ترجمة منفصلة للحصول على ترجمة كاملة.",
+faq3q:"3. هل يعني التحذير أن البند غير قانوني؟",faq3a:"لا. يشير التحذير فقط إلى وجود صياغة قد تكون مهمة وتستحق المراجعة. يتوقف الحكم القانوني على الدولة والقوانين المحلية والاتفاقية كاملة.",
+faq4q:"4. هل يمكن استخدام الأداة دون اتصال بالإنترنت؟",faq4a:"نعم. بعد حفظ ملف HTML على جهازك، تعمل وظائف التحليل المدمجة دون اتصال بالإنترنت، حتى عند فتح الملف مباشرة من جهاز الكمبيوتر.",
+faq5q:"5. أين يتم حفظ البنود التي أختارها؟",faq5a:"يتم حفظ البنود في التخزين المحلي لمتصفحك على جهازك. قد يؤدي مسح بيانات المتصفح إلى حذفها، لذلك احتفظ بنسخ منفصلة من المستندات المهمة.",
+relatedTitle:"أدوات ذات صلة",
+related1:"متابعة الذهب والعملات",related1d:"تابع أسعار الذهب وأسعار صرف العملات.",
+related2:"أدلة التوفير والبقاء الاقتصادي",related2d:"اكتشف طرقاً عملية لتقليل نفقات المنزل.",
+related3:"أدوات التخطيط للطوارئ",related3d:"أنشئ خططاً منزلية للغذاء والماء والطاقة.",
+related4:"مقارنة السفر والإقامة",related4d:"قارن خيارات السفر والإقامة طويلة المدى.",
+footerText:"أدوات مجانية للمتصفح. تحافظ على الخصوصية ولا تتطلب حساباً.",
+noClauses:"لم يتم اكتشاف بنود مرقمة. جرّب لصق نص يحتوي على أقسام مرقمة.",
+summaryStart:"اكتمل التحليل. تم العثور على",
+summaryMiddle:"بند و",
+summaryEnd:"مؤشر خطر محتمل. راجع البنود المميزة بعناية قبل التوقيع.",
+save:"حفظ البند",saved:"تم الحفظ",remove:"إزالة",emptySaved:"لا توجد بنود محفوظة حتى الآن. احفظ النتائج المهمة من التحليل.",
+noResults:"لا توجد بنود تطابق خيارات التصفية الحالية.",updated:"آخر تحديث:",
+high:"مخاطر مرتفعة",medium:"تحتاج مراجعة",low:"مخاطر منخفضة",
+riskPenalty:"غرامة / جزاء",riskEviction:"إخلاء / إنهاء",riskRenewal:"تجديد تلقائي",riskFees:"رسوم إضافية",
+riskDeposit:"تأمين / استرداد",riskLiability:"مسؤولية / تنازل",riskDeadline:"موعد نهائي صارم",
+documentEmpty:"يرجى لصق نص المستند أولاً.",confirmClear:"هل تريد مسح المستند والنتائج الحالية؟",
+confirmRemove:"هل تريد حذف جميع البنود المحفوظة؟",riskCountLabel:"مؤشر مخاطر"
+}
+};
 
-  var CHECKS = [
-    "The name is spelled the same way everywhere it appears in this document",
-    "The name matches the name on my other identity documents",
-    "The document number is recorded here and is legible on the document",
-    "Both an issue date and an expiry date appear on it",
-    "The expiry date has not passed, or renewal has been started",
-    "The issuing authority is named on the document itself",
-    "All pages are present, and the page count matches any count stated on it",
-    "Any signature or stamp field is filled in",
-    "A photograph is present where the document carries one",
-    "The spelling of names in another script is consistent between my documents",
-    "Reference numbers match the covering letter or form they belong with",
-    "My copy is legible: no cut-off edges, no glare, no missing corners",
-    "If the receiving office asks for a certified translation, I have noted whether one is attached",
-    "If the receiving office asks for legalisation or an apostille, I have noted whether it is present",
-    "A copy is stored somewhere I control, not only in this tab"
-  ];
+const riskRules=[
+{key:"penalty",level:"high",terms:["penalty","fine","forfeit","liquidated damages","غرامة","جزاء","عقوبة","مصادرة"]},
+{key:"eviction",level:"high",terms:["eviction","evict","immediate termination","terminate immediately","expulsion","إخلاء","طرد","إنهاء فوري","فسخ فوري"]},
+{key:"renewal",level:"medium",terms:["automatic renewal","automatically renew","auto-renewal","renewal unless","تجديد تلقائي","يتجدد تلقائياً","التجديد التلقائي"]},
+{key:"fees",level:"medium",terms:["hidden fee","additional fee","administrative fee","extra charges","service charge","رسوم إضافية","رسوم إدارية","تكاليف إضافية","رسوم خفية"]},
+{key:"deposit",level:"medium",terms:["non-refundable deposit","non refundable","security deposit","deposit forfeited","تأمين غير مسترد","وديعة غير مستردة","مصادرة التأمين"]},
+{key:"liability",level:"medium",terms:["waive all claims","unlimited liability","hold harmless","indemnify","التنازل عن المطالبات","مسؤولية غير محدودة","إعفاء من المسؤولية"]},
+{key:"deadline",level:"low",terms:["within 24 hours","within 48 hours","written notice","days prior","notice period","خلال 24 ساعة","خلال 48 ساعة","إشعار كتابي","قبل انتهاء المدة"]}
+];
 
-  var state = { docs: [], reviews: {} };
-  var $ = function(s, r){ return (r || document).querySelector(s); };
-  var esc = function(s){
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
-      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
-    });
-  };
-  var uid = function(){ return "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
-  var todayMid = function(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const sampleText=`1. Monthly rent: $800, payable on the first day of each month.
+2. Late payment penalty: $50 per day after the due date.
+3. The tenant must pay a $1,000 security deposit before moving in.
+4. The agreement automatically renews for 12 months unless written notice is provided 60 days before expiry.
+5. Additional administrative fees of $120 may apply at the landlord's discretion.
+6. The landlord may initiate eviction for serious violations of the agreement.
+7. The tenant must maintain the property and report any damage within 48 hours.
+8. Either party may request a review of the agreement by providing written notice.
+9. The tenant is responsible for electricity and water bills.
+10. The security deposit will be returned within 30 days, subject to deductions for documented damage.
+11. The tenant agrees to waive all claims related to minor service interruptions.
+12. The monthly rent may be reviewed after the first 12 months following written notification.
+13. Any unpaid penalty may be deducted from the security deposit.
+14. The tenant must provide 60 days written notice before leaving the property.
+15. All additional fees must be documented in a written statement.`;
 
-  function daysTo(dateStr){
-    if(!dateStr) return null;
-    var p = String(dateStr).split("-").map(Number);
-    if(p.length !== 3 || !p[0]) return null;
-    return Math.round((new Date(p[0], p[1] - 1, p[2]) - todayMid()) / 86400000);
-  }
+const $=id=>document.getElementById(id);
+let language="en";
+let clauses=[];
+let documentCount=0;
+let lastText="";
+let savedItems=[];
 
-  function statusOf(d){
-    var n = daysTo(d.expiry);
-    if(n === null) return { cls:"b-neutral", txt:L.noExpiry };
-    if(n < 0) return { cls:"b-bad", txt:L.expired + " (" + Math.abs(n) + " " + L.days + ")" };
-    if(n === 0) return { cls:"b-bad", txt:L.today };
-    if(n <= 90) return { cls:"b-warn", txt:L.soon + " (" + n + " " + L.days + ")" };
-    return { cls:"b-ok", txt:L.later + " (" + n + " " + L.days + ")" };
-  }
+try{
+savedItems=JSON.parse(localStorage.getItem("adawat_doc_saved")||"[]");
+if(!Array.isArray(savedItems))savedItems=[];
+}catch(e){savedItems=[]}
 
-  function renderTable(){
-    var q = ($("#q").value || "").trim().toLowerCase();
-    var rows = state.docs.filter(function(d){
-      if(!q) return true;
-      return [d.title, d.issuer, d.ref, d.tags, d.note].join(" ").toLowerCase().indexOf(q) >= 0;
-    });
-    $("#tbl").hidden = state.docs.length === 0;
-    $("#empty").hidden = state.docs.length > 0;
-    $("#empty").textContent = state.docs.length ? "No document matches that search." : L.empty;
-    $("#tbody").innerHTML = rows.map(function(d){
-      var s = statusOf(d);
-      return '<tr data-id="' + esc(d.id) + '">' +
-        "<td><strong>" + esc(d.title) + "</strong></td>" +
-        "<td>" + esc(d.issuer || "-") + "</td>" +
-        '<td class="mono">' + esc(d.ref || "-") + "</td>" +
-        '<td class="mono">' + esc(d.issued || "-") + "</td>" +
-        '<td class="mono">' + esc(d.expiry || "-") + "</td>" +
-        '<td><span class="badge ' + s.cls + '">' + esc(s.txt) + "</span></td>" +
-        "<td>" + esc(d.tags || "-") + "</td>" +
-        "<td>" + esc(d.note || "") + "</td>" +
-        '<td><button class="tiny danger" type="button" data-del="' + esc(d.id) + '">' + esc(L.removed) + "</button></td>" +
-      "</tr>";
-    }).join("");
-  }
+function t(key){return translations[language][key]||translations.en[key]||key}
 
-  function renderDocSelect(){
-    var sel = $("#revDoc");
-    var prev = sel.value;
-    if(!state.docs.length){
-      sel.innerHTML = '<option value="">' + esc(L.pickDoc) + "</option>";
-      $("#revBody").innerHTML = '<div class="empty">' + esc(L.pickDoc) + "</div>";
-      return;
-    }
-    sel.innerHTML = state.docs.map(function(d){
-      return '<option value="' + esc(d.id) + '">' + esc(d.title) + (d.ref ? " - " + esc(d.ref) : "") + "</option>";
-    }).join("");
-    if(prev && state.docs.some(function(d){ return d.id === prev; })) sel.value = prev;
-    renderReview();
-  }
+function applyLanguage(){
+document.documentElement.lang=language;
+document.documentElement.dir=language==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+const key=el.getAttribute("data-i18n");
+if(translations[language][key]!==undefined)el.textContent=t(key);
+});
+document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+el.placeholder=t(el.getAttribute("data-i18n-placeholder"));
+});
+$("languageToggle").textContent=language==="en"?"العربية":"English";
+renderClauses();
+renderSaved();
+if(clauses.length)renderSummary();
+}
 
-  function renderReview(){
-    var id = $("#revDoc").value;
-    var doc = state.docs.find(function(d){ return d.id === id; });
-    if(!doc){ $("#revBody").innerHTML = '<div class="empty">' + esc(L.pickDoc) + "</div>"; return; }
-    var rev = state.reviews[id] || (state.reviews[id] = {});
-    var counts = { yes:0, no:0, unclear:0, na:0 };
-    CHECKS.forEach(function(_, i){ var v = rev["c" + i]; if(v) counts[v]++; });
-    var answered = counts.yes + counts.no + counts.unclear;
-    var pct = answered ? Math.round((counts.yes / answered) * 100) : 0;
-    var html = '<div class="stats">' +
-      '<div class="stat"><div class="n">' + pct + '%</div><div class="k">' + esc(L.scoreLabel) + "</div></div>" +
-      '<div class="stat"><div class="n">' + counts.yes + '</div><div class="k">' + esc(L.confirmed) + "</div></div>" +
-      '<div class="stat"><div class="n">' + (counts.no + counts.unclear) + '</div><div class="k">' + esc(L.notConfirmed) + "</div></div>" +
-      "</div>" +
-      '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
-      '<p class="hint">' + esc(doc.title) + " &middot; " + esc(doc.issuer || "no authority recorded") + " &middot; this is your own record of what you checked, nothing more.</p>" +
-      '<div class="rev">' + CHECKS.map(function(text, i){
-        var v = rev["c" + i] || "";
-        return '<div class="item"><span>' + (i + 1) + ". " + esc(text) + '</span><span class="opts">' +
-          ["yes","no","unclear","na"].map(function(k){
-            return '<label class="' + (v === k ? "sel-" + k : "") + '"><input type="radio" name="c' + i + '" value="' + k + '" data-ci="' + i + '"' + (v === k ? " checked" : "") + "><span>" + esc(L[k]) + "</span></label>";
-          }).join("") +
-        "</span></div>";
-      }).join("") + "</div>";
-    $("#revBody").innerHTML = html;
-  }
+$("languageToggle").addEventListener("click",()=>{
+language=language==="en"?"ar":"en";
+applyLanguage();
+});
 
-  $("#revBody").addEventListener("change", function(e){
-    var t = e.target;
-    if(!t.getAttribute || t.getAttribute("data-ci") === null) return;
-    var id = $("#revDoc").value;
-    if(!state.reviews[id]) state.reviews[id] = {};
-    state.reviews[id]["c" + t.getAttribute("data-ci")] = t.value;
-    renderReview();
-  });
-  $("#revDoc").addEventListener("change", renderReview);
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[c]);
+}
 
-  $("#f").addEventListener("submit", function(e){
-    e.preventDefault();
-    var title = $("#dTitle").value.trim();
-    if(!title){ $("#err").textContent = L.needTitle; return; }
-    $("#err").textContent = "";
-    state.docs.push({
-      id: uid(), title: title, issuer: $("#dIssuer").value.trim(), ref: $("#dRef").value.trim(),
-      issued: $("#dIssued").value, expiry: $("#dExpiry").value, tags: $("#dTags").value.trim(), note: $("#dNote").value.trim()
-    });
-    ["#dTitle","#dIssuer","#dRef","#dIssued","#dExpiry","#dTags","#dNote"].forEach(function(s){ $(s).value = ""; });
-    renderTable(); renderDocSelect();
-  });
+function analyzeText(text){
+const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const found=[];
+let current=null;
+let auto=0;
 
-  $("#tbody").addEventListener("click", function(e){
-    var b = e.target.closest("[data-del]");
-    if(!b) return;
-    var id = b.getAttribute("data-del");
-    state.docs = state.docs.filter(function(d){ return d.id !== id; });
-    delete state.reviews[id];
-    renderTable(); renderDocSelect();
-  });
-  $("#q").addEventListener("input", renderTable);
+for(const line of lines){
+const match=line.match(/^(?:\s*)(\d{1,4}|[٠-٩۰-۹]{1,4})\s*[.)\-:]\s*(.+)$/);
+const bullet=line.match(/^\s*(?:[-•])\s+(.+)$/);
+if(match){
+if(current)found.push(current);
+current={number:match[1],text:match[2].trim()};
+}else if(bullet){
+if(current)found.push(current);
+current={number:String(++auto),text:bullet[1].trim()};
+}else if(current){
+current.text+=" "+line;
+}else{
+current={number:String(++auto),text:line};
+}
+}
+if(current)found.push(current);
 
-  $("#btnExport").addEventListener("click", function(){
-    var payload = { tool:"document-organizer", exported_at:new Date().toISOString(), note:"Index of documents and self-run checks. Contains no document content.", documents: state.docs, reviews: state.reviews };
-    var blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "document-index.json";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-  });
-  $("#btnImport").addEventListener("click", function(){ $("#importFile").click(); });
-  $("#importFile").addEventListener("change", function(){
-    var f = this.files && this.files[0];
-    if(!f) return;
-    var rd = new FileReader();
-    rd.onload = function(){
-      try {
-        var d = JSON.parse(String(rd.result));
-        if(!d || !Array.isArray(d.documents)) throw new Error("shape");
-        d.documents.forEach(function(x){
-          if(!x || !x.title) return;
-          state.docs.push({ id: uid(), title: x.title, issuer: x.issuer || "", ref: x.ref || "", issued: x.issued || "", expiry: x.expiry || "", tags: x.tags || "", note: x.note || "" });
-        });
-        renderTable(); renderDocSelect();
-        $("#err").textContent = "Imported " + d.documents.length + " document(s) from the file you picked.";
-      } catch(e){
-        $("#err").textContent = "That file could not be read as an index from this tool. Nothing was changed.";
-      }
-    };
-    rd.readAsText(f);
-    this.value = "";
-  });
-  $("#btnPrint").addEventListener("click", function(){ window.print(); });
-  $("#btnClear").addEventListener("click", function(){
-    if(!state.docs.length) return;
-    if(!window.confirm("Clear the whole index? This cannot be undone, and this page keeps no copy.")) return;
-    state.docs = []; state.reviews = {};
-    renderTable(); renderDocSelect();
-  });
+return found.map((item,index)=>{
+const risks=[];
+riskRules.forEach(rule=>{
+const matches=rule.terms.filter(term=>item.text.toLowerCase().includes(term.toLowerCase()));
+if(matches.length)risks.push({
+key:rule.key,level:rule.level,terms:matches
+});
+});
+let level="low";
+if(risks.some(r=>r.level==="high"))level="high";
+else if(risks.some(r=>r.level==="medium"))level="medium";
+return {...item,id:index+1,risks,level};
+});
+}
 
-  function tokenize(text, mode, ignoreCase, ignoreSpace){
-    var t = text.replace(/\r\n?/g, "\n");
-    var toks;
-    if(mode === "lines"){
-      toks = t.split("\n");
-      if(ignoreSpace) toks = toks.map(function(s){ return s.replace(/[ \t]+/g, " ").trim(); });
-    } else {
-      if(ignoreSpace) t = t.replace(/\s+/g, " ");
-      toks = t.split(" ");
-    }
-    if(ignoreCase) toks = toks.map(function(s){ return s.toLowerCase(); });
-    return toks;
-  }
+function highlightText(text,risks){
+let html=escapeHTML(text);
+const terms=[...new Set(risks.flatMap(r=>r.terms))].sort((a,b)=>b.length-a.length);
+terms.forEach(term=>{
+const safe=escapeHTML(term);
+const escaped=safe.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+try{html=html.replace(new RegExp("("+escaped+")","gi"),"<mark>$1</mark>")}catch(e){}
+});
+return html;
+}
 
-  function lcsDiff(a, b){
-    var n = a.length, m = b.length;
-    var dp = new Int32Array((n + 1) * (m + 1));
-    var idx = function(i, j){ return i * (m + 1) + j; };
-    for(var i = n - 1; i >= 0; i--){
-      for(var j = m - 1; j >= 0; j--){
-        dp[idx(i, j)] = a[i] === b[j] ? dp[idx(i + 1, j + 1)] + 1 : Math.max(dp[idx(i + 1, j)], dp[idx(i, j + 1)]);
-      }
-    }
-    var ops = [], i2 = 0, j2 = 0;
-    while(i2 < n && j2 < m){
-      if(a[i2] === b[j2]){ ops.push(["=", a[i2]]); i2++; j2++; }
-      else if(dp[idx(i2 + 1, j2)] >= dp[idx(i2, j2 + 1)]){ ops.push(["-", a[i2]]); i2++; }
-      else { ops.push(["+", b[j2]]); j2++; }
-    }
-    while(i2 < n){ ops.push(["-", a[i2]]); i2++; }
-    while(j2 < m){ ops.push(["+", b[j2]]); j2++; }
-    return ops;
-  }
+function riskLabel(level){
+return level==="high"?t("high"):level==="medium"?t("medium"):t("low");
+}
 
-  function renderDiff(){
-    var out = $("#diffOut");
-    var ta = $("#a").value, tb = $("#b").value;
-    if(!ta && !tb){ out.innerHTML = '<div class="empty">' + esc(L.noDiff) + "</div>"; return; }
-    var mode = $("#optLines").checked ? "lines" : "words";
-    var ic = $("#optCase").checked, isp = $("#optSpace").checked;
-    var A = tokenize(ta, mode, ic, isp), B = tokenize(tb, mode, ic, isp);
-    if(mode === "words" && A.length * B.length > 4000000){
-      out.innerHTML = '<div class="banner" style="margin-block:0">' + esc(L.tooBig) + "</div>";
-      return;
-    }
-    var ops = lcsDiff(A, B);
-    var add = 0, del = 0, same = 0;
-    ops.forEach(function(o){ if(o[0] === "+") add++; else if(o[0] === "-") del++; else same++; });
+function renderSummary(){
+const total=clauses.length;
+const risks=clauses.reduce((sum,c)=>sum+c.risks.length,0);
+const high=clauses.filter(c=>c.level==="high").length;
+$("resultCount").textContent=total;
+$("riskCount").textContent=risks;
+$("highCount").textContent=high;
+$("summaryText").textContent=total?
+`${t("summaryStart")} ${total} ${t("summaryMiddle")} ${risks} ${t("summaryEnd")}`:t("noClauses");
+$("statClauses").textContent=total;
+$("statRisks").textContent=risks;
+$("statDocs").textContent=documentCount;
+}
 
-    var html = "", buf = "", last = null;
-    var flush = function(kind){
-      if(!buf) return;
-      if(kind === "+") html += "<ins>" + esc(buf) + "</ins>";
-      else if(kind === "-") html += "<del>" + esc(buf) + "</del>";
-      else html += esc(buf);
-      buf = "";
-    };
-    ops.forEach(function(o){
-      var k = o[0], tok = o[1];
-      if(k !== last){ flush(last); last = k; }
-      buf += (mode === "lines") ? tok + "\n" : tok + " ";
-    });
-    flush(last);
+function renderClauses(){
+const list=$("clauseList");
+if(!list)return;
+const search=$("searchInput").value.trim().toLowerCase();
+const filter=$("riskFilter").value;
+const sort=$("sortSelect").value;
+let items=clauses.filter(c=>{
+const matchesSearch=c.text.toLowerCase().includes(search)||c.number.toLowerCase().includes(search);
+return matchesSearch&&(filter==="all"||c.level===filter);
+});
+if(sort==="risk"){
+const rank={high:0,medium:1,low:2};
+items.sort((a,b)=>rank[a.level]-rank[b.level]);
+}else if(sort==="number"){
+items.sort((a,b)=>Number(a.number)-Number(b.number));
+}
+$("visibleCount").textContent=items.length+" / "+clauses.length;
+if(!items.length){
+list.innerHTML=`<div class="empty">${escapeHTML(t("noResults"))}</div>`;
+return;
+}
+list.innerHTML=items.map(c=>{
+const saved=savedItems.some(s=>s.source===c.text);
+const riskTags=c.risks.map(r=>`<span class="tag ${r.level==="high"?"tag-high":r.level==="medium"?"tag-medium":"tag-low"}">${escapeHTML(t("risk"+r.key.charAt(0).toUpperCase()+r.key.slice(1)))}</span>`).join(" ");
+return `<article class="clause">
+<div class="clause-top">
+<span class="clause-number">${language==="ar"?"البند ":"Clause "}${escapeHTML(c.number)}</span>
+<span class="tag ${c.level==="high"?"tag-high":c.level==="medium"?"tag-medium":"tag-low"}">${escapeHTML(riskLabel(c.level))}</span>
+</div>
+<p>${highlightText(c.text,c.risks)}</p>
+<div class="controls">${riskTags}</div>
+<div class="clause-actions">
+<button class="btn ${saved?"btn-secondary":"btn-primary"} save-btn" data-id="${c.id}" type="button" ${saved?"disabled":""}>${saved?escapeHTML(t("saved")):escapeHTML(t("save"))}</button>
+</div></article>`;
+}).join("");
+list.querySelectorAll(".save-btn").forEach(btn=>{
+btn.addEventListener("click",()=>saveClause(Number(btn.dataset.id)));
+});
+}
 
-    var identical = (add === 0 && del === 0);
-    out.innerHTML = '<div class="stats">' +
-      '<div class="stat"><div class="n">' + add + '</div><div class="k">' + esc(mode === "lines" ? L.addedL : L.added) + "</div></div>" +
-      '<div class="stat"><div class="n">' + del + '</div><div class="k">' + esc(mode === "lines" ? L.removedL : L.removedWords) + "</div></div>" +
-      '<div class="stat"><div class="n">' + same + '</div><div class="k">' + esc(mode === "lines" ? L.unchangedL : L.unchanged) + "</div></div>" +
-      "</div>" +
-      (identical ? '<div class="banner" style="margin-block:0 10px;border-color:#bfe3cd;background:var(--ok-bg);color:var(--ok)"><strong style="color:var(--ok)">' + esc(L.same) + "</strong></div>" : "") +
-      '<p class="hint">Green is text that appears in B but not in A. Struck-through red is text in A that is not in B. This is a character-for-character comparison of what you pasted: it does not know what the difference means.</p>' +
-      '<div class="diff">' + (mode === "lines" ? html.replace(/\n/g, '<span class="ln"></span>') : html) + "</div>";
-  }
+function saveClause(id){
+const c=clauses.find(x=>x.id===id);
+if(!c)return;
+if(savedItems.some(s=>s.source===c.text))return;
+savedItems.push({
+id:Date.now()+Math.random(),
+source:c.text,
+number:c.number,
+level:c.level,
+savedAt:new Date().toISOString()
+});
+persistSaved();
+renderSaved();
+renderClauses();
+}
 
-  $("#btnDiff").addEventListener("click", renderDiff);
-  $("#btnSwap").addEventListener("click", function(){
-    var a = $("#a").value; $("#a").value = $("#b").value; $("#b").value = a; renderDiff();
-  });
-  $("#btnClearText").addEventListener("click", function(){
-    $("#a").value = ""; $("#b").value = ""; $("#diffOut").innerHTML = ""; $("#fileA").value = ""; $("#fileB").value = "";
-  });
-  $("#fileA").addEventListener("change", function(){
-    var f = this.files && this.files[0]; if(!f) return;
-    var rd = new FileReader(); rd.onload = function(){ $("#a").value = String(rd.result); }; rd.readAsText(f);
-  });
-  $("#fileB").addEventListener("change", function(){
-    var f = this.files && this.files[0]; if(!f) return;
-    var rd = new FileReader(); rd.onload = function(){ $("#b").value = String(rd.result); }; rd.readAsText(f);
-  });
+function persistSaved(){
+try{localStorage.setItem("adawat_doc_saved",JSON.stringify(savedItems))}catch(e){}
+$("statSaved").textContent=savedItems.length;
+}
 
-  var tabs = [["tab-reg","p-reg"],["tab-rev","p-rev"],["tab-cmp","p-cmp"]];
-  tabs.forEach(function(pair){
-    $("#" + pair[0]).addEventListener("click", function(){
-      tabs.forEach(function(p){
-        $("#" + p[0]).setAttribute("aria-selected", String(p[0] === pair[0]));
-        $("#" + p[1]).classList.toggle("on", p[0] === pair[0]);
-      });
-      if(pair[0] === "tab-rev") renderDocSelect();
-    });
-  });
+function renderSaved(){
+const list=$("savedList");
+if(!list)return;
+$("statSaved").textContent=savedItems.length;
+if(!savedItems.length){
+list.innerHTML=`<div class="empty">${escapeHTML(t("emptySaved"))}</div>`;
+return;
+}
+list.innerHTML=savedItems.map(item=>`
+<div class="saved-item">
+<div>
+<strong>${language==="ar"?"البند ":"Clause "}${escapeHTML(item.number)}</strong>
+<p>${escapeHTML(item.source)}</p>
+</div>
+<button class="btn btn-danger remove-btn" data-id="${item.id}" type="button">${escapeHTML(t("remove"))}</button>
+</div>`).join("");
+list.querySelectorAll(".remove-btn").forEach(btn=>{
+btn.addEventListener("click",()=>{
+savedItems=savedItems.filter(x=>String(x.id)!==btn.dataset.id);
+persistSaved();renderSaved();renderClauses();
+});
+});
+}
 
-  renderTable();
-  renderDocSelect();
-})();
+function analyze(){
+const text=$("documentText").value.trim();
+if(!text){alert(t("documentEmpty"));return}
+lastText=text;
+clauses=analyzeText(text);
+documentCount++;
+$("resultsSection").style.display="block";
+$("resultTime").textContent=t("updated")+" "+new Date().toLocaleString(language==="ar"?"ar-EG":"en-US");
+$("lastUpdated").textContent=t("updated")+" "+new Date().toLocaleTimeString(language==="ar"?"ar-EG":"en-US");
+renderSummary();
+renderClauses();
+$("resultsSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("analyzeBtn").addEventListener("click",analyze);
+$("sampleBtn").addEventListener("click",()=>{
+$("documentText").value=sampleText;
+});
+$("clearBtn").addEventListener("click",()=>{
+if($("documentText").value&&!confirm(t("confirmClear")))return;
+$("documentText").value="";
+clauses=[];
+lastText="";
+$("resultsSection").style.display="none";
+$("statClauses").textContent=0;
+$("statRisks").textContent=0;
+$("lastUpdated").textContent="";
+});
+$("clearSavedBtn").addEventListener("click",()=>{
+if(!savedItems.length)return;
+if(!confirm(t("confirmRemove")))return;
+savedItems=[];
+persistSaved();
+renderSaved();
+renderClauses();
+});
+$("searchInput").addEventListener("input",renderClauses);
+$("riskFilter").addEventListener("change",renderClauses);
+$("sortSelect").addEventListener("change",renderClauses);
+
+$("lastUpdated").textContent=t("updated")+" "+new Date().toLocaleTimeString();
+$("statDocs").textContent=documentCount;
+persistSaved();
+renderSaved();
+applyLanguage();
 </script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Adawat",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "description":"A free offline browser-based document analyzer that extracts contract clauses and identifies potentially risky wording.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "browserRequirements":"Requires a modern JavaScript-enabled web browser."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"Does this tool upload my documents?",
+      "acceptedAnswer":{"@type":"Answer","text":"No. Text analysis takes place entirely inside your browser. The tool does not send your document to a server."}
+    },
+    {
+      "@type":"Question",
+      "name":"Can it translate an entire document?",
+      "acceptedAnswer":{"@type":"Answer","text":"The offline version identifies clauses and flags selected English and Arabic risk terms. It does not perform full machine translation. You can use a separate translation service for complete translations."}
+    },
+    {
+      "@type":"Question",
+      "name":"Does a risk warning mean a clause is illegal?",
+      "acceptedAnswer":{"@type":"Answer","text":"No. A warning only indicates potentially important wording. Legality depends on the applicable country, local laws and the full agreement."}
+    },
+    {
+      "@type":"Question",
+      "name":"Can I use it without an internet connection?",
+      "acceptedAnswer":{"@type":"Answer","text":"Yes. Once this HTML file is saved on your device, its built-in analysis functions work offline, including when opened directly from your computer."}
+    },
+    {
+      "@type":"Question",
+      "name":"Where are my saved clauses stored?",
+      "acceptedAnswer":{"@type":"Answer","text":"Saved clauses are stored in your browser's local storage on your device. Clearing browser data may remove them, so keep separate copies of important documents."}
+    }
+  ]
+}
+</script>
+
 </body>
 </html>
