@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Recession-Proof Jobs Search Engine | Adawat</title>
+<meta name="description" content="Discover resilient career opportunities in cybersecurity, healthcare, renewable energy, logistics, and defense technology. Search, filter, compare, and save career opportunities.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/recession-proof-jobs.html">
+<!-- Replace the placeholder canonical domain with the real Adawat domain before publishing. -->
+<meta property="og:title" content="Recession-Proof Jobs Search Engine | Adawat">
+<meta property="og:description" content="Explore opportunities in essential industries, compare salaries, discover remote jobs, and prepare for interviews.">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Adawat",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any",
+  "description":"A free browser-based career opportunity discovery and job comparison tool.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"What are recession-resistant jobs?",
+      "acceptedAnswer":{"@type":"Answer","text":"Recession-resistant jobs are roles in industries that tend to maintain essential demand during economic downturns, including healthcare, cybersecurity, energy, logistics, and infrastructure."}
+    },
+    {
+      "@type":"Question",
+      "name":"Are these real-time job vacancies?",
+      "acceptedAnswer":{"@type":"Answer","text":"This offline version contains illustrative demonstration listings. They are not verified live vacancies. Always confirm availability with the employer."}
+    },
+    {
+      "@type":"Question",
+      "name":"Can I find remote jobs?",
+      "acceptedAnswer":{"@type":"Answer","text":"Yes. Use the work arrangement filter to explore remote opportunities, including fully remote and hybrid positions."}
+    },
+    {
+      "@type":"Question",
+      "name":"Are salary figures guaranteed?",
+      "acceptedAnswer":{"@type":"Answer","text":"No. Salaries are illustrative annual estimates in USD and may vary by employer, location, experience, and contract."}
+    },
+    {
+      "@type":"Question",
+      "name":"How can I improve my chances of getting hired?",
+      "acceptedAnswer":{"@type":"Answer","text":"Develop relevant technical skills, earn recognized professional certifications, customize your CV, and prepare examples that demonstrate your practical experience."}
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --bg:#f4f6fa;
+  --surface:#ffffff;
+  --text:#172337;
+  --muted:#738096;
+  --primary:#2457d6;
+  --primary-dark:#1943ad;
+  --border:#e3e8f0;
+  --green:#16865c;
+  --green-bg:#e9f7f0;
+  --orange:#b86a19;
+  --orange-bg:#fff3e5;
+  --shadow:0 8px 28px rgba(22,40,75,.055);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.6;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+header{
+ background:#101827;
+ color:white;
+ padding:17px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:16px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:-.7px}
+.logo span{color:#7da5ff}
+.header-right{display:flex;align-items:center;gap:14px}
+.header-note{font-size:12px;color:#bdc8d9}
+.lang-btn{
+ border:1px solid #53627a;
+ background:#1c2a40;
+ color:white;
+ padding:8px 15px;
+ border-radius:8px;
+ font-weight:bold;
+}
+main{max-width:1160px;margin:auto;padding:25px 20px 65px}
+.hero{
+ background:linear-gradient(120deg,#16243d,#244b91);
+ border-radius:17px;
+ color:white;
+ padding:30px;
+ margin-bottom:20px;
+}
+.eyebrow{
+ font-size:12px;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+ color:#a9c5ff;
+ font-weight:bold;
+}
+.hero h1{font-size:clamp(25px,4vw,37px);line-height:1.2;margin:12px 0}
+.hero p{color:#d5e1f4;max-width:730px;margin:0}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin:20px 0;
+}
+.stat{
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:16px;
+ border-radius:12px;
+ box-shadow:var(--shadow);
+}
+.stat strong{display:block;font-size:25px;color:var(--primary)}
+.stat span{font-size:12px;color:var(--muted)}
+.ad-slot{
+ border:1px dashed #bac4d4;
+ border-radius:10px;
+ background:#edf0f5;
+ color:#8792a3;
+ text-align:center;
+ padding:15px;
+ font-size:12px;
+ margin:20px 0;
+}
+.panel{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:21px;
+ margin-bottom:20px;
+ box-shadow:var(--shadow);
+}
+.panel-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-bottom:15px;
+}
+h2{font-size:20px;margin:0}
+h3{font-size:17px}
+.muted{color:var(--muted);font-size:13px}
+.toolbar{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr 1fr;
+ gap:10px;
+ margin-bottom:14px;
+}
+input,select{
+ width:100%;
+ padding:11px 12px;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:8px;
+ color:var(--text);
+ outline:none;
+}
+input:focus,select:focus{border-color:var(--primary)}
+.results-info{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:12px 0;
+ font-size:13px;
+ color:var(--muted);
+}
+.job-list{display:grid;gap:12px}
+.job-card{
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:17px;
+ display:grid;
+ grid-template-columns:1fr auto;
+ gap:12px;
+ transition:.15s;
+}
+.job-card:hover{border-color:#a9bce8;box-shadow:var(--shadow)}
+.job-title{font-weight:bold;font-size:17px;margin:0 0 4px}
+.company{font-size:13px;color:var(--muted)}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.tag{
+ background:#eef2f9;
+ color:#50617c;
+ font-size:11px;
+ border-radius:5px;
+ padding:4px 8px;
+}
+.tag.sector{background:#eaf0ff;color:#3155a1}
+.job-bottom{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+ align-items:center;
+ font-size:12px;
+ color:var(--muted);
+}
+.salary{font-weight:bold;color:var(--green);font-size:16px}
+.job-actions{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-end;
+ justify-content:space-between;
+ gap:10px;
+}
+.btn{
+ border:0;
+ border-radius:7px;
+ padding:9px 13px;
+ font-size:12px;
+ font-weight:bold;
+}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-light{background:#edf1f7;color:#42516a}
+.btn-danger{background:#fff0ef;color:#b74740}
+.saved-mark{color:var(--green);font-size:12px}
+.empty{
+ padding:35px 15px;
+ text-align:center;
+ color:var(--muted);
+ border:1px dashed var(--border);
+ border-radius:10px;
+}
+.saved-section{border-top:1px solid var(--border);padding-top:18px;margin-top:18px}
+.saved-item{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+}
+.saved-item:last-child{border:0}
+.saved-item strong{font-size:13px}
+.saved-item small{display:block;color:var(--muted)}
+.saved-actions{display:flex;gap:6px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap}
+.last-updated{font-size:12px;color:var(--muted)}
+.content-section{margin-top:35px}
+.content-section h2{margin-bottom:15px}
+.steps{counter-reset:step;display:grid;gap:12px}
+.step{
+ background:white;
+ padding:15px 17px;
+ border:1px solid var(--border);
+ border-radius:10px;
+}
+.step strong{color:var(--primary)}
+.example{
+ background:#edf3ff;
+ border:1px solid #dce6fc;
+ border-radius:12px;
+ padding:20px;
+}
+.example-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin:15px 0;
+}
+.example-box{background:white;padding:14px;border-radius:9px}
+.example-box strong{display:block;font-size:20px;color:var(--primary)}
+.faq-item{
+ padding:15px 0;
+ border-bottom:1px solid var(--border);
+}
+.faq-item:last-child{border:0}
+.faq-item h3{margin:0 0 6px;font-size:15px}
+.faq-item p{margin:0;color:var(--muted);font-size:14px}
+.related-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.related{
+ display:block;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:15px;
+}
+.related strong{display:block;margin-bottom:5px}
+footer{
+ background:#101827;
+ color:#b8c5d8;
+ padding:23px 5%;
+ text-align:center;
+ font-size:12px;
+}
+.disclaimer{
+ margin-top:15px;
+ padding:12px;
+ border-radius:8px;
+ background:var(--orange-bg);
+ color:#8b581f;
+ font-size:12px;
+}
+[dir="rtl"]{text-align:right}
+[dir="rtl"] .job-actions{align-items:flex-start}
+[dir="rtl"] .job-card{direction:rtl}
+[dir="rtl"] .saved-item{direction:rtl}
+[dir="rtl"] .panel-heading{direction:rtl}
+[dir="rtl"] .job-bottom{direction:rtl}
+@media(max-width:750px){
+ .toolbar{grid-template-columns:1fr 1fr}
+ .toolbar input{grid-column:1/-1}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .job-card{grid-template-columns:1fr}
+ .job-actions{flex-direction:row;align-items:center}
+ .example-grid{grid-template-columns:1fr}
+}
+@media(max-width:450px){
+ main{padding:16px 12px 45px}
+ .hero{padding:22px 18px}
+ .toolbar{grid-template-columns:1fr}
+ .toolbar input{grid-column:auto}
+ .related-grid{grid-template-columns:1fr}
+ .header-note{display:none}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">Adawat<span>.</span></div>
+ <div class="header-right">
+  <span class="header-note" data-i18n="headerNote">Free career research tool</span>
+  <button class="lang-btn" id="languageToggle" type="button">العربية</button>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="eyebrow" data-i18n="eyebrow">CAREER INTELLIGENCE</div>
+ <h1 data-i18n="mainTitle">Recession-Proof Jobs Search Engine</h1>
+ <p data-i18n="heroDescription">Explore career opportunities in essential industries that can remain resilient during economic uncertainty. Compare salaries, discover remote roles, and identify the skills employers need.</p>
+</section>
+
+<div class="stats">
+ <div class="stat">
+  <strong id="totalJobs">16</strong>
+  <span data-i18n="statJobs">Demonstration listings</span>
+ </div>
+ <div class="stat">
+  <strong id="totalSectors">5</strong>
+  <span data-i18n="statSectors">Essential sectors</span>
+ </div>
+ <div class="stat">
+  <strong id="remoteCount">0</strong>
+  <span data-i18n="statRemote">Remote opportunities</span>
+ </div>
+ <div class="stat">
+  <strong id="savedCount">0</strong>
+  <span data-i18n="statSaved">Saved opportunities</span>
+ </div>
+</div>
+
+<div class="ad-slot">
+ <span data-i18n="adLabel">ADVERTISEMENT SPACE</span>
+ <br>
+ <span data-i18n="adDescription">Reserved for a future advertising partner. No advertisement is currently displayed.</span>
+</div>
+
+<section class="panel">
+ <div class="panel-heading">
+  <div>
+   <h2 data-i18n="searchHeading">Explore career opportunities</h2>
+   <div class="muted" data-i18n="searchSubheading">Search and compare opportunities by sector, salary, and work arrangement.</div>
+  </div>
+  <span class="last-updated" id="updatedLabel"></span>
+ </div>
+
+ <div class="toolbar">
+  <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search jobs, skills, or companies...">
+  <select id="sectorFilter" aria-label="Sector">
+   <option value="all" data-i18n="allSectors">All sectors</option>
+   <option value="Cybersecurity" data-i18n="cybersecurity">Cybersecurity</option>
+   <option value="Healthcare" data-i18n="healthcare">Healthcare</option>
+   <option value="Renewable Energy" data-i18n="renewable">Renewable energy</option>
+   <option value="Logistics" data-i18n="logistics">Logistics</option>
+   <option value="Defense Technology" data-i18n="defense">Defense technology</option>
+  </select>
+  <select id="workFilter" aria-label="Work arrangement">
+   <option value="all" data-i18n="allWork">All arrangements</option>
+   <option value="Remote" data-i18n="remote">Remote</option>
+   <option value="Hybrid" data-i18n="hybrid">Hybrid</option>
+   <option value="On-site" data-i18n="onsite">On-site</option>
+  </select>
+  <select id="sortFilter" aria-label="Sort jobs">
+   <option value="salaryDesc" data-i18n="highestSalary">Highest salary</option>
+   <option value="salaryAsc" data-i18n="lowestSalary">Lowest salary</option>
+   <option value="title" data-i18n="sortTitle">Job title A-Z</option>
+   <option value="sector" data-i18n="sortSector">Sector</option>
+  </select>
+ </div>
+
+ <div class="results-info">
+  <span id="resultsCount"></span>
+  <div class="action-row">
+   <button class="btn btn-light" id="clearFilters" data-i18n="clearFilters">Clear filters</button>
+   <button class="btn btn-light" id="clearSaved" data-i18n="clearSaved">Clear saved list</button>
+  </div>
+ </div>
+
+ <div class="job-list" id="jobList"></div>
+
+ <div class="disclaimer" data-i18n="demoWarning">
+  Important: All vacancies and salary figures in this offline demonstration are illustrative examples, not verified live job advertisements. Confirm every opportunity directly with the employer before applying.
+ </div>
+
+ <div class="saved-section">
+  <div class="panel-heading">
+   <div>
+    <h2 data-i18n="savedHeading">Your saved opportunities</h2>
+    <div class="muted" data-i18n="savedDescription">Keep interesting roles in a separate list on this device.</div>
+   </div>
+   <span class="saved-mark" id="savedSummary"></span>
+  </div>
+  <div id="savedList"></div>
+ </div>
+</section>
+
+<section class="content-section" id="howTo">
+ <h2 data-i18n="howHeading">How to use</h2>
+ <div class="steps">
+  <div class="step"><strong data-i18n="step1Title">1. Search for opportunities.</strong> <span data-i18n="step1Text">Enter a job title, company, sector, or relevant skill in the search field.</span></div>
+  <div class="step"><strong data-i18n="step2Title">2. Choose your industry.</strong> <span data-i18n="step2Text">Filter opportunities across cybersecurity, healthcare, renewable energy, logistics, and defense technology.</span></div>
+  <div class="step"><strong data-i18n="step3Title">3. Compare conditions.</strong> <span data-i18n="step3Text">Choose remote, hybrid, or on-site positions and sort results by estimated annual salary.</span></div>
+  <div class="step"><strong data-i18n="step4Title">4. Save interesting roles.</strong> <span data-i18n="step4Text">Select Save to add a role to your personal list, stored locally in your browser.</span></div>
+  <div class="step"><strong data-i18n="step5Title">5. Prepare your application.</strong> <span data-i18n="step5Text">Review the skills and interview advice, then search for the employer's official careers page.</span></div>
+ </div>
+</section>
+
+<section class="content-section" id="realExample">
+ <h2 data-i18n="exampleHeading">Real example</h2>
+ <div class="example">
+  <strong data-i18n="exampleTitle">Comparing cybersecurity opportunities</strong>
+  <p data-i18n="exampleIntro">Imagine a professional with three years of IT experience looking for a remote cybersecurity role.</p>
+  <div class="example-grid">
+   <div class="example-box">
+    <span class="muted" data-i18n="exampleSalary1">Estimated annual salary</span>
+    <strong>$75,000</strong>
+    <span class="muted" data-i18n="exampleRole1">Security Analyst</span>
+   </div>
+   <div class="example-box">
+    <span class="muted" data-i18n="exampleSalary2">Alternative annual salary</span>
+    <strong>$92,000</strong>
+    <span class="muted" data-i18n="exampleRole2">Cloud Security Engineer</span>
+   </div>
+   <div class="example-box">
+    <span class="muted" data-i18n="exampleDifference">Annual difference</span>
+    <strong>$17,000</strong>
+    <span class="muted" data-i18n="exampleComparison">Higher estimated salary</span>
+   </div>
+  </div>
+  <p data-i18n="exampleConclusion">The candidate can compare both roles, identify cloud security as a valuable skill area, and prioritize relevant practical training before applying. These figures are hypothetical examples, not confirmed offers.</p>
+ </div>
+</section>
+
+<section class="content-section" id="faq">
+ <h2 data-i18n="faqHeading">Frequently asked questions</h2>
+ <div class="panel">
+  <div class="faq-item">
+   <h3 data-i18n="faqQ1">1. What are recession-resistant jobs?</h3>
+   <p data-i18n="faqA1">They are roles in industries that tend to maintain essential demand during economic downturns, including healthcare, cybersecurity, energy, logistics, and infrastructure.</p>
+  </div>
+  <div class="faq-item">
+   <h3 data-i18n="faqQ2">2. Are these real-time job vacancies?</h3>
+   <p data-i18n="faqA2">This offline version contains illustrative demonstration listings. They are not verified live vacancies. Always confirm availability with the employer.</p>
+  </div>
+  <div class="faq-item">
+   <h3 data-i18n="faqQ3">3. Can I find remote jobs?</h3>
+   <p data-i18n="faqA3">Yes. Use the work arrangement filter to explore remote opportunities, including fully remote and hybrid positions.</p>
+  </div>
+  <div class="faq-item">
+   <h3 data-i18n="faqQ4">4. Are salary figures guaranteed?</h3>
+   <p data-i18n="faqA4">No. Salaries are illustrative annual estimates in USD and may vary by employer, location, experience, and contract.</p>
+  </div>
+  <div class="faq-item">
+   <h3 data-i18n="faqQ5">5. How can I improve my chances of getting hired?</h3>
+   <p data-i18n="faqA5">Develop relevant technical skills, earn recognized professional certifications, customize your CV, and prepare examples that demonstrate your practical experience.</p>
+  </div>
+ </div>
+</section>
+
+<section class="content-section" id="related">
+ <h2 data-i18n="relatedHeading">Related tools</h2>
+ <div class="related-grid">
+  <a class="related" href="gold-currency-monitor.html">
+   <strong data-i18n="related1Title">Gold and Currency Price Monitor</strong>
+   <span class="muted" data-i18n="related1Text">Explore gold prices and exchange-rate information.</span>
+  </a>
+  <a class="related" href="../index.html">
+   <strong data-i18n="related2Title">Immigration and Work Visa Guides</strong>
+   <span class="muted" data-i18n="related2Text">Explore legal immigration and international employment pathways.</span>
+  </a>
+  <a class="related" href="document-organizer.html">
+   <strong data-i18n="related3Title">Official Document Translator</strong>
+   <span class="muted" data-i18n="related3Text">Understand foreign-language documents and important terminology.</span>
+  </a>
+  <a class="related" href="aid-grants.html">
+   <strong data-i18n="related4Title">Humanitarian Aid and Grants Finder</strong>
+   <span class="muted" data-i18n="related4Text">Explore financial assistance and support opportunities.</span>
+  </a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <strong>Adawat</strong>
+ <p data-i18n="footerText">Free browser tools designed to make information easier to explore.</p>
+ <span>© 2026 Adawat</span>
+</footer>
+
+<script>
+const jobs = [
+{
+ id:1,title:"Cybersecurity Analyst",company:"Northstar Security Group",sector:"Cybersecurity",
+ salary:75000,work:"Remote",location:"United States",level:"Mid-level",
+ skills:["SIEM","Incident Response","Network Security"],
+ interview:"Explain how you investigate a security alert, prioritize incidents, and document remediation."
+},
+{
+ id:2,title:"Cloud Security Engineer",company:"Digital Infrastructure Services",sector:"Cybersecurity",
+ salary:92000,work:"Remote",location:"United States / Europe",level:"Senior",
+ skills:["AWS","Azure","IAM","Cloud Security"],
+ interview:"Discuss cloud architecture, identity management, threat modeling, and infrastructure security."
+},
+{
+ id:3,title:"Security Operations Center Analyst",company:"Enterprise Security Operations",sector:"Cybersecurity",
+ salary:68000,work:"Hybrid",location:"United Kingdom",level:"Junior",
+ skills:["SIEM","Log Analysis","Threat Detection"],
+ interview:"Describe how you distinguish false positives from genuine security incidents."
+},
+{
+ id:4,title:"Penetration Testing Consultant",company:"Infrastructure Risk Advisory",sector:"Cybersecurity",
+ salary:88000,work:"Remote",location:"Europe",level:"Senior",
+ skills:["Penetration Testing","OWASP","Python"],
+ interview:"Explain your authorized testing methodology and how you communicate technical risks."
+},
+{
+ id:5,title:"Healthcare Data Analyst",company:"Regional Health Systems",sector:"Healthcare",
+ salary:72000,work:"Hybrid",location:"United States",level:"Mid-level",
+ skills:["SQL","Power BI","Healthcare Data"],
+ interview:"Show how you use data to improve patient outcomes while protecting sensitive information."
+},
+{
+ id:6,title:"Clinical Research Coordinator",company:"Medical Research Partners",sector:"Healthcare",
+ salary:58000,work:"On-site",location:"United Kingdom",level:"Mid-level",
+ skills:["Clinical Trials","Documentation","Compliance"],
+ interview:"Discuss patient communication, study documentation, and regulatory compliance."
+},
+{
+ id:7,title:"Remote Medical Billing Specialist",company:"Healthcare Administration Services",sector:"Healthcare",
+ salary:51000,work:"Remote",location:"United States",level:"Junior",
+ skills:["Medical Coding","Billing","Healthcare Records"],
+ interview:"Explain how you handle coding accuracy, insurance claims, and confidential records."
+},
+{
+ id:8,title:"Renewable Energy Project Engineer",company:"Clean Energy Infrastructure",sector:"Renewable Energy",
+ salary:85000,work:"Hybrid",location:"Germany",level:"Senior",
+ skills:["Solar Energy","Project Management","Engineering"],
+ interview:"Discuss project feasibility, engineering constraints, and renewable energy performance."
+},
+{
+ id:9,title:"Solar Installation Project Manager",company:"Sustainable Power Solutions",sector:"Renewable Energy",
+ salary:78000,work:"On-site",location:"United States",level:"Mid-level",
+ skills:["Solar PV","Budgeting","Team Leadership"],
+ interview:"Explain how you manage installation schedules, contractors, and safety requirements."
+},
+{
+ id:10,title:"Energy Systems Data Analyst",company:"Grid Optimization Partners",sector:"Renewable Energy",
+ salary:69000,work:"Remote",location:"Europe",level:"Mid-level",
+ skills:["Python","Energy Analytics","Data Visualization"],
+ interview:"Explain how you analyze energy consumption and identify efficiency improvements."
+},
+{
+ id:11,title:"Supply Chain Risk Analyst",company:"Global Logistics Network",sector:"Logistics",
+ salary:73000,work:"Hybrid",location:"Netherlands",level:"Mid-level",
+ skills:["Supply Chain","Excel","Risk Analysis"],
+ interview:"Give an example of how you identify supply chain disruption and evaluate alternative routes."
+},
+{
+ id:12,title:"Logistics Operations Coordinator",company:"International Freight Services",sector:"Logistics",
+ salary:49000,work:"On-site",location:"United Arab Emirates",level:"Junior",
+ skills:["Inventory","Shipping","Coordination"],
+ interview:"Describe how you coordinate shipments and resolve delivery delays."
+},
+{
+ id:13,title:"Remote Procurement Specialist",company:"Essential Goods Distribution",sector:"Logistics",
+ salary:64000,work:"Remote",location:"United Kingdom",level:"Mid-level",
+ skills:["Procurement","Negotiation","Supplier Management"],
+ interview:"Explain your supplier evaluation process and how you control purchasing costs."
+},
+{
+ id:14,title:"Defense Systems Software Engineer",company:"Advanced Systems Engineering",sector:"Defense Technology",
+ salary:105000,work:"On-site",location:"United States",level:"Senior",
+ skills:["C++","Embedded Systems","Software Testing"],
+ interview:"Discuss software reliability, safety-critical engineering, testing, and compliance."
+},
+{
+ id:15,title:"Defense Cybersecurity Specialist",company:"Secure Infrastructure Technologies",sector:"Defense Technology",
+ salary:98000,work:"Hybrid",location:"United Kingdom",level:"Senior",
+ skills:["Cybersecurity","Risk Management","Compliance"],
+ interview:"Explain secure system design, threat assessment, and working within regulated environments."
+},
+{
+ id:16,title:"Systems Integration Engineer",company:"Critical Infrastructure Solutions",sector:"Defense Technology",
+ salary:82000,work:"On-site",location:"Germany",level:"Mid-level",
+ skills:["Systems Engineering","Integration","Testing"],
+ interview:"Describe how you troubleshoot complex system integration problems and document test results."
+}
+];
+
+const translations = {
+en:{
+ headerNote:"Free career research tool",
+ eyebrow:"CAREER INTELLIGENCE",
+ mainTitle:"Recession-Proof Jobs Search Engine",
+ heroDescription:"Explore career opportunities in essential industries that can remain resilient during economic uncertainty. Compare salaries, discover remote roles, and identify the skills employers need.",
+ statJobs:"Demonstration listings",statSectors:"Essential sectors",statRemote:"Remote opportunities",statSaved:"Saved opportunities",
+ adLabel:"ADVERTISEMENT SPACE",adDescription:"Reserved for a future advertising partner. No advertisement is currently displayed.",
+ searchHeading:"Explore career opportunities",searchSubheading:"Search and compare opportunities by sector, salary, and work arrangement.",
+ searchPlaceholder:"Search jobs, skills, or companies...",allSectors:"All sectors",cybersecurity:"Cybersecurity",healthcare:"Healthcare",renewable:"Renewable energy",logistics:"Logistics",defense:"Defense technology",
+ allWork:"All arrangements",remote:"Remote",hybrid:"Hybrid",onsite:"On-site",
+ highestSalary:"Highest salary",lowestSalary:"Lowest salary",sortTitle:"Job title A-Z",sortSector:"Sector",
+ clearFilters:"Clear filters",clearSaved:"Clear saved list",demoWarning:"Important: All vacancies and salary figures in this offline demonstration are illustrative examples, not verified live job advertisements. Confirm every opportunity directly with the employer before applying.",
+ savedHeading:"Your saved opportunities",savedDescription:"Keep interesting roles in a separate list on this device.",
+ howHeading:"How to use",step1Title:"1. Search for opportunities.",step1Text:"Enter a job title, company, sector, or relevant skill in the search field.",
+ step2Title:"2. Choose your industry.",step2Text:"Filter opportunities across cybersecurity, healthcare, renewable energy, logistics, and defense technology.",
+ step3Title:"3. Compare conditions.",step3Text:"Choose remote, hybrid, or on-site positions and sort results by estimated annual salary.",
+ step4Title:"4. Save interesting roles.",step4Text:"Select Save to add a role to your personal list, stored locally in your browser.",
+ step5Title:"5. Prepare your application.",step5Text:"Review the skills and interview advice, then search for the employer's official careers page.",
+ exampleHeading:"Real example",exampleTitle:"Comparing cybersecurity opportunities",
+ exampleIntro:"Imagine a professional with three years of IT experience looking for a remote cybersecurity role.",
+ exampleSalary1:"Estimated annual salary",exampleSalary2:"Alternative annual salary",exampleRole1:"Security Analyst",exampleRole2:"Cloud Security Engineer",exampleDifference:"Annual difference",exampleComparison:"Higher estimated salary",
+ exampleConclusion:"The candidate can compare both roles, identify cloud security as a valuable skill area, and prioritize relevant practical training before applying. These figures are hypothetical examples, not confirmed offers.",
+ faqHeading:"Frequently asked questions",
+ faqQ1:"1. What are recession-resistant jobs?",faqA1:"They are roles in industries that tend to maintain essential demand during economic downturns, including healthcare, cybersecurity, energy, logistics, and infrastructure.",
+ faqQ2:"2. Are these real-time job vacancies?",faqA2:"This offline version contains illustrative demonstration listings. They are not verified live vacancies. Always confirm availability with the employer.",
+ faqQ3:"3. Can I find remote jobs?",faqA3:"Yes. Use the work arrangement filter to explore remote opportunities, including fully remote and hybrid positions.",
+ faqQ4:"4. Are salary figures guaranteed?",faqA4:"No. Salaries are illustrative annual estimates in USD and may vary by employer, location, experience, and contract.",
+ faqQ5:"5. How can I improve my chances of getting hired?",faqA5:"Develop relevant technical skills, earn recognized professional certifications, customize your CV, and prepare examples that demonstrate your practical experience.",
+ relatedHeading:"Related tools",
+ related1Title:"Gold and Currency Price Monitor",related1Text:"Explore gold prices and exchange-rate information.",
+ related2Title:"Immigration and Work Visa Guides",related2Text:"Explore legal immigration and international employment pathways.",
+ related3Title:"Official Document Translator",related3Text:"Understand foreign-language documents and important terminology.",
+ related4Title:"Humanitarian Aid and Grants Finder",related4Text:"Explore financial assistance and support opportunities.",
+ footerText:"Free browser tools designed to make information easier to explore.",
+ resultCount:"Showing {n} opportunities",noResults:"No opportunities match your search. Try changing your filters.",
+ save:"Save",saved:"Saved",remove:"Remove",noSaved:"You have not saved any opportunities yet.",updated:"Demo data updated: December 11, 2026",
+ salary:"/ year",level:"Level",location:"Location",skills:"Skills",interview:"Interview preparation",work:"Work arrangement",
+ savedCountLabel:"saved",saveSuccess:"Saved to your list",removeSuccess:"Removed from your list",confirmClear:"Remove all saved opportunities?",allCleared:"Saved list cleared."
+},
+ar:{
+ headerNote:"أداة مجانية لاستكشاف الوظائف",
+ eyebrow:"ذكاء مهني",
+ mainTitle:"محرك البحث عن الوظائف المحصنة ضد الركود",
+ heroDescription:"اكتشف الفرص المهنية في القطاعات الأساسية التي قد تحافظ على الطلب خلال فترات عدم الاستقرار الاقتصادي. قارن الرواتب، واكتشف الوظائف عن بُعد، وتعرّف على المهارات التي يحتاجها أصحاب العمل.",
+ statJobs:"وظائف تجريبية",statSectors:"قطاعات أساسية",statRemote:"فرص عمل عن بُعد",statSaved:"الوظائف المحفوظة",
+ adLabel:"مساحة إعلانية",adDescription:"مساحة مخصصة لشريك إعلاني مستقبلي. لا يوجد إعلان معروض حالياً.",
+ searchHeading:"استكشف الفرص الوظيفية",searchSubheading:"ابحث وقارن الفرص حسب القطاع والراتب ونظام العمل.",
+ searchPlaceholder:"ابحث عن وظيفة أو مهارة أو شركة...",allSectors:"كل القطاعات",cybersecurity:"الأمن السيبراني",healthcare:"الرعاية الصحية",renewable:"الطاقة المتجددة",logistics:"الخدمات اللوجستية",defense:"تكنولوجيا الدفاع",
+ allWork:"كل أنظمة العمل",remote:"عن بُعد",hybrid:"هجين",onsite:"من مقر العمل",
+ highestSalary:"الأعلى راتباً",lowestSalary:"الأقل راتباً",sortTitle:"المسمى الوظيفي أبجدياً",sortSector:"حسب القطاع",
+ clearFilters:"مسح عوامل التصفية",clearSaved:"مسح قائمة المحفوظات",demoWarning:"مهم: جميع الوظائف والرواتب في هذه النسخة التجريبية غير متصلة بالإنترنت هي أمثلة توضيحية وليست إعلانات توظيف مباشرة تم التحقق منها. تأكد من توافر كل وظيفة لدى صاحب العمل قبل التقديم.",
+ savedHeading:"الفرص الوظيفية المحفوظة",savedDescription:"احتفظ بالوظائف المهمة في قائمة منفصلة على هذا الجهاز.",
+ howHeading:"كيفية الاستخدام",
+ step1Title:"1. ابحث عن الفرص الوظيفية.",step1Text:"أدخل المسمى الوظيفي أو اسم الشركة أو القطاع أو المهارة المطلوبة في مربع البحث.",
+ step2Title:"2. اختر القطاع المناسب.",step2Text:"صفِّ النتائج حسب الأمن السيبراني أو الرعاية الصحية أو الطاقة المتجددة أو الخدمات اللوجستية أو تكنولوجيا الدفاع.",
+ step3Title:"3. قارن ظروف العمل.",step3Text:"اختر العمل عن بُعد أو النظام الهجين أو العمل من مقر الشركة، ورتب النتائج حسب الراتب السنوي التقديري.",
+ step4Title:"4. احفظ الوظائف المهمة.",step4Text:"اضغط على زر الحفظ لإضافة الوظيفة إلى قائمتك الشخصية المخزنة محلياً في المتصفح.",
+ step5Title:"5. جهّز طلب التوظيف.",step5Text:"راجع المهارات المطلوبة ونصائح المقابلة، ثم ابحث عن صفحة التوظيف الرسمية للشركة.",
+ exampleHeading:"مثال عملي",exampleTitle:"مقارنة فرص العمل في الأمن السيبراني",
+ exampleIntro:"لنفترض وجود متخصص لديه ثلاث سنوات من الخبرة في تكنولوجيا المعلومات ويبحث عن وظيفة أمن سيبراني عن بُعد.",
+ exampleSalary1:"الراتب السنوي التقديري",exampleSalary2:"الراتب السنوي البديل",exampleRole1:"محلل أمن سيبراني",exampleRole2:"مهندس أمن سحابي",exampleDifference:"الفرق السنوي",exampleComparison:"زيادة في الراتب التقديري",
+ exampleConclusion:"يمكن للمتقدم مقارنة الوظيفتين واكتشاف أهمية مهارات الأمن السحابي وإعطاء الأولوية للتدريب العملي المناسب قبل التقديم. هذه الأرقام افتراضية وليست عروض عمل مؤكدة.",
+ faqHeading:"الأسئلة الشائعة",
+ faqQ1:"1. ما المقصود بالوظائف المقاومة للركود؟",faqA1:"هي الوظائف الموجودة في قطاعات تميل إلى الحفاظ على الطلب الأساسي خلال فترات الركود الاقتصادي، مثل الرعاية الصحية والأمن السيبراني والطاقة والخدمات اللوجستية والبنية التحتية.",
+ faqQ2:"2. هل الوظائف المعروضة شاغرة حالياً؟",faqA2:"تحتوي هذه النسخة التي تعمل دون اتصال بالإنترنت على وظائف تجريبية توضيحية فقط، ولم يتم التحقق من أنها شواغر حقيقية. يجب التأكد من توافر الوظيفة لدى صاحب العمل.",
+ faqQ3:"3. هل يمكن العثور على وظائف عن بُعد؟",faqA3:"نعم. استخدم فلتر نظام العمل لاستكشاف فرص العمل عن بُعد بالكامل أو بنظام العمل الهجين.",
+ faqQ4:"4. هل الرواتب المعروضة مضمونة؟",faqA4:"لا. الرواتب تقديرات سنوية توضيحية بالدولار الأمريكي، وقد تختلف حسب صاحب العمل والموقع والخبرة ونوع العقد.",
+ faqQ5:"5. كيف يمكنني زيادة فرص قبولي في الوظيفة؟",faqA5:"طوّر مهاراتك التقنية ذات الصلة، واحصل على شهادات مهنية معترف بها، وخصص سيرتك الذاتية، واستعد بأمثلة عملية توضح خبرتك.",
+ relatedHeading:"أدوات ذات صلة",
+ related1Title:"متابعة أسعار الذهب والعملات",related1Text:"استكشف أسعار الذهب ومعلومات أسعار الصرف.",
+ related2Title:"أدلة الهجرة وتأشيرات العمل",related2Text:"استكشف مسارات الهجرة القانونية وفرص العمل الدولية.",
+ related3Title:"مترجم الوثائق الرسمية",related3Text:"افهم المستندات المكتوبة بلغات أجنبية والمصطلحات المهمة.",
+ related4Title:"البحث عن المساعدات والمنح الإنسانية",related4Text:"استكشف فرص الدعم المالي والمساعدات المتاحة.",
+ footerText:"أدوات مجانية تعمل عبر المتصفح لتسهيل الوصول إلى المعلومات.",
+ resultCount:"عرض {n} فرصة وظيفية",noResults:"لا توجد وظائف تطابق البحث. جرّب تغيير عوامل التصفية.",
+ save:"حفظ",saved:"تم الحفظ",remove:"إزالة",noSaved:"لم تحفظ أي وظائف حتى الآن.",updated:"تاريخ تحديث البيانات التجريبية: 11 ديسمبر 2026",
+ salary:"/ سنوياً",level:"المستوى",location:"الموقع",skills:"المهارات",interview:"نصائح المقابلة",work:"نظام العمل",
+ savedCountLabel:"محفوظة",saveSuccess:"تمت إضافة الوظيفة إلى قائمتك",removeSuccess:"تمت إزالة الوظيفة من قائمتك",confirmClear:"هل تريد إزالة جميع الوظائف المحفوظة؟",allCleared:"تم مسح قائمة الوظائف المحفوظة."
+}
+};
+
+let language="en";
+let savedIds=[];
+try{
+ savedIds=JSON.parse(localStorage.getItem("adawat_job_saved")||"[]");
+ if(!Array.isArray(savedIds))savedIds=[];
+}catch(e){savedIds=[]}
+
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toLocaleString("en-US");
+
+function t(key){return translations[language][key]||translations.en[key]||key}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[char]);
+}
+
+function translatePage(){
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[language][key])el.textContent=translations[language][key];
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  el.placeholder=t(el.dataset.i18nPlaceholder);
+ });
+ $("languageToggle").textContent=language==="en"?"العربية":"English";
+ $("updatedLabel").textContent=t("updated");
+ render();
+}
+
+function persist(){
+ try{
+  localStorage.setItem("adawat_job_saved",JSON.stringify(savedIds));
+ }catch(e){}
+}
+
+function updateStats(){
+ $("totalJobs").textContent=jobs.length;
+ $("totalSectors").textContent=new Set(jobs.map(j=>j.sector)).size;
+ $("remoteCount").textContent=jobs.filter(j=>j.work==="Remote").length;
+ $("savedCount").textContent=savedIds.length;
+}
+
+function saveJob(id){
+ if(!savedIds.includes(id)){
+  savedIds.push(id);
+  persist();
+  render();
+ }
+}
+
+function removeJob(id){
+ savedIds=savedIds.filter(x=>x!==id);
+ persist();
+ render();
+}
+
+function renderJobs(){
+ const search=$("searchInput").value.trim().toLowerCase();
+ const sector=$("sectorFilter").value;
+ const work=$("workFilter").value;
+ const sort=$("sortFilter").value;
+
+ let filtered=jobs.filter(job=>{
+  const searchable=[
+   job.title,job.company,job.sector,job.location,job.level,
+   ...job.skills,job.interview
+  ].join(" ").toLowerCase();
+
+  return (!search||searchable.includes(search))&&
+   (sector==="all"||job.sector===sector)&&
+   (work==="all"||job.work===work);
+ });
+
+ if(sort==="salaryDesc")filtered.sort((a,b)=>b.salary-a.salary);
+ if(sort==="salaryAsc")filtered.sort((a,b)=>a.salary-b.salary);
+ if(sort==="title")filtered.sort((a,b)=>a.title.localeCompare(b.title));
+ if(sort==="sector")filtered.sort((a,b)=>a.sector.localeCompare(b.sector));
+
+ $("resultsCount").textContent=t("resultCount").replace("{n}",filtered.length);
+
+ if(!filtered.length){
+  $("jobList").innerHTML='<div class="empty">'+escapeHTML(t("noResults"))+'</div>';
+  return;
+ }
+
+ $("jobList").innerHTML=filtered.map(job=>{
+  const isSaved=savedIds.includes(job.id);
+  return `
+  <article class="job-card">
+   <div>
+    <h3 class="job-title">${escapeHTML(job.title)}</h3>
+    <div class="company">${escapeHTML(job.company)}</div>
+    <div class="tags">
+     <span class="tag sector">${escapeHTML(sectorName(job.sector))}</span>
+     <span class="tag">${escapeHTML(workName(job.work))}</span>
+     <span class="tag">${escapeHTML(levelName(job.level))}</span>
+    </div>
+    <div class="job-bottom">
+     <span class="salary">${money(job.salary)} ${escapeHTML(t("salary"))}</span>
+     <span>${escapeHTML(t("location"))}: ${escapeHTML(job.location)}</span>
+    </div>
+    <div class="muted" style="margin-top:9px"><strong>${escapeHTML(t("skills"))}:</strong> ${job.skills.map(escapeHTML).join(" · ")}</div>
+    <div class="muted" style="margin-top:7px"><strong>${escapeHTML(t("interview"))}:</strong> ${escapeHTML(job.interview)}</div>
+   </div>
+   <div class="job-actions">
+    ${isSaved?'<span class="saved-mark">✓ '+escapeHTML(t("saved"))+'</span>':''}
+    <button class="btn ${isSaved?'btn-light':'btn-primary'}" data-save="${job.id}" type="button">${escapeHTML(isSaved?t("saved"):t("save"))}</button>
+   </div>
+  </article>`;
+ }).join("");
+
+ document.querySelectorAll("[data-save]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   const id=Number(btn.dataset.save);
+   if(savedIds.includes(id))removeJob(id);
+   else saveJob(id);
+  });
+ });
+}
+
+function sectorName(value){
+ const map={
+  "Cybersecurity":"cybersecurity",
+  "Healthcare":"healthcare",
+  "Renewable Energy":"renewable",
+  "Logistics":"logistics",
+  "Defense Technology":"defense"
+ };
+ return t(map[value]||value);
+}
+function workName(value){
+ const map={Remote:"remote",Hybrid:"hybrid","On-site":"onsite"};
+ return t(map[value]||value);
+}
+function levelName(value){
+ const map={Junior:language==="ar"?"مبتدئ":"Junior",Mid-level:language==="ar"?"متوسط":"Mid-level",Senior:language==="ar"?"متقدم":"Senior"};
+ return map[value]||value;
+}
+
+function renderSaved(){
+ const saved=jobs.filter(job=>savedIds.includes(job.id));
+ $("savedSummary").textContent=saved.length+" "+t("savedCountLabel");
+ if(!saved.length){
+  $("savedList").innerHTML='<div class="empty">'+escapeHTML(t("noSaved"))+'</div>';
+  return;
+ }
+
+ $("savedList").innerHTML=saved.map(job=>`
+ <div class="saved-item">
+  <div>
+   <strong>${escapeHTML(job.title)}</strong>
+   <small>${escapeHTML(job.company)} · ${money(job.salary)}</small>
+  </div>
+  <div class="saved-actions">
+   <button type="button" class="btn btn-danger" data-remove="${job.id}">${escapeHTML(t("remove"))}</button>
+  </div>
+ </div>
+ `).join("");
+
+ document.querySelectorAll("[data-remove]").forEach(btn=>{
+  btn.addEventListener("click",()=>removeJob(Number(btn.dataset.remove)));
+ });
+}
+
+function render(){
+ updateStats();
+ renderJobs();
+ renderSaved();
+}
+
+$("languageToggle").addEventListener("click",()=>{
+ language=language==="en"?"ar":"en";
+ translatePage();
+});
+
+["searchInput","sectorFilter","workFilter","sortFilter"].forEach(id=>{
+ $(id).addEventListener(id==="searchInput"?"input":"change",renderJobs);
+});
+
+$("clearFilters").addEventListener("click",()=>{
+ $("searchInput").value="";
+ $("sectorFilter").value="all";
+ $("workFilter").value="all";
+ $("sortFilter").value="salaryDesc";
+ renderJobs();
+});
+
+$("clearSaved").addEventListener("click",()=>{
+ if(!savedIds.length)return;
+ if(confirm(t("confirmClear"))){
+  savedIds=[];
+  persist();
+  render();
+  alert(t("allCleared"));
+ }
+});
+
+translatePage();
+</script>
+</body>
+</html>
