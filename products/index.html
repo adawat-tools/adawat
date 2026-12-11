@@ -23,6 +23,8 @@ h1{font-size:27px;margin:0 0 8px}
 .pill b{color:var(--acc2);font-size:19px}
 h2{font-size:20px;margin:30px 0 12px}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ba .before{grid-column:2}
+.ba .after{grid-column:1}
 .ba figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .ba img{width:100%;display:block}
 .ba figcaption{padding:8px 12px;font-size:13.5px;color:var(--dim)}
@@ -52,8 +54,8 @@ footer{color:var(--dim);font-size:12.5px;margin-top:34px;border-top:1px solid va
 
   <h2>قبل وبعد</h2>
   <div class="ba">
-    <figure><img src="img/before-demo.jpg" alt="صورة موبايل قبل المعالجة"><figcaption>قبل — صورة موبايل عادية</figcaption></figure>
-    <figure><img src="img/after-demo.jpg" alt="نفس المنتج بعد المعالجة"><figcaption>بعد — نفس المنتج بعد المعالجة</figcaption></figure>
+    <figure class="before"><img src="img/before-demo.jpg" alt="صورة موبايل قبل المعالجة"><figcaption>قبل — صورة موبايل عادية</figcaption></figure>
+    <figure class="after"><img src="img/after-demo.jpg" alt="نفس المنتج بعد المعالجة"><figcaption>بعد — نفس المنتج بعد المعالجة</figcaption></figure>
   </div>
   <p class="note">الصورة اللي على الشمال محاكاة لصورة موبايل (إضاءة ضعيفة، ميل بسيط، تشويش) عشان توضّح الفرق. مش صورة عميل.</p>
 
