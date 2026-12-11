@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة هدف التمويل — حاسبات</title>
+<meta name="description" content="حاسبة تقولك توصل لمبلغ معين في كام شهر، أو توفر كام شهريًا عشان توصل في مدة محددة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / حاسبة هدف التمويل</div>
+  <h1>حاسبة هدف التمويل</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">حدّد المبلغ اللي عايزه، واللي معاك، والتوفير الشهري. الأداة تحسب المدة، أو تحسب التوفير المطلوب لو إنت اللي محدد المدة.</p>
+<div class="grid">
+<div><label>المبلغ اللي عايز توصله</label><input id="goal" type="number" value="100000" min="0"></div>
+<div><label>اللي معاك دلوقتي</label><input id="have" type="number" value="10000" min="0"></div>
+<div><label>بتوفر في الشهر</label><input id="save" type="number" value="3000" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>عائد سنوي متوقع (%) — اختياري</label><input id="ret" type="number" value="0" step="0.1" min="0"></div>
+<div><label>عايز توصل في كام شهر؟</label><input id="inm" type="number" value="12" min="1" max="600"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">العائد السنوي اللي بتدخله افتراض ثابت، والواقع بيتغير. لو خليته صفر، الحساب بيبقى توفير بسيط من غير أي فوايد. الأداة مش بتوصي بأي منتج استثماري.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const goal=+$('goal').value||0, have=+$('have').value||0, save=+$('save').value||0;
+  const r=(+$('ret').value||0)/100, n=Math.max(1,Math.min(600,+$('inm').value||1));
+  const i=Math.pow(1+r,1/12)-1;
+  let bal=have, months=0, contributed=0;
+  while(bal<goal && months<600){ bal=bal*(1+i)+save; contributed+=save; months++; }
+  const reached=bal>=goal;
+  const total=contributed, gain=reached?bal-have-contributed:0;
+  const growth=Math.pow(1+i,n);
+  const needMonthly = i>0 ? (goal-have*growth)*i/(growth-1) : (goal-have)/n;
+  const d=new Date(); d.setMonth(d.getMonth()+months);
+  const when=d.toLocaleDateString('ar-EG-u-nu-latn',{year:'numeric',month:'long'});
+  $('o').innerHTML=`
+   <div>${reached?'هتوصل للهدف بعد':'مش هتوصل في 50 سنة بالخطة دي'}</div>
+   <div class="big">${reached?nf(months)+' شهر':'—'}</div>
+   <div style="margin-top:6px">${reached?'يعني حوالي '+when+'.':''}</div>
+   <table>
+    <tr><th>البند</th><th>القيمة</th></tr>
+    <tr><td>الهدف</td><td>${nf(goal)}</td></tr>
+    <tr><td>المتاح دلوقتي</td><td>${nf(have)}</td></tr>
+    <tr><td>التوفير الشهري</td><td>${nf(save)}</td></tr>
+    <tr><td>إجمالي اللي هتحطه من جيبك</td><td>${nf(total)}</td></tr>
+    <tr><td>عائد إضافي من الفوايد (تقديري)</td><td>${nf(gain)}</td></tr>
+    <tr><td>عشان توصل في ${nf(n)} شهر، توفر شهريًا</td><td>${nf(Math.max(0,needMonthly))}</td></tr>
+   </table>
+   <div style="margin-top:12px">${needMonthly>save?'يعني محتاج تزود توفيرك الشهري بحوالي '+nf(needMonthly-save)+' جنيه، أو تطوّل المدة.':'خطتك كفاية للمدة اللي انت محدّدها.'}</div>`;
+}
+['goal','have','save','ret','inm'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

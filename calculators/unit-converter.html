@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل وحدات وموازين — حاسبات</title>
+<meta name="description" content="تحويل بين وحدات الطول والوزن والحجم والمساحة ودرجات الحرارة، في الاتجاهين.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / محوّل وحدات وموازين</div>
+  <h1>محوّل وحدات وموازين</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">اختار النوع والوحدة، واكتب القيمة، والأداة تحوّل فورًا وتقولك معامل التحويل في الاتجاهين.</p>
+<div class="grid">
+<div><label>النوع</label><select id="cat">
+<option value="len">طول</option><option value="mass">وزن</option><option value="vol">حجم</option><option value="temp">حرارة</option><option value="area">مساحة</option>
+</select></div>
+<div><label>القيمة</label><input id="val" type="number" value="1" step="any"></div>
+<div><label>من</label><select id="from"></select></div>
+<div><label>إلى</label><select id="to"></select></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">معاملات التحويل قياسية (مثال: البوصة = 2.54 سنتيمتر، الرطل = 0.45359237 كيلوجرام). الحرارة بتتحوّل بمعادلة مختلفة مش بمعامل ضرب.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+const U={
+ len:{m:1,km:1000,cm:0.01,mm:0.001,inch:0.0254,ft:0.3048,yd:0.9144,mile:1609.344},
+ mass:{kg:1,g:0.001,ton:1000,lb:0.45359237,oz:0.028349523125},
+ vol:{l:1,ml:0.001,m3:1000,gallon:3.785411784,cup:0.2365882365},
+ area:{m2:1,km2:1000000,cm2:0.0001,ft2:0.09290304,acre:4046.8564224,hectare:10000},
+ temp:{c:1,f:1,k:1}
+};
+const NAMES={len:{m:"متر",km:"كيلومتر",cm:"سنتيمتر",mm:"مليمتر",inch:"بوصة",ft:"قدم",yd:"ياردة",mile:"ميل"},
+ mass:{kg:"كيلوجرام",g:"جرام",ton:"طن",lb:"رطل",oz:"أونصة"},
+ vol:{l:"لتر",ml:"مليلتر",m3:"متر مكعب",gallon:"جالون",cup:"كوب"},
+ area:{m2:"متر مربع",km2:"كيلومتر مربع",cm2:"سنتيمتر مربع",ft2:"قدم مربع",acre:"فدان إنجليزي",hectare:"هكتار"},
+ temp:{c:"مئوية",f:"فهرنهايت",k:"كلفن"}};
+const cat=$('cat'), from=$('from'), to=$('to');
+const fmt=x=>{const a=Math.abs(x); if(!isFinite(x)) return "—"; if(a===0) return "0"; if(a>=1000) return nf2(x); if(a>=1) return new Intl.NumberFormat("en-US",{maximumFractionDigits:3}).format(x); return new Intl.NumberFormat("en-US",{maximumSignificantDigits:4}).format(x);};
+function fill(){
+  const u=Object.keys(U[cat.value]);
+  from.innerHTML=u.map(k=>`<option value="${k}">${NAMES[cat.value][k]}</option>`).join('');
+  to.innerHTML=from.innerHTML;
+  from.value=u[0];
+  to.value=u[1]||u[0];
+  calc();
+}
+function conv(v,f,t){
+  if(cat.value==='temp'){
+    let c = f==='c'?v : f==='f'?(v-32)*5/9 : v-273.15;
+    return t==='c'?c : t==='f'?c*9/5+32 : c+273.15;
+  }
+  return v*U[cat.value][f]/U[cat.value][t];
+}
+function calc(){
+  const v=parseFloat($('val').value)||0;
+  const out=conv(v,from.value,to.value);
+  $('o').innerHTML=`<div>${fmt(v)} ${NAMES[cat.value][from.value]} تساوي</div>
+   <div class="big">${fmt(out)} ${NAMES[cat.value][to.value]}</div>
+   <div style="margin-top:8px">1 ${NAMES[cat.value][from.value]} = ${fmt(conv(1,from.value,to.value))} ${NAMES[cat.value][to.value]}</div>
+   <div style="margin-top:4px">والعكس: 1 ${NAMES[cat.value][to.value]} = ${fmt(conv(1,to.value,from.value))} ${NAMES[cat.value][from.value]}</div>`;
+}
+cat.addEventListener('input',fill); from.addEventListener('input',calc); to.addEventListener('input',calc); $('val').addEventListener('input',calc);
+fill();
+</script>
+</body>
+</html>
