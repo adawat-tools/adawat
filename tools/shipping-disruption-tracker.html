@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping &amp; Supply Disruption Tracker - offline log for merchants</title>
+<!--
+  Offline tracker. No network requests at runtime: no scripts, fonts, images, CSS or data
+  are loaded from anywhere. It bundles no feed and cannot fetch one; every event is logged
+  by hand. Localization seam: lang/dir on the root; dynamic strings in the L object.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
+    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
+    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1180px;margin-inline:auto;padding:20px}
+  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
+  header.top .wrap{padding-block:16px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
+  section.card > h2{font-size:15px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
+  .banner strong{color:var(--warn)}
+  .banner.info{border-color:#c6d6f5;background:#eef4ff;color:#20468c}
+  .banner.info strong{color:#20468c}
+  input,select,button,textarea{font:inherit;color:inherit}
+  input[type=text],input[type=number],input[type=date],select,textarea{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
+  button:hover{background:#f3f5f8}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
+  button.danger{color:var(--bad);border-color:#efc2c5}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .fld{flex:1 1 150px;min-width:120px}
+  .fld.wide{flex:2 1 240px}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 8px;border-block-end:1px solid var(--line);text-align:start;vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700;background:#fafbfc;white-space:nowrap}
+  .mono{font-family:var(--mono)}
+  .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}
+  .b-warn{background:var(--warn-bg);color:var(--warn)}
+  .b-bad{background:var(--bad-bg);color:var(--bad)}
+  .b-neutral{background:#eef1f4;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-block-end:6px}
+  .stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .stat .n{font-size:22px;font-weight:700;font-family:var(--mono);line-height:1.1}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .bars{margin-block-start:8px}
+  .bar{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;margin-block:4px}
+  .bar .track{background:#eef1f4;border-radius:999px;height:10px;overflow:hidden}
+  .bar .fill{background:var(--accent);height:100%}
+  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+  .scroll{overflow-x:auto}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
+  .src{font-size:13px;color:var(--muted)}
+  .src li{margin-block:7px}
+  .src a{color:var(--accent)}
+  .age-note{font-size:11.5px;color:var(--muted);display:block}
+  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
+  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Shipping &amp; Supply Disruption Tracker</h1>
+    <p class="sub">Log a disruption once, keep it on this device, and read your own history back. No feed, no subscription, no account.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner" role="note">
+    <strong>Every event here is typed by a person.</strong> This page has no network access and bundles no alert feed, so it cannot
+    tell you that a port is congested or that a carrier has a backlog. What it does is keep your own record straight: what you heard,
+    from where, on what date, and what it cost you in days. Open the official sources below yourself, then log what you find.
+  </div>
+
+  <section class="card no-print">
+    <h2>1. Log a disruption</h2>
+    <p class="hint">Only the date and a description are required. Everything else helps you filter later.</p>
+    <form id="f">
+      <div class="row">
+        <div class="fld" style="flex:0 1 160px">
+          <label class="f" for="fDate">Date you learned of it</label>
+          <input id="fDate" type="date" required>
+        </div>
+        <div class="fld">
+          <label class="f" for="fCarrier">Carrier / forwarder</label>
+          <input id="fCarrier" type="text" maxlength="60" placeholder="e.g. Maersk, DHL, your forwarder">
+        </div>
+        <div class="fld" style="flex:0 1 130px">
+          <label class="f" for="fMode">Mode</label>
+          <select id="fMode">
+            <option value="sea">Sea</option><option value="air">Air</option>
+            <option value="road">Road</option><option value="rail">Rail</option>
+            <option value="multimodal">Multimodal</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label class="f" for="fFrom">From</label>
+          <input id="fFrom" type="text" maxlength="60" placeholder="e.g. Ningbo">
+        </div>
+        <div class="fld">
+          <label class="f" for="fTo">To</label>
+          <input id="fTo" type="text" maxlength="60" placeholder="e.g. Alexandria">
+        </div>
+      </div>
+      <div class="row" style="margin-block-start:10px">
+        <div class="fld">
+          <label class="f" for="fType">Type</label>
+          <select id="fType">
+            <option>Port congestion</option><option>Customs delay</option><option>Strike or labour action</option>
+            <option>Weather</option><option>Capacity or equipment shortage</option><option>Route or canal disruption</option>
+            <option>Documentation problem</option><option>Carrier service change</option><option>Other</option>
+          </select>
+        </div>
+        <div class="fld" style="flex:0 1 120px">
+          <label class="f" for="fSev">Severity</label>
+          <select id="fSev"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+        </div>
+        <div class="fld" style="flex:0 1 150px">
+          <label class="f" for="fDelay">Expected delay (days)</label>
+          <input id="fDelay" type="number" min="0" step="1" placeholder="0">
+        </div>
+        <div class="fld" style="flex:0 1 140px">
+          <label class="f" for="fStatus">Status</label>
+          <select id="fStatus"><option value="open">Open</option><option value="resolved">Resolved</option></select>
+        </div>
+        <div class="fld">
+          <label class="f" for="fRef">Your reference</label>
+          <input id="fRef" type="text" maxlength="40" placeholder="Booking, BL or order no.">
+        </div>
+      </div>
+      <div class="row" style="margin-block-start:10px">
+        <div class="fld wide">
+          <label class="f" for="fDesc">What happened</label>
+          <input id="fDesc" type="text" maxlength="160" required placeholder="One line: what changed, for which shipment">
+        </div>
+        <div class="fld wide">
+          <label class="f" for="fSrc">Where you read it</label>
+          <input id="fSrc" type="text" maxlength="120" placeholder="e.g. carrier notice, port authority page, forwarder email">
+        </div>
+        <div class="fld" style="flex:0 1 160px">
+          <label class="f" for="fSrcDate">Date of that source</label>
+          <input id="fSrcDate" type="date">
+        </div>
+        <div class="fld" style="flex:0 1 auto">
+          <button class="primary" type="submit">Add to log</button>
+        </div>
+      </div>
+      <p class="hint" id="err" style="margin-block:8px 0"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>2. Your log</h2>
+    <div class="stats" id="stats"></div>
+    <div class="bars" id="bars"></div>
+    <div class="row" style="margin-block-start:12px">
+      <div class="fld" style="flex:2 1 220px">
+        <label class="f" for="q">Search</label>
+        <input id="q" type="search" placeholder="Carrier, route, type, note">
+      </div>
+      <div class="fld" style="flex:0 1 140px">
+        <label class="f" for="fltStatus">Status</label>
+        <select id="fltStatus"><option value="">All</option><option value="open">Open</option><option value="resolved">Resolved</option></select>
+      </div>
+      <div class="fld" style="flex:0 1 140px">
+        <label class="f" for="fltMode">Mode</label>
+        <select id="fltMode"><option value="">All</option><option value="sea">Sea</option><option value="air">Air</option><option value="road">Road</option><option value="rail">Rail</option><option value="multimodal">Multimodal</option></select>
+      </div>
+    </div>
+    <div class="scroll" style="margin-block-start:12px">
+      <table id="tbl">
+        <thead><tr>
+          <th>Learned</th><th>Carrier</th><th>Mode</th><th>Route</th><th>Type</th><th>Severity</th>
+          <th>Delay</th><th>Status</th><th>What happened</th><th>Source</th><th></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty">Nothing logged yet. Add the first event above.</div>
+    <div class="toolbar no-print">
+      <button id="btnCsv" type="button">Export CSV</button>
+      <button id="btnJson" type="button">Export JSON</button>
+      <button id="btnImport" type="button">Import JSON</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+      <button id="btnPrint" type="button">Print / save as PDF</button>
+      <button id="btnClearAll" type="button" class="danger">Delete all entries</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Official and public sources to check yourself</h2>
+    <p class="hint">I opened each of these on 2026-12-11 and confirmed it loaded. None of them is wired into this page: you read them in your own browser, then type what you found into the log. Publisher terms differ, so check before republishing anything you read there.</p>
+    <ul class="src">
+      <li><a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">International Maritime Organization</a><span class="age-note">UN specialised agency for shipping. Circulars and notices on safety and security. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.emsa.europa.eu/" target="_blank" rel="noopener noreferrer">European Maritime Safety Agency</a><span class="age-note">EU agency: maritime safety and pollution information, incident reporting. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.maritime.dot.gov/" target="_blank" rel="noopener noreferrer">US Maritime Administration (MARAD)</a><span class="age-note">US government shipping advisories, including security advisories for specific regions. Checked 2026-12-11.</span></li>
+      <li><a href="https://pancanal.com/en/" target="_blank" rel="noopener noreferrer">Panama Canal Authority</a><span class="age-note">Operator of the canal: transit conditions, draft and slot notices. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.suezcanal.gov.eg/English/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Suez Canal Authority</a><span class="age-note">Operator of the canal: navigation and toll notices. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.ukmto.org/" target="_blank" rel="noopener noreferrer">UK Maritime Trade Operations (UKMTO)</a><span class="age-note">Maritime security reporting and advisories for the Red Sea, Gulf of Aden and Indian Ocean. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.mpa.gov.sg/" target="_blank" rel="noopener noreferrer">Maritime and Port Authority of Singapore</a><span class="age-note">Port notices for one of the largest transshipment hubs. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.portofrotterdam.com/en/news-and-press-releases" target="_blank" rel="noopener noreferrer">Port of Rotterdam - news and press releases</a><span class="age-note">European gateway port: operational news. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.cbp.gov/trade" target="_blank" rel="noopener noreferrer">US Customs and Border Protection - trade</a><span class="age-note">US import requirements, customs notices. Checked 2026-12-11.</span></li>
+      <li><a href="https://taxation-customs.ec.europa.eu/" target="_blank" rel="noopener noreferrer">European Commission - Taxation and Customs Union</a><span class="age-note">EU customs rules and notices. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.wcoomd.org/" target="_blank" rel="noopener noreferrer">World Customs Organization</a><span class="age-note">Customs standards, classification and valuation material. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.fedex.com/en-us/service-alerts.html" target="_blank" rel="noopener noreferrer">FedEx service alerts</a><span class="age-note">Carrier's own public service-alert page. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.dhl.com/global-en/home/tracking/service-updates.html" target="_blank" rel="noopener noreferrer">DHL service updates</a><span class="age-note">Carrier's own public service-update page. Checked 2026-12-11.</span></li>
+    </ul>
+    <p class="hint" style="margin-block-start:10px">If a carrier publishes an API or paid data feed, this offline page cannot use it. Wiring one in would mean a server, a key and licence terms, which this tool deliberately does not have.</p>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">Runs entirely in this browser tab. No network requests, no analytics, no accounts, no fees. Your log is stored in this browser profile on this device only; export a copy to keep it safe.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var L = {
+    none: "Nothing logged yet. Add the first event above.",
+    openEvents: "Open events",
+    totalEvents: "Events in log",
+    delaySum: "Expected delay, open events",
+    highSev: "High severity, open",
+    byMode: "Open events by mode",
+    needDesc: "Add one line saying what happened.",
+    needDate: "Add the date you learned of it.",
+    confirmClear: "Delete every entry in this log? This cannot be undone.",
+    confirmOne: "Delete this entry?",
+    days: "days"
+  };
+
+  var KEY = "ship.v1";
+  var state = { rows: [] };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
+    });
+  };
+  var uid = function(){ return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+  var todayIso = function(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && Array.isArray(d.rows)) state.rows = d.rows;
+    } catch(e){}
+  }
+
+  function sevBadge(s){
+    var cls = s === "high" ? "b-bad" : s === "low" ? "b-neutral" : "b-warn";
+    return '<span class="badge ' + cls + '">' + esc(s) + "</span>";
+  }
+  function statusBadge(s){
+    return '<span class="badge ' + (s === "open" ? "b-warn" : "b-ok") + '">' + esc(s) + "</span>";
+  }
+
+  function filtered(){
+    var q = $("#q").value.trim().toLowerCase();
+    var st = $("#fltStatus").value, md = $("#fltMode").value;
+    return state.rows.filter(function(r){
+      if(st && r.status !== st) return false;
+      if(md && r.mode !== md) return false;
+      if(q){
+        var hay = [r.carrier, r.from, r.to, r.type, r.desc, r.src, r.ref].join(" ").toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort(function(a, b){ return (b.date || "").localeCompare(a.date || ""); });
+  }
+
+  function renderStats(){
+    var open = state.rows.filter(function(r){ return r.status === "open"; });
+    var delay = open.reduce(function(n, r){ return n + (parseInt(r.delay, 10) || 0); }, 0);
+    var high = open.filter(function(r){ return r.sev === "high"; }).length;
+    $("#stats").innerHTML =
+      '<div class="stat"><div class="n">' + open.length + '</div><div class="k">' + esc(L.openEvents) + "</div></div>" +
+      '<div class="stat"><div class="n">' + state.rows.length + '</div><div class="k">' + esc(L.totalEvents) + "</div></div>" +
+      '<div class="stat"><div class="n">' + delay + '</div><div class="k">' + esc(L.delaySum) + "</div></div>" +
+      '<div class="stat"><div class="n">' + high + '</div><div class="k">' + esc(L.highSev) + "</div></div>";
+    var modes = ["sea","air","road","rail","multimodal"];
+    var counts = modes.map(function(m){ return { m: m, n: open.filter(function(r){ return r.mode === m; }).length }; });
+    var max = Math.max.apply(null, counts.map(function(c){ return c.n; }).concat([1]));
+    $("#bars").innerHTML = counts.map(function(c){
+      return '<div class="bar"><span>' + esc(c.m) + '</span><span class="track"><span class="fill" style="width:' +
+        Math.round((c.n / max) * 100) + '%"></span></span><span class="mono">' + c.n + "</span></div>";
+    }).join("");
+  }
+
+  function renderTable(){
+    var rows = filtered();
+    $("#tbl").hidden = rows.length === 0;
+    $("#empty").hidden = rows.length > 0;
+    $("#empty").textContent = state.rows.length ? "No entries match those filters." : L.none;
+    $("#tbody").innerHTML = rows.map(function(r){
+      return "<tr data-id=\"" + esc(r.id) + "\">" +
+        '<td class="mono">' + esc(r.date || "") + "</td>" +
+        "<td>" + esc(r.carrier || "-") + "</td>" +
+        '<td class="mono">' + esc(r.mode) + "</td>" +
+        "<td>" + esc((r.from || "?") + " &rarr; " + (r.to || "?")) + "</td>" +
+        "<td>" + esc(r.type) + "</td>" +
+        "<td>" + sevBadge(r.sev) + "</td>" +
+        '<td class="mono">' + (r.delay === "" || r.delay == null ? "-" : esc(r.delay)) + "</td>" +
+        "<td>" + statusBadge(r.status) + "</td>" +
+        "<td>" + esc(r.desc) + "</td>" +
+        '<td style="max-width:220px"><span class="age-note">' + esc(r.src || "no source noted") + (r.srcDate ? " &middot; " + esc(r.srcDate) : "") + "</span></td>" +
+        '<td style="white-space:nowrap"><button class="tiny" data-toggle="' + esc(r.id) + '" type="button">' + (r.status === "open" ? "Resolve" : "Reopen") + "</button> " +
+        '<button class="tiny danger" data-del="' + esc(r.id) + '" type="button">Delete</button></td>' +
+      "</tr>";
+    }).join("");
+  }
+
+  function render(){ renderStats(); renderTable(); }
+
+  $("#f").addEventListener("submit", function(e){
+    e.preventDefault();
+    var desc = $("#fDesc").value.trim();
+    var date = $("#fDate").value;
+    var err = !date ? L.needDate : (!desc ? L.needDesc : "");
+    $("#err").textContent = err;
+    if(err) return;
+    state.rows.push({
+      id: uid(), date: date, carrier: $("#fCarrier").value.trim(), mode: $("#fMode").value,
+      from: $("#fFrom").value.trim(), to: $("#fTo").value.trim(), type: $("#fType").value,
+      sev: $("#fSev").value, delay: $("#fDelay").value, status: $("#fStatus").value,
+      ref: $("#fRef").value.trim(), desc: desc, src: $("#fSrc").value.trim(), srcDate: $("#fSrcDate").value
+    });
+    save();
+    $("#fDesc").value = ""; $("#fDelay").value = ""; $("#fRef").value = "";
+    render();
+  });
+
+  $("#tbody").addEventListener("click", function(e){
+    var t = e.target.closest("[data-toggle]");
+    if(t){
+      var r = state.rows.find(function(x){ return x.id === t.getAttribute("data-toggle"); });
+      if(r){ r.status = r.status === "open" ? "resolved" : "open"; save(); render(); }
+      return;
+    }
+    var d = e.target.closest("[data-del]");
+    if(d){
+      if(!window.confirm(L.confirmOne)) return;
+      state.rows = state.rows.filter(function(x){ return x.id !== d.getAttribute("data-del"); });
+      save(); render();
+    }
+  });
+
+  $("#q").addEventListener("input", renderTable);
+  $("#fltStatus").addEventListener("change", renderTable);
+  $("#fltMode").addEventListener("change", renderTable);
+
+  function download(name, text, mime){
+    var blob = new Blob([text], { type: mime || "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  $("#btnCsv").addEventListener("click", function(){
+    var cols = ["date","carrier","mode","from","to","type","sev","delay","status","ref","desc","src","srcDate"];
+    var q = function(v){ var s = String(v == null ? "" : v); return '"' + s.replace(/"/g, '""') + '"'; };
+    var lines = [cols.join(",")].concat(filtered().map(function(r){ return cols.map(function(c){ return q(r[c]); }).join(","); }));
+    download("shipping-log-" + todayIso() + ".csv", lines.join("\r\n"), "text/csv");
+  });
+  $("#btnJson").addEventListener("click", function(){
+    download("shipping-log-" + todayIso() + ".json", JSON.stringify({ tool: "shipping-disruption-tracker", exported_at: new Date().toISOString(), rows: state.rows }, null, 2), "application/json");
+  });
+  $("#btnImport").addEventListener("click", function(){ $("#importFile").click(); });
+  $("#importFile").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var d = JSON.parse(String(rd.result));
+        var rows = d && Array.isArray(d.rows) ? d.rows : (Array.isArray(d) ? d : null);
+        if(!rows) throw new Error("shape");
+        rows.forEach(function(r){
+          if(!r || !r.date) return;
+          state.rows.push({
+            id: uid(), date: r.date, carrier: r.carrier || "", mode: r.mode || "sea",
+            from: r.from || "", to: r.to || "", type: r.type || "Other", sev: r.sev || "medium",
+            delay: r.delay == null ? "" : r.delay, status: r.status === "resolved" ? "resolved" : "open",
+            ref: r.ref || "", desc: r.desc || "", src: r.src || "", srcDate: r.srcDate || ""
+          });
+        });
+        save(); render();
+        $("#err").textContent = "Imported " + rows.length + " entr" + (rows.length === 1 ? "y" : "ies") + " from the file you picked.";
+      } catch(e){
+        $("#err").textContent = "That file could not be read as an export from this tool. Nothing was changed.";
+      }
+    };
+    rd.readAsText(f);
+    this.value = "";
+  });
+  $("#btnPrint").addEventListener("click", function(){ window.print(); });
+  $("#btnClearAll").addEventListener("click", function(){
+    if(!state.rows.length) return;
+    if(!window.confirm(L.confirmClear)) return;
+    state.rows = []; save(); render();
+  });
+
+  load();
+  $("#fDate").value = todayIso();
+  render();
+})();
+</script>
+</body>
+</html>
