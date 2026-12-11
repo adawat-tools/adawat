@@ -1,313 +1,1428 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بدائل مجانية للبرامج المدفوعة — الترخيص وحدود المجانية</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Free & Open Source Software Alternatives Directory | Adawat</title>
+<meta name="description" content="Discover free and open source alternatives to expensive software subscriptions. Compare design, accounting, project management, productivity and business tools.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/free-alternatives.html">
+<!-- Replace the placeholder canonical domain with the real domain before publishing. -->
+<meta property="og:title" content="Free & Open Source Software Alternatives | Adawat">
+<meta property="og:description" content="Find free software alternatives, compare features and costs, and save tools for later.">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"Adawat",
+      "applicationCategory":"UtilitiesApplication",
+      "operatingSystem":"Any",
+      "offers":{
+        "@type":"Offer",
+        "price":"0",
+        "priceCurrency":"USD"
+      },
+      "description":"A free directory for discovering and comparing open source software alternatives."
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"What is an open source alternative?",
+          "acceptedAnswer":{"@type":"Answer","text":"An open source alternative is software whose source code is publicly available under a license that allows users to inspect, use and often modify or distribute it."}
+        },
+        {
+          "@type":"Question",
+          "name":"Are all the tools in this directory completely free?",
+          "acceptedAnswer":{"@type":"Answer","text":"Many tools offer free self-hosted versions. Some also offer paid hosting, enterprise support or additional services. Always check the license and pricing before adopting a tool."}
+        },
+        {
+          "@type":"Question",
+          "name":"Can I use these tools for my business?",
+          "acceptedAnswer":{"@type":"Answer","text":"Many open source tools can be used commercially, but permissions depend on each project's license. Review the license and any additional terms before business use."}
+        },
+        {
+          "@type":"Question",
+          "name":"What is the difference between self-hosted and cloud software?",
+          "acceptedAnswer":{"@type":"Answer","text":"Self-hosted software runs on infrastructure you control, while cloud software is hosted and maintained by a service provider. Self-hosting may require server costs and technical maintenance."}
+        },
+        {
+          "@type":"Question",
+          "name":"Does this directory automatically verify software?",
+          "acceptedAnswer":{"@type":"Answer","text":"This version uses embedded demonstration data and does not connect to external repositories. Verify project activity, security, compatibility and licensing before installation."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
 <style>
 :root{
-  --ink:#14201f; --muted:#5c6b68; --line:#dfe7e4; --bg:#f5f8f7; --card:#fff;
-  --accent:#6b4b8a; --accent-soft:#f0eaf6; --warn:#7a4d00; --warn-bg:#fff5df;
-  --bad:#9b2323; --bad-bg:#fdeaea;
+  --bg:#f4f6fa;
+  --surface:#ffffff;
+  --surface2:#f8fafc;
+  --ink:#172337;
+  --muted:#718096;
+  --line:#e5eaf1;
+  --primary:#5368e8;
+  --primary-dark:#4053c7;
+  --green:#168b68;
+  --green-bg:#e7f7f0;
+  --blue-bg:#edf0ff;
+  --orange:#b7791f;
+  --orange-bg:#fff6e5;
+  --shadow:0 8px 28px rgba(30,45,75,.055);
+  --radius:15px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"DejaVu Sans",Arial,sans-serif;
-  line-height:1.75;font-size:16px}
-.wrap{max-width:1020px;margin:0 auto;padding:18px 14px 40px}
-h1{font-size:1.4rem;margin:0 0 6px;line-height:1.4}
-.sub{margin:0 0 14px;color:var(--muted);font-size:.93rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
-.card h2{font-size:1.06rem;margin:0 0 4px}
-.card p.lead{margin:0 0 10px;color:var(--muted);font-size:.9rem}
-.filters{display:grid;gap:10px;grid-template-columns:1.6fr 1fr 1fr;align-items:end}
-@media (max-width:640px){.filters{grid-template-columns:1fr}}
-label{display:block;font-weight:600;font-size:.84rem;margin-bottom:4px}
-input,select{width:100%;padding:9px 11px;border:1px solid #c8d5d1;border-radius:10px;
-  font:inherit;font-size:.94rem;background:#fff;color:var(--ink)}
-input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
-.count{font-size:.85rem;color:var(--muted);margin:10px 0 0}
-button{font:inherit;font-size:.9rem;font-weight:600;border-radius:10px;padding:8px 14px;
-  border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
-caption{text-align:right;font-weight:600;font-size:.95rem;padding:6px 0}
-th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-thead th{background:var(--accent-soft);font-size:.82rem;border-bottom:1px solid #ddd0ea}
-tbody tr:nth-child(even) td{background:#fbfafc}
-.paid{font-weight:600}
-.alt{font-weight:700;color:#3f2a58}
-.lic{font-size:.82rem;background:#f4f1f8;border:1px solid #e3daee;border-radius:8px;padding:1px 7px;display:inline-block;white-space:nowrap}
-.lim{font-size:.85rem}
-.src{font-size:.76rem;color:var(--muted);line-height:1.5}
-.src code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;
-  display:inline-block;font-size:.72rem;word-break:break-all;color:#33524d}
-.tag{display:inline-block;font-size:.72rem;border-radius:999px;padding:1px 8px;margin-inline-start:4px}
-.tag.free{background:#e8f6ee;color:#14603f}
-.tag.prop{background:#fdf0e3;color:#7a4d00}
-.tag.cat{background:#eef2f6;color:#41505e}
-ul,ol{padding-inline-start:20px;margin:8px 0}
-li{margin:4px 0;font-size:.9rem}
-.note{background:var(--warn-bg);border:1px solid #f0d9a8;color:var(--warn);border-radius:10px;
-  padding:10px 12px;font-size:.87rem;margin:12px 0 0}
-footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
-.print-only{display:none}
-@media (max-width:640px){
-  .rtable{display:block}
-  .rtable thead{display:none}
-  .rtable tbody{display:block}
-  .rtable tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:#fff}
-  .rtable td{display:block;border:none;padding:3px 0;font-size:.88rem}
-  .rtable td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.76rem;font-weight:600}
-  .rtable td:first-child{border-bottom:1px solid var(--line);margin-bottom:5px;padding-bottom:5px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
 }
-@media print{
-  body{background:#fff;font-size:10.5pt}
-  .no-print{display:none !important}
-  .print-only{display:block !important}
-  .card{border:1px solid #999;break-inside:avoid}
-  .rtable tr{break-inside:avoid;page-break-inside:avoid}
-  thead th{background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  tbody tr:nth-child(even) td{background:#fff}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,calc(100% - 36px));margin:auto}
+header{
+  background:#101827;
+  color:#fff;
+  padding:17px 0;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+.logo-icon{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  background:var(--primary);
+  border-radius:11px;
+  font-size:20px;
+}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-note{font-size:12px;color:#aab6ca}
+.lang-btn{
+  background:#273449;
+  border:1px solid #40506a;
+  color:white;
+  border-radius:9px;
+  padding:8px 15px;
+  font-weight:700;
+}
+.hero{
+  background:linear-gradient(125deg,#111e34,#202e52 65%,#34447a);
+  color:white;
+  padding:47px 0 35px;
+}
+.hero-content{max-width:780px}
+.eyebrow{
+  display:inline-flex;
+  gap:7px;
+  align-items:center;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:#aebcff;
+  margin-bottom:12px;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,45px);
+  line-height:1.17;
+  letter-spacing:-1.2px;
+  margin:0 0 15px;
+}
+.hero p{
+  max-width:700px;
+  color:#c4cee0;
+  margin:0;
+  font-size:15px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin-top:30px;
+}
+.stat{
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  padding:14px 16px;
+}
+.stat-number{font-size:25px;font-weight:800;display:block}
+.stat-label{font-size:12px;color:#b9c4d8}
+main{padding:25px 0 60px}
+.ad-slot{
+  background:#fff;
+  border:1px dashed #c8d0dc;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+  margin-bottom:23px;
+  min-height:75px;
+}
+.ad-label{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:#a0a9b7;
+  display:block;
+  margin-bottom:4px;
+}
+.ad-text{font-size:12px;color:var(--muted)}
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin:26px 0 16px;
+}
+.section-heading h2{font-size:21px;margin:0;letter-spacing:-.4px}
+.updated{font-size:11px;color:var(--muted)}
+.controls{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:17px;
+}
+.search-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 190px 180px;
+  gap:10px;
+}
+.field{
+  width:100%;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--ink);
+  border-radius:9px;
+  padding:11px 13px;
+  outline:none;
+  min-width:0;
+}
+.field:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(83,104,232,.10)}
+.search-wrap{position:relative}
+.search-wrap .field{padding-inline-start:39px}
+.search-icon{
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#8793a7;
+}
+[dir="rtl"] .search-icon{left:auto;right:13px}
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:14px;
+}
+.filter-btn{
+  padding:7px 13px;
+  background:#f3f5f9;
+  border:1px solid transparent;
+  color:#657187;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+.filter-btn.active{
+  background:var(--blue-bg);
+  border-color:#d8ddff;
+  color:var(--primary-dark);
+}
+.results-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:17px 0 12px;
+  gap:12px;
+}
+.results-count{font-size:13px;color:var(--muted)}
+.saved-toggle{
+  border:0;
+  color:var(--primary-dark);
+  background:var(--blue-bg);
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:12px;
+  font-weight:700;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.tool-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:17px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  transition:transform .18s,border-color .18s;
+}
+.tool-card:hover{transform:translateY(-3px);border-color:#cbd2f8}
+.card-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.tool-icon{
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:#eef1ff;
+  color:#5368e8;
+  font-size:21px;
+  font-weight:800;
+}
+.save-btn{
+  border:1px solid var(--line);
+  background:white;
+  color:#8390a4;
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  font-size:17px;
+}
+.save-btn.saved{color:#e09b29;background:#fff8e9;border-color:#f3dfb7}
+.tool-card h3{font-size:16px;margin:14px 0 5px;line-height:1.35}
+.tool-card p{font-size:12px;color:var(--muted);margin:0 0 14px;flex-grow:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+.tag{
+  background:#f1f3f8;
+  border-radius:5px;
+  color:#68768c;
+  font-size:10px;
+  padding:4px 8px;
+}
+.tag.free{background:var(--green-bg);color:var(--green)}
+.tag.partial{background:var(--orange-bg);color:var(--orange)}
+.card-footer{
+  border-top:1px solid #eef0f4;
+  padding-top:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.category{font-size:11px;color:#78859a}
+.details-btn{
+  background:var(--blue-bg);
+  border:0;
+  color:var(--primary-dark);
+  font-weight:700;
+  border-radius:7px;
+  padding:7px 10px;
+  font-size:11px;
+}
+.empty{
+  display:none;
+  text-align:center;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:40px 15px;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+.saved-panel{
+  display:none;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  margin:0 0 20px;
+}
+.saved-panel.show{display:block}
+.saved-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:13px;
+}
+.saved-header h3{margin:0;font-size:16px}
+.clear-btn{
+  border:1px solid #f0cccc;
+  background:#fff5f5;
+  color:#c04c4c;
+  border-radius:8px;
+  padding:7px 11px;
+  font-size:11px;
+  font-weight:700;
+}
+.saved-list{display:flex;flex-wrap:wrap;gap:8px}
+.saved-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 10px;
+  background:#f4f6fa;
+  border-radius:8px;
+  font-size:12px;
+}
+.remove-btn{
+  border:0;
+  background:none;
+  color:#c14d4d;
+  font-weight:800;
+  font-size:15px;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:rgba(13,23,40,.62);
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+.modal.open{display:flex}
+.modal-content{
+  background:white;
+  border-radius:17px;
+  width:min(520px,100%);
+  max-height:85vh;
+  overflow:auto;
+  padding:24px;
+  position:relative;
+}
+.modal-close{
+  position:absolute;
+  right:17px;
+  top:14px;
+  border:0;
+  background:#f0f2f6;
+  border-radius:8px;
+  width:32px;
+  height:32px;
+  font-size:19px;
+}
+[dir="rtl"] .modal-close{right:auto;left:17px}
+.modal-content h2{font-size:22px;margin:8px 35px 10px 0}
+.modal-content p{color:var(--muted);font-size:13px}
+.detail-line{
+  padding:12px 0;
+  border-top:1px solid var(--line);
+  font-size:13px;
+}
+.detail-line strong{display:block;margin-bottom:3px}
+.modal-link{
+  display:inline-block;
+  margin-top:14px;
+  padding:10px 15px;
+  background:var(--primary);
+  color:white;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+}
+.content-section{
+  margin-top:40px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px;
+}
+.content-section h2{font-size:21px;margin:0 0 17px}
+.steps{counter-reset:step;display:grid;gap:13px}
+.step{
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+  font-size:13px;
+  color:#5e6b80;
+}
+.step:before{
+  counter-increment:step;
+  content:counter(step);
+  flex-shrink:0;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  background:var(--blue-bg);
+  color:var(--primary);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+.example-box{
+  background:#f5f7fc;
+  border:1px solid #e7ebf5;
+  padding:17px;
+  border-radius:11px;
+  font-size:13px;
+}
+.example-numbers{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:14px;
+}
+.example-number{
+  background:white;
+  border:1px solid var(--line);
+  padding:12px;
+  border-radius:9px;
+}
+.example-number strong{display:block;font-size:19px;color:var(--green)}
+.example-number span{font-size:10px;color:var(--muted)}
+.faq-item{border-top:1px solid var(--line);padding:14px 0}
+.faq-item:first-of-type{border-top:0}
+.faq-item h3{font-size:14px;margin:0 0 6px}
+.faq-item p{font-size:12px;color:var(--muted);margin:0}
+.related-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.related-card{
+  display:block;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:13px;
+  transition:border-color .15s;
+}
+.related-card:hover{border-color:var(--primary)}
+.related-card strong{display:block;font-size:13px;margin-bottom:4px}
+.related-card span{display:block;font-size:11px;color:var(--muted)}
+footer{
+  background:#101827;
+  color:#aab6ca;
+  text-align:center;
+  padding:24px 15px;
+  font-size:12px;
+}
+footer strong{color:white}
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#172337;
+  color:white;
+  padding:11px 18px;
+  border-radius:9px;
+  font-size:12px;
+  z-index:20;
+  transition:transform .25s;
+  box-shadow:var(--shadow);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+[dir="rtl"] .toast{left:50%}
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search-row{grid-template-columns:1fr 1fr}
+  .search-wrap{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .container{width:calc(100% - 24px)}
+  .header-note{display:none}
+  .hero{padding:35px 0 27px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat{padding:11px}
+  .stat-number{font-size:21px}
+  .grid{grid-template-columns:1fr}
+  .search-row{grid-template-columns:1fr}
+  .search-wrap{grid-column:auto}
+  .section-heading{align-items:flex-start;flex-direction:column}
+  .content-section{padding:17px}
+  .example-numbers{grid-template-columns:1fr}
+  .related-grid{grid-template-columns:1fr}
+  .results-bar{align-items:flex-start}
 }
 </style>
 </head>
+
 <body>
-<div class="wrap">
 
 <header>
-  <h1>بدائل مجانية للبرامج المدفوعة</h1>
-  <p class="sub">لكل برنامج مدفوع شائع: البديل المجاني، رخصة البرنامج، وحدود النسخة المجانية — كلها متحققة من المصدر الرسمي بتاريخ <strong>١١ ديسمبر ٢٠٢٦</strong>.</p>
+  <div class="container header-inner">
+    <a href="#" class="logo" aria-label="Adawat home">
+      <span class="logo-icon">A</span>
+      <span>Adawat</span>
+    </a>
+    <div class="header-right">
+      <span class="header-note" data-i18n="headerNote">Free browser tools</span>
+      <button class="lang-btn" id="languageToggle" type="button">العربية</button>
+    </div>
+  </div>
 </header>
 
-<section class="card no-print">
-  <h2>إزاي تستخدم الدليل</h2>
-  <ol>
-    <li>دوّر باسم البرنامج اللي بتدفع فيه، أو فلتر بالقسم أو بنوع الترخيص.</li>
-    <li>اقرا عمود «حدود المجانية» قبل ما تعتمد على البديل في شغل مهم: بعض البدائل مجانية بالكامل، وبعضها نسخة مجانية بحدود.</li>
-    <li>عمود «المصدر» فيه اسم الصفحة والرابط وتاريخ التحقق. اضغط على الرابط لو عندك إنترنت عشان تشوف الوضع الحالي، لأن الشروط بتتغير.</li>
-    <li>تقدر تطبع الصفحة أو تحفظها PDF من المتصفح؛ الفلاتر بتتشال من الطباعة وكل الجدول بيتطبع.</li>
-  </ol>
-</section>
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow"><span>✦</span><span data-i18n="eyebrow">SMART SOFTWARE DIRECTORY</span></div>
+      <h1 data-i18n="heroTitle">Find Free Alternatives to Expensive Software</h1>
+      <p data-i18n="heroDescription">Discover open source and free software for design, accounting, project management, productivity and more. Compare options, explore licensing and save your favorites.</p>
+    </div>
 
-<section class="card no-print">
-  <h2>فلترة</h2>
-  <div class="filters">
-    <div><label for="q">دوّر بالاسم</label><input id="q" type="text" placeholder="مثال: Photoshop أو كلمات سر"></div>
-    <div><label for="cat">القسم</label><select id="cat"><option value="">كل الأقسام</option></select></div>
-    <div><label for="lic">نوع الترخيص</label>
-      <select id="lic">
-        <option value="">الكل</option>
-        <option value="open">مفتوح المصدر</option>
-        <option value="prop">ملكية خاصة (مجاني بحدود)</option>
-      </select></div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-number" id="totalStat">16</span>
+        <span class="stat-label" data-i18n="statTools">Listed tools</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="freeStat">0</span>
+        <span class="stat-label" data-i18n="statFree">Free options</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="categoryStat">7</span>
+        <span class="stat-label" data-i18n="statCategories">Categories</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="savedStat">0</span>
+        <span class="stat-label" data-i18n="statSaved">Your saved tools</span>
+      </div>
+    </div>
   </div>
-  <p class="count" id="count"></p>
 </section>
 
-<section class="card">
-  <h2 class="no-print">الجدول</h2>
-  <h2 class="print-only" style="display:none">الجدول — تحقق بتاريخ ١١ ديسمبر ٢٠٢٦</h2>
-  <div id="tableHost"></div>
-  <div class="note no-print" id="empty" style="display:none">مفيش نتائج مطابقة للفلتر. جرّب كلمة تانية أو شيل الفلاتر.</div>
-</section>
+<main class="container">
 
-<section class="card">
-  <h2>المنهجية والحدود</h2>
-  <ul>
-    <li>كل رخصة هنا متحققة من صفحة الرخصة أو ملف الرخصة الرسمي للبرنامج نفسه، وكل حد للنسخة المجانية متحقق من صفحة التسعير أو صفحة المنتج الرسمية. التاريخ المكتوب هو يوم التحقق.</li>
-    <li>«مفيش نسخة مدفوعة» معناها إن البرنامج مفتوح المصدر ومفيش نسخة تجارية منه بتتباع. بعض المشاريع بتقبل تبرعات أو بتقدم استضافة/دعم مدفوع اختياري، وده مكتوب في عمود الحدود.</li>
-    <li>الشروط والأسعار بتتغير. الرقم اللي في العمود صحيح يوم التحقق بس، وراجع المصدر قبل أي قرار شراء أو ترحيل شغل.</li>
-    <li>الأداة دي بتقارن البرامج مش بتقيّم جودتها. البديل المجاني مش دايمًا بيعمل كل حاجة بنفس المستوى، وخصوصًا في التوافق مع ملفات الشركات الكبيرة والدعم الفني.</li>
-    <li>التراخيص المكتوبة هي ترخيص البرنامج نفسه. ملفاتك اللي بتعملها بالبرنامج ملكك في العادة، لكن راجع شروط كل برنامج لو الشغل تجاري.</li>
-  </ul>
-  <p class="lead" style="margin-top:10px">اتشال من الدليل: أي برنامج ما قدرتش أتحقق من رخصته أو من حدود نسخته المجانية من مصدره الرسمي (زي Scribus وPhotopea وdraw.io وMattermost). مفيش أرقام مقدّرة ولا أسعار مخمّنة في الصفحة.</p>
-</section>
+  <div class="ad-slot">
+    <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+    <div class="ad-text" data-i18n="adText">Ad space available — Technology services and developer partnerships.</div>
+  </div>
 
-<footer>دليل البدائل المجانية — ملف واحد يعمل بدون إنترنت. الروابط للعرض بس ومش بتتفتح أوتوماتيك.</footer>
+  <div class="section-heading">
+    <h2 data-i18n="directoryTitle">Explore Software Alternatives</h2>
+    <span class="updated"><span data-i18n="updatedLabel">Last updated:</span> <span id="lastUpdated">December 11, 2026</span></span>
+  </div>
+
+  <section class="controls" aria-label="Search and filters">
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input class="field" id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search tools, features or categories..." autocomplete="off">
+      </div>
+      <select class="field" id="categorySelect" aria-label="Category">
+        <option value="all" data-i18n="allCategories">All categories</option>
+        <option value="design" data-i18n="catDesign">Design</option>
+        <option value="business" data-i18n="catBusiness">Business & Accounting</option>
+        <option value="project" data-i18n="catProject">Project Management</option>
+        <option value="office" data-i18n="catOffice">Office & Productivity</option>
+        <option value="development" data-i18n="catDevelopment">Development</option>
+        <option value="media" data-i18n="catMedia">Media & Communication</option>
+        <option value="security" data-i18n="catSecurity">Privacy & Security</option>
+      </select>
+      <select class="field" id="sortSelect" aria-label="Sort">
+        <option value="default" data-i18n="sortDefault">Recommended order</option>
+        <option value="name" data-i18n="sortName">Name: A to Z</option>
+        <option value="free" data-i18n="sortFree">Free options first</option>
+        <option value="category" data-i18n="sortCategory">Category</option>
+      </select>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-category="all" data-i18n="filterAll">All</button>
+      <button class="filter-btn" data-category="design" data-i18n="catDesign">Design</button>
+      <button class="filter-btn" data-category="business" data-i18n="catBusiness">Business & Accounting</button>
+      <button class="filter-btn" data-category="project" data-i18n="catProject">Project Management</button>
+      <button class="filter-btn" data-category="office" data-i18n="catOffice">Productivity</button>
+      <button class="filter-btn" data-category="development" data-i18n="catDevelopment">Development</button>
+      <button class="filter-btn" data-category="media" data-i18n="catMedia">Media</button>
+      <button class="filter-btn" data-category="security" data-i18n="catSecurity">Security</button>
+    </div>
+  </section>
+
+  <section class="saved-panel" id="savedPanel">
+    <div class="saved-header">
+      <h3 data-i18n="savedTitle">Your Saved Alternatives</h3>
+      <button class="clear-btn" id="clearSaved" data-i18n="clearSaved">Clear all</button>
+    </div>
+    <div class="saved-list" id="savedList"></div>
+  </section>
+
+  <div class="results-bar">
+    <span class="results-count" id="resultsCount">Showing 16 tools</span>
+    <button class="saved-toggle" id="savedToggle">★ <span data-i18n="showSaved">Show saved</span></button>
+  </div>
+
+  <section class="grid" id="toolGrid" aria-live="polite">
+    <div class="empty" id="emptyState">
+      <div style="font-size:30px;margin-bottom:8px">⌕</div>
+      <strong data-i18n="emptyTitle">No matching tools found</strong>
+      <p data-i18n="emptyText">Try another search or change your filters.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <div class="steps">
+      <div class="step"><span data-i18n="step1">Search for a software category, feature or specific type of paid service you want to replace.</span></div>
+      <div class="step"><span data-i18n="step2">Use the category filters and sorting options to narrow down the available alternatives.</span></div>
+      <div class="step"><span data-i18n="step3">Open a tool's details to review its purpose, pricing model, licensing considerations and website.</span></div>
+      <div class="step"><span data-i18n="step4">Save promising alternatives using the star button. Your selection stays in this browser.</span></div>
+      <div class="step"><span data-i18n="step5">Compare your shortlisted options, check their official documentation and test them before switching.</span></div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="exampleTitle">Real example</h2>
+    <div class="example-box">
+      <p data-i18n="exampleDescription">Imagine a small design team currently paying for a subscription costing $30 per month. It discovers a suitable free, open source graphics editor and decides to migrate its work.</p>
+      <div class="example-numbers">
+        <div class="example-number">
+          <strong>$30</strong>
+          <span data-i18n="exampleMonthly">Previous monthly subscription</span>
+        </div>
+        <div class="example-number">
+          <strong>$360</strong>
+          <span data-i18n="exampleAnnual">Previous annual cost</span>
+        </div>
+        <div class="example-number">
+          <strong>$360</strong>
+          <span data-i18n="exampleSaving">Potential annual savings</span>
+        </div>
+      </div>
+      <p data-i18n="exampleCaveat" style="margin:14px 0 0;font-size:11px;color:#718096">Illustrative calculation. Assumes the alternative meets the team's needs and has no hosting, support or migration costs. Actual savings depend on the selected software.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ1">1. What is an open source alternative?</h3>
+      <p data-i18n="faqA1">An open source alternative is software whose source code is publicly available under a license that allows users to inspect, use and often modify or distribute it.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="faqQ2">2. Are all the tools in this directory completely free?</h3>
+      <p data-i18n="faqA2">Many tools offer free self-hosted versions. Some also offer paid hosting, enterprise support or additional services. Always check the license and pricing before adopting a tool.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="faqQ3">3. Can I use these tools for my business?</h3>
+      <p data-i18n="faqA3">Many open source tools can be used commercially, but permissions depend on each project's license. Review the license and any additional terms before business use.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="faqQ4">4. What is the difference between self-hosted and cloud software?</h3>
+      <p data-i18n="faqA4">Self-hosted software runs on infrastructure you control, while cloud software is hosted and maintained by a service provider. Self-hosting may require server costs and technical maintenance.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-i18n="faqQ5">5. Does this directory automatically verify software?</h3>
+      <p data-i18n="faqA5">This version uses embedded demonstration data and does not connect to external repositories. Verify project activity, security, compatibility and licensing before installation.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <div class="related-grid">
+      <a class="related-card" href="gold-currency-monitor.html">
+        <strong data-i18n="related1Title">Shipping Cost Calculator</strong>
+        <span data-i18n="related1Desc">Estimate cross-border delivery, duties and taxes.</span>
+      </a>
+      <a class="related-card" href="document-organizer.html">
+        <strong data-i18n="related2Title">Official Document Translator</strong>
+        <span data-i18n="related2Desc">Understand and organize important foreign-language documents.</span>
+      </a>
+      <a class="related-card" href="../index.html">
+        <strong data-i18n="related3Title">Debt Repayment Calculator</strong>
+        <span data-i18n="related3Desc">Build repayment plans and compare debt strategies.</span>
+      </a>
+      <a class="related-card" href="shrinkflation-tracker.html">
+        <strong data-i18n="related4Title">Shrinkflation Tracker</strong>
+        <span data-i18n="related4Desc">Compare product quantities and changing unit prices.</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="tool-icon" id="modalIcon">✦</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <div class="detail-line">
+      <strong data-i18n="detailCategory">Category</strong>
+      <span id="modalCategory"></span>
+    </div>
+    <div class="detail-line">
+      <strong data-i18n="detailPricing">Pricing model</strong>
+      <span id="modalPricing"></span>
+    </div>
+    <div class="detail-line">
+      <strong data-i18n="detailLicense">License</strong>
+      <span id="modalLicense"></span>
+    </div>
+    <div class="detail-line">
+      <strong data-i18n="detailPaid">Typical paid software category</strong>
+      <span id="modalPaid"></span>
+    </div>
+    <div class="detail-line">
+      <strong data-i18n="detailNote">Important note</strong>
+      <span id="modalNote"></span>
+    </div>
+    <a class="modal-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="visitWebsite">Visit official website ↗</a>
+  </div>
 </div>
 
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  <strong>Adawat</strong> · <span data-i18n="footerText">Free tools for smarter decisions.</span>
+  <div style="margin-top:5px" data-i18n="footerDisclaimer">Demo directory. Always verify software licenses, pricing and security before adoption.</div>
+</footer>
+
 <script>
-(function(){
-  "use strict";
-  var CHECKED = "١١ ديسمبر ٢٠٢٦";
-  var CHECKED_ISO = "2026-12-11";
+"use strict";
 
-  var DATA = [
-    { paid:"Microsoft Office (Word / Excel / PowerPoint)", cat:"مكتب", alt:"LibreOffice", lic:"MPL-2.0", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة ولا حساب ولا اشتراك. بيقرا ويكتب ملفات Office، وفيه Writer وCalc وImpress وDraw.",
-      src:"LibreOffice — صفحة التراخيص", url:"https://www.libreoffice.org/about-us/licenses/" },
+const translations = {
+en:{
+ headerNote:"Free browser tools",
+ eyebrow:"SMART SOFTWARE DIRECTORY",
+ heroTitle:"Find Free Alternatives to Expensive Software",
+ heroDescription:"Discover open source and free software for design, accounting, project management, productivity and more. Compare options, explore licensing and save your favorites.",
+ statTools:"Listed tools",
+ statFree:"Free options",
+ statCategories:"Categories",
+ statSaved:"Your saved tools",
+ adLabel:"Advertisement",
+ adText:"Ad space available — Technology services and developer partnerships.",
+ directoryTitle:"Explore Software Alternatives",
+ updatedLabel:"Last updated:",
+ searchPlaceholder:"Search tools, features or categories...",
+ allCategories:"All categories",
+ catDesign:"Design",
+ catBusiness:"Business & Accounting",
+ catProject:"Project Management",
+ catOffice:"Office & Productivity",
+ catDevelopment:"Development",
+ catMedia:"Media & Communication",
+ catSecurity:"Privacy & Security",
+ sortDefault:"Recommended order",
+ sortName:"Name: A to Z",
+ sortFree:"Free options first",
+ sortCategory:"Category",
+ filterAll:"All",
+ savedTitle:"Your Saved Alternatives",
+ clearSaved:"Clear all",
+ showSaved:"Show saved",
+ hideSaved:"Hide saved",
+ results:"Showing",
+ tools:"tools",
+ tool:"tool",
+ emptyTitle:"No matching tools found",
+ emptyText:"Try another search or change your filters.",
+ freeBadge:"Free / Open Source",
+ partialBadge:"Free tier / Optional paid services",
+ details:"View details",
+ save:"Save tool",
+ remove:"Remove saved tool",
+ howTitle:"How to use",
+ step1:"Search for a software category, feature or specific type of paid service you want to replace.",
+ step2:"Use the category filters and sorting options to narrow down the available alternatives.",
+ step3:"Open a tool's details to review its purpose, pricing model, licensing considerations and website.",
+ step4:"Save promising alternatives using the star button. Your selection stays in this browser.",
+ step5:"Compare your shortlisted options, check their official documentation and test them before switching.",
+ exampleTitle:"Real example",
+ exampleDescription:"Imagine a small design team currently paying for a subscription costing $30 per month. It discovers a suitable free, open source graphics editor and decides to migrate its work.",
+ exampleMonthly:"Previous monthly subscription",
+ exampleAnnual:"Previous annual cost",
+ exampleSaving:"Potential annual savings",
+ exampleCaveat:"Illustrative calculation. Assumes the alternative meets the team's needs and has no hosting, support or migration costs. Actual savings depend on the selected software.",
+ faqTitle:"Frequently Asked Questions",
+ faqQ1:"1. What is an open source alternative?",
+ faqA1:"An open source alternative is software whose source code is publicly available under a license that allows users to inspect, use and often modify or distribute it.",
+ faqQ2:"2. Are all the tools in this directory completely free?",
+ faqA2:"Many tools offer free self-hosted versions. Some also offer paid hosting, enterprise support or additional services. Always check the license and pricing before adopting a tool.",
+ faqQ3:"3. Can I use these tools for my business?",
+ faqA3:"Many open source tools can be used commercially, but permissions depend on each project's license. Review the license and any additional terms before business use.",
+ faqQ4:"4. What is the difference between self-hosted and cloud software?",
+ faqA4:"Self-hosted software runs on infrastructure you control, while cloud software is hosted and maintained by a service provider. Self-hosting may require server costs and technical maintenance.",
+ faqQ5:"5. Does this directory automatically verify software?",
+ faqA5:"This version uses embedded demonstration data and does not connect to external repositories. Verify project activity, security, compatibility and licensing before installation.",
+ relatedTitle:"Related tools",
+ related1Title:"Shipping Cost Calculator",
+ related1Desc:"Estimate cross-border delivery, duties and taxes.",
+ related2Title:"Official Document Translator",
+ related2Desc:"Understand and organize important foreign-language documents.",
+ related3Title:"Debt Repayment Calculator",
+ related3Desc:"Build repayment plans and compare debt strategies.",
+ related4Title:"Shrinkflation Tracker",
+ related4Desc:"Compare product quantities and changing unit prices.",
+ detailCategory:"Category",
+ detailPricing:"Pricing model",
+ detailLicense:"License",
+ detailPaid:"Typical paid software category",
+ detailNote:"Important note",
+ visitWebsite:"Visit official website ↗",
+ footerText:"Free tools for smarter decisions.",
+ footerDisclaimer:"Demo directory. Always verify software licenses, pricing and security before adoption.",
+ savedEmpty:"No saved tools yet.",
+ cleared:"Saved tools cleared.",
+ savedMessage:"Added to saved tools.",
+ removedMessage:"Removed from saved tools.",
+ savedOnly:"Saved tools",
+ allTools:"All tools",
+ pricingFree:"Free / open source",
+ pricingTier:"Free tier available",
+ licenseLabel:"License information",
+ noteFree:"Check current license terms and project activity before use.",
+ noteTier:"Some features or hosted services may require payment.",
+ allSavedRemoved:"All saved items have been removed.",
+ languageChanged:"Language changed."
+},
+ar:{
+ headerNote:"أدوات مجانية تعمل عبر المتصفح",
+ eyebrow:"دليل البرمجيات الذكي",
+ heroTitle:"اكتشف بدائل مجانية للبرامج والاشتراكات المكلفة",
+ heroDescription:"اكتشف برامج مفتوحة المصدر ومجانية للتصميم والمحاسبة وإدارة المشاريع والإنتاجية وغيرها. قارن الخيارات وتعرّف على التراخيص واحفظ أدواتك المفضلة.",
+ statTools:"أدوات مدرجة",
+ statFree:"خيارات مجانية",
+ statCategories:"تصنيفات",
+ statSaved:"أدواتك المحفوظة",
+ adLabel:"إعلان",
+ adText:"مساحة إعلانية متاحة — لخدمات التقنية وشراكات المطورين.",
+ directoryTitle:"استكشف بدائل البرامج",
+ updatedLabel:"آخر تحديث:",
+ searchPlaceholder:"ابحث عن الأدوات أو المميزات أو التصنيفات...",
+ allCategories:"كل التصنيفات",
+ catDesign:"التصميم",
+ catBusiness:"الأعمال والمحاسبة",
+ catProject:"إدارة المشاريع",
+ catOffice:"المكتب والإنتاجية",
+ catDevelopment:"التطوير والبرمجة",
+ catMedia:"الإعلام والتواصل",
+ catSecurity:"الخصوصية والأمان",
+ sortDefault:"الترتيب المقترح",
+ sortName:"الاسم: أ إلى ي",
+ sortFree:"الخيارات المجانية أولاً",
+ sortCategory:"حسب التصنيف",
+ filterAll:"الكل",
+ savedTitle:"البدائل المحفوظة",
+ clearSaved:"مسح الكل",
+ showSaved:"عرض المحفوظات",
+ hideSaved:"إخفاء المحفوظات",
+ results:"عرض",
+ tools:"أدوات",
+ tool:"أداة",
+ emptyTitle:"لم يتم العثور على أدوات مطابقة",
+ emptyText:"جرّب البحث بكلمات أخرى أو غيّر عوامل التصفية.",
+ freeBadge:"مجاني / مفتوح المصدر",
+ partialBadge:"خطة مجانية / خدمات مدفوعة اختيارية",
+ details:"عرض التفاصيل",
+ save:"حفظ الأداة",
+ remove:"إزالة الأداة المحفوظة",
+ howTitle:"كيفية الاستخدام",
+ step1:"ابحث عن تصنيف برنامج أو ميزة أو نوع محدد من الخدمات المدفوعة التي تريد استبدالها.",
+ step2:"استخدم تصنيفات البحث وخيارات الترتيب لتضييق نطاق البدائل المتاحة.",
+ step3:"افتح تفاصيل الأداة لمراجعة وظيفتها ونموذج التسعير والتراخيص وموقعها الرسمي.",
+ step4:"احفظ البدائل المناسبة باستخدام زر النجمة. ستظل اختياراتك محفوظة في هذا المتصفح.",
+ step5:"قارن الخيارات التي اخترتها وراجع وثائقها الرسمية واختبرها قبل الانتقال إليها.",
+ exampleTitle:"مثال عملي",
+ exampleDescription:"لنفترض أن فريق تصميم صغير يدفع حالياً اشتراكاً بقيمة 30 دولاراً شهرياً. يعثر الفريق على برنامج تصميم رسومي مجاني ومفتوح المصدر يناسب احتياجاته ويقرر الانتقال إليه.",
+ exampleMonthly:"الاشتراك الشهري السابق",
+ exampleAnnual:"التكلفة السنوية السابقة",
+ exampleSaving:"التوفير السنوي المحتمل",
+ exampleCaveat:"حساب توضيحي يفترض أن البديل يلبي احتياجات الفريق ولا توجد تكاليف استضافة أو دعم أو انتقال. يعتمد التوفير الفعلي على البرنامج المختار.",
+ faqTitle:"الأسئلة الشائعة",
+ faqQ1:"1. ما المقصود ببديل مفتوح المصدر؟",
+ faqA1:"البديل مفتوح المصدر هو برنامج يتوفر كوده المصدري للعامة بموجب ترخيص يسمح للمستخدمين بفحصه واستخدامه، وغالباً تعديله أو إعادة توزيعه.",
+ faqQ2:"2. هل جميع الأدوات في هذا الدليل مجانية تماماً؟",
+ faqA2:"توفر أدوات كثيرة إصدارات مجانية للاستضافة الذاتية، بينما تقدم أدوات أخرى استضافة مدفوعة أو دعماً للمؤسسات وخدمات إضافية. راجع الترخيص والأسعار دائماً قبل اعتماد أي أداة.",
+ faqQ3:"3. هل يمكن استخدام هذه الأدوات في الأعمال التجارية؟",
+ faqA3:"يمكن استخدام كثير من برامج المصدر المفتوح تجارياً، لكن الصلاحيات تختلف حسب ترخيص كل مشروع. راجع الترخيص وأي شروط إضافية قبل الاستخدام التجاري.",
+ faqQ4:"4. ما الفرق بين البرامج المستضافة ذاتياً والبرامج السحابية؟",
+ faqA4:"تعمل البرامج المستضافة ذاتياً على بنية تحتية تتحكم فيها بنفسك، بينما تستضيف شركة مزودة للخدمة البرامج السحابية وتديرها. وقد تتطلب الاستضافة الذاتية تكاليف خوادم وصيانة تقنية.",
+ faqQ5:"5. هل يتحقق هذا الدليل تلقائياً من سلامة البرامج؟",
+ faqA5:"يستخدم هذا الإصدار بيانات تجريبية مدمجة ولا يتصل بمستودعات خارجية. تحقق من نشاط المشروع وأمانه وتوافقه وترخيصه قبل التثبيت.",
+ relatedTitle:"أدوات ذات صلة",
+ related1Title:"حاسبة تكاليف الشحن",
+ related1Desc:"قدّر تكاليف الشحن الدولي والرسوم والضرائب.",
+ related2Title:"مترجم الوثائق الرسمية",
+ related2Desc:"افهم الوثائق المهمة المكتوبة بلغات أجنبية ونظمها.",
+ related3Title:"حاسبة سداد الديون",
+ related3Desc:"أنشئ خطط السداد وقارن استراتيجيات التخلص من الديون.",
+ related4Title:"متتبع تقليص أحجام المنتجات",
+ related4Desc:"قارن كميات المنتجات وتغير أسعار الوحدة.",
+ detailCategory:"التصنيف",
+ detailPricing:"نموذج التسعير",
+ detailLicense:"الترخيص",
+ detailPaid:"فئة البرامج المدفوعة المقابلة",
+ detailNote:"ملاحظة مهمة",
+ visitWebsite:"زيارة الموقع الرسمي ↗",
+ footerText:"أدوات مجانية لاتخاذ قرارات أكثر ذكاءً.",
+ footerDisclaimer:"دليل تجريبي. تحقق دائماً من تراخيص البرامج وأسعارها وأمانها قبل اعتمادها.",
+ savedEmpty:"لم تحفظ أي أدوات بعد.",
+ cleared:"تم مسح الأدوات المحفوظة.",
+ savedMessage:"تمت إضافة الأداة إلى المحفوظات.",
+ removedMessage:"تمت إزالة الأداة من المحفوظات.",
+ savedOnly:"الأدوات المحفوظة",
+ allTools:"كل الأدوات",
+ pricingFree:"مجاني / مفتوح المصدر",
+ pricingTier:"تتوفر خطة مجانية",
+ licenseLabel:"معلومات الترخيص",
+ noteFree:"تحقق من شروط الترخيص الحالية ونشاط المشروع قبل الاستخدام.",
+ noteTier:"قد تتطلب بعض المميزات أو خدمات الاستضافة رسوماً.",
+ allSavedRemoved:"تمت إزالة جميع العناصر المحفوظة.",
+ languageChanged:"تم تغيير اللغة."
+}
+};
 
-    { paid:"Adobe Photoshop", cat:"تصميم وصور", alt:"GIMP", lic:"GPLv3 أو أحدث", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة ولا حساب. محرر صور نقطية بطبقات وأدوات تصحيح.",
-      src:"GIMP — ملف الرخصة في المستودع الرسمي", url:"https://gitlab.gnome.org/GNOME/gimp/-/raw/master/COPYING" },
+const categories = {
+ design:{en:"Design",ar:"التصميم"},
+ business:{en:"Business & Accounting",ar:"الأعمال والمحاسبة"},
+ project:{en:"Project Management",ar:"إدارة المشاريع"},
+ office:{en:"Office & Productivity",ar:"المكتب والإنتاجية"},
+ development:{en:"Development",ar:"التطوير والبرمجة"},
+ media:{en:"Media & Communication",ar:"الإعلام والتواصل"},
+ security:{en:"Privacy & Security",ar:"الخصوصية والأمان"}
+};
 
-    { paid:"Adobe Illustrator", cat:"تصميم وصور", alt:"Inkscape", lic:"GPLv2 أو أحدث", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. محرر رسوم متجهة (SVG).",
-      src:"Inkscape — صفحة About", url:"https://inkscape.org/about/" },
+const items = [
+ {
+ id:1,icon:"✎",name:"Vector Graphics Editor",category:"design",free:true,
+ description:"Create scalable illustrations, diagrams, logos and professional vector artwork without a recurring subscription.",
+ arDescription:"أنشئ الرسوم التوضيحية والشعارات والمخططات والرسومات المتجهة الاحترافية دون اشتراك شهري.",
+ pricing:"Free and open source",license:"GPL family license",paid:"Professional vector design software",url:"https://inkscape.org/"
+ },
+ {
+ id:2,icon:"▧",name:"Raster Image Editor",category:"design",free:true,
+ description:"Edit photographs, retouch images, work with layers and create digital artwork using a desktop image editor.",
+ arDescription:"حرر الصور الفوتوغرافية وعالج الصور واستخدم الطبقات وأنشئ أعمالاً فنية رقمية باستخدام محرر صور مكتبي.",
+ pricing:"Free and open source",license:"GPL family license",paid:"Professional photo editing software",url:"https://www.gimp.org/"
+ },
+ {
+ id:3,icon:"◇",name:"3D Modeling Suite",category:"design",free:true,
+ description:"Build 3D models, create animations, render scenes and produce visual effects for creative projects.",
+ arDescription:"أنشئ نماذج ثلاثية الأبعاد وصمم الرسوم المتحركة واعرض المشاهد والمؤثرات البصرية للمشروعات الإبداعية.",
+ pricing:"Free and open source",license:"GPL family license",paid:"Commercial 3D creation software",url:"https://www.blender.org/"
+ },
+ {
+ id:4,icon:"▤",name:"Desktop Publishing Tool",category:"design",free:true,
+ description:"Design brochures, magazines, flyers and print-ready layouts with professional page composition features.",
+ arDescription:"صمم الكتيبات والمجلات والمنشورات والتصاميم الجاهزة للطباعة باستخدام أدوات تنسيق الصفحات الاحترافية.",
+ pricing:"Free and open source",license:"GPL family license",paid:"Professional desktop publishing software",url:"https://www.scribus.net/"
+ },
+ {
+ id:5,icon:"▦",name:"Business Accounting System",category:"business",free:true,
+ description:"Manage invoices, expenses, customer records, bookkeeping and financial reports for small businesses.",
+ arDescription:"أدر الفواتير والمصروفات وسجلات العملاء والمحاسبة والتقارير المالية للشركات الصغيرة.",
+ pricing:"Free self-hosted edition",license:"GPL family license",paid:"Business accounting and invoicing software",url:"https://akaunting.com/"
+ },
+ {
+ id:6,icon:"▣",name:"Enterprise Resource Planning",category:"business",free:false,
+ description:"Manage purchasing, inventory, accounting, sales and business operations through a modular platform.",
+ arDescription:"أدر المشتريات والمخزون والمحاسبة والمبيعات وعمليات الأعمال من خلال منصة متعددة الوحدات.",
+ pricing:"Community edition with optional paid services",license:"Open source community license; check edition terms",paid:"Enterprise business management software",url:"https://erpnext.com/"
+ },
+ {
+ id:7,icon:"◫",name:"Customer Relationship Manager",category:"business",free:true,
+ description:"Organize customer contacts, sales opportunities, communication history and business relationships.",
+ arDescription:"نظم بيانات العملاء وفرص المبيعات وسجل التواصل والعلاقات التجارية.",
+ pricing:"Free and open source",license:"GPL family license",paid:"Commercial customer management software",url:"https://www.suitecrm.com/"
+ },
+ {
+ id:8,icon:"☷",name:"Project Management Platform",category:"project",free:true,
+ description:"Plan tasks, organize teams, manage deadlines and monitor projects using flexible workspaces.",
+ arDescription:"خطط المهام ونظم الفرق وأدر المواعيد النهائية وتابع المشروعات باستخدام مساحات عمل مرنة.",
+ pricing:"Free and open source",license:"AGPL family license",paid:"Professional project management platforms",url:"https://wekan.github.io/"
+ },
+ {
+ id:9,icon:"▥",name:"Kanban Task Board",category:"project",free:true,
+ description:"Visualize workflows, move tasks between stages and coordinate team responsibilities with boards.",
+ arDescription:"اعرض سير العمل بصرياً وانقل المهام بين المراحل ونسق مسؤوليات الفريق باستخدام اللوحات.",
+ pricing:"Free and open source",license:"MIT license",paid:"Visual team workflow management software",url:"https://kanboard.org/"
+ },
+ {
+ id:10,icon:"▧",name:"Office Productivity Suite",category:"office",free:true,
+ description:"Create documents, spreadsheets and presentations using a comprehensive desktop productivity suite.",
+ arDescription:"أنشئ المستندات وجداول البيانات والعروض التقديمية باستخدام حزمة مكتبية متكاملة.",
+ pricing:"Free and open source",license:"MPL family license",paid:"Commercial office productivity suites",url:"https://www.libreoffice.org/"
+ },
+ {
+ id:11,icon:"▤",name:"Knowledge Base and Notes",category:"office",free:true,
+ description:"Store research, build personal knowledge collections, organize notes and connect related information.",
+ arDescription:"احفظ الأبحاث وأنشئ مجموعات معرفية ونظم الملاحظات واربط المعلومات ذات الصلة.",
+ pricing:"Free and open source",license:"GPL family license",paid:"Subscription-based note taking software",url:"https://www.zettlr.com/"
+ },
+ {
+ id:12,icon:"⌘",name:"Code Editor",category:"development",free:true,
+ description:"Write, edit and organize source code with syntax highlighting, extensions and developer workflows.",
+ arDescription:"اكتب الأكواد المصدرية وحررها ونظمها مع تمييز الصياغة والإضافات وأدوات المطورين.",
+ pricing:"Free and open source",license:"MIT license",paid:"Commercial code editing environments",url:"https://vscodium.com/"
+ },
+ {
+ id:13,icon:"⌘",name:"Source Code Repository Manager",category:"development",free:true,
+ description:"Host source code, manage versions, review changes and collaborate on software projects.",
+ arDescription:"استضف الأكواد المصدرية وأدر الإصدارات وراجع التعديلات وتعاون في مشروعات البرمجيات.",
+ pricing:"Free and open source",license:"MIT license",paid:"Hosted source code collaboration services",url:"https://gitea.com/"
+ },
+ {
+ id:14,icon:"◉",name:"Video Editing Application",category:"media",free:true,
+ description:"Edit video clips, arrange timelines, add transitions and export finished video projects.",
+ arDescription:"حرر مقاطع الفيديو ونظم المسارات الزمنية وأضف الانتقالات وصدّر مشروعات الفيديو النهائية.",
+ pricing:"Free and open source",license:"GPL family license",paid:"Professional video editing software",url:"https://kdenlive.org/"
+ },
+ {
+ id:15,icon:"♫",name:"Digital Audio Workstation",category:"media",free:true,
+ description:"Record, arrange, edit and mix audio for podcasts, music production and other creative projects.",
+ arDescription:"سجل الصوت ونظمه وحرره وامزجه لإنتاج البودكاست والموسيقى والمشروعات الإبداعية الأخرى.",
+ pricing:"Free and open source",license:"GPL family license",paid:"Professional audio production software",url:"https://ardour.org/"
+ },
+ {
+ id:16,icon:"⬡",name:"Password Management System",category:"security",free:false,
+ description:"Store credentials, organize secure vaults and manage password access across personal and team accounts.",
+ arDescription:"احفظ بيانات تسجيل الدخول ونظم خزائن كلمات المرور وأدر الوصول الآمن للحسابات الشخصية وحسابات الفريق.",
+ pricing:"Free self-hosted option with optional paid hosting",license:"AGPL family license; check current terms",paid:"Commercial password management services",url:"https://bitwarden.com/"
+ }
+];
 
-    { paid:"Corel Painter / برامج الرسم الرقمي", cat:"تصميم وصور", alt:"Krita", lic:"GPLv3", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. برنامج رسم رقمي بفرش وطبقات.",
-      src:"Krita — ملف الرخصة في المستودع الرسمي", url:"https://invent.kde.org/graphics/krita/-/raw/master/COPYING" },
+let language="en";
+let activeCategory="all";
+let savedOnly=false;
+let savedItems=[];
+let currentModal=null;
 
-    { paid:"Autodesk Maya / 3ds Max", cat:"3D وأنيميشن", alt:"Blender", lic:"GPLv2 أو أحدث (الملفات التنفيذية بتتوزع تحت GPLv3+)", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. الشغل اللي بتعمله بيه ملكك وبتقدر تبيعه.",
-      src:"Blender — صفحة الرخصة", url:"https://www.blender.org/about/license/" },
+const $=id=>document.getElementById(id);
 
-    { paid:"Adobe Premiere Pro", cat:"فيديو", alt:"DaVinci Resolve — النسخة المجانية", lic:"ملكية خاصة، مجانية الاستخدام", kind:"prop",
-      limits:"النسخة المجانية بتشتغل بصيغ 8-bit لحد 60 إطار/ثانية ودقة لحد 3840×2160. النسخة المدفوعة بتضيف Neural Engine وFX إضافية وتقليل تشويش مكاني وزمني وتعديل نصي وmagic mask وفيلم جرين، ودقة أعلى من 4K وحتى 120 إطار/ثانية.",
-      src:"Blackmagic Design — صفحة DaVinci Resolve", url:"https://www.blackmagicdesign.com/products/davinciresolve" },
+function t(key){
+ return translations[language][key] || translations.en[key] || key;
+}
 
-    { paid:"Adobe Premiere Pro (بديل مفتوح المصدر)", cat:"فيديو", alt:"Shotcut", lic:"GPLv3", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. مونتاج فيديو بمسارات متعددة ودعم دقة 4K.",
-      src:"Shotcut — الموقع الرسمي", url:"https://www.shotcut.org/" },
+function loadSaved(){
+ try{
+  const data=JSON.parse(localStorage.getItem("adawat_idea20_saved")||"[]");
+  savedItems=Array.isArray(data)?data.filter(id=>items.some(item=>item.id===id)):[];
+ }catch(e){savedItems=[];}
+}
 
-    { paid:"Adobe Audition", cat:"صوت", alt:"Audacity", lic:"GPLv3 (وبعض الأجزاء GPLv2 أو أحدث)", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. تسجيل وتحرير صوت متعدد المسارات.",
-      src:"Audacity — ملف الرخصة", url:"https://github.com/audacity/audacity/blob/master/LICENSE.txt" },
+function storeSaved(){
+ try{
+  localStorage.setItem("adawat_idea20_saved",JSON.stringify(savedItems));
+ }catch(e){
+  showToast(language==="ar"?"تعذر الحفظ في هذا المتصفح.":"Unable to save in this browser.");
+ }
+}
 
-    { paid:"Camtasia / XSplit", cat:"فيديو", alt:"OBS Studio", lic:"GPLv2", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. تسجيل الشاشة وبث مباشر بعدد مشاهد غير محدود.",
-      src:"OBS Studio — الموقع الرسمي", url:"https://obsproject.com/" },
-
-    { paid:"WinRAR", cat:"أدوات نظام", alt:"7-Zip", lic:"LGPL (مع قيد رخصة unRAR على كود RAR)", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة ولا رسالة تجربة. بيفك ضغط RAR وZIP و7z وغيرها.",
-      src:"7-Zip — صفحة الرخصة", url:"https://www.7-zip.org/" },
-
-    { paid:"Adobe Acrobat Reader", cat:"PDF", alt:"SumatraPDF", lic:"AGPLv3", kind:"open",
-      limits:"مجاني بالكامل: بدون إعلانات وبدون برامج مرفقة. قارئ PDF وEPUB وCBZ.",
-      src:"SumatraPDF — صفحة القارئ", url:"https://www.sumatrapdfreader.org/free-pdf-reader" },
-
-    { paid:"مشغّلات وسائط مدفوعة", cat:"وسائط", alt:"VLC media player", lic:"GPLv2", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة ولا إعلانات. بيشغل معظم الصيغ بدون أكواد إضافية.",
-      src:"VideoLAN — صفحة التراخيص", url:"https://www.videolan.org/legal.html" },
-
-    { paid:"1Password / LastPass", cat:"كلمات سر وأمان", alt:"Bitwarden — الخطة المجانية", lic:"ملكية خاصة، خطة مجانية", kind:"prop",
-      limits:"الخطة المجانية: كلمات سر وأجهزة غير محدودة، ومشاركة عناصر مع مستخدم واحد تاني، وBitwarden Send. الميزات المتقدمة (تقارير صحة الخزنة، مشاركة مع أكتر من مستخدم، تخزين مرفقات) في الخطط المدفوعة.",
-      src:"Bitwarden — صفحة التسعير", url:"https://bitwarden.com/pricing/" },
-
-    { paid:"1Password (بديل محلي مفتوح المصدر)", cat:"كلمات سر وأمان", alt:"KeePassXC", lic:"GPLv3", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. قاعدة البيانات ملف محلي على جهازك، من غير حساب ولا خدمة سحابية.",
-      src:"KeePassXC — الموقع الرسمي", url:"https://keepassxc.org/" },
-
-    { paid:"Notion / Evernote", cat:"ملاحظات وإنتاجية", alt:"Obsidian", lic:"ملكية خاصة، مجاني للاستخدام الشخصي", kind:"prop",
-      limits:"مجاني للاستخدام الشخصي بدون حدود على عدد الملاحظات. المزامنة (Sync) والنشر (Publish) خدمات اختيارية مدفوعة، وفيه ترخيص تجاري اختياري 50 دولار لكل مستخدم في السنة للاستخدام في الشركات.",
-      src:"Obsidian — صفحة التسعير", url:"https://obsidian.md/pricing" },
-
-    { paid:"Evernote (بديل مفتوح المصدر)", cat:"ملاحظات وإنتاجية", alt:"Joplin", lic:"AGPL-3.0 أو أحدث", kind:"open",
-      limits:"التطبيق مجاني بالكامل ومفتوح المصدر، وتقدر تزامن ملاحظاتك على تخزينك انت (ملفات أو WebDAV أو خدمات سحابية). Joplin Cloud خدمة استضافة اختيارية مدفوعة.",
-      src:"Joplin — ملف الرخصة وصفحة الخطط", url:"https://joplinapp.org/plans/" },
-
-    { paid:"QuickBooks", cat:"محاسبة وفلوس", alt:"GnuCash", lic:"GPLv2 أو GPLv3", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. محاسبة شخصية وللشركات الصغيرة بحسابات مزدوجة.",
-      src:"GnuCash — الموقع الرسمي", url:"https://www.gnucash.org/" },
-
-    { paid:"TeamViewer", cat:"تحكم عن بعد", alt:"RustDesk", lic:"AGPLv3", kind:"open",
-      limits:"التطبيق مجاني ومفتوح المصدر، وخطة الاستضافة الذاتية (سيرفر بتاعك) مجانية. فيه خطط Pro مدفوعة للسيرفر المُدار بعدد اتصالات متزامنة أكبر.",
-      src:"RustDesk — صفحة التسعير", url:"https://rustdesk.com/pricing/" },
-
-    { paid:"Dropbox", cat:"تخزين سحابي", alt:"Nextcloud", lic:"AGPLv3 (السيرفر)", kind:"open",
-      limits:"برنامج السيرفر مجاني للاستضافة الذاتية بدون حد على عدد المستخدمين، وتطبيقات الموبايل والديسكتوب مجانية. الاستضافة المُدارة (المدفوعة) اختيارية لو مش عايز تدير سيرفر.",
-      src:"Nextcloud — صفحة التسعير", url:"https://nextcloud.com/pricing/" },
-
-    { paid:"Zoom", cat:"اجتماعات", alt:"Jitsi Meet", lic:"Apache-2.0", kind:"open",
-      limits:"مجاني ومفتوح المصدر 100%: تقدر تستخدم خدمة meet.jit.si العامة أو تستضيف نسختك بنفسك. مفيش حد على عدد المشاركين في النسخة اللي بتستضيفها، والحدود بتيجي من سيرفرك.",
-      src:"Jitsi — صفحة About Jitsi Meet", url:"https://jitsi.org/jitsi-meet/" },
-
-    { paid:"MATLAB", cat:"علمي وهندسي", alt:"GNU Octave", lic:"GPLv3", kind:"open",
-      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. لغة حسابية متوافقة مع كثير من سكربتات MATLAB، مع واجهة رسومية.",
-      src:"GNU Octave — ملف الرخصة", url:"https://raw.githubusercontent.com/gnu-octave/octave/default/COPYING" }
-  ];
-
-  var host = document.getElementById("tableHost");
-  var qEl = document.getElementById("q");
-  var catEl = document.getElementById("cat");
-  var licEl = document.getElementById("lic");
-  var countEl = document.getElementById("count");
-  var emptyEl = document.getElementById("empty");
-
-  var cats = [];
-  DATA.forEach(function(d){ if (cats.indexOf(d.cat) === -1) cats.push(d.cat); });
-  cats.forEach(function(c){
-    var o = document.createElement("option"); o.value = c; o.textContent = c; catEl.appendChild(o);
-  });
-
-  function norm(s){ return String(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه"); }
-
-  function render(){
-    var q = norm(qEl.value.trim());
-    var cat = catEl.value, lic = licEl.value;
-    var rows = DATA.filter(function(d){
-      if (cat && d.cat !== cat) return false;
-      if (lic && d.kind !== lic) return false;
-      if (q){
-        var hay = norm([d.paid, d.alt, d.cat, d.lic, d.limits].join(" "));
-        if (hay.indexOf(q) === -1) return false;
-      }
-      return true;
-    });
-
-    countEl.textContent = "ظاهر " + rows.length + " من " + DATA.length + " بديل — تحقق بتاريخ " + CHECKED + ".";
-    emptyEl.style.display = rows.length ? "none" : "block";
-    host.textContent = "";
-    if (!rows.length) return;
-
-    var t = document.createElement("table");
-    t.className = "rtable";
-    var thead = document.createElement("thead"); var trh = document.createElement("tr");
-    ["البرنامج المدفوع","البديل المجاني","الترخيص","حدود المجانية","المصدر وتاريخ التحقق"].forEach(function(h){
-      var th = document.createElement("th"); th.textContent = h; trh.appendChild(th);
-    });
-    thead.appendChild(trh); t.appendChild(thead);
-
-    var tb = document.createElement("tbody");
-    rows.forEach(function(d){
-      var tr = document.createElement("tr");
-
-      var c1 = document.createElement("td");
-      c1.setAttribute("data-label","البرنامج المدفوع");
-      var s1 = document.createElement("span"); s1.className = "paid"; s1.textContent = d.paid; c1.appendChild(s1);
-      var t1 = document.createElement("span"); t1.className = "tag cat"; t1.textContent = d.cat; c1.appendChild(t1);
-      tr.appendChild(c1);
-
-      var c2 = document.createElement("td");
-      c2.setAttribute("data-label","البديل المجاني");
-      var s2 = document.createElement("span"); s2.className = "alt"; s2.textContent = d.alt; c2.appendChild(s2);
-      tr.appendChild(c2);
-
-      var c3 = document.createElement("td");
-      c3.setAttribute("data-label","الترخيص");
-      var s3 = document.createElement("span"); s3.className = "lic"; s3.textContent = d.lic; c3.appendChild(s3);
-      var k = document.createElement("span");
-      k.className = "tag " + (d.kind === "open" ? "free" : "prop");
-      k.textContent = d.kind === "open" ? "مفتوح المصدر" : "نسخة مجانية بحدود";
-      c3.appendChild(k);
-      tr.appendChild(c3);
-
-      var c4 = document.createElement("td");
-      c4.setAttribute("data-label","حدود المجانية");
-      c4.className = "lim"; c4.textContent = d.limits;
-      tr.appendChild(c4);
-
-      var c5 = document.createElement("td");
-      c5.setAttribute("data-label","المصدر وتاريخ التحقق");
-      c5.className = "src";
-      var nm = document.createElement("div"); nm.textContent = d.src; c5.appendChild(nm);
-      var cd = document.createElement("code"); cd.textContent = d.url; c5.appendChild(cd);
-      var dt = document.createElement("div"); dt.textContent = "تاريخ التحقق: " + CHECKED; c5.appendChild(dt);
-      tr.appendChild(c5);
-
-      tb.appendChild(tr);
-    });
-    t.appendChild(tb);
-    host.appendChild(t);
+function updateLanguage(){
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[language][key]!==undefined){
+   el.textContent=translations[language][key];
   }
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const key=el.dataset.i18nPlaceholder;
+  if(translations[language][key]!==undefined){
+   el.placeholder=translations[language][key];
+  }
+ });
+ $("languageToggle").textContent=language==="en"?"العربية":"English";
+ $("savedToggle").querySelector("span").textContent=t(savedOnly?"hideSaved":"showSaved");
+ renderFilters();
+ renderSaved();
+ renderTools();
+ updateStats();
+ if(currentModal!==null)openDetails(currentModal);
+}
 
-  qEl.addEventListener("input", render);
-  catEl.addEventListener("change", render);
-  licEl.addEventListener("change", render);
-  render();
-})();
+function renderFilters(){
+ document.querySelectorAll(".filter-btn").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.category===activeCategory);
+ });
+}
+
+function updateStats(){
+ $("totalStat").textContent=items.length;
+ $("freeStat").textContent=items.filter(x=>x.free).length;
+ $("categoryStat").textContent=Object.keys(categories).length;
+ $("savedStat").textContent=savedItems.length;
+}
+
+function getCategoryName(category){
+ return categories[category][language];
+}
+
+function getVisibleItems(){
+ const search=$("searchInput").value.toLowerCase().trim();
+ const category=$("categorySelect").value;
+ let filtered=items.filter(item=>{
+  const localizedDescription=language==="ar"?item.arDescription:item.description;
+  const searchText=[
+   item.name,
+   item.description,
+   item.arDescription,
+   item.pricing,
+   item.paid,
+   getCategoryName(item.category)
+  ].join(" ").toLowerCase();
+
+  return (category==="all"||item.category===category) &&
+   (activeCategory==="all"||item.category===activeCategory) &&
+   (!search||searchText.includes(search)) &&
+   (!savedOnly||savedItems.includes(item.id));
+ });
+
+ const sort=$("sortSelect").value;
+ if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sort==="free")filtered.sort((a,b)=>Number(b.free)-Number(a.free));
+ if(sort==="category")filtered.sort((a,b)=>a.category.localeCompare(b.category));
+ return filtered;
+}
+
+function renderTools(){
+ const grid=$("toolGrid");
+ const visible=getVisibleItems();
+
+ grid.querySelectorAll(".tool-card").forEach(el=>el.remove());
+ $("emptyState").style.display=visible.length?"none":"block";
+
+ visible.forEach(item=>{
+  const card=document.createElement("article");
+  card.className="tool-card";
+
+  const top=document.createElement("div");
+  top.className="card-top";
+
+  const icon=document.createElement("div");
+  icon.className="tool-icon";
+  icon.textContent=item.icon;
+
+  const save=document.createElement("button");
+  save.className="save-btn"+(savedItems.includes(item.id)?" saved":"");
+  save.type="button";
+  save.textContent=savedItems.includes(item.id)?"★":"☆";
+  save.title=savedItems.includes(item.id)?t("remove"):t("save");
+  save.setAttribute("aria-label",save.title);
+  save.addEventListener("click",()=>toggleSaved(item.id));
+
+  top.append(icon,save);
+
+  const title=document.createElement("h3");
+  title.textContent=item.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=language==="ar"?item.arDescription:item.description;
+
+  const tags=document.createElement("div");
+  tags.className="tags";
+
+  const pricing=document.createElement("span");
+  pricing.className="tag "+(item.free?"free":"partial");
+  pricing.textContent=t(item.free?"freeBadge":"partialBadge");
+
+  const category=document.createElement("span");
+  category.className="tag";
+  category.textContent=getCategoryName(item.category);
+  tags.append(pricing,category);
+
+  const footer=document.createElement("div");
+  footer.className="card-footer";
+
+  const cat=document.createElement("span");
+  cat.className="category";
+  cat.textContent=getCategoryName(item.category);
+
+  const details=document.createElement("button");
+  details.className="details-btn";
+  details.type="button";
+  details.textContent=t("details");
+  details.addEventListener("click",()=>openDetails(item.id));
+
+  footer.append(cat,details);
+  card.append(top,title,desc,tags,footer);
+  grid.insertBefore(card,$("emptyState"));
+ });
+
+ $("resultsCount").textContent=t("results")+" "+visible.length+" "+t(visible.length===1?"tool":"tools");
+ updateStats();
+}
+
+function toggleSaved(id){
+ if(savedItems.includes(id)){
+  savedItems=savedItems.filter(x=>x!==id);
+  showToast(t("removedMessage"));
+ }else{
+  savedItems.push(id);
+  showToast(t("savedMessage"));
+ }
+ storeSaved();
+ renderSaved();
+ renderTools();
+}
+
+function renderSaved(){
+ const panel=$("savedPanel");
+ const list=$("savedList");
+ list.innerHTML="";
+ panel.classList.toggle("show",savedOnly||savedItems.length>0);
+
+ if(!savedItems.length){
+  const empty=document.createElement("span");
+  empty.style.color="var(--muted)";
+  empty.style.fontSize="12px";
+  empty.textContent=t("savedEmpty");
+  list.appendChild(empty);
+ }
+
+ savedItems.forEach(id=>{
+  const item=items.find(x=>x.id===id);
+  if(!item)return;
+
+  const wrapper=document.createElement("div");
+  wrapper.className="saved-item";
+
+  const name=document.createElement("span");
+  name.textContent=item.icon+" "+item.name;
+
+  const remove=document.createElement("button");
+  remove.className="remove-btn";
+  remove.type="button";
+  remove.textContent="×";
+  remove.title=t("remove");
+  remove.setAttribute("aria-label",t("remove"));
+  remove.addEventListener("click",()=>toggleSaved(id));
+
+  wrapper.append(name,remove);
+  list.appendChild(wrapper);
+ });
+}
+
+function openDetails(id){
+ const item=items.find(x=>x.id===id);
+ if(!item)return;
+
+ currentModal=id;
+ $("modalIcon").textContent=item.icon;
+ $("modalTitle").textContent=item.name;
+ $("modalDescription").textContent=language==="ar"?item.arDescription:item.description;
+ $("modalCategory").textContent=getCategoryName(item.category);
+ $("modalPricing").textContent=t(item.free?"pricingFree":"pricingTier");
+ $("modalLicense").textContent=item.license;
+ $("modalPaid").textContent=language==="ar"?getPaidArabic(item.id):item.paid;
+ $("modalNote").textContent=t(item.free?"noteFree":"noteTier");
+ $("modalLink").href=item.url;
+ $("detailsModal").classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function getPaidArabic(id){
+ const labels={
+ 1:"برامج تصميم الرسوم المتجهة الاحترافية",
+ 2:"برامج تحرير الصور الفوتوغرافية",
+ 3:"برامج إنشاء الرسوم ثلاثية الأبعاد",
+ 4:"برامج تصميم المطبوعات الاحترافية",
+ 5:"برامج المحاسبة والفواتير التجارية",
+ 6:"برامج إدارة موارد المؤسسات",
+ 7:"برامج إدارة علاقات العملاء",
+ 8:"منصات إدارة المشروعات الاحترافية",
+ 9:"برامج إدارة سير عمل الفرق",
+ 10:"حزم البرامج المكتبية التجارية",
+ 11:"برامج تدوين الملاحظات المدفوعة",
+ 12:"بيئات تحرير الأكواد التجارية",
+ 13:"خدمات استضافة الأكواد والتعاون",
+ 14:"برامج تحرير الفيديو الاحترافية",
+ 15:"برامج إنتاج الصوت الاحترافية",
+ 16:"خدمات إدارة كلمات المرور التجارية"
+ };
+ return labels[id]||"برامج تجارية مدفوعة";
+}
+
+function closeDetails(){
+ $("detailsModal").classList.remove("open");
+ document.body.style.overflow="";
+ currentModal=null;
+}
+
+function showToast(message){
+ const toast=$("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>toast.classList.remove("show"),2300);
+}
+
+$("languageToggle").addEventListener("click",()=>{
+ language=language==="en"?"ar":"en";
+ updateLanguage();
+});
+
+$("searchInput").addEventListener("input",renderTools);
+$("categorySelect").addEventListener("change",renderTools);
+$("sortSelect").addEventListener("change",renderTools);
+
+$("filters").addEventListener("click",e=>{
+ const btn=e.target.closest(".filter-btn");
+ if(!btn)return;
+ activeCategory=btn.dataset.category;
+ $("categorySelect").value="all";
+ renderFilters();
+ renderTools();
+});
+
+$("savedToggle").addEventListener("click",()=>{
+ savedOnly=!savedOnly;
+ $("savedToggle").querySelector("span").textContent=t(savedOnly?"hideSaved":"showSaved");
+ renderSaved();
+ renderTools();
+});
+
+$("clearSaved").addEventListener("click",()=>{
+ savedItems=[];
+ storeSaved();
+ renderSaved();
+ renderTools();
+ showToast(t("cleared"));
+});
+
+$("modalClose").addEventListener("click",closeDetails);
+$("detailsModal").addEventListener("click",e=>{
+ if(e.target===$("detailsModal"))closeDetails();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeDetails();
+});
+
+function init(){
+ loadSaved();
+ $("lastUpdated").textContent=new Intl.DateTimeFormat(language==="ar"?"ar-EG":"en-US",{
+  year:"numeric",month:"long",day:"numeric"
+ }).format(new Date(2026,11,11));
+ updateLanguage();
+}
+
+init();
 </script>
+
 </body>
 </html>
