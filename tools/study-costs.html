@@ -1,171 +1,1780 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study costs and scholarships — dated snapshot (11 Dec 2026) — Adawat</title>
-<meta name="description" content="What official sources publish about tuition, living costs and visa proof for Germany, the UK, Canada and Türkiye, four university examples, funding windows with live status, and a total-cost calculator.">
-<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/study-costs.html">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
-<link rel="stylesheet" href="../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these tuition figures the price I will pay?","acceptedAnswer":{"@type":"Answer","text":"No. They are what the named source published on 11 December 2026 for a named programme and academic year. The binding number is the one in your admission offer."}},{"@type":"Question","name":"Why do some numbers say derived?","acceptedAnswer":{"@type":"Answer","text":"A source often publishes a monthly figure only. When the yearly amount is a multiplication it is labelled derived, so you can see it is arithmetic rather than a published number."}},{"@type":"Question","name":"How is the funding status calculated?","acceptedAnswer":{"@type":"Answer","text":"In your browser, from your device date compared with the published window. When a body publishes only a month without a day, the page says so instead of inventing a day."}},{"@type":"Question","name":"Does the calculator use a live exchange rate?","acceptedAnswer":{"@type":"Answer","text":"No. You type the rate yourself and the result depends on it alone. Nothing is sent anywhere."}},{"@type":"Question","name":"Does the visa proof amount equal the cost of study?","acceptedAnswer":{"@type":"Answer","text":"No. It is a threshold for the visa application, not a budget, and tuition is usually added on top of it."}}]}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Compare fully funded international scholarships, tuition fees, living costs, accommodation, travel support and application deadlines in stable study destinations.">
+  <title>Fully Funded Scholarships & Study Cost Comparison | Adawat</title>
+
+  <!-- Replace the placeholder domain with the real domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/study-costs.html">
+
+  <meta property="og:title" content="Fully Funded Scholarships & Study Cost Comparison | Adawat">
+  <meta property="og:description" content="Explore and compare international scholarships, funding coverage, living costs and application deadlines using a free offline scholarship comparison tool.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "description": "A free browser-based tool for comparing international scholarship opportunities, funding coverage, living expenses and application deadlines.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does fully funded mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A fully funded scholarship generally covers tuition and may include accommodation, living allowances, health insurance and travel expenses. Coverage differs by scholarship, so always verify the official terms."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are these scholarship opportunities currently open?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The included opportunities are illustrative demonstration records. Their deadlines and availability must be verified through the official scholarship provider before applying."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I apply without IELTS or TOEFL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Some universities accept alternative language certificates, previous education in English or internal assessments. Requirements vary by institution and program."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a scholarship pay for flights and accommodation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Some programs include accommodation allowances or international travel support, while others only cover tuition and monthly stipends. Check the individual funding conditions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this scholarship comparison tool free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The calculator works locally in your browser, requires no subscription and stores saved scholarships on your device."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #102a43;
+      --navy2: #183d59;
+      --blue: #2878b8;
+      --blue-light: #eaf4fc;
+      --teal: #138a83;
+      --green: #16835d;
+      --green-light: #e7f6ee;
+      --orange: #d58a31;
+      --orange-light: #fff5e7;
+      --red: #c45151;
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --text: #233649;
+      --muted: #718096;
+      --border: #e2e9f0;
+      --shadow: 0 5px 22px rgba(20, 45, 70, .06);
+      --radius: 13px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 17px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      color: #b6cbdc;
+      font-weight: 400;
+      letter-spacing: .3px;
+    }
+
+    .language-btn {
+      border: 1px solid #7791a8;
+      background: transparent;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .language-btn:hover { background: #294963; }
+
+    .hero {
+      padding: 37px 0 25px;
+      background: linear-gradient(120deg, #102a43, #1d5271);
+      color: white;
+    }
+
+    .hero h1 {
+      max-width: 750px;
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .hero p {
+      max-width: 750px;
+      color: #d5e3ee;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      color: #d8f0ff;
+      padding: 5px 11px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 13px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      padding: 15px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      line-height: 1.3;
+    }
+
+    .stat span {
+      color: #c9dce9;
+      font-size: 12px;
+    }
+
+    main { padding: 23px 0 55px; }
+
+    .ad-slot {
+      min-height: 86px;
+      background: #edf1f5;
+      border: 1px dashed #b7c4d1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 23px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .ad-slot strong {
+      font-size: 10px;
+      letter-spacing: 1.3px;
+      margin-bottom: 4px;
+    }
+
+    .ad-slot span { font-size: 12px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    h3 {
+      font-size: 16px;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0 0;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #53677a;
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 0 11px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(40,120,184,.1);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .result-count {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btn {
+      border: 0;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .15s;
+    }
+
+    .btn-primary { background: var(--blue); color: white; }
+    .btn-primary:hover { background: #1c639b; }
+
+    .btn-secondary {
+      background: #eef3f7;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #e2ebf2; }
+
+    .btn-danger {
+      color: var(--red);
+      background: #fff0f0;
+      border: 1px solid #f4dddd;
+    }
+
+    .scholarship-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .scholarship-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 17px;
+      background: white;
+      transition: .18s;
+      min-width: 0;
+    }
+
+    .scholarship-card:hover {
+      border-color: #a6c9e4;
+      box-shadow: 0 5px 16px rgba(30,70,100,.06);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .country {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .level {
+      font-size: 11px;
+      background: var(--blue-light);
+      color: #28658f;
+      border-radius: 5px;
+      padding: 4px 7px;
+      white-space: nowrap;
+    }
+
+    .coverage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .tag {
+      font-size: 11px;
+      border-radius: 5px;
+      padding: 4px 7px;
+      background: #f0f3f6;
+      color: #53677a;
+    }
+
+    .tag.yes {
+      background: var(--green-light);
+      color: #16734f;
+    }
+
+    .tag.no {
+      background: #fff1eb;
+      color: #b15a38;
+    }
+
+    .card-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .detail-label {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .detail-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .deadline {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .save-btn {
+      border: 1px solid #cbd9e5;
+      border-radius: 7px;
+      background: white;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+    }
+
+    .save-btn.saved {
+      background: var(--green-light);
+      color: var(--green);
+      border-color: #b8e0cc;
+    }
+
+    .save-btn:hover { border-color: var(--blue); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 12px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state strong {
+      display: block;
+      font-size: 16px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .saved-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f6fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+
+    .saved-item strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .saved-item small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .remove-btn {
+      background: white;
+      border: 1px solid #e6c9c9;
+      color: var(--red);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 11px;
+    }
+
+    .last-updated {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: end;
+      margin-top: 12px;
+    }
+
+    .notice {
+      border-left: 3px solid var(--orange);
+      background: var(--orange-light);
+      padding: 12px 14px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #75552d;
+      margin-top: 17px;
+    }
+
+    [dir="rtl"] .notice {
+      border-left: 0;
+      border-right: 3px solid var(--orange);
+    }
+
+    .content-section {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin-top: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .content-section > p {
+      color: #596d7e;
+      font-size: 14px;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #53677a;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 29px;
+      height: 29px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-weight: 800;
+      border-radius: 8px;
+    }
+
+    .example-box {
+      background: #f5f9fc;
+      border: 1px solid #e2edf5;
+      border-radius: 10px;
+      padding: 17px;
+      margin-top: 14px;
+    }
+
+    .example-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .example-table th, .example-table td {
+      padding: 10px;
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .example-table th {
+      color: var(--navy);
+      background: #edf4f9;
+    }
+
+    .example-result {
+      color: var(--green);
+      font-weight: 800;
+      margin-top: 13px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:last-child { border-bottom: 0; }
+
+    .faq-item h3 { margin-bottom: 6px; }
+    .faq-item p { margin: 0; font-size: 13px; color: #637587; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-top: 15px;
+    }
+
+    .related-link {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px;
+      background: #fbfdff;
+    }
+
+    .related-link strong {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .related-link span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #c6d5e1;
+      text-align: center;
+      padding: 22px 12px;
+      font-size: 12px;
+    }
+
+    footer strong { color: white; }
+
+    [dir="rtl"] {
+      font-family: Arial, Tahoma, sans-serif;
+    }
+
+    [dir="rtl"] .steps li { flex-direction: row; }
+
+    [dir="rtl"] .card-top,
+    [dir="rtl"] .card-footer,
+    [dir="rtl"] .saved-item {
+      flex-direction: row;
+    }
+
+    [dir="rtl"] .last-updated { text-align: start; }
+
+    @media(max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .scholarship-grid { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 480px) {
+      .container { width: calc(100% - 22px); }
+      .hero { padding: 27px 0 21px; }
+      .stats { gap: 8px; }
+      .stat { padding: 11px; }
+      .stat strong { font-size: 21px; }
+      .filters { grid-template-columns: 1fr; }
+      .panel, .content-section { padding: 15px; }
+      .related-grid { grid-template-columns: 1fr; }
+      .card-details { grid-template-columns: 1fr 1fr; }
+      .example-table { font-size: 11px; }
+      .example-table th, .example-table td { padding: 7px 5px; }
+    }
+  </style>
 </head>
-<body data-title-ar="مقارنة تكاليف الدراسة والمنح، نسخة مؤرخة — صندوق الأدوات" data-title-en="Study costs and scholarships — dated snapshot — Adawat">
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
-<main class="wrap">
-  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
-  <h1 data-ar="مقارنة تكاليف الدراسة والمنح — نسخة مؤرخة ١١ ديسمبر ٢٠٢٦" data-en="Study costs and scholarships — dated snapshot, 11 December 2026">Study costs and scholarships — dated snapshot</h1>
-  <p class="lead" data-ar="الأرقام اللي الجهات الرسمية بتنشرها فعلاً عن الرسوم والمعيشة وإثبات التأشيرة، مع أربع أمثلة جامعية، ومواعيد المنح وحالتها النهارده، وحاسبة تكلفة كلية. الأرقام منشورة بتاريخ ١١ ديسمبر ٢٠٢٦ ومصادرها مذكورة." data-en="What official bodies actually publish about tuition, living costs and visa proof, four documented university examples, funding windows with their status today, and a total-cost calculator. Figures as published on 11 December 2026, sources listed.">What official sources publish, dated 11 December 2026, with sources.</p>
 
-  <h2 data-ar="١. الأرقام الوطنية الرسمية" data-en="1. Official national figures">1. Official national figures</h2>
-  <p data-ar="ما تنشره الجهة الرسمية فعلاً: رسوم، مساهمات، ومبلغ الإثبات المالي. الأرقام المشتقة (زي شهري × ١٢) موسومة بأنها محسوبة." data-en="What the official body publishes: fees, contributions and the financial proof threshold. Derived figures (such as monthly x 12) are labelled as calculated.">Published figures only; derived ones are labelled.</p>
+<body>
 
-  <div class="panel"><h3 style="margin-top:0">🇩🇪 <span data-ar="ألمانيا" data-en="Germany">Germany</span></h3>
-    <p><b data-ar="الرسوم" data-en="Tuition">Tuition</b>: <span data-ar="لا رسوم في معظم الجامعات الحكومية للبكالوريوس ومعظم الماجستير. استثناء معلن: بادن-فورتمبيرغ ١٫٥٠٠ يورو لكل فصل على غير مواطني الاتحاد الأوروبي، وبافاريا قد تفرض رسوماً تحددها كل جامعة." data-en="No tuition at most public universities for bachelor's and most master's. Stated exception: Baden-Württemberg charges EUR 1,500 per semester for non-EU citizens, and Bavaria may charge fees set by each university.">No tuition at most public universities; Baden-Württemberg EUR 1,500/semester for non-EU.</span></p>
-    <p><b data-ar="مساهمة فصلية إلزامية" data-en="Mandatory semester contribution">Semester contribution</b>: <span data-ar="٧٠ إلى ٤٣٠ يورو لكل فصل، تُدفع عند التسجيل وقبل كل فصل." data-en="EUR 70 to 430 per semester, paid at enrolment and before each semester.">EUR 70–430 per semester.</span></p>
-    <p><b data-ar="المعيشة" data-en="Living">Living</b>: <span data-ar="٩٠٠ إلى ١٫٢٠٠ يورو شهرياً حسب المدينة (مسح ٢٠٢٣ يذكر متوسط ٨٧٦ يورو)." data-en="EUR 900 to 1,200 per month depending on the city (a 2023 survey cites an average of EUR 876).">EUR 900–1,200/month.</span></p>
-    <p><b data-ar="إثبات التأشيرة" data-en="Visa proof">Visa proof</b>: <span data-ar="٩٩٢ يورو شهرياً، ساري من ١ يناير ٢٠٢٥. سنوي مشتق: ١١٫٩٠٤ يورو." data-en="EUR 992 per month, in force from 1 January 2025. Derived yearly figure: EUR 11,904.">EUR 992/month (from 1 Jan 2025); EUR 11,904/year derived.</span></p>
-    <p class="small"><a href="https://www.daad.de/en/studying-in-germany/living-in-germany/finances/">DAAD — costs of education and living</a></p></div>
-
-  <div class="panel"><h3 style="margin-top:0">🇬🇧 <span data-ar="المملكة المتحدة" data-en="United Kingdom">United Kingdom</span></h3>
-    <p><b data-ar="الرسوم" data-en="Tuition">Tuition</b>: <span data-ar="بتتحدد في شهادة القبول (CAS) لكل برنامج. صفحة GOV.UK المستخدمة مش بتنشر مبلغ ثابت." data-en="Set in the confirmation of acceptance (CAS) for each programme. The GOV.UK page used publishes no flat amount.">Set per programme in the CAS; no flat figure published.</span></p>
-    <p><b data-ar="شرط الإعالة" data-en="Maintenance condition">Maintenance condition</b>: <span data-ar="المبلغ لازم يفضل محفوظ ٢٨ يوماً متصلة تنتهي خلال ٣١ يوماً من تاريخ التقديم." data-en="The money must be held for 28 consecutive days ending within 31 days of the application date.">Held 28 consecutive days, ending within 31 days of applying.</span></p>
-    <p><b data-ar="المعيشة" data-en="Living">Living</b>: <span data-ar="١٫٥٧٠ جنيهاً شهرياً في لندن أو ١٫٢٠٣ خارجه، لمدة تصل إلى ٩ أشهر." data-en="GBP 1,570 per month in London or 1,203 outside, for up to 9 months.">GBP 1,570/month London, 1,203 outside, up to 9 months.</span></p>
-    <p><b data-ar="إثبات التأشيرة" data-en="Visa proof">Visa proof</b>: <span data-ar="مبلغ الإعالة + رسم سنة دراسية واحدة. سنوي مشتق: ١٤٫١٣٠ جنيهاً." data-en="Maintenance amount plus one academic year of fees. Derived yearly figure: GBP 14,130.">Maintenance + one year of fees; GBP 14,130/year derived.</span></p>
-    <p class="small"><a href="https://www.gov.uk/student-visa/money">GOV.UK — student visa: money you need</a></p></div>
-
-  <div class="panel"><h3 style="margin-top:0">🇨🇦 <span data-ar="كندا" data-en="Canada">Canada</span></h3>
-    <p><b data-ar="الرسوم" data-en="Tuition">Tuition</b>: <span data-ar="بتتثبت بإيصال دفع من المؤسسة التعليمية المعتمدة، ومفيش مبلغ موحد منشور." data-en="Proven by a payment receipt from the designated learning institution; no single published amount.">Proven by receipt from the institution; no single figure.</span></p>
-    <p><b data-ar="المطلوب إثباته" data-en="What must be shown">What must be shown</b>: <span data-ar="تغطية السنة الأولى وخطة لبقية المدة لو زادت عن سنة." data-en="Coverage of the first year plus a plan for the rest if the programme is longer.">First year plus a plan for the remainder.</span></p>
-    <p><b data-ar="المعيشة" data-en="Living">Living</b>: <span data-ar="٢٣٫٤٤٨ دولاراً كندياً سنوياً لشخص واحد (بدون الرسوم والنقل) للطلبات من ١ سبتمبر ٢٠٢٦. الطلبات من ١ يناير ٢٠٢٥ لـ٣١ أغسطس ٢٠٢٦: ٢٢٫٨٩٥ دولاراً." data-en="CAD 23,448 per year for one person (excluding tuition and travel) for applications from 1 September 2026. Applications between 1 January 2025 and 31 August 2026: CAD 22,895.">CAD 23,448/year (applications from 1 Sept 2026); CAD 22,895 earlier.</span></p>
-    <p class="small"><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html">Canada.ca — proof of financial support</a> <span data-ar="(الصفحة محدَّثة ٢٨ أغسطس ٢٠٢٦)" data-en="(page updated 28 August 2026)">(updated 28 Aug 2026)</span></p></div>
-
-  <div class="panel"><h3 style="margin-top:0">🇹🇷 <span data-ar="تركيا" data-en="Türkiye">Türkiye</span></h3>
-    <p><b data-ar="الرسوم" data-en="Tuition">Tuition</b>: <span data-ar="منحة Türkiye Bursları بتغطي الرسوم كاملة لمن يُقبل فيها." data-en="The Türkiye Bursları scholarship covers tuition in full for those who win it.">Covered in full by the scholarship.</span></p>
-    <p><b data-ar="اللي بتغطيه المنحة" data-en="What the scholarship covers">What it covers</b>: <span data-ar="سكن جامعي، تأمين صحي عام، وتذكرة سفر لمرة واحدة." data-en="University accommodation, public health insurance, and a one-time travel ticket.">Accommodation, public health insurance, one-time ticket.</span></p>
-    <p><b data-ar="بدل شهري معلن" data-en="Published monthly stipend">Monthly stipend</b>: <span data-ar="٦٫٥٠٠ ليرة للدبلوم والبكالوريوس، ٩٫٥٠٠ للماجستير، ١٣٫٠٠٠ للدكتوراه." data-en="TRY 6,500 for associate and bachelor's, 9,500 for master's, 13,000 for PhD.">TRY 6,500 / 9,500 / 13,000 by level.</span></p>
-    <p class="small"><a href="https://www.turkiyeburslari.gov.tr/calendar">Türkiye Scholarships — application calendar</a></p></div>
-
-  <h2 data-ar="٢. أربع أمثلة جامعية موثقة" data-en="2. Four documented university examples">2. Four documented university examples</h2>
-  <p data-ar="أمثلة محددة لبرنامج وسنة دراسية، مش قائمة كاملة ولا ترتيب. الرقم المُلزم هو اللي في عرض القبول." data-en="Specific programmes and academic years, not a full list or a ranking. The binding number is the one in your offer.">Specific programmes, not a ranking.</p>
-  <div class="panel" style="overflow-x:auto"><table>
-    <thead><tr><th data-ar="الجامعة" data-en="University">University</th><th data-ar="البرنامج" data-en="Programme">Programme</th><th data-ar="الرقم المنشور" data-en="Published figure">Published figure</th><th data-ar="السنة" data-en="Year">Year</th></tr></thead>
-    <tbody>
-      <tr><td>TUM <span data-ar="(ألمانيا)" data-en="(Germany)">(Germany)</span></td><td data-ar="بكالوريوس وماجستير لغير مواطني الاتحاد الأوروبي" data-en="Bachelor's and master's, non-EU students">Bachelor's / master's, non-EU</td><td data-ar="٢٫٠٠٠ أو ٣٫٠٠٠ يورو للفصل (بكالوريوس)، ٤٫٠٠٠ أو ٦٫٠٠٠ (ماجستير) بحسب البرنامج. من ٢٠٢٧/٢٨ ترتفع لـ٢٫٣٠٠/٣٫٤٠٠ و٤٫٦٠٠/٦٫٨٠٠." data-en="EUR 2,000 or 3,000 per semester (bachelor's), 4,000 or 6,000 (master's) depending on the programme. From winter 2027/28 these rise to 2,300/3,400 and 4,600/6,800.">EUR 2,000–3,000 (BSc) / 4,000–6,000 (MSc) per semester; rising from 2027/28</td><td data-ar="من الفصل الشتوي ٢٠٢٤/٢٥" data-en="From winter 2024/25">From winter 2024/25</td></tr>
-      <tr><td data-ar="مانشستر (المملكة المتحدة)" data-en="Manchester (UK)">Manchester (UK)</td><td data-ar="بكالوريوس علوم الحاسب، دخول ٢٠٢٧" data-en="BSc Computer Science, 2027 entry">BSc Computer Science, 2027 entry</td><td data-ar="٣٩٫٧٠٠ جنيهاً إسترلينياً للسنة للطلاب الدوليين (١٠٫٠٥٠ للمحليين). الجامعة بتحتفظ بحق رفع رسم السنوات التالية لحد ٧٪ سنوياً." data-en="GBP 39,700 per year for international students (10,050 for home students). The university may raise later years by up to 7% a year.">GBP 39,700/year international (10,050 home); later years may rise up to 7%/year</td><td>2027/28</td></tr>
-      <tr><td data-ar="تورونتو ميسيساغا (كندا)" data-en="Toronto Mississauga (Canada)">Toronto Mississauga (Canada)</td><td data-ar="بكالوريوس، حمل كامل ٥ كريديت" data-en="Bachelor's, full course load (5.0 credits)">Bachelor's, 5.0 credits</td><td data-ar="٦٦٫١١٠ دولاراً كندياً للسنة الأولى للطلاب الدوليين، والسنوات التالية بين ٦٦٫١١٠ و٧٥٫١٥٠ بحسب البرنامج." data-en="CAD 66,110 for the first year for international students; later years between 66,110 and 75,150 depending on the programme.">CAD 66,110 first year; later years 66,110–75,150</td><td>2026-27</td></tr>
-      <tr><td data-ar="الشرق الأوسط التقنية METU (تركيا)" data-en="METU (Türkiye)">METU (Türkiye)</td><td data-ar="بكالوريوس ودراسات عليا لطلاب الحصص الدولية" data-en="Bachelor's and graduate, international quota">Bachelor's / graduate, international quota</td><td data-ar="١٫٢٠٠ دولار للفصل في الهندسة والعمارة والعلوم، ٨٠٠ في العلوم الاجتماعية، ٣٧٥ للدراسات العليا. تُدفع بالليرة بسعر البنك المركزي." data-en="USD 1,200 per semester in engineering, architecture and science; 800 in social sciences; 375 for graduate programmes. Paid in lira at the central bank rate.">USD 1,200 / 800 / 375 per semester, paid in lira at the central bank rate</td><td>2026-2027</td></tr>
-    </tbody></table></div>
-
-  <h2 data-ar="٣. مسارات التمويل وحالتها النهارده" data-en="3. Funding routes and their status today">3. Funding routes and status today</h2>
-  <p data-ar="الحالة بتتحسب في المتصفح من تاريخ جهازك مقابل النوافذ المعلنة. لما الجهة تنشر شهر بدون يوم، بنقول كده ومش بنخترع يوم." data-en="Status is computed in your browser from your device date against the published windows. When a body publishes only a month, the page says so instead of inventing a day.">Computed from your device date.</p>
-  <div class="panel" style="overflow-x:auto"><table>
-    <thead><tr><th data-ar="المنحة" data-en="Scheme">Scheme</th><th data-ar="النافذة" data-en="Window">Window</th><th data-ar="الحالة" data-en="Status">Status</th><th data-ar="اللي بتغطيه" data-en="What it covers">Covers</th></tr></thead>
-    <tbody id="fundBody">
-      <tr data-start="2026-08-01" data-end="2026-10-31"><td>Chevening (UK)</td><td data-ar="دورة ٢٠٢٧-٢٠٢٨: فتح أغسطس ٢٠٢٦ وأغلق أكتوبر ٢٠٢٦ (الشهر معلن، اليوم على صفحة كل بلد). المقابلات مارس-أبريل ٢٠٢٧، النتائج منتصف يونيو ٢٠٢٧، آخر موعد لعرض القبول ٨ يوليو ٢٠٢٧ الساعة ١٧:٠٠ بتوقيت بريطانيا." data-en="2027-28 cycle: opened August 2026 and closed October 2026 (month only published; exact day on each country page). Interviews March-April 2027, results mid-June 2027, unconditional offer deadline 8 July 2027 at 17:00 UK time.">2027-28 cycle: Aug 2026 – Oct 2026 (months only)</td><td class="st">—</td><td data-ar="الصفحة المستخدمة بتوضح الجدول الزمني فقط ومش بتفصّل التغطية المالية." data-en="The page used shows the timeline only and does not detail the financial cover.">Timeline only on this source.</td></tr>
-      <tr data-md="01-10..02-20"><td>Türkiye Bursları</td><td data-ar="تقويم سنوي: من ١٠ يناير لـ٢٠ فبراير" data-en="Annual calendar: 10 January to 20 February">10 Jan – 20 Feb, every year</td><td class="st">—</td><td data-ar="رسوم + سكن + تأمين صحي + تذكرة سفر + بدل شهري." data-en="Tuition, accommodation, health insurance, one-time ticket, monthly stipend.">Tuition, accommodation, insurance, ticket, stipend.</td></tr>
-      <tr data-md="10-01..01-31" data-guidance="1"><td>Erasmus Mundus Joint Masters</td><td data-ar="إرشاد رسمي: «في معظم الحالات بين أكتوبر ويناير» للدراسة في العام التالي، وكل برنامج بيحط موعده على موقعه." data-en="Official guidance: 'in most cases between October and January' for study the following academic year; each programme sets its own date on its site.">Guidance: October to January, per programme</td><td class="st">—</td><td data-ar="تكاليف المشاركة + إسهام في السفر والتأشيرة + بدل معيشة لأفضل المتقدمين بحسب ترتيب البرنامج." data-en="Participation costs, a travel and visa contribution, and a living allowance for the strongest applicants as ranked by the programme.">Participation costs, travel and visa contribution, living allowance.</td></tr>
-      <tr data-start="2027-02-01" data-end="2027-02-28"><td>Fulbright Egyptian Student Program (master's, US)</td><td data-ar="دورة ٢٠٢٨-٢٠٢٩ تُفتح فبراير ٢٠٢٧ (الشهر معلن)." data-en="2028-29 cycle opens February 2027 (month published).">February 2027 (month only)</td><td class="st">—</td><td data-ar="بدل معيشة ورسوم جامعة ضمن ما يغطيه البرنامج." data-en="Living allowance and university fees as the programme covers them.">Living allowance and university fees.</td></tr>
-      <tr><td>DAAD <span data-ar="والمنح الألمانية" data-en="and German scholarships">and German scholarships</span></td><td data-ar="مواعيد مختلفة لكل برنامج، مفيش نافذة موحدة." data-en="Different dates for every programme; no single window.">Varies per programme</td><td class="st" data-ar="لكل برنامج" data-en="per programme">per programme</td><td data-ar="بتتعلن عبر قاعدة بيانات DAAD وصفحات الجامعات." data-en="Announced through the DAAD database and university pages.">Via the DAAD database and university pages.</td></tr>
-    </tbody></table></div>
-  <p class="small" data-ar="«النهارده» في الحساب هو تاريخ جهازك، والفرق الزمني بين المناطق ممكن يغيّر النتيجة بيوم عند حدود الإغلاق." data-en="'Today' in the calculation is your device date; time-zone differences can shift the result by a day at a closing boundary.">'Today' is your device date.</p>
-
-  <h2 data-ar="٤. حاسبة التكلفة الكلية" data-en="4. Total cost calculator">4. Total cost calculator</h2>
-  <p data-ar="مفيش اتصال بأي خدمة أسعار صرف. سعر الصرف بتكتبه أنت والنتيجة بتعتمد عليه لوحده." data-en="No exchange-rate service is contacted. You type the rate and the result depends on it alone.">No live exchange rate; you type it.</p>
-  <div class="panel">
-    <div class="row">
-      <div class="field sm"><label for="years" data-ar="عدد سنوات الدراسة" data-en="Years of study">Years of study</label><input type="number" id="years" value="2" min="1" step="1"></div>
-      <div class="field sm"><label for="tuition" data-ar="الرسوم لكل سنة" data-en="Tuition per year">Tuition per year</label><input type="number" id="tuition" value="3000" min="0" step="100"></div>
-      <div class="field sm"><label for="living" data-ar="المعيشة شهرياً" data-en="Living per month">Living per month</label><input type="number" id="living" value="1000" min="0" step="50"></div>
-      <div class="field sm"><label for="months" data-ar="أشهر المعيشة في السنة" data-en="Months per year">Months per year</label><input type="number" id="months" value="12" min="1" max="12" step="1"></div>
-      <div class="field sm"><label for="coverage" data-ar="تغطية المنحة (٪)" data-en="Scholarship coverage (%)">Coverage %</label><input type="number" id="coverage" value="0" min="0" max="100" step="5"></div>
-      <div class="field sm"><label for="fx" data-ar="سعر الصرف للجنيه المصري" data-en="Rate to Egyptian pound">Rate to EGP</label><input type="number" id="fx" value="50" min="0" step="0.5"></div>
-      <div class="field sm"><label for="proof" data-ar="مبلغ الإثبات الرسمي (اختياري)" data-en="Official proof amount (optional)">Official proof (optional)</label><input type="number" id="proof" value="0" min="0" step="100"></div>
-      <button id="go" data-ar="احسب" data-en="Calculate">Calculate</button>
-      <button id="clr" class="ghost" data-ar="امسح" data-en="Clear">Clear</button>
+<header>
+  <div class="container header-inner">
+    <div class="brand">
+      Adawat
+      <small data-i18n="brandSubtitle">Free browser tools</small>
     </div>
-    <div class="result" id="out">—</div>
+    <button class="language-btn" id="languageToggle" type="button" aria-label="Switch language">العربية</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="hero-label" data-i18n="heroLabel">Education opportunity explorer</span>
+    <h1 data-i18n="heroTitle">Fully Funded Scholarships & Study Cost Comparison</h1>
+    <p data-i18n="heroDescription">Compare international scholarships, funding coverage, estimated living expenses and application deadlines. Find opportunities that match your education goals and budget.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="totalScholarships">16</strong>
+        <span data-i18n="statScholarships">Scholarship records</span>
+      </div>
+      <div class="stat">
+        <strong id="countryCount">16</strong>
+        <span data-i18n="statCountries">Countries represented</span>
+      </div>
+      <div class="stat">
+        <strong id="fullyFundedCount">0</strong>
+        <span data-i18n="statFunded">Full funding examples</span>
+      </div>
+      <div class="stat">
+        <strong id="freeTuitionCount">0</strong>
+        <span data-i18n="statTuition">Tuition covered</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="ad-slot" aria-label="Advertisement placeholder">
+    <strong data-i18n="adLabel">ADVERTISEMENT</strong>
+    <span data-i18n="adText">Advertisement placement — reserved space</span>
   </div>
 
-  <h2 data-ar="٥. حدود التغطية" data-en="5. What this page does not cover">5. What this page does not cover</h2>
-  <ul>
-    <li data-ar="أربع جامعات بس. دي أمثلة مش قائمة كاملة ولا مقارنة ترتيب." data-en="Four universities only. These are examples, not a full list or a ranking.">Four universities only, not a ranking.</li>
-    <li data-ar="الرسوم بتختلف بالبرنامج والجنسية والمرحلة، والرقم المُلزم هو اللي في عرض القبول." data-en="Fees vary by programme, nationality and level; the binding number is the one in your admission offer.">Fees vary; the offer governs.</li>
-    <li data-ar="مفيش أي ضمان إن المواعيد هتفضل زي ما هي — راجع صفحة الجهة قبل التقديم." data-en="No guarantee that windows stay as published. Check the body's own page before applying.">Always re-check the source before applying.</li>
-  </ul>
+  <section class="panel" id="comparison">
+    <div class="panel-heading">
+      <div>
+        <h2 data-i18n="explorerTitle">Scholarship Explorer</h2>
+        <p class="subtitle" data-i18n="explorerSubtitle">Search, filter and compare funding opportunities.</p>
+      </div>
+      <button class="btn btn-secondary" id="clearFilters" type="button" data-i18n="clearFilters">Clear filters</button>
+    </div>
 
-  <h2 data-ar="٦. المصادر" data-en="6. Sources">6. Sources</h2>
-  <ul class="small">
-    <li><a href="https://www.daad.de/en/studying-in-germany/living-in-germany/finances/">DAAD — costs of education and living</a></li>
-    <li><a href="https://www.gov.uk/student-visa/money">GOV.UK — student visa: money you need</a></li>
-    <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html">Canada.ca — proof of financial support</a></li>
-    <li><a href="https://www.tum.de/en/studies/fees/tuition">TUM — tuition fees for non-EU students</a></li>
-    <li><a href="https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/fees-and-funding/">Manchester — BSc Computer Science fees (2027 entry)</a></li>
-    <li><a href="https://www.utoronto.ca/future-students/finances/tuition-fees">University of Toronto — tuition fees</a></li>
-    <li><a href="https://iso.metu.edu.tr/en/system/files/2026-2027_tuition_fees_14092026.pdf">METU — 2026-2027 international tuition fees (PDF)</a></li>
-    <li><a href="https://www.chevening.org/scholarships/application-timeline/">Chevening — application timeline</a> · <a href="https://www.chevening.org/scholarships/egypt/">Chevening Egypt</a></li>
-    <li><a href="https://www.turkiyeburslari.gov.tr/calendar">Türkiye Scholarships — calendar</a></li>
-    <li><a href="https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters">Erasmus+ — Erasmus Mundus Joint Masters</a></li>
-    <li><a href="https://fulbright-egypt.org/program/student/">Fulbright Commission in Egypt — student programme</a></li>
-  </ul>
+    <div class="filters">
+      <div class="field">
+        <label for="searchInput" data-i18n="searchLabel">Search scholarships</label>
+        <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Country, university or scholarship...">
+      </div>
 
-  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
-  <details><summary data-ar="الأرقام دي هي اللي هأدفعها؟" data-en="Are these the prices I will pay?">Are these the prices I will pay?</summary><p data-ar="لأ. دي اللي المصدر المذكور نشره يوم ١١ ديسمبر ٢٠٢٦ لبرنامج وسنة محددة. الرقم المُلزم هو اللي في عرض القبول." data-en="No. They are what the named source published on 11 December 2026 for a named programme and year. The binding number is in your admission offer.">No; the offer governs.</p></details>
-  <details><summary data-ar="ليه بعض الأرقام مكتوب عليها مشتقة؟" data-en="Why are some figures labelled derived?">Why "derived"?</summary><p data-ar="لأن المصدر بينشر رقم شهري بس، والسنوي بيبقى ضرب × ١٢ — عشان تشوف إنه حساب مش رقم منشور." data-en="Because the source publishes a monthly figure only and the yearly one is monthly x 12, so you can see it is arithmetic rather than a published number.">Because they are monthly x 12.</p></details>
-  <details><summary data-ar="حالة المواعيد بتتحسب إزاي؟" data-en="How is the funding status calculated?">How is status calculated?</summary><p data-ar="في متصفحك من تاريخ جهازك مقابل النافذة المعلنة. لما الشهر بس هو المعلن، الصفحة بتقول كده." data-en="In your browser, from your device date against the published window. Where only a month is published, the page says so.">From your device date.</p></details>
-  <details><summary data-ar="الحاسبة بتستخدم سعر صرف حي؟" data-en="Does the calculator use a live rate?">Live exchange rate?</summary><p data-ar="لأ. بتكتب السعر بنفسك والنتيجة بتعتمد عليه لوحده." data-en="No. You type the rate and the result depends on it alone.">No.</p></details>
-  <details><summary data-ar="مبلغ إثبات التأشيرة = تكلفة الدراسة؟" data-en="Does the visa proof amount equal the cost of study?">Is proof the cost?</summary><p data-ar="لأ. هو حد أدنى للتأشيرة مش ميزانية، والرسوم بتتضاف عليه عادةً." data-en="No. It is a threshold for the visa, not a budget, and tuition is usually added on top.">No, tuition is added on top.</p></details>
+      <div class="field">
+        <label for="levelFilter" data-i18n="levelLabel">Study level</label>
+        <select id="levelFilter">
+          <option value="all" data-i18n="allLevels">All levels</option>
+          <option value="Bachelor" data-i18n="bachelor">Bachelor's</option>
+          <option value="Master" data-i18n="master">Master's</option>
+          <option value="PhD" data-i18n="phd">PhD</option>
+          <option value="Various" data-i18n="various">Various</option>
+        </select>
+      </div>
 
-  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
-  <p><a href="immigration-directory.html" data-ar="دليل الهجرة" data-en="Immigration directory">Immigration directory</a> · <a href="temporary-stay-comparison.html" data-ar="مقارنة الإقامة المؤقتة" data-en="Temporary stay comparison">Temporary stay comparison</a> · <a href="ppp-calculator.html" data-ar="حاسبة القوة الشرائية" data-en="Purchasing power calculator">Purchasing power calculator</a></p>
+      <div class="field">
+        <label for="fundingFilter" data-i18n="fundingLabel">Funding coverage</label>
+        <select id="fundingFilter">
+          <option value="all" data-i18n="allFunding">All funding</option>
+          <option value="full" data-i18n="fullFunding">Full funding</option>
+          <option value="tuition" data-i18n="tuitionOnly">Tuition covered</option>
+          <option value="partial" data-i18n="partialFunding">Partial funding</option>
+        </select>
+      </div>
 
-  <div class="note" data-ar="نسخة مؤرخة: الأرقام والمواعيد اللي هنا منشورة يوم ١١ ديسمبر ٢٠٢٦. راجع المصدر قبل أي قرار." data-en="A dated snapshot: the figures and windows here are as published on 11 December 2026. Check the source before deciding.">Dated snapshot: check the source before deciding.</div>
+      <div class="field">
+        <label for="sortFilter" data-i18n="sortLabel">Sort by</label>
+        <select id="sortFilter">
+          <option value="deadline" data-i18n="sortDeadline">Deadline (earliest)</option>
+          <option value="cost" data-i18n="sortCost">Living cost (lowest)</option>
+          <option value="name" data-i18n="sortName">Country name</option>
+          <option value="funding" data-i18n="sortFunding">Funding coverage</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <span class="result-count" id="resultCount" aria-live="polite">Showing 16 opportunities</span>
+      <button class="btn btn-primary" id="showSaved" type="button" data-i18n="showSaved">View saved list</button>
+    </div>
+
+    <div class="scholarship-grid" id="scholarshipGrid"></div>
+
+    <div class="notice">
+      <strong data-i18n="importantLabel">Important:</strong>
+      <span data-i18n="demoNotice">All scholarship entries are illustrative demonstration data, not verified live opportunities. Dates, funding amounts and requirements must be checked on official university or government websites before making decisions.</span>
+    </div>
+
+    <div class="last-updated">
+      <span data-i18n="lastUpdated">Demo database last updated:</span>
+      <strong id="updatedDate"></strong>
+    </div>
+  </section>
+
+  <section class="panel" id="savedSection">
+    <div class="panel-heading">
+      <div>
+        <h2 data-i18n="savedTitle">My Saved Scholarships</h2>
+        <p class="subtitle" data-i18n="savedSubtitle">Your selected opportunities are stored locally on this device.</p>
+      </div>
+      <button class="btn btn-danger" id="clearSaved" type="button" data-i18n="clearSaved">Clear saved list</button>
+    </div>
+    <div id="savedList" class="saved-list"></div>
+  </section>
+
+  <!-- CONTENT SECTION 1: HOW TO USE -->
+  <section class="content-section" id="how-to-use">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <p data-i18n="howIntro">Follow these steps to find and compare international scholarship opportunities.</p>
+    <ol class="steps">
+      <li data-i18n="step1">Enter a country, university or scholarship name in the search field to find relevant records.</li>
+      <li data-i18n="step2">Choose your preferred study level and funding coverage to narrow down the results.</li>
+      <li data-i18n="step3">Compare tuition coverage, accommodation, monthly support, travel assistance and estimated living expenses.</li>
+      <li data-i18n="step4">Sort the results by application deadline, estimated living costs or funding coverage.</li>
+      <li data-i18n="step5">Save interesting scholarships to your personal list and remove individual entries whenever you wish.</li>
+    </ol>
+  </section>
+
+  <!-- CONTENT SECTION 2: REAL EXAMPLE -->
+  <section class="content-section" id="real-example">
+    <h2 data-i18n="exampleTitle">Real example</h2>
+    <p data-i18n="exampleIntro">The following hypothetical comparison demonstrates how funding coverage affects the actual cost of studying abroad.</p>
+
+    <div class="example-box">
+      <h3 data-i18n="exampleHeading">Comparing two hypothetical master's offers</h3>
+      <p data-i18n="exampleDescription">Assume a student is comparing two annual study budgets, using USD for simplicity.</p>
+
+      <table class="example-table">
+        <thead>
+          <tr>
+            <th data-i18n="tableItem">Expense</th>
+            <th data-i18n="tableOptionA">Option A</th>
+            <th data-i18n="tableOptionB">Option B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="tuitionExpense">Annual tuition</td>
+            <td>$8,000</td>
+            <td>$0</td>
+          </tr>
+          <tr>
+            <td data-i18n="livingExpense">Annual living costs</td>
+            <td>$6,000</td>
+            <td>$0</td>
+          </tr>
+          <tr>
+            <td data-i18n="housingExpense">Accommodation support</td>
+            <td>$0</td>
+            <td>$3,600</td>
+          </tr>
+          <tr>
+            <td data-i18n="travelExpense">Annual travel allowance</td>
+            <td>$0</td>
+            <td>$1,000</td>
+          </tr>
+          <tr>
+            <td data-i18n="stipendExpense">Annual stipend</td>
+            <td>$0</td>
+            <td>$4,800</td>
+          </tr>
+          <tr>
+            <td><strong data-i18n="totalExpense">Estimated annual net cost</strong></td>
+            <td><strong>$14,000</strong></td>
+            <td><strong>$0</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="example-result" data-i18n="exampleResult">Result: Option B provides a hypothetical $14,000 annual financial advantage over Option A.</p>
+      <p class="subtitle" data-i18n="exampleCaveat">This is a mathematical illustration, not an actual university offer. The stipend is assumed to cover remaining personal living expenses.</p>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 3: FAQ -->
+  <section class="content-section" id="faq">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ1">1. What does fully funded mean?</h3>
+      <p data-i18n="faqA1">A fully funded scholarship generally covers tuition and may include accommodation, living allowances, health insurance and travel expenses. Coverage differs by scholarship, so always verify the official terms.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ2">2. Are these scholarship opportunities currently open?</h3>
+      <p data-i18n="faqA2">The included opportunities are illustrative demonstration records. Their deadlines and availability must be verified through the official scholarship provider before applying.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ3">3. Can I apply without IELTS or TOEFL?</h3>
+      <p data-i18n="faqA3">Some universities accept alternative language certificates, previous education in English or internal assessments. Requirements vary by institution and program.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ4">4. Does a scholarship pay for flights and accommodation?</h3>
+      <p data-i18n="faqA4">Some programs include accommodation allowances or international travel support, while others only cover tuition and monthly stipends. Check the individual funding conditions.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ5">5. Is this scholarship comparison tool free?</h3>
+      <p data-i18n="faqA5">Yes. The calculator works locally in your browser, requires no subscription and stores saved scholarships on your device.</p>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 4: RELATED TOOLS -->
+  <section class="content-section" id="related-tools">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <p data-i18n="relatedIntro">Explore other free tools to support your international planning and budgeting.</p>
+
+    <div class="related-grid">
+      <a class="related-link" href="gold-currency-monitor.html">
+        <strong data-i18n="related1Title">Immigration & Visa Guides</strong>
+        <span data-i18n="related1Description">Explore immigration pathways, work visas and family reunification information.</span>
+      </a>
+
+      <a class="related-link" href="travel-risk.html">
+        <strong data-i18n="related2Title">Travel Risk Index</strong>
+        <span data-i18n="related2Description">Compare travel safety considerations and destination risks.</span>
+      </a>
+
+      <a class="related-link" href="rent-monitor.html">
+        <strong data-i18n="related3Title">Real Estate Cost Index</strong>
+        <span data-i18n="related3Description">Explore housing costs and rental comparisons across destinations.</span>
+      </a>
+
+      <a class="related-link" href="debt-payoff.html">
+        <strong data-i18n="related4Title">Debt Repayment Calculator</strong>
+        <span data-i18n="related4Description">Plan financial commitments and estimate repayment schedules.</span>
+      </a>
+    </div>
+  </section>
+
 </main>
-<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
+
+<footer>
+  <div class="container">
+    <strong>Adawat</strong>
+    <p data-i18n="footerText">Free browser tools for smarter everyday decisions.</p>
+    <span>© <span id="currentYear"></span> Adawat</span>
+  </div>
+</footer>
+
 <script>
-(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
-function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
-Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
-var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
-Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
-try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
-window.ADW={lang:lang,apply:apply};
-document.addEventListener('DOMContentLoaded',function(){apply(lang());
-Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
-(function(){
-function EN(){return !window.ADW||window.ADW.lang()==='en';}
-function fmt(x,d){var s=x.toLocaleString(EN()?'en-US':'ar-EG',{maximumFractionDigits:d===undefined?0:d,minimumFractionDigits:0});return s;}
-function status(){
- var today=new Date();today.setHours(0,0,0,0);
- Array.prototype.forEach.call(document.querySelectorAll('#fundBody tr'),function(tr){
-  var el=tr.querySelector('.st');if(!el||el.hasAttribute('data-ar'))return;
-  var s=tr.getAttribute('data-start'),e=tr.getAttribute('data-end'),md=tr.getAttribute('data-md'),guid=tr.getAttribute('data-guidance');
-  var txt='';
-  if(s&&e){var a=new Date(s+'T00:00:00'),b=new Date(e+'T23:59:59');
-    if(today<a){var d=Math.round((a-today)/86400000);txt=(EN()?'opens in ':'يفتح بعد ')+fmt(d)+(EN()?' days':' يوم');}
-    else if(today>b){txt=(EN()?'closed':'مغلق');}
-    else{var d2=Math.round((b-today)/86400000);txt=(EN()?'open — '+fmt(d2)+' days left':'مفتوح — باقي '+fmt(d2)+' يوم');}}
-  else if(md){var p=md.split('..'),mm=function(x){return x.split('-').map(Number);};
-    var a2=mm(p[0]),b2=mm(p[1]),y=today.getFullYear(),st=new Date(y,a2[0]-1,a2[1]),en=new Date(y,b2[0]-1,b2[1]);
-    var open=(st<=en)?(today>=st&&today<=en):(today>=st||today<=en);
-    txt=(open?(EN()?'open now':'مفتوح دلوقتي'):(EN()?'closed now':'مغلق دلوقتي'))+(guid?(EN()?' (guidance only)':' (إرشاد فقط)'):'');}
-  if(txt)el.textContent=txt;});
+"use strict";
+
+/* Scholarship demonstration database.
+   All dates and amounts are sample values, not live verified opportunities. */
+
+const scholarships = [
+  {
+    id: 1,
+    country: "Germany",
+    name: "DAAD Development Scholarship",
+    university: "Participating German Universities",
+    level: "Master",
+    tuition: true,
+    accommodation: true,
+    stipend: 1100,
+    travel: true,
+    cost: 950,
+    deadline: "2027-01-15",
+    full: true
+  },
+  {
+    id: 2,
+    country: "Japan",
+    name: "Government Research Scholarship",
+    university: "Japanese National Universities",
+    level: "PhD",
+    tuition: true,
+    accommodation: true,
+    stipend: 1050,
+    travel: true,
+    cost: 1050,
+    deadline: "2027-02-10",
+    full: true
+  },
+  {
+    id: 3,
+    country: "South Korea",
+    name: "Global Korea Scholarship",
+    university: "Participating Korean Universities",
+    level: "Various",
+    tuition: true,
+    accommodation: true,
+    stipend: 850,
+    travel: true,
+    cost: 900,
+    deadline: "2027-02-20",
+    full: true
+  },
+  {
+    id: 4,
+    country: "Hungary",
+    name: "Stipendium Hungaricum",
+    university: "Hungarian Public Universities",
+    level: "Various",
+    tuition: true,
+    accommodation: true,
+    stipend: 450,
+    travel: false,
+    cost: 750,
+    deadline: "2027-01-05",
+    full: false
+  },
+  {
+    id: 5,
+    country: "Türkiye",
+    name: "Türkiye Scholarships",
+    university: "Participating Turkish Universities",
+    level: "Various",
+    tuition: true,
+    accommodation: true,
+    stipend: 550,
+    travel: true,
+    cost: 650,
+    deadline: "2027-02-15",
+    full: true
+  },
+  {
+    id: 6,
+    country: "Finland",
+    name: "University Tuition Scholarship",
+    university: "Participating Finnish Universities",
+    level: "Master",
+    tuition: true,
+    accommodation: false,
+    stipend: 0,
+    travel: false,
+    cost: 1250,
+    deadline: "2027-01-20",
+    full: false
+  },
+  {
+    id: 7,
+    country: "Sweden",
+    name: "Global Professionals Scholarship",
+    university: "Swedish Universities",
+    level: "Master",
+    tuition: true,
+    accommodation: false,
+    stipend: 0,
+    travel: false,
+    cost: 1150,
+    deadline: "2027-02-28",
+    full: false
+  },
+  {
+    id: 8,
+    country: "Norway",
+    name: "University Research Fellowship",
+    university: "Norwegian Research Institutions",
+    level: "PhD",
+    tuition: true,
+    accommodation: false,
+    stipend: 1800,
+    travel: false,
+    cost: 1500,
+    deadline: "2027-03-01",
+    full: false
+  },
+  {
+    id: 9,
+    country: "Switzerland",
+    name: "Excellence Research Scholarship",
+    university: "Swiss Higher Education Institutions",
+    level: "PhD",
+    tuition: true,
+    accommodation: true,
+    stipend: 1900,
+    travel: true,
+    cost: 2100,
+    deadline: "2027-02-05",
+    full: true
+  },
+  {
+    id: 10,
+    country: "France",
+    name: "Eiffel Excellence Scholarship",
+    university: "Participating French Institutions",
+    level: "Master",
+    tuition: false,
+    accommodation: false,
+    stipend: 1500,
+    travel: true,
+    cost: 1250,
+    deadline: "2027-01-12",
+    full: false
+  },
+  {
+    id: 11,
+    country: "Australia",
+    name: "Research Training Program",
+    university: "Australian Universities",
+    level: "PhD",
+    tuition: true,
+    accommodation: false,
+    stipend: 1900,
+    travel: false,
+    cost: 1800,
+    deadline: "2027-04-10",
+    full: false
+  },
+  {
+    id: 12,
+    country: "New Zealand",
+    name: "International Doctoral Scholarship",
+    university: "New Zealand Universities",
+    level: "PhD",
+    tuition: true,
+    accommodation: false,
+    stipend: 1700,
+    travel: false,
+    cost: 1500,
+    deadline: "2027-03-15",
+    full: false
+  },
+  {
+    id: 13,
+    country: "Netherlands",
+    name: "Orange Knowledge Programme",
+    university: "Participating Institutions",
+    level: "Master",
+    tuition: true,
+    accommodation: true,
+    stipend: 1200,
+    travel: true,
+    cost: 1400,
+    deadline: "2027-02-12",
+    full: true
+  },
+  {
+    id: 14,
+    country: "Qatar",
+    name: "University Graduate Scholarship",
+    university: "Participating Qatar Universities",
+    level: "Master",
+    tuition: true,
+    accommodation: true,
+    stipend: 800,
+    travel: true,
+    cost: 1100,
+    deadline: "2027-03-20",
+    full: true
+  },
+  {
+    id: 15,
+    country: "Malaysia",
+    name: "International Academic Scholarship",
+    university: "Malaysian Public Universities",
+    level: "Master",
+    tuition: true,
+    accommodation: false,
+    stipend: 500,
+    travel: false,
+    cost: 550,
+    deadline: "2027-04-01",
+    full: false
+  },
+  {
+    id: 16,
+    country: "Singapore",
+    name: "Graduate Research Scholarship",
+    university: "Singapore Research Universities",
+    level: "PhD",
+    tuition: true,
+    accommodation: true,
+    stipend: 2100,
+    travel: false,
+    cost: 1700,
+    deadline: "2027-03-05",
+    full: true
+  }
+];
+
+const translations = {
+  en: {
+    brandSubtitle: "Free browser tools",
+    heroLabel: "Education opportunity explorer",
+    heroTitle: "Fully Funded Scholarships & Study Cost Comparison",
+    heroDescription: "Compare international scholarships, funding coverage, estimated living expenses and application deadlines. Find opportunities that match your education goals and budget.",
+    statScholarships: "Scholarship records",
+    statCountries: "Countries represented",
+    statFunded: "Full funding examples",
+    statTuition: "Tuition covered",
+    adLabel: "ADVERTISEMENT",
+    adText: "Advertisement placement — reserved space",
+    explorerTitle: "Scholarship Explorer",
+    explorerSubtitle: "Search, filter and compare funding opportunities.",
+    clearFilters: "Clear filters",
+    searchLabel: "Search scholarships",
+    searchPlaceholder: "Country, university or scholarship...",
+    levelLabel: "Study level",
+    allLevels: "All levels",
+    bachelor: "Bachelor's",
+    master: "Master's",
+    phd: "PhD",
+    various: "Various",
+    fundingLabel: "Funding coverage",
+    allFunding: "All funding",
+    fullFunding: "Full funding",
+    tuitionOnly: "Tuition covered",
+    partialFunding: "Partial funding",
+    sortLabel: "Sort by",
+    sortDeadline: "Deadline (earliest)",
+    sortCost: "Living cost (lowest)",
+    sortName: "Country name",
+    sortFunding: "Funding coverage",
+    showSaved: "View saved list",
+    resultCount: "Showing {count} opportunities",
+    importantLabel: "Important:",
+    demoNotice: "All scholarship entries are illustrative demonstration data, not verified live opportunities. Dates, funding amounts and requirements must be checked on official university or government websites before making decisions.",
+    lastUpdated: "Demo database last updated:",
+    savedTitle: "My Saved Scholarships",
+    savedSubtitle: "Your selected opportunities are stored locally on this device.",
+    clearSaved: "Clear saved list",
+    howTitle: "How to use",
+    howIntro: "Follow these steps to find and compare international scholarship opportunities.",
+    step1: "Enter a country, university or scholarship name in the search field to find relevant records.",
+    step2: "Choose your preferred study level and funding coverage to narrow down the results.",
+    step3: "Compare tuition coverage, accommodation, monthly support, travel assistance and estimated living expenses.",
+    step4: "Sort the results by application deadline, estimated living costs or funding coverage.",
+    step5: "Save interesting scholarships to your personal list and remove individual entries whenever you wish.",
+    exampleTitle: "Real example",
+    exampleIntro: "The following hypothetical comparison demonstrates how funding coverage affects the actual cost of studying abroad.",
+    exampleHeading: "Comparing two hypothetical master's offers",
+    exampleDescription: "Assume a student is comparing two annual study budgets, using USD for simplicity.",
+    tableItem: "Expense",
+    tableOptionA: "Option A",
+    tableOptionB: "Option B",
+    tuitionExpense: "Annual tuition",
+    livingExpense: "Annual living costs",
+    housingExpense: "Accommodation support",
+    travelExpense: "Annual travel allowance",
+    stipendExpense: "Annual stipend",
+    totalExpense: "Estimated annual net cost",
+    exampleResult: "Result: Option B provides a hypothetical $14,000 annual financial advantage over Option A.",
+    exampleCaveat: "This is a mathematical illustration, not an actual university offer. The stipend is assumed to cover remaining personal living expenses.",
+    faqTitle: "Frequently Asked Questions",
+    faqQ1: "1. What does fully funded mean?",
+    faqA1: "A fully funded scholarship generally covers tuition and may include accommodation, living allowances, health insurance and travel expenses. Coverage differs by scholarship, so always verify the official terms.",
+    faqQ2: "2. Are these scholarship opportunities currently open?",
+    faqA2: "The included opportunities are illustrative demonstration records. Their deadlines and availability must be verified through the official scholarship provider before applying.",
+    faqQ3: "3. Can I apply without IELTS or TOEFL?",
+    faqA3: "Some universities accept alternative language certificates, previous education in English or internal assessments. Requirements vary by institution and program.",
+    faqQ4: "4. Does a scholarship pay for flights and accommodation?",
+    faqA4: "Some programs include accommodation allowances or international travel support, while others only cover tuition and monthly stipends. Check the individual funding conditions.",
+    faqQ5: "5. Is this scholarship comparison tool free?",
+    faqA5: "Yes. The calculator works locally in your browser, requires no subscription and stores saved scholarships on your device.",
+    relatedTitle: "Related tools",
+    relatedIntro: "Explore other free tools to support your international planning and budgeting.",
+    related1Title: "Immigration & Visa Guides",
+    related1Description: "Explore immigration pathways, work visas and family reunification information.",
+    related2Title: "Travel Risk Index",
+    related2Description: "Compare travel safety considerations and destination risks.",
+    related3Title: "Real Estate Cost Index",
+    related3Description: "Explore housing costs and rental comparisons across destinations.",
+    related4Title: "Debt Repayment Calculator",
+    related4Description: "Plan financial commitments and estimate repayment schedules.",
+    footerText: "Free browser tools for smarter everyday decisions.",
+    tuitionTag: "Tuition covered",
+    housingTag: "Housing",
+    stipendTag: "Stipend",
+    travelTag: "Travel",
+    noHousing: "No housing",
+    noStipend: "No stipend",
+    noTravel: "No travel",
+    fullBadge: "Fully funded",
+    partialBadge: "Partial funding",
+    monthly: "Monthly support",
+    livingCost: "Estimated monthly living cost",
+    deadline: "Application deadline",
+    level: "Study level",
+    save: "Save",
+    saved: "Saved",
+    remove: "Remove",
+    noResults: "No scholarships found",
+    noResultsText: "Try changing your search or filters.",
+    noSaved: "No saved scholarships yet.",
+    noSavedText: "Use the Save button on any opportunity to add it here.",
+    confirmClear: "Remove all saved scholarships?",
+    cleared: "Filters cleared",
+    countCountries: "Countries",
+    noOfficialLink: "Demo record — verify official source",
+    langName: "العربية"
+  },
+
+  ar: {
+    brandSubtitle: "أدوات مجانية تعمل عبر المتصفح",
+    heroLabel: "مستكشف الفرص التعليمية",
+    heroTitle: "محرك مقارنة تكاليف الدراسة والمنح الممولة بالكامل",
+    heroDescription: "قارن المنح الدراسية الدولية وتغطية التمويل وتكاليف المعيشة التقديرية ومواعيد التقديم. اكتشف الفرص التي تناسب أهدافك التعليمية وميزانيتك.",
+    statScholarships: "سجلات المنح الدراسية",
+    statCountries: "الدول المتاحة في الأمثلة",
+    statFunded: "أمثلة للتمويل الكامل",
+    statTuition: "منح تغطي الرسوم",
+    adLabel: "مساحة إعلانية",
+    adText: "مساحة مخصصة لعرض الإعلانات",
+    explorerTitle: "مستكشف المنح الدراسية",
+    explorerSubtitle: "ابحث عن فرص التمويل وقارن بينها وصَفِّ النتائج.",
+    clearFilters: "مسح عوامل التصفية",
+    searchLabel: "البحث عن المنح",
+    searchPlaceholder: "الدولة أو الجامعة أو اسم المنحة...",
+    levelLabel: "المرحلة الدراسية",
+    allLevels: "جميع المراحل",
+    bachelor: "بكالوريوس",
+    master: "ماجستير",
+    phd: "دكتوراه",
+    various: "مراحل متعددة",
+    fundingLabel: "تغطية التمويل",
+    allFunding: "جميع أنواع التمويل",
+    fullFunding: "تمويل كامل",
+    tuitionOnly: "الرسوم الدراسية مغطاة",
+    partialFunding: "تمويل جزئي",
+    sortLabel: "ترتيب حسب",
+    sortDeadline: "أقرب موعد إغلاق",
+    sortCost: "الأقل في تكلفة المعيشة",
+    sortName: "اسم الدولة",
+    sortFunding: "مستوى التمويل",
+    showSaved: "عرض قائمة المحفوظات",
+    resultCount: "عرض {count} فرصة",
+    importantLabel: "تنبيه مهم:",
+    demoNotice: "جميع المنح المعروضة بيانات تجريبية توضيحية وليست فرصاً مؤكدة أو محدثة مباشرة. يجب التحقق من المواعيد والمبالغ والشروط عبر المواقع الرسمية للجامعات أو الجهات الحكومية قبل اتخاذ أي قرار.",
+    lastUpdated: "آخر تحديث لقاعدة البيانات التجريبية:",
+    savedTitle: "المنح الدراسية المحفوظة",
+    savedSubtitle: "يتم حفظ الفرص التي تختارها محلياً على هذا الجهاز.",
+    clearSaved: "مسح قائمة المحفوظات",
+    howTitle: "كيفية الاستخدام",
+    howIntro: "اتبع الخطوات التالية للعثور على المنح الدراسية الدولية ومقارنتها.",
+    step1: "اكتب اسم دولة أو جامعة أو منحة دراسية في مربع البحث للعثور على السجلات المناسبة.",
+    step2: "اختر المرحلة الدراسية المطلوبة ونوع تغطية التمويل لتقليل عدد النتائج.",
+    step3: "قارن تغطية الرسوم الدراسية والسكن والدعم الشهري ومصاريف السفر وتكاليف المعيشة التقديرية.",
+    step4: "رتب النتائج حسب موعد إغلاق التقديم أو تكلفة المعيشة أو مستوى التمويل.",
+    step5: "احفظ المنح التي تهمك في قائمتك الخاصة واحذف أي فرصة منها في أي وقت.",
+    exampleTitle: "مثال عملي",
+    exampleIntro: "توضح المقارنة الافتراضية التالية كيف يؤثر مستوى التمويل على التكلفة الفعلية للدراسة في الخارج.",
+    exampleHeading: "مقارنة عرضين افتراضيين لدراسة الماجستير",
+    exampleDescription: "لنفترض أن طالباً يقارن بين ميزانيتين سنويتين للدراسة، باستخدام الدولار الأمريكي للتبسيط.",
+    tableItem: "المصروف",
+    tableOptionA: "الخيار أ",
+    tableOptionB: "الخيار ب",
+    tuitionExpense: "الرسوم الدراسية السنوية",
+    livingExpense: "تكاليف المعيشة السنوية",
+    housingExpense: "دعم السكن",
+    travelExpense: "بدل السفر السنوي",
+    stipendExpense: "المخصص المالي السنوي",
+    totalExpense: "صافي التكلفة السنوية التقديرية",
+    exampleResult: "النتيجة: يوفر الخيار ب ميزة مالية افتراضية قدرها 14,000 دولار سنوياً مقارنة بالخيار أ.",
+    exampleCaveat: "هذا مثال حسابي توضيحي وليس عرض قبول جامعياً حقيقياً. يُفترض أن المخصص المالي يغطي بقية نفقات المعيشة الشخصية.",
+    faqTitle: "الأسئلة الشائعة",
+    faqQ1: "1. ماذا تعني المنحة الممولة بالكامل؟",
+    faqA1: "تغطي المنحة الممولة بالكامل الرسوم الدراسية عادة، وقد تشمل السكن وبدل المعيشة والتأمين الصحي وتكاليف السفر. تختلف التغطية من منحة لأخرى، لذلك يجب مراجعة الشروط الرسمية دائماً.",
+    faqQ2: "2. هل المنح الموجودة في الأداة مفتوحة للتقديم حالياً؟",
+    faqA2: "الفرص المدرجة عبارة عن سجلات تجريبية توضيحية. يجب التحقق من المواعيد ومدى إتاحة التقديم من خلال الجهة الرسمية المقدمة للمنحة قبل التقديم.",
+    faqQ3: "3. هل يمكنني التقديم دون IELTS أو TOEFL؟",
+    faqA3: "تقبل بعض الجامعات شهادات لغة بديلة أو إثبات الدراسة السابقة باللغة الإنجليزية أو اختبارات داخلية. تختلف المتطلبات حسب الجامعة والبرنامج الدراسي.",
+    faqQ4: "4. هل تغطي المنحة تذاكر الطيران والسكن؟",
+    faqA4: "تتضمن بعض البرامج بدلات للسكن أو دعماً للسفر الدولي، بينما تغطي برامج أخرى الرسوم الدراسية والمخصصات الشهرية فقط. تحقق من شروط التمويل الخاصة بكل منحة.",
+    faqQ5: "5. هل أداة مقارنة المنح هذه مجانية؟",
+    faqA5: "نعم. تعمل الأداة محلياً داخل المتصفح دون اشتراك، وتحفظ المنح التي تختارها على جهازك.",
+    relatedTitle: "أدوات ذات صلة",
+    relatedIntro: "اكتشف أدوات مجانية أخرى تساعدك في التخطيط الدولي وإدارة الميزانية.",
+    related1Title: "أدلة الهجرة والتأشيرات",
+    related1Description: "استكشف مسارات الهجرة وتأشيرات العمل ولمّ شمل الأسرة.",
+    related2Title: "مؤشر مخاطر السفر",
+    related2Description: "قارن اعتبارات السلامة أثناء السفر ومخاطر الوجهات المختلفة.",
+    related3Title: "مؤشر تكاليف العقارات",
+    related3Description: "استكشف تكاليف السكن وقارن الإيجارات بين الوجهات.",
+    related4Title: "حاسبة سداد الديون",
+    related4Description: "خطط لالتزاماتك المالية وقدّر جداول السداد.",
+    footerText: "أدوات مجانية عبر المتصفح لاتخاذ قرارات يومية أكثر ذكاءً.",
+    tuitionTag: "الرسوم مغطاة",
+    housingTag: "السكن",
+    stipendTag: "مخصص مالي",
+    travelTag: "السفر",
+    noHousing: "السكن غير مشمول",
+    noStipend: "لا يوجد مخصص مالي",
+    noTravel: "السفر غير مشمول",
+    fullBadge: "تمويل كامل",
+    partialBadge: "تمويل جزئي",
+    monthly: "الدعم الشهري",
+    livingCost: "تكلفة المعيشة الشهرية التقديرية",
+    deadline: "آخر موعد للتقديم",
+    level: "المرحلة الدراسية",
+    save: "حفظ",
+    saved: "تم الحفظ",
+    remove: "حذف",
+    noResults: "لم يتم العثور على منح",
+    noResultsText: "جرّب تغيير كلمات البحث أو عوامل التصفية.",
+    noSaved: "لا توجد منح محفوظة حتى الآن.",
+    noSavedText: "استخدم زر الحفظ بجانب أي فرصة لإضافتها هنا.",
+    confirmClear: "هل تريد حذف جميع المنح المحفوظة؟",
+    cleared: "تم مسح عوامل التصفية",
+    countCountries: "دولة",
+    noOfficialLink: "سجل تجريبي — تحقق من المصدر الرسمي",
+    langName: "English"
+  }
+};
+
+let currentLanguage = "en";
+let savedIds = loadSaved();
+
+const $ = (id) => document.getElementById(id);
+
+function loadSaved() {
+  try {
+    const value = JSON.parse(localStorage.getItem("adawatScholarships26") || "[]");
+    return Array.isArray(value) ? value.filter(Number.isInteger) : [];
+  } catch (error) {
+    return [];
+  }
 }
-function calc(){
- var y=+document.getElementById('years').value||0,t=+document.getElementById('tuition').value||0,
-     l=+document.getElementById('living').value||0,m=+document.getElementById('months').value||12,
-     c=(+document.getElementById('coverage').value||0)/100,fx=+document.getElementById('fx').value||0,
-     pr=+document.getElementById('proof').value||0,out=document.getElementById('out');
- if(!y||!fx){out.textContent=EN()?'Enter the years and a rate.':'اكتب عدد السنوات وسعر الصرف.';return;}
- var perYear=t+l*m,total=perYear*y,net=total*(1-c),proofTotal=pr*y;
- out.textContent=(EN()?'Gross total: ':'الإجمالي قبل المنحة: ')+fmt(total)+' · '+(EN()?'after ':'بعد ')+Math.round(c*100)+'% '+(EN()?'coverage: ':'تغطية: ')+fmt(net)+
- ' · '+(EN()?'per year: ':'في السنة: ')+fmt(perYear)+' · '+(EN()?'in EGP: ':'بالجنيه: ')+fmt(net*fx)+
- (pr?(EN()?' · official proof over the period: ':' · الإثبات الرسمي للمدة: ')+fmt(proofTotal)+(net<proofTotal?(EN()?' (below the proof threshold)':' (أقل من حد الإثبات)'):(EN()?' (covers the threshold)':' (يغطي حد الإثبات)')):'');}
-document.getElementById('go').addEventListener('click',calc);
-document.getElementById('clr').addEventListener('click',function(){['years','tuition','living','months','coverage','fx','proof'].forEach(function(i){document.getElementById(i).value=0;});document.getElementById('out').textContent='—';});
-document.addEventListener('langchange',function(){status();});
-document.addEventListener('DOMContentLoaded',function(){status();calc();});
-})();
+
+function saveStorage() {
+  try {
+    localStorage.setItem("adawatScholarships26", JSON.stringify(savedIds));
+  } catch (error) {
+    console.warn("Local storage is unavailable.");
+  }
+}
+
+function t(key, values = {}) {
+  let result = translations[currentLanguage][key] || key;
+  for (const [name, value] of Object.entries(values)) {
+    result = result.replaceAll("{" + name + "}", String(value));
+  }
+  return result;
+}
+
+function formatDate(date) {
+  const locale = currentLanguage === "ar" ? "ar-EG" : "en-GB";
+  return new Date(date + "T12:00:00").toLocaleDateString(locale, {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+}
+
+function formatNumber(number) {
+  return new Intl.NumberFormat(currentLanguage === "ar" ? "ar-EG" : "en-US").format(number);
+}
+
+function translateLevel(level) {
+  const map = {
+    Bachelor: "bachelor",
+    Master: "master",
+    PhD: "phd",
+    Various: "various"
+  };
+  return t(map[level]);
+}
+
+function updateLanguage() {
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (translations[currentLanguage][key] !== undefined) {
+      element.textContent = translations[currentLanguage][key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const key = element.dataset.i18nPlaceholder;
+    if (translations[currentLanguage][key] !== undefined) {
+      element.placeholder = translations[currentLanguage][key];
+    }
+  });
+
+  $("languageToggle").textContent = t("langName");
+  renderScholarships();
+  renderSaved();
+  updateStats();
+}
+
+function updateStats() {
+  $("totalScholarships").textContent = scholarships.length;
+  $("countryCount").textContent = new Set(scholarships.map(s => s.country)).size;
+  $("fullyFundedCount").textContent = scholarships.filter(s => s.full).length;
+  $("freeTuitionCount").textContent = scholarships.filter(s => s.tuition).length;
+}
+
+function matchesFunding(scholarship, filter) {
+  if (filter === "all") return true;
+  if (filter === "full") return scholarship.full;
+  if (filter === "tuition") return scholarship.tuition;
+  if (filter === "partial") return !scholarship.full;
+  return true;
+}
+
+function getFilteredScholarships() {
+  const search = $("searchInput").value.trim().toLowerCase();
+  const level = $("levelFilter").value;
+  const funding = $("fundingFilter").value;
+  const sort = $("sortFilter").value;
+
+  let results = scholarships.filter(s => {
+    const searchText = [
+      s.country,
+      s.name,
+      s.university,
+      s.level
+    ].join(" ").toLowerCase();
+
+    const matchesSearch = !search || searchText.includes(search);
+    const matchesLevel = level === "all" || s.level === level;
+
+    return matchesSearch && matchesLevel && matchesFunding(s, funding);
+  });
+
+  results.sort((a, b) => {
+    if (sort === "deadline") return a.deadline.localeCompare(b.deadline);
+    if (sort === "cost") return a.cost - b.cost;
+    if (sort === "name") return a.country.localeCompare(b.country);
+    if (sort === "funding") return Number(b.full) - Number(a.full);
+    return 0;
+  });
+
+  return results;
+}
+
+function createTag(label, included) {
+  const span = document.createElement("span");
+  span.className = "tag " + (included ? "yes" : "no");
+  span.textContent = included ? "✓ " + label : "– " + label;
+  return span;
+}
+
+function createDetail(label, value) {
+  const wrapper = document.createElement("div");
+
+  const title = document.createElement("span");
+  title.className = "detail-label";
+  title.textContent = label;
+
+  const content = document.createElement("span");
+  content.className = "detail-value";
+  content.textContent = value;
+
+  wrapper.append(title, content);
+  return wrapper;
+}
+
+function renderScholarships() {
+  const grid = $("scholarshipGrid");
+  const results = getFilteredScholarships();
+
+  grid.replaceChildren();
+  $("resultCount").textContent = t("resultCount", {count: formatNumber(results.length)});
+
+  if (!results.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+
+    const title = document.createElement("strong");
+    title.textContent = t("noResults");
+
+    const message = document.createElement("span");
+    message.textContent = t("noResultsText");
+
+    empty.append(title, message);
+    grid.append(empty);
+    return;
+  }
+
+  results.forEach(s => {
+    const card = document.createElement("article");
+    card.className = "scholarship-card";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const identity = document.createElement("div");
+
+    const country = document.createElement("div");
+    country.className = "country";
+    country.textContent = s.country;
+
+    const name = document.createElement("div");
+    name.className = "card-title";
+    name.textContent = s.name;
+
+    const university = document.createElement("div");
+    university.className = "subtitle";
+    university.textContent = s.university;
+
+    identity.append(country, name, university);
+
+    const badge = document.createElement("span");
+    badge.className = "level";
+    badge.textContent = translateLevel(s.level);
+
+    top.append(identity, badge);
+
+    const coverage = document.createElement("div");
+    coverage.className = "coverage";
+
+    coverage.append(
+      createTag(t("tuitionTag"), s.tuition),
+      createTag(t("housingTag"), s.accommodation),
+      createTag(t("travelTag"), s.travel),
+      createTag(t("stipendTag"), s.stipend > 0)
+    );
+
+    const details = document.createElement("div");
+    details.className = "card-details";
+
+    details.append(
+      createDetail(t("monthly"), s.stipend ? "$" + formatNumber(s.stipend) : "$0"),
+      createDetail(t("livingCost"), "$" + formatNumber(s.cost)),
+      createDetail(t("level"), translateLevel(s.level)),
+      createDetail(t("deadline"), formatDate(s.deadline))
+    );
+
+    const footer = document.createElement("div");
+    footer.className = "card-footer";
+
+    const deadline = document.createElement("span");
+    deadline.className = "deadline";
+    deadline.textContent = s.full ? t("fullBadge") : t("partialBadge");
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.className = "save-btn" + (savedIds.includes(s.id) ? " saved" : "");
+    saveButton.textContent = savedIds.includes(s.id) ? "✓ " + t("saved") : "+ " + t("save");
+    saveButton.setAttribute("aria-pressed", String(savedIds.includes(s.id)));
+
+    saveButton.addEventListener("click", () => {
+      toggleSaved(s.id);
+    });
+
+    footer.append(deadline, saveButton);
+    card.append(top, coverage, details, footer);
+    grid.append(card);
+  });
+}
+
+function toggleSaved(id) {
+  if (savedIds.includes(id)) {
+    savedIds = savedIds.filter(item => item !== id);
+  } else {
+    savedIds.push(id);
+  }
+
+  saveStorage();
+  renderScholarships();
+  renderSaved();
+}
+
+function renderSaved() {
+  const container = $("savedList");
+  container.replaceChildren();
+
+  const selected = scholarships.filter(s => savedIds.includes(s.id));
+
+  if (!selected.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+
+    const title = document.createElement("strong");
+    title.textContent = t("noSaved");
+
+    const message = document.createElement("span");
+    message.textContent = t("noSavedText");
+
+    empty.append(title, message);
+    container.append(empty);
+    return;
+  }
+
+  selected.forEach(s => {
+    const item = document.createElement("div");
+    item.className = "saved-item";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = s.country + " — " + s.name;
+
+    const sub = document.createElement("small");
+    sub.textContent = translateLevel(s.level) + " · " + t("deadline") + ": " + formatDate(s.deadline);
+
+    details.append(name, sub);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-btn";
+    remove.textContent = t("remove");
+
+    remove.addEventListener("click", () => toggleSaved(s.id));
+
+    item.append(details, remove);
+    container.append(item);
+  });
+}
+
+function clearFilters() {
+  $("searchInput").value = "";
+  $("levelFilter").value = "all";
+  $("fundingFilter").value = "all";
+  $("sortFilter").value = "deadline";
+  renderScholarships();
+}
+
+$("languageToggle").addEventListener("click", () => {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
+  updateLanguage();
+});
+
+["searchInput", "levelFilter", "fundingFilter", "sortFilter"].forEach(id => {
+  $(id).addEventListener("input", renderScholarships);
+  $(id).addEventListener("change", renderScholarships);
+});
+
+$("clearFilters").addEventListener("click", clearFilters);
+
+$("clearSaved").addEventListener("click", () => {
+  if (!savedIds.length) return;
+
+  if (confirm(t("confirmClear"))) {
+    savedIds = [];
+    saveStorage();
+    renderSaved();
+    renderScholarships();
+  }
+});
+
+$("showSaved").addEventListener("click", () => {
+  $("savedSection").scrollIntoView({behavior: "smooth", block: "start"});
+});
+
+$("updatedDate").textContent = new Date("2026-12-11T12:00:00").toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric"
+});
+
+$("currentYear").textContent = new Date().getFullYear();
+
+updateStats();
+updateLanguage();
 </script>
+
 </body>
 </html>
