@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporary-Stay Comparison - flights and hotels, typed prices only</title>
+<!--
+  Offline comparison sheet. No network requests at runtime: no scripts, fonts, images, CSS or
+  data are loaded from anywhere. No prices, fares or availability are bundled or fetched; every
+  price is typed by the person using the page. Nothing here books anything.
+  Localization seam: lang/dir on the root; dynamic strings in the L object.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
+    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
+    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1180px;margin-inline:auto;padding:20px}
+  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
+  header.top .wrap{padding-block:16px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
+  section.card > h2{font-size:15px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
+  .banner strong{color:var(--warn)}
+  .banner.info{border-color:#c6d6f5;background:#eef4ff;color:#20468c}
+  .banner.info strong{color:#20468c}
+  input,select,button,textarea{font:inherit;color:inherit}
+  input[type=text],input[type=number],input[type=date],select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+  input:focus,select:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
+  button:hover{background:#f3f5f8}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
+  button.danger{color:var(--bad);border-color:#efc2c5}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .fld{flex:1 1 140px;min-width:110px}
+  .fld.wide{flex:2 1 220px}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
+  .checks{display:flex;flex-wrap:wrap;gap:12px;margin-block:8px 0}
+  .checks label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 8px;border-block-end:1px solid var(--line);text-align:start;vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:#fafbfc;white-space:nowrap}
+  .mono{font-family:var(--mono)}
+  .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}
+  .b-warn{background:var(--warn-bg);color:var(--warn)}
+  .b-bad{background:var(--bad-bg);color:var(--bad)}
+  .b-neutral{background:#eef1f4;color:var(--muted)}
+  .best{background:#f4fbf6}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-block-end:10px}
+  .stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .stat .n{font-size:20px;font-weight:700;font-family:var(--mono);line-height:1.15}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+  .scroll{overflow-x:auto}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
+  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
+  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Temporary-Stay Comparison</h1>
+    <p class="sub">Compare the flights and hotel quotes you have already collected. You type the price, its date and what it includes.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner" role="note">
+    <strong>No prices, availability or fares are provided by this page.</strong> It has no network access and bundles no travel data.
+    Every price is one you typed, and every price is only as current as the date you typed next to it. Nothing here is a live quote,
+    nothing here is a booking, and nothing here contacts an airline, a hotel or an agency. Book where you found the price, and check the
+    fare rules and cancellation terms there before you pay.
+  </div>
+
+  <section class="card no-print">
+    <h2>1. The trip</h2>
+    <div class="row">
+      <div class="fld">
+        <label class="f" for="origin">From</label>
+        <input id="origin" type="text" maxlength="60" placeholder="City or airport">
+      </div>
+      <div class="fld">
+        <label class="f" for="dest">To</label>
+        <input id="dest" type="text" maxlength="60" placeholder="City or airport">
+      </div>
+      <div class="fld" style="flex:0 1 160px">
+        <label class="f" for="dep">Departure</label>
+        <input id="dep" type="date">
+      </div>
+      <div class="fld" style="flex:0 1 160px">
+        <label class="f" for="ret">Return</label>
+        <input id="ret" type="date">
+      </div>
+      <div class="fld" style="flex:0 1 110px">
+        <label class="f" for="trav">Travellers</label>
+        <input id="trav" type="number" min="1" step="1" value="1">
+      </div>
+      <div class="fld" style="flex:0 1 110px">
+        <label class="f" for="rooms">Rooms</label>
+        <input id="rooms" type="number" min="1" step="1" value="1">
+      </div>
+    </div>
+    <p class="hint" style="margin-block:8px 0" id="tripNote"></p>
+  </section>
+
+  <section class="card no-print">
+    <h2>2. Add a quote you found</h2>
+    <form id="f">
+      <div class="row">
+        <div class="fld" style="flex:0 1 130px">
+          <label class="f" for="fType">Kind</label>
+          <select id="fType"><option value="flight">Flight</option><option value="hotel">Hotel</option><option value="package">Flight + hotel</option><option value="other">Other</option></select>
+        </div>
+        <div class="fld wide">
+          <label class="f" for="fProvider">Airline, hotel or site</label>
+          <input id="fProvider" type="text" maxlength="60" placeholder="Where you saw it" required>
+        </div>
+        <div class="fld" style="flex:0 1 130px">
+          <label class="f" for="fPrice">Price</label>
+          <input id="fPrice" type="number" min="0" step="any" placeholder="0" required>
+        </div>
+        <div class="fld" style="flex:0 1 90px">
+          <label class="f" for="fCur">Currency</label>
+          <input id="fCur" type="text" maxlength="6" placeholder="EUR">
+        </div>
+        <div class="fld" style="flex:0 1 190px">
+          <label class="f" for="fBasis">That price is for</label>
+          <select id="fBasis">
+            <option value="pp">per person, whole stay</option>
+            <option value="ppn">per person, per night</option>
+            <option value="rpn">per room, per night</option>
+            <option value="total">whole booking</option>
+          </select>
+        </div>
+        <div class="fld" style="flex:0 1 150px">
+          <label class="f" for="fDate">Price seen on</label>
+          <input id="fDate" type="date">
+        </div>
+      </div>
+      <div class="row" style="margin-block-start:10px">
+        <div class="fld" style="flex:0 1 160px">
+          <label class="f" for="fFees">Extra fees not in that price</label>
+          <input id="fFees" type="number" min="0" step="any" placeholder="0">
+        </div>
+        <div class="fld wide">
+          <label class="f" for="fNote">What it includes / conditions</label>
+          <input id="fNote" type="text" maxlength="120" placeholder="e.g. taxes included, 1 bag, no refunds">
+        </div>
+        <div class="fld" style="flex:0 1 auto">
+          <button class="primary" type="submit">Add quote</button>
+        </div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="cTax"> taxes and fees included in the price</label>
+        <label><input type="checkbox" id="cBag"> checked bag included</label>
+        <label><input type="checkbox" id="cBreak"> breakfast included</label>
+        <label><input type="checkbox" id="cFree"> free cancellation, as stated on the site</label>
+      </div>
+      <p class="hint" id="err" style="margin-block:8px 0"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>3. Side by side</h2>
+    <div class="stats" id="stats"></div>
+    <div id="curWarn"></div>
+    <div class="scroll">
+      <table id="tbl">
+        <thead><tr>
+          <th>Kind</th><th>Provider</th><th>Typed price</th><th>Basis</th><th>Fees added</th><th>Total for this trip</th>
+          <th>Per person</th><th>Per night</th><th>Seen on</th><th>Includes</th><th>vs cheapest</th><th></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty">No quotes yet. Add the first one above.</div>
+    <div class="toolbar no-print">
+      <button id="btnCsv" type="button">Export CSV</button>
+      <button id="btnPrint" type="button">Print / save as PDF</button>
+      <button id="btnClear" type="button" class="danger">Delete all quotes</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What this page does not do</h2>
+    <ul class="hint" style="padding-inline-start:18px">
+      <li>It does not search flights or hotels, and it does not check availability. It cannot: it has no network access.</li>
+      <li>It does not convert currencies. Quotes in different currencies are listed but not ranked against each other.</li>
+      <li>It does not book, hold, reserve or pay for anything, and it does not send your details anywhere.</li>
+      <li>It does not interpret fare rules, baggage allowances, visa requirements or cancellation policies. Those are on the site you took the quote from.</li>
+      <li>It does not say a price is the best available. It only compares the quotes you typed.</li>
+    </ul>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">Runs entirely in this browser tab. No network requests, no analytics, no accounts, no fees. Your quotes stay in this browser profile on this device.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var L = {
+    total: "cheapest total",
+    none: "No quotes yet. Add the first one above.",
+    cheapest: "cheapest",
+    plus: "more",
+    nights: "nights",
+    sameCur: "All quotes are in the same currency, so they can be ranked.",
+    mixedCur: "Quotes in more than one currency are shown but not ranked against each other, because this page does not convert currencies. Add a quote in the same currency to compare it.",
+    needProv: "Add where the price came from.",
+    needPrice: "Add the price you saw.",
+    noNights: "Set a return date before using a per-night basis, or choose a whole-stay basis.",
+    basisPp: "per person, whole stay",
+    basisPpn: "per person, per night",
+    basisRpn: "per room, per night",
+    basisTotal: "whole booking"
+  };
+
+  var KEY = "stay.v1";
+  var state = { trip:{ origin:"", dest:"", dep:"", ret:"", trav:1, rooms:1 }, quotes:[] };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
+    });
+  };
+  var uid = function(){ return "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+  var n = function(v){ var x = parseFloat(v); return isFinite(x) && x >= 0 ? x : 0; };
+  var fmt = function(v, d){ return new Intl.NumberFormat(undefined, { maximumFractionDigits: d == null ? 2 : d }).format(v); };
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && d.trip && Array.isArray(d.quotes)) state = d;
+    } catch(e){}
+  }
+
+  function nights(){
+    var a = $("#dep").value, b = $("#ret").value;
+    if(!a || !b) return 0;
+    var d1 = new Date(a + "T00:00:00"), d2 = new Date(b + "T00:00:00");
+    var diff = Math.round((d2 - d1) / 86400000);
+    return diff > 0 ? diff : 0;
+  }
+
+  function tripNote(){
+    var nt = nights();
+    $("#tripNote").textContent = nt > 0
+      ? nt + " " + L.nights + " between those dates, " + n($("#trav").value) + " traveller(s), " + n($("#rooms").value) + " room(s). Night counts are used only for per-night prices."
+      : "Add both dates to use per-night prices. Whole-stay prices work without them.";
+  }
+
+  function totalOf(q){
+    var nt = nights(), t = n($("#trav").value) || 1, rm = n($("#rooms").value) || 1;
+    var base = n(q.price), mult = 1;
+    if(q.basis === "pp") mult = t;
+    else if(q.basis === "ppn") mult = t * (nt || 1);
+    else if(q.basis === "rpn") mult = rm * (nt || 1);
+    return base * mult + n(q.fees);
+  }
+
+  function render(){
+    var nt = nights(), t = n($("#trav").value) || 1;
+    var rows = state.quotes.map(function(q){ return { q: q, total: totalOf(q) }; });
+    var currencies = [];
+    rows.forEach(function(r){ if(r.q.cur && currencies.indexOf(r.q.cur) < 0) currencies.push(r.q.cur); });
+    var single = currencies.length <= 1;
+    var best = null;
+    if(single && rows.length) best = rows.reduce(function(a, b){ return b.total < a.total ? b : a; });
+
+    $("#tbl").hidden = rows.length === 0;
+    $("#empty").hidden = rows.length > 0;
+    $("#curWarn").innerHTML = (!single && rows.length > 1) ? '<div class="banner" style="margin-block:0 12px">' + esc(L.mixedCur) + "</div>" : "";
+    $("#stats").innerHTML = rows.length ? (
+      '<div class="stat"><div class="n">' + rows.length + '</div><div class="k">quotes entered</div></div>' +
+      '<div class="stat"><div class="n">' + (best ? fmt(best.total, 2) + " " + esc(best.q.cur || "") : "-") + '</div><div class="k">' + esc(L.total) + (single ? "" : " (not ranked)") + '</div></div>' +
+      '<div class="stat"><div class="n">' + (nt || "-") + '</div><div class="k">' + esc(L.nights) + "</div></div>"
+    ) : "";
+
+    $("#tbody").innerHTML = rows.map(function(r){
+      var q = r.q;
+      var isBest = best && r === best;
+      var delta = "";
+      if(single && best && !isBest) delta = "+" + fmt(r.total - best.total, 2) + " " + esc(q.cur || "");
+      else if(isBest) delta = '<span class="badge b-ok">' + esc(L.cheapest) + "</span>";
+      var inc = [];
+      if(q.tax) inc.push("taxes");
+      if(q.bag) inc.push("bag");
+      if(q.breakfast) inc.push("breakfast");
+      if(q.free) inc.push("free cancellation");
+      var basisTxt = q.basis === "pp" ? L.basisPp : q.basis === "ppn" ? L.basisPpn : q.basis === "rpn" ? L.basisRpn : L.basisTotal;
+      return '<tr class="' + (isBest ? "best" : "") + '">' +
+        "<td>" + esc(q.type) + "</td>" +
+        "<td>" + esc(q.provider) + "</td>" +
+        '<td class="mono">' + fmt(n(q.price), 2) + " " + esc(q.cur || "") + "</td>" +
+        "<td>" + esc(basisTxt) + "</td>" +
+        '<td class="mono">' + (n(q.fees) ? fmt(n(q.fees), 2) + " " + esc(q.cur || "") : "-") + "</td>" +
+        '<td class="mono"><strong>' + fmt(r.total, 2) + " " + esc(q.cur || "") + "</strong></td>" +
+        '<td class="mono">' + fmt(r.total / t, 2) + "</td>" +
+        '<td class="mono">' + (nt ? fmt(r.total / nt, 2) : "-") + "</td>" +
+        '<td class="mono">' + esc(q.date || "not given") + "</td>" +
+        '<td style="font-size:12px">' + esc(inc.length ? inc.join(", ") : "nothing marked") + (q.note ? '<span class="hint" style="display:block;margin:0">' + esc(q.note) + "</span>" : "") + "</td>" +
+        '<td class="mono">' + delta + "</td>" +
+        '<td><button class="tiny danger" type="button" data-del="' + esc(q.id) + '">Delete</button></td>' +
+      "</tr>";
+    }).join("");
+  }
+
+  function syncTrip(){
+    state.trip = {
+      origin: $("#origin").value.trim(), dest: $("#dest").value.trim(),
+      dep: $("#dep").value, ret: $("#ret").value,
+      trav: n($("#trav").value) || 1, rooms: n($("#rooms").value) || 1
+    };
+    save();
+  }
+
+  $("#f").addEventListener("submit", function(e){
+    e.preventDefault();
+    var provider = $("#fProvider").value.trim();
+    var price = $("#fPrice").value;
+    var basis = $("#fBasis").value;
+    var err = "";
+    if(!provider) err = L.needProv;
+    else if(price === "" || !isFinite(parseFloat(price))) err = L.needPrice;
+    else if((basis === "ppn" || basis === "rpn") && !nights()) err = L.noNights;
+    $("#err").textContent = err;
+    if(err) return;
+    state.quotes.push({
+      id: uid(), type: $("#fType").value, provider: provider, price: parseFloat(price),
+      cur: $("#fCur").value.trim().toUpperCase(), basis: basis, date: $("#fDate").value,
+      fees: $("#fFees").value === "" ? 0 : parseFloat($("#fFees").value),
+      note: $("#fNote").value.trim(),
+      tax: $("#cTax").checked, bag: $("#cBag").checked, breakfast: $("#cBreak").checked, free: $("#cFree").checked
+    });
+    save();
+    $("#fProvider").value = ""; $("#fPrice").value = ""; $("#fFees").value = ""; $("#fNote").value = "";
+    $("#cTax").checked = $("#cBag").checked = $("#cBreak").checked = $("#cFree").checked = false;
+    render();
+  });
+
+  $("#tbody").addEventListener("click", function(e){
+    var b = e.target.closest("[data-del]");
+    if(!b) return;
+    state.quotes = state.quotes.filter(function(q){ return q.id !== b.getAttribute("data-del"); });
+    save(); render();
+  });
+
+  ["#dep","#ret","#trav","#rooms"].forEach(function(s){
+    $(s).addEventListener("change", function(){ syncTrip(); tripNote(); render(); });
+    $(s).addEventListener("input", function(){ syncTrip(); tripNote(); render(); });
+  });
+  ["#origin","#dest"].forEach(function(s){ $(s).addEventListener("change", syncTrip); });
+
+  $("#btnCsv").addEventListener("click", function(){
+    var cols = ["type","provider","price","cur","basis","fees","total","date","tax","bag","breakfast","free","note"];
+    var q = function(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lines = [cols.join(",")].concat(state.quotes.map(function(x){
+      var row = Object.assign({}, x, { total: totalOf(x).toFixed(2) });
+      return cols.map(function(c){ return q(row[c]); }).join(",");
+    }));
+    var blob = new Blob([lines.join("\r\n")], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "stay-comparison.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $("#btnPrint").addEventListener("click", function(){ window.print(); });
+  $("#btnClear").addEventListener("click", function(){
+    if(!state.quotes.length) return;
+    if(!window.confirm("Delete every quote in this sheet? This cannot be undone.")) return;
+    state.quotes = []; save(); render();
+  });
+
+  load();
+  $("#origin").value = state.trip.origin || ""; $("#dest").value = state.trip.dest || "";
+  $("#dep").value = state.trip.dep || ""; $("#ret").value = state.trip.ret || "";
+  $("#trav").value = state.trip.trav || 1; $("#rooms").value = state.trip.rooms || 1;
+  tripNote();
+  render();
+})();
+</script>
+</body>
+</html>
