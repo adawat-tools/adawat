@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشرات نقص الأدوية الرسمية: كيف تجدها وكيف تقرأ تاريخها ونطاقها</title>
+<style>
+  :root{
+    --ink:#16181a; --muted:#5a6068; --line:#d9d6cf; --bg:#fbfaf6; --card:#ffffff;
+    --accent:#0b5f4a; --warn:#7a4a00; --warnbg:#fff5e3; --warnline:#e3b168;
+    --stop:#8a1c1c; --stopbg:#fdeeee; --stopline:#d99a9a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.9;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:22px 18px 64px}
+  header.doc{
+    background:var(--card); border:1px solid var(--line);
+    border-inline-start:7px solid var(--accent);
+    border-radius:10px; padding:18px 18px 14px; margin-bottom:18px;
+  }
+  header.doc h1{font-size:1.4rem; line-height:1.55; margin:0 0 10px}
+  .kicker{color:var(--accent); font-weight:700; font-size:.86rem; letter-spacing:.02em; margin:0 0 6px}
+  .headgrid{display:grid; gap:10px; grid-template-columns:1fr; margin-top:12px}
+  @media(min-width:700px){ .headgrid{grid-template-columns:1fr 1fr} }
+  .headbox{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fcfcfa}
+  .headbox h2{font-size:.9rem; margin:0 0 4px; color:var(--muted); font-weight:700}
+  .headbox p{margin:0; font-size:.95rem}
+  .datebar{margin-top:12px; font-size:.9rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:10px}
+  .stop{background:var(--stopbg); border:2px solid var(--stopline); border-radius:10px; padding:14px 16px; margin:0 0 20px}
+  .stop h2{margin:0 0 6px; font-size:1.05rem; color:var(--stop)}
+  .stop p{margin:0 0 8px}
+  .stop p:last-child{margin:0}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:22px}
+  nav.toc h2{font-size:1rem;margin:0 0 8px}
+  nav.toc ol{margin:0;padding-inline-start:22px}
+  nav.toc li{margin:2px 0}
+  nav.toc a{color:var(--accent);text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section{margin:0 0 26px}
+  h2.sec{font-size:1.18rem; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line)}
+  h3{font-size:1.02rem; margin:18px 0 6px}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px; padding-inline-start:24px}
+  li{margin:4px 0}
+  a{color:#0a5b8a; word-break:break-word; overflow-wrap:anywhere}
+  .note{background:var(--warnbg); border:1px solid var(--warnline); border-radius:10px; padding:12px 14px; margin:0 0 18px}
+  .note strong{color:var(--warn)}
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; background:var(--card)}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:.9rem}
+  th,td{text-align:start; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line)}
+  th{background:#f2f0e9; font-size:.85rem; white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .u{font-size:.82rem; line-height:1.55; color:#0a4f7a}
+  .u span{display:block; color:var(--muted); font-size:.78rem; margin-top:2px}
+  ul.check{list-style:none; padding-inline-start:0}
+  ul.check li{position:relative; padding-inline-start:30px; margin:7px 0}
+  ul.check li::before{content:"\2610"; position:absolute; inset-inline-start:0; top:0; color:var(--accent); font-size:1.1rem}
+  .unk{background:#f6f4ee;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .unk h3{margin-top:0}
+  .say{background:var(--card); border:1px solid var(--line); border-inline-start:5px solid var(--accent); border-radius:8px; padding:12px 14px; margin:0 0 12px}
+  footer{margin-top:34px; padding-top:14px; border-top:2px solid var(--line); color:var(--muted); font-size:.86rem}
+  .tag{display:inline-block; font-size:.76rem; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); background:#f7f6f1}
+
+  @media (max-width:620px){
+    .tblwrap{border:0; background:transparent; overflow:visible; border-radius:0}
+    table{min-width:0; display:block; width:100%}
+    thead{display:none}
+    tbody{display:block}
+    tr{display:block; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin:0 0 10px}
+    td{display:block; border:0; padding:3px 0; font-size:.92rem}
+    td::before{content:attr(data-l); display:block; font-size:.74rem; color:var(--muted); font-weight:700}
+    td.u{font-size:.86rem}
+  }
+  @media print{
+    body{background:#fff; font-size:11.5pt; line-height:1.6}
+    .wrap{max-width:none; padding:0}
+    nav.toc{display:none}
+    a{color:#000; text-decoration:none}
+    .tblwrap{overflow:visible; border:0}
+    table{min-width:0; font-size:8.5pt}
+    th{background:#eee}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <p class="kicker">دليل قراءة وثائق رسمية: ليس نصيحة طبية</p>
+  <h1>نشرات نقص الأدوية الرسمية: كيف تجدها، وكيف تقرأ تاريخها ونطاقها</h1>
+  <div class="headgrid">
+    <div class="headbox">
+      <h2>ما هذا المستند</h2>
+      <p>دليل للوصول إلى النشرات التي تصدرها الجهة التنظيمية للدواء، ولقراءة التاريخ والنطاق فيها، ولتمييز ما تقوله النشرة عمّا لا تقوله.</p>
+    </div>
+    <div class="headbox">
+      <h2>ما ليس هذا المستند</h2>
+      <p>ليس نصيحة طبية، ولا يقترح بديلًا أو بدائل، ولا يقول إن أي مستحضر متوفر أو غير متوفر، ولا يساعد في اختيار دواء. لا يقرر شيئًا عن حالتك.</p>
+    </div>
+  </div>
+  <p class="datebar">تواريخ قراءة المصادر: <strong>11 ديسمبر 2026</strong>. الروابط فُتحت في هذا التاريخ، وقد تتغير بعده. النشرة الرسمية نفسها هي المرجع، وهذا المستند دليل وصول إليها.</p>
+</header>
+
+<div class="stop">
+  <h2>اقرأ هذا أولًا</h2>
+  <p>هذا المستند <strong>ليس نصيحة طبية</strong>، ولا يحتوي أي اقتراح بديل أو بدائل، ولا أي كلام عن دواء بعينه أو عن توفّره. وجود اسم مستحضر في نشرة رسمية لا يعني أنك تحتاجه، ولا يعني أنك لا تحتاجه، ولا يعني شيئًا عن حالتك.</p>
+  <p><strong>أي سؤال عن بديل أو تغيير دواء أو جرعة: الصيدلي أو الطبيب هو المسار الصحيح الوحيد.</strong> لا يوجد في هذا المستند، ولن يكون فيه، ما يصلح بديلًا لتلك الخطوة.</p>
+</div>
+
+<nav class="toc" aria-label="المحتويات">
+  <h2>المحتويات</h2>
+  <ol>
+    <li><a href="#why">لماذا هذا المستند ضيّق بهذا الشكل</a></li>
+    <li><a href="#who">من ينشر النشرة الرسمية</a></li>
+    <li><a href="#find">كيف تجد النشرة</a></li>
+    <li><a href="#read">كيف تقرأ التاريخ والنطاق</a></li>
+    <li><a href="#does">ما تفعله النشرة وما لا تفعله</a></li>
+    <li><a href="#current">كيف تتحقق أنك تقرأ النسخة السارية</a></li>
+    <li><a href="#sources">المصادر الرسمية وتواريخ القراءة</a></li>
+    <li><a href="#unknown">ما لم أتحقق منه</a></li>
+  </ol>
+</nav>
+
+<section id="why">
+  <h2 class="sec">1. لماذا هذا المستند ضيّق بهذا الشكل</h2>
+  <p>نشرة النقص وثيقة تنظيمية عن سوق الدواء: هل يوجد نقص مُبلَّغ عنه في مستحضر، وبأي شكل وتركيز، وفي أي نطاق جغرافي، وفي أي تاريخ. هي ليست وثيقة عن مريض.</p>
+  <p>الخطر في هذا الموضوع محدد وواضح: إذا تحولت قراءة النشرة إلى «إذن» بتغيير دواء، صار المستند خطرًا. لذلك:</p>
+  <ul>
+    <li>لا يذكر هذا المستند اسم أي مستحضر، ولا يقارن بين مستحضرين.</li>
+    <li>لا يقول إن شيئًا متوفر أو غير متوفر في أي صيدلية أو أي بلد.</li>
+    <li>لا يفسّر النشرة على أنها توصية لأحد.</li>
+    <li>لا يجيب عن سؤال «ماذا آخذ بدلًا من هذا؟». هذا السؤال مكانه الصيدلي أو الطبيب، لا مستند.</li>
+  </ul>
+</section>
+
+<section id="who">
+  <h2 class="sec">2. من ينشر النشرة الرسمية</h2>
+  <p>النشرة الرسمية تصدر عن الجهة التنظيمية للدواء في البلد. ما يلي الجهات التي تحققت من صفحاتها.</p>
+
+  <h3>مصر: هيئة الدواء المصرية (EDA)</h3>
+  <p>الهيئة هي الجهة التنظيمية للدواء في مصر، ولها موقع رسمي منشور بالعربية والإنجليزية. الموقع يفصل بين أبواب مختلفة، والتمييز بينها هو نصف القراءة الصحيحة:</p>
+  <ul>
+    <li>باب <strong>الإعلانات</strong> في المركز الإعلامي: تُنشر فيه إعلانات مؤرخة، ومنها إعلانات تخص «نواقص المستحضرات المحلية» وقوائم مرتبطة بها.</li>
+    <li>باب <strong>اشعارات متلقى الخدمة</strong> في المرجع التنظيمي: جداول إشعارات بأعمدة تاريخ ووصف ورقم إصدار، موجّهة أساسًا إلى الشركات والمستوردين.</li>
+    <li>باب <strong>منشورات السحب والغش الدوائي</strong>: هذا باب مختلف تمامًا عن النقص، ويخص السحب والغش، لا التوفّر.</li>
+    <li>خدمة إلكترونية منفصلة للاستعلام عن <strong>طلبات</strong> توافر المستحضرات، وهي استعلام عن طلبات لا نشرة نقص.</li>
+  </ul>
+  <p>وفي إعلان منشور على موقع الهيئة بتاريخ 2 يناير 2024، تشير الهيئة إلى «قائمة النواقص السارية والصادرة عن الهيئة»، وإلى قرار رئيس الهيئة رقم 450 لسنة 2023 في هذا الشأن. هذا يثبت وجود قائمة رسمية سارية، ولا يثبت أن لها فهرسًا ثابتًا يسهل الوصول إليه (انظر البند 8).</p>
+
+  <h3>الاتحاد الأوروبي: وكالة الأدوية الأوروبية (EMA)</h3>
+  <p>صفحة الوكالة تشرح حدود دورها بوضوح: تنشر معلومات عن النقص الذي يؤثر أو قد يؤثر على أكثر من دولة أوروبية، حيث تكون قد قيّمت النقص وقدّمت توصياتها، وتنشر أيضًا معلومات عن النقص الحرج. وتضيف أن الجهات الوطنية هي التي تتولى عادة نقص المنتجات المرخّصة وطنيًا، وأن من يجد صعوبة في الحصول على دواء موصوف له يتحدث إلى طبيبه أو الصيدلي. وفي الصفحة كتالوج للنقص.</p>
+
+  <h3>الولايات المتحدة: إدارة الغذاء والدواء (FDA)</h3>
+  <p>قاعدة بيانات رسمية للنقص الحالي والمحلول وللإيقافات المُبلَّغ عنها. الصفحة تعرض حالة كل بند (مثل «نقص حالي» أو «محلول»)، وتشرح أن الحالة «محلول» تُمنح عندما ترى الجهة أن السوق مغطّى استنادًا إلى معلومات جميع المصنّعين، وأن بعض المصنّعين قد لا تتوفر لديه كل الأشكال.</p>
+</section>
+
+<section id="find">
+  <h2 class="sec">3. كيف تجد النشرة</h2>
+  <p>المبدأ: ابدأ من موقع الجهة نفسها، لا من محرك بحث ولا من مواقع وسيطة. هذه مسارات تحققت منها:</p>
+  <h3>على موقع هيئة الدواء المصرية</h3>
+  <ol>
+    <li>افتح الصفحة الرئيسية <a href="https://edaegypt.gov.eg/ar/">edaegypt.gov.eg/ar</a>.</li>
+    <li>من القائمة: <strong>المركز الإعلامي ← الإعلانات</strong> (<a href="https://edaegypt.gov.eg/ar/المركز-الإعلامي/الإعلانات/">رابط الباب</a>). اقرأ العناوين والتواريخ.</li>
+    <li>ومن القائمة: <strong>المرجع التنظيمي ← اشعارات متلقى الخدمة</strong> (<a href="https://edaegypt.gov.eg/ar/المرجع-التنظيمي-لهيئة-الدواء-المصرية/اشعارات-متلقى-الخدمة/">رابط الباب</a>).</li>
+    <li>تجنّب الخلط: <strong>التوعية ← منشورات السحب والغش الدوائي</strong> باب آخر، لا يخص النقص.</li>
+  </ol>
+  <h3>على مواقع أخرى</h3>
+  <ul>
+    <li>EMA: <a href="https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/public-information-medicine-shortages">المعلومات العامة عن نقص الأدوية</a>، الكتالوج في نفس الصفحة.</li>
+    <li>FDA: <a href="https://www.accessdata.fda.gov/scripts/drugshortages/">قاعدة بيانات نقص الأدوية</a>، وفيها تبويبات للنقص الحالي/المحلول، وللإيقافات، وللتصنيفات العلاجية، وللجديد والمحدَّث.</li>
+  </ul>
+  <div class="note">
+    <p><strong>قاعدة عملية:</strong> إذا وجدت صفحة تتحدث عن «نقص» وليست على نطاق الجهة التنظيمية، فهي ليست النشرة. لا تعتمد على صيدلية أو شركة أو موقع وسيط في تحديد نطاق النشرة وتاريخها.</p>
+  </div>
+</section>
+
+<section id="read">
+  <h2 class="sec">4. كيف تقرأ التاريخ والنطاق</h2>
+  <p>نشرة بلا تاريخ ولا نطاق ليست معلومة. اقرأ هذه الستة في كل وثيقة قبل أن تقرأ أي شيء آخر:</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>ما تقرأه</th><th>لماذا يهم</th><th>أين يظهر عادة</th></tr></thead>
+      <tbody>
+        <tr><td data-l="ما تقرأه">تاريخ الإصدار أو آخر تحديث</td><td data-l="لماذا يهم">النشرة تصف لحظة، لا حالة دائمة.</td><td data-l="أين يظهر عادة">أعلى الإعلان أو في جدول الإشعارات (عمود التاريخ).</td></tr>
+        <tr><td data-l="ما تقرأه">الجهة المُصدِرة</td><td data-l="لماذا يهم">لأن النطاق يتبع الجهة: نقص وطني ليس نقصًا أوروبيًا، والعكس.</td><td data-l="أين يظهر عادة">ترويسة الوثيقة أو نطاق الموقع.</td></tr>
+        <tr><td data-l="ما تقرأه">النطاق الجغرافي</td><td data-l="لماذا يهم">نشرة تغطي دولة واحدة أو عدة دول أو منطقة واحدة. لا تعمّم.</td><td data-l="أين يظهر عادة">نص تمهيدي في الصفحة أو الوثيقة.</td></tr>
+        <tr><td data-l="ما تقرأه">ماذا تصف بالضبط</td><td data-l="لماذا يهم">مستحضر باسمه؟ شكل دوائي؟ تركيز؟ شركة مصنّعة؟ النقص قد يخص شكلًا لا آخر.</td><td data-l="أين يظهر عادة">أعمدة/صفوف الجدول داخل النشرة.</td></tr>
+        <tr><td data-l="ما تقرأه">نوع الوثيقة</td><td data-l="لماذا يهم">نقص ≠ سحب ≠ إيقاف استيراد ≠ إيقاف تسجيل. كل واحد باب مختلف وله معنى مختلف.</td><td data-l="أين يظهر عادة">عنوان الباب على موقع الجهة.</td></tr>
+        <tr><td data-l="ما تقرأه">رقم الإصدار إن وُجد</td><td data-l="لماذا يهم">يفيد في المقارنة بين نسختين ومعرفة الأحدث.</td><td data-l="أين يظهر عادة">عمود «رقم الإصدار» في جداول الإشعارات.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>وفي المواقع التي تحمل حقل «الحالة»، اقرأ تعريف الحالة من الجهة نفسها بدل تفسيره: FDA مثلًا تعرّف «محلول» بأنه عندما ترى الجهة أن السوق مغطّى استنادًا إلى معلومات جميع المصنّعين، وتنبّه إلى أن بعض المصنّعين قد لا تتوفر لديه كل الأشكال. التعريف جزء من القراءة.</p>
+</section>
+
+<section id="does">
+  <h2 class="sec">5. ما تفعله النشرة وما لا تفعله</h2>
+  <h3>تفعل</h3>
+  <ul>
+    <li>تسجّل أن الجهة التنظيمية تلقت بلاغًا بنقص في مستحضر بنطاق معيّن، بتاريخ معيّن.</li>
+    <li>تسمح لك بمقارنة نطاق النقص بما تحتاجه <em>في وثيقة</em>، لا بما تحتاجه <em>أنت</em> طبيًا.</li>
+    <li>تعطيك مرجعًا رسميًا يمكن ذكره عند سؤال الصيدلي أو الطبيب.</li>
+  </ul>
+  <h3>لا تفعل</h3>
+  <ul>
+    <li>لا تخبرك بما تأخذه، ولا بما يصلح لك، ولا بما هو مكافئ لك.</li>
+    <li>لا تعني أن كل صيدلية في النطاق خالية من المستحضر، ولا أن أي صيدلية خارجه لديها منه.</li>
+    <li>لا تعني أن نقصًا مسجّلًا في تاريخ قديم ما زال قائمًا اليوم.</li>
+    <li>لا تعني أن دواءً غير مذكور فيها متوفر، ولا أن المذكور فيها هو الدواء المناسب لحالتك.</li>
+    <li>لا تُغني عن قراءة نشرة المستحضر نفسها ولا عن استشارة.</li>
+  </ul>
+  <div class="note">
+    <p><strong>الحد الفاصل:</strong> إذا وجدت نفسك تستخدم النشرة لتقرر «ماذا آخذ الآن»، فقد خرجت من حدود هذا المستند ومن حدود النشرة. عند هذه النقطة تحديدًا: توقف، واسأل الصيدلي أو الطبيب.</p>
+  </div>
+</section>
+
+<section id="current">
+  <h2 class="sec">6. كيف تتحقق أنك تقرأ النسخة السارية</h2>
+  <ul class="check">
+    <li>افتح الوثيقة من صفحة الجهة نفسها في كل مرة، لا من رابط محفوظ عندك.</li>
+    <li>سجّل تاريخ اليوم الذي قرأت فيه، بجانب تاريخ الوثيقة. الاثنان مختلفان دائمًا.</li>
+    <li>قارن رقم الإصدار أو تاريخ آخر تحديث بأي نسخة سابقة لديك؛ الأحدث هو المرجع.</li>
+    <li>احفظ نسخة من الوثيقة كما هي (PDF) مع تاريخ التنزيل، حتى تستطيع أنت أو غيرك مراجعة ما قرأته.</li>
+    <li>إذا كانت الوثيقة قديمة جدًا، تعامل معها كسجل تاريخي، لا كحالة اليوم.</li>
+    <li>لا تعتمد على ملخص أو لقطة شاشة أرسلها لك أحد؛ اذهب إلى الأصل.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2 class="sec">7. المصادر الرسمية وتواريخ القراءة</h2>
+  <p>كلها جهات تنظيمية رسمية. لم يُستخدم أي مدونة أو وكالة أو منتدى أو خبر أو صفحة تسويق. تاريخ القراءة للجميع: 11 ديسمبر 2026.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>المصدر</th><th>النطاق</th><th>الرابط</th><th>ما يثبته</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="المصدر">هيئة الدواء المصرية: الصفحة الرئيسية</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://edaegypt.gov.eg/ar/">https://edaegypt.gov.eg/ar/</a></td>
+          <td data-l="ما يثبته">الجهة التنظيمية وبنية الموقع (المركز الإعلامي، المرجع التنظيمي، التوعية).</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">هيئة الدواء المصرية: الإعلانات</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://edaegypt.gov.eg/ar/المركز-الإعلامي/الإعلانات/">https://edaegypt.gov.eg/ar/المركز-الإعلامي/الإعلانات/</a></td>
+          <td data-l="ما يثبته">باب الإعلانات المؤرخة الذي تُنشر فيه إعلانات تخص النواقص.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">هيئة الدواء المصرية: إعلان 2 يناير 2024</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://edaegypt.gov.eg/ar/المركز-الاعلامى/الإعلانات/إعلان-توضيحي-بشأن-المستحضرات-البشرية-التي-تخضع-للتسجيل-غير-الاعتيادي-والتي-كانت-مدرجة-ضمن-نواقص-المستحضرات-المحلية/">https://edaegypt.gov.eg/ar/المركز-الاعلامى/الإعلانات/إعلان-توضيحي-بشأن-المستحضرات-البشرية-التي-تخضع-للتسجيل-غير-الاعتيادي-والتي-كانت-مدرجة-ضمن-نواقص-المستحضرات-المحلية/</a><span>تاريخ الإعلان: 2 يناير 2024</span></td>
+          <td data-l="ما يثبته">وجود «قائمة النواقص السارية والصادرة عن الهيئة»، والإشارة إلى قرار رئيس الهيئة رقم 450 لسنة 2023.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">هيئة الدواء المصرية: اشعارات متلقى الخدمة</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://edaegypt.gov.eg/ar/المرجع-التنظيمي-لهيئة-الدواء-المصرية/اشعارات-متلقى-الخدمة/">https://edaegypt.gov.eg/ar/المرجع-التنظيمي-لهيئة-الدواء-المصرية/اشعارات-متلقى-الخدمة/</a></td>
+          <td data-l="ما يثبته">شكل جداول الإشعارات (تاريخ / وصف / رقم إصدار) والجهات داخلها.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">هيئة الدواء المصرية: خدمة استعلام التوافر</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط">http://eservices.edaegypt.gov.eg/Tawafer/Tawafer_inquiry.aspx</td>
+          <td data-l="ما يثبته">وجود خدمة إلكترونية للاستعلام عن طلبات التوافر، وهي ليست نشرة نقص.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">EMA: المعلومات العامة عن نقص الأدوية</td>
+          <td data-l="النطاق">الاتحاد الأوروبي</td>
+          <td class="u" data-l="الرابط"><a href="https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/public-information-medicine-shortages">https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/public-information-medicine-shortages</a></td>
+          <td data-l="ما يثبته">حدود دور الوكالة، والكتالوج، وإحالة النقص الوطني إلى الجهات الوطنية، وإحالة من يجد صعوبة إلى الطبيب أو الصيدلي.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">FDA: قاعدة بيانات نقص الأدوية</td>
+          <td data-l="النطاق">الولايات المتحدة</td>
+          <td class="u" data-l="الرابط"><a href="https://www.accessdata.fda.gov/scripts/drugshortages/">https://www.accessdata.fda.gov/scripts/drugshortages/</a></td>
+          <td data-l="ما يثبته">تبويبات النقص/الإيقاف/التصنيفات/الجديد، وتعريف حالة «محلول».</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="unknown">
+  <h2 class="sec">8. ما لم أتحقق منه</h2>
+  <div class="unk">
+    <h3>نقاط أُعلنها بدل أن أملأها</h3>
+    <ul>
+      <li><strong>فهرس ثابت مخصص للنواقص على موقع هيئة الدواء المصرية:</strong> تصفّحت الصفحة الرئيسية وأبواب الإعلانات والإشعارات والقوائم الدورية، ولم أجد صفحة فهرس واحدة ثابتة بعنوان «نواقص». الإعلانات المؤرخة والجداول هي ما تحققت منه. <span class="tag">غير محدد</span></li>
+      <li><strong>نص قرار رئيس الهيئة رقم 450 لسنة 2023:</strong> لم أقرأ نصه كاملًا؛ ما تحققت منه هو إشارة الهيئة إليه في إعلانها. <span class="tag">غير مقروء</span></li>
+      <li><strong>حالة أي مستحضر اليوم:</strong> لم أتحقق منها ولا أزعمها، ولا يذكر هذا المستند أي مستحضر. الخدمة الإلكترونية التي فتحتها لم تُظهر بيانات عند فتحها. <span class="tag">غير محدد</span></li>
+      <li><strong>النطاق التفصيلي لحقول كتالوج EMA:</strong> الصفحة تذكر وجود الكتالوج ودوره؛ لم أفتح كل بنود الكتالوج لوصف حقوله حقولًا. <span class="tag">جزئي</span></li>
+      <li><strong>الجهات التنظيمية في بلدان أخرى:</strong> لم تُقرأ ولم تُغطَّ. المستند يغطي ما قرأته فقط. <span class="tag">غير مغطى</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ask">
+  <h2 class="sec">9. الجملة الوحيدة التي ينتهي بها هذا المستند</h2>
+  <div class="say">
+    <p>إذا كان عندك سؤال عن دواء تتناوله أو عن بديل له، فالمسار هو: <strong>الصيدلي أو الطبيب</strong>. خذ معك ما لديك من وثائق رسمية، واترك القرار لمن يفحص حالتك. لا شيء في هذا المستند يصلح لأن يُبنى عليه قرار دوائي.</p>
+  </div>
+</section>
+
+<footer>
+  <p>أُعدّ هذا المستند بتاريخ 11 ديسمبر 2026، ومصادره الرسمية مذكورة بروابطها وتواريخ قراءتها. ليس نصيحة طبية، ولا يقترح بدائل، ولا يقرر توفّر أي مستحضر، ولا يقدم أي توصية علاجية. عند التعارض بين أي سطر هنا والنص الرسمي، فالنص الرسمي هو المرجع، والطبيب أو الصيدلي هو المرجع في أي سؤال دوائي.</p>
+</footer>
+
+</div>
+</body>
+</html>
