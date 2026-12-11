@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وظائف عن بُعد من أي مكان — صندوق الأدوات</title>
+<meta name="description" content="وظائف عن بُعد بتقبل الشغل من أي مكان في العالم، مجموعة من مصادر مفتوحة وبتتحدث كل يوم. بحث بالكلمة والتصنيف، وكل وظيفة جنبها الشركة والراتب ولينك التقديم.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>وظائف عن بُعد من أي مكان</h1>
+  <p class="lead">وظايف بتقبل الشغل من أي مكان في العالم — يعني مش مطلوب منك تبقى في بلد معين ولا تأشيرة عمل. الصفحة بتقرا ملف بيتحدث لوحده كل يوم من مصادر مفتوحة، وكل وظيفة جنبها الشركة والراتب لو مكتوب ولينك التقديم الأصلي.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field"><label for="q">دوّر بكلمة</label><input type="text" id="q" data-testid="q" placeholder="مثال: designer، marketing، python"></div>
+      <div class="field sm"><label for="cat">التصنيف</label><select id="cat" data-testid="cat"><option value="">الكل</option></select></div>
+      <div class="field sm"><label for="pay">الراتب</label>
+        <select id="pay" data-testid="pay"><option value="">الكل</option><option value="1">اللي مكتوب فيه راتب بس</option></select>
+      </div>
+      <button id="reload" class="ghost">حدّث الصفحة</button>
+    </div>
+    <div class="stat" id="stats"></div>
+  </div>
+
+  <div id="list" class="grid"></div>
+  <div id="empty" class="panel" hidden><p class="muted" id="emptyMsg">مفيش وظايف متاحة دلوقتي.</p></div>
+
+  <div class="note">البيانات من <a href="https://remoteok.com" target="_blank" rel="noopener">RemoteOK</a> و<a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a> (واجهات مفتوحة مجانية)، والتحديث آلي مرة كل يوم. إحنا بنعرض الملخص واللينك بس، والتقديم بيحصل على موقع الشركة أو المصدر. راجع أي وظيفة قبل ما تبعت بياناتك — مفيش ضمان إنها لسه متاحة أو إنها جدية.</div>
+  <p class="mini" id="meta"></p>
+</main>
+<footer class="site"><div class="wrap">صندوق الأدوات — بيانات مفتوحة، تحديث يومي، بدون تسجيل.</div></footer>
+<script>
+(function(){
+  var listEl=document.getElementById('list'), emptyEl=document.getElementById('empty'), emptyMsg=document.getElementById('emptyMsg'),
+      statsEl=document.getElementById('stats'), metaEl=document.getElementById('meta');
+  var q=document.getElementById('q'), cat=document.getElementById('cat'), pay=document.getElementById('pay');
+  var DATA={jobs:[],updated:''};
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function tags(j){
+    return (j.cat||'').split(',').map(function(t){return t.trim();}).filter(Boolean);
+  }
+
+  function fillCats(){
+    var set={};
+    DATA.jobs.forEach(function(j){ tags(j).forEach(function(t){ set[t]=1; }); });
+    var opts=Object.keys(set).sort();
+    cat.innerHTML='<option value="">الكل</option>'+opts.map(function(t){
+      return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('');
+  }
+
+  function render(){
+    var term=(q.value||'').trim().toLowerCase(), c=cat.value, onlyPay=pay.value==='1';
+    var out=DATA.jobs.filter(function(j){
+      if(onlyPay && !j.sal) return false;
+      if(c && tags(j).indexOf(c)<0) return false;
+      if(term){
+        var hay=(j.t+' '+j.co+' '+j.cat+' '+j.x+' '+j.loc).toLowerCase();
+        if(hay.indexOf(term)<0) return false;
+      }
+      return true;
+    });
+    listEl.innerHTML=out.map(function(j){
+      return '<a class="card" href="'+esc(j.u)+'" target="_blank" rel="noopener nofollow">'+
+        '<div class="flex" style="justify-content:space-between"><span class="badge">'+esc(j.type||'عن بُعد')+'</span>'+
+        '<span class="mini">'+esc(j.s||'')+'</span></div>'+
+        '<h3 style="margin-top:8px">'+esc(j.t)+'</h3>'+
+        '<p><b>'+esc(j.co)+'</b> · '+esc(j.loc)+'</p>'+
+        (j.sal?'<div class="spec">الراتب: '+esc(j.sal)+'</div>':'')+
+        '<div class="spec">'+tags(j).map(function(t){return esc(t);}).join(' · ')+'</div>'+
+        '<div class="spec">'+esc((j.d||'').slice(0,10))+'</div></a>';
+    }).join('');
+    emptyEl.hidden=out.length>0;
+    if(!out.length) emptyMsg.textContent = DATA.jobs.length ? 'مفيش نتايج مطابقة للفلتر.' : 'ملف البيانات لسه ما اتولّدش — التحديث اليومي هيملاه.';
+    statsEl.innerHTML='<span class="b"><b>'+out.length+'</b> وظيفة معروضة</span><span class="b"><b>'+DATA.jobs.length+'</b> إجمالي</span>'+
+      '<span class="b"><b>'+DATA.jobs.filter(function(j){return !!j.sal;}).length+'</b> فيها راتب مكتوب</span>';
+  }
+
+  function load(){
+    fetch('remote-jobs.json',{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
+    }).then(function(j){
+      DATA={jobs:(j.jobs||[]).slice(0,300), updated:j.updated||''};
+      metaEl.textContent = DATA.updated ? ('آخر تحديث: '+DATA.updated+' — المصدر: '+(j.source||'')) : '';
+      fillCats(); render();
+    }).catch(function(e){
+      DATA={jobs:[],updated:''}; emptyEl.hidden=false;
+      emptyMsg.textContent='مش قادر أقرا ملف البيانات ('+e.message+').';
+      render();
+    });
+  }
+
+  q.addEventListener('input',render); cat.addEventListener('change',render); pay.addEventListener('change',render);
+  document.getElementById('reload').addEventListener('click',load);
+  load();
+})();
+</script>
+</body>
+</html>

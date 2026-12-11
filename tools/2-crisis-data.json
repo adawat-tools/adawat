@@ -1,0 +1,163 @@
+{
+ "updated": "2026-12-11 19:01 (توقيت القاهرة)",
+ "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
+ "stats": {
+  "feeds_ok": 6,
+  "feeds_failed": [],
+  "items": 19
+ },
+ "items": [
+  {
+   "t": "Jim Cramer unpacks why he feels market 'negativity is at a strangely high level'",
+   "u": "https://www.cnbc.com/investingclub/2026/12/11/jim-cramer-unpacks-why-he-feels-market-negativity-is-at-a-strangely-high-level.html",
+   "s": "CNBC Markets",
+   "x": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+   "d": "2026-12-11T16:39:10+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "u": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "s": "CNBC Markets",
+   "x": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
+   "d": "2026-12-11T16:23:44+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "ولي العهد السعودي يتغيّب عن قمة مجموعة العشرين، والحوثيون يدعون إلى إخلاء ميناء جدة",
+   "u": "https://www.bbc.com/arabic/articles/cqwy4em90mp3o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "ولي العهد السعودي، الأمير محمد بن سلمان، يلغي جولة خارجية مقررة، كانت تتضمن المشاركة في قمة قادة مجموعة العشرين التي تستضيفها الولايات المتحدة الأسبوع المقبل، \"للإشراف على الجهود الرامية إلى حماية أمن المملكة وسلامة شعبه…",
+   "d": "2026-12-11T16:19:44+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "البنزين أغلى في مصر.. وهذه السلع والخدمات مرشحة لزيادات جديدة",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/11/%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d8%a3%d8%ba%d9%84%d9%89-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-%d9%88%d9%87%d8%b0%d9%87-%d8%a7%d9%84%d8%b3%d9%84%d8%b9?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "مع ارتفاع تكاليف النقل والإنتاج، نتيجة زيادة أسعار الوقود، تجد الأسر المصرية نفسها أمام فاتورة غلاء متصاعدة، فيما بقيت دخولها ثابتة لا تواكب قفزات تكلفة المعيشة.",
+   "d": "2026-12-11T16:03:48+03:00",
+   "c": "prices"
+  },
+  {
+   "t": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
+   "u": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
+   "s": "BBC World",
+   "x": "The children found the jewellery hidden inside a glass jar wrapped in two plastic bags in May.",
+   "d": "2026-12-11T15:11:21+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
+   "u": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
+   "s": "CNBC Markets",
+   "x": "The multi-year run for growth stocks has ended in 2026. Is value investing back in a way that should stick with investors?",
+   "d": "2026-12-11T14:56:56+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+   "u": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
+   "s": "CNBC Markets",
+   "x": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict.",
+   "d": "2026-12-11T13:57:11+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Oil price falls to lowest since August on US-Iran war peace hopes",
+   "u": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Benchmark oil prices fall after events in US and Israel prompt hopes of an easing to hostilities in the Middle East.",
+   "d": "2026-12-11T13:53:36+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "NHS contract with Palantir to cost three times original estimate",
+   "u": "https://www.bbc.co.uk/news/articles/c8vg2eyxppw9o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "The original estimate was £163m over five years until 2029, but the NHS now expects to spend £570m.",
+   "d": "2026-12-11T13:44:53+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "UK economy stalls in October but overall growth robust",
+   "u": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "The economy failed to grow in October, which was weaker than analysts had expected.",
+   "d": "2026-12-11T10:07:51+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Chip export control bills in peril as House fails to advance defense authorization measure",
+   "u": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html",
+   "s": "CNBC Markets",
+   "x": "Bills to block AI chips from Nvidia and AMD being sold to China are stuck as Congress struggles to pass defense bill.",
+   "d": "2026-12-10T21:36:33+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "US inflation steady at 3.7% - here's what is happening with prices",
+   "u": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "US inflation eased slightly in November due to lower petrol prices.",
+   "d": "2026-12-10T14:37:50+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Iceland supermarket bought jet before boss was made UK cost-of-living champion",
+   "u": "https://www.bbc.co.uk/news/articles/cwly4e14vxxzo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Iceland bought a private executive jet shortly before its boss was made the government's cost-of-living tsar.",
+   "d": "2026-12-10T14:17:21+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+   "u": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "It comes after Trump called higher interest rates \"very unfair\" and said lower rates would help the government pay down its debt.",
+   "d": "2026-12-09T21:02:37+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Why the US central bank has raised interest rates despite Trump's call for cuts",
+   "u": "https://www.bbc.co.uk/news/videos/c64gn41vw8k9o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "President Trump earlier this week fumed at the Fed, demanding a \"giant\" cut as he went on to claim rates are currently \"far too high\".",
+   "d": "2026-12-09T19:12:42+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Comex Gold, Silver Settle Lower",
+   "u": "https://www.wsj.com/articles/gold-edges-lower-feds-rate-decision-in-focus-09dbfceb?mod=rss_markets_main",
+   "s": "WSJ Markets",
+   "x": "Gold settled 1.4% lower, down two of the past three sessions, and silver fell 2.5%, down three of the past four sessions.",
+   "d": "2025-01-27T14:01:00-05:00",
+   "c": "money"
+  },
+  {
+   "t": "Financial Services Roundup: Market Talk",
+   "u": "https://www.wsj.com/articles/financial-services-roundup-market-talk-94f52cba?mod=rss_markets_main",
+   "s": "WSJ Markets",
+   "x": "Gain insight on Experian, SoFi Technologies and more in the latest Market Talks covering Financial Services.",
+   "d": "2025-01-27T12:27:00-05:00",
+   "c": "money"
+  },
+  {
+   "t": "Arabica Coffee Prices Hit Record on U.S., Colombia Tariff Spat",
+   "u": "https://www.wsj.com/articles/arabica-coffee-prices-hit-new-high-on-u-s-colombia-tariff-spat-582446fe?mod=rss_markets_main",
+   "s": "WSJ Markets",
+   "x": "Arabica coffee prices hit a record level, as traders digested the withdrawal of President Trump’s threats to impose tariffs and economic sanctions on Colombia.",
+   "d": "2025-01-27T12:20:00-05:00",
+   "c": "prices"
+  },
+  {
+   "t": "One House, Three Owners: The Ballooning Cost of the American Dream",
+   "u": "https://www.wsj.com/articles/rising-house-mortgage-costs-north-carolina-home-468a46e5?mod=rss_markets_main",
+   "s": "WSJ Markets",
+   "x": "The story of home affordability in the U.S. told from a single front porch.",
+   "d": "2025-01-25T21:00:00-05:00",
+   "c": "prices"
+  }
+ ]
+}

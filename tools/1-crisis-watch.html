@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرصد الأزمات والإمداد — صندوق الأدوات</title>
+<meta name="description" content="آخر أخبار الأسعار وسلاسل الإمداد والعملات من مصادر مفتوحة، في صفحة واحدة تتحدث لوحدها كل يوم، مع فلتر للبحث والتصنيف.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>مرصد الأزمات والإمداد</h1>
+  <p class="lead">آخر ما نُشر عن الأسعار وسلاسل الإمداد والعملات وحملات المقاطعة، مجموعة من خلاصات RSS مفتوحة وموضوعة في تصنيفات. الصفحة بتقرا ملف بيانات بيتحدث لوحده كل يوم — كل خبر جنبه مصدره وتاريخه.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field">
+        <label for="q">دوّر بكلمة</label>
+        <input type="text" id="q" data-testid="q" placeholder="مثال: القمح، الدولار، الشحن">
+      </div>
+      <div class="field sm">
+        <label for="cat">التصنيف</label>
+        <select id="cat" data-testid="cat">
+          <option value="">الكل</option>
+          <option value="prices">أسعار وسلع</option>
+          <option value="supply">إمداد وشحن</option>
+          <option value="money">عملات واقتصاد</option>
+          <option value="boycott">مقاطعة وبدائل</option>
+        </select>
+      </div>
+      <div class="field sm">
+        <label for="days">آخر كم يوم</label>
+        <select id="days" data-testid="days">
+          <option value="0">كل المتاح</option>
+          <option value="3">3 أيام</option>
+          <option value="7">7 أيام</option>
+          <option value="30">30 يوم</option>
+        </select>
+      </div>
+      <button id="reload" class="ghost" data-testid="reload">حدّث الصفحة</button>
+    </div>
+    <div class="stat" id="stats"></div>
+  </div>
+
+  <div id="list" class="grid"></div>
+  <div id="empty" class="panel" hidden>
+    <p class="muted" id="emptyMsg">مفيش بيانات متاحة دلوقتي.</p>
+  </div>
+
+  <div class="note">التجميع آلي من خلاصات عامة، والتصنيف بكلمات مفتاحية — يعني ممكن يحط خبر في تصنيف قريب مش بالظبط. العنوان والرابط بيودّوك للمصدر الأصلي، والصفحة مش بتعيد نشر النص.</div>
+  <p class="mini" id="meta"></p>
+</main>
+<footer class="site"><div class="wrap">صندوق الأدوات — بيانات مفتوحة، تحديث يومي آلي، بدون تسجيل.</div></footer>
+<script>
+(function(){
+  var listEl=document.getElementById('list'), emptyEl=document.getElementById('empty'),
+      emptyMsg=document.getElementById('emptyMsg'), statsEl=document.getElementById('stats'),
+      metaEl=document.getElementById('meta');
+  var q=document.getElementById('q'), cat=document.getElementById('cat'), days=document.getElementById('days');
+  var DATA={items:[],updated:''};
+
+  var CATS={prices:'أسعار وسلع',supply:'إمداد وشحن',money:'عملات واقتصاد',boycott:'مقاطعة وبدائل'};
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function fmtDate(d){
+    if(!d) return '';
+    var t=new Date(d); if(isNaN(t)) return d;
+    try{ return t.toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return d; }
+  }
+
+  function ageDays(d){
+    var t=new Date(d); if(isNaN(t)) return 1e9;
+    return (Date.now()-t.getTime())/86400000;
+  }
+
+  function render(){
+    var term=(q.value||'').trim().toLowerCase();
+    var c=cat.value, maxD=Number(days.value)||0;
+    var out=DATA.items.filter(function(it){
+      if(c && it.c!==c) return false;
+      if(maxD && ageDays(it.d)>maxD) return false;
+      if(term){
+        var hay=(it.t+' '+(it.x||'')+' '+(it.s||'')).toLowerCase();
+        if(hay.indexOf(term)<0) return false;
+      }
+      return true;
+    });
+    listEl.innerHTML=out.map(function(it){
+      return '<a class="card" href="'+esc(it.u)+'" target="_blank" rel="noopener nofollow">'+
+        '<div class="flex" style="justify-content:space-between"><span class="badge">'+esc(CATS[it.c]||'خبر')+'</span>'+
+        '<span class="mini">'+esc(fmtDate(it.d))+'</span></div>'+
+        '<h3 style="margin-top:8px">'+esc(it.t)+'</h3>'+
+        '<p>'+esc(it.x||'')+'</p>'+
+        '<div class="spec">'+esc(it.s||'')+'</div></a>';
+    }).join('');
+    emptyEl.hidden = out.length>0;
+    if(!out.length) emptyMsg.textContent = DATA.items.length ? 'مفيش نتايج مطابقة للفلتر.' : 'ملف البيانات لسه ما اتولّدش — التحديث اليومي هيملاه.';
+    statsEl.innerHTML='<span class="b"><b>'+out.length+'</b> خبر معروض</span>'+
+      '<span class="b"><b>'+DATA.items.length+'</b> إجمالي الأخبار</span>';
+    listEl.setAttribute('data-count', out.length);
+  }
+
+  function load(){
+    fetch('crisis-data.json',{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(j){
+      DATA={items:(j.items||[]).slice(0,400), updated:j.updated||''};
+      metaEl.textContent = DATA.updated ? ('آخر تحديث للبيانات: '+DATA.updated+' — المصادر: '+(j.sources||'خلاصات عامة')) : '';
+      render();
+    }).catch(function(e){
+      DATA={items:[],updated:''};
+      emptyEl.hidden=false;
+      emptyMsg.textContent='مش قادر أقرا ملف البيانات ('+e.message+'). جرّب تحدّث الصفحة بعد شوية.';
+      render();
+    });
+  }
+
+  q.addEventListener('input',render);
+  cat.addEventListener('change',render);
+  days.addEventListener('change',render);
+  document.getElementById('reload').addEventListener('click',load);
+  load();
+})();
+</script>
+</body>
+</html>

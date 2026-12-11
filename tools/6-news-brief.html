@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملخص صوتي ٦٠ ثانية — صندوق الأدوات</title>
+<meta name="description" content="يقرا آخر أخبار الأسعار والإمداد بصوت من متصفحك في أقل من دقيقة، بسرعة تختارها. مفيش سيرفر ولا تسجيل ولا API — النص من بيانات مفتوحة والصوت من جهازك.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>ملخص صوتي ٦٠ ثانية</h1>
+  <p class="lead">بيجيب آخر العناوين من بيانات مرصد الأزمات، يلخّصها في نص قصير، ويقراه عليك بصوت المتصفح — من غير أي سيرفر ولا مفتاح API ولا حساب. تسمعه وانت بتعمل حاجة، وتقرا التفاصيل بعدها.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field sm"><label for="count">عدد العناوين</label>
+        <select id="count"><option>5</option><option selected>8</option><option>12</option></select>
+      </div>
+      <div class="field sm"><label for="rate">السرعة</label>
+        <select id="rate"><option value="0.85">هادية</option><option value="1" selected>عادية</option><option value="1.2">سريعة</option><option value="1.4">سريعة جداً</option></select>
+      </div>
+      <div class="field sm"><label for="withDesc">التفاصيل</label>
+        <select id="withDesc"><option value="0" selected>العناوين بس</option><option value="1">مع سطر شرح</option></select>
+      </div>
+      <button id="build">جهّز الملخص</button>
+      <button id="play" class="ghost" disabled>شغّل الصوت</button>
+      <button id="pause" class="ghost" disabled>إيقاف مؤقت</button>
+      <button id="stop" class="ghost" disabled>إيقاف</button>
+      <button id="copy" class="ghost" disabled>انسخ النص</button>
+    </div>
+    <div class="stat" id="stats"></div>
+    <p class="mini" id="voiceNote"></p>
+  </div>
+
+  <div class="panel">
+    <label>النص اللي هيتقرا</label>
+    <div class="result" id="script" data-testid="script">لسه ما اتجهّزش. اضغط «جهّز الملخص».</div>
+  </div>
+
+  <div class="note">الصوت من محرك النطق المدمج في المتصفح. لو مفيش صوت عربي عندك، المتصفح هيقرا بأقرب صوت متاح وممكن يطلع غريب شوية — في الحالة دي استخدم زر «انسخ النص». الملخص تجميع لعناوين من خلاصات عامة، مش تحرير بشري ولا تأكيد لصحة الخبر.</div>
+</main>
+<footer class="site"><div class="wrap">صندوق الأدوات — الصوت والنص بيتولّدوا على جهازك.</div></footer>
+<script>
+(function(){
+  var scriptEl=document.getElementById('script'), statsEl=document.getElementById('stats'), noteEl=document.getElementById('voiceNote');
+  var btnBuild=document.getElementById('build'), btnPlay=document.getElementById('play'),
+      btnPause=document.getElementById('pause'), btnStop=document.getElementById('stop'), btnCopy=document.getElementById('copy');
+  var count=document.getElementById('count'), rate=document.getElementById('rate'), withDesc=document.getElementById('withDesc');
+  var items=[], text='', utter=null, speaking=false;
+
+  var synth=window.speechSynthesis||null;
+  var voice=null;
+
+  function pickVoice(){
+    if(!synth) return;
+    var vs=synth.getVoices()||[];
+    var ar=vs.filter(function(v){ return /^ar/i.test(v.lang); });
+    var eg=ar.filter(function(v){ return /EG|Egypt/i.test(v.lang+v.name); });
+    voice = eg[0] || ar[0] || null;
+    noteEl.textContent = voice ? ('الصوت المستخدم: '+voice.name+' ('+voice.lang+')')
+      : (synth ? 'مفيش صوت عربي مثبت على المتصفح — هيقرا بأقرب صوت متاح.' : 'المتصفح ده مش بيدعم النطق، استخدم «انسخ النص».');
+    if(!synth){ btnPlay.disabled=true; }
+  }
+  if(synth){
+    pickVoice();
+    if(typeof synth.onvoiceschanged!=='undefined'){ synth.onvoiceschanged=pickVoice; }
+  } else { pickVoice(); }
+
+  function esc(s){ return String(s==null?'':s); }
+
+  function build(){
+    fetch('crisis-data.json',{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
+    }).then(function(j){
+      items=(j.items||[]).slice(0, Number(count.value)||8);
+      if(!items.length){ scriptEl.textContent='ملف البيانات فاضي دلوقتي — التحديث اليومي هيملاه.'; return; }
+      var parts=['ملخص آخر الأخبار الاقتصادية.'];
+      items.forEach(function(it,i){
+        parts.push((i+1)+'. '+it.t+'.');
+        if(withDesc.value==='1' && it.x){ parts.push(it.x); }
+      });
+      parts.push('انتهى الملخص. المصادر مكتوبة في صفحة مرصد الأزمات.');
+      text=parts.join(' ');
+      scriptEl.textContent=text;
+      var words=text.split(/\s+/).filter(Boolean).length;
+      var secs=Math.round(words/2.6);   // ~156 كلمة في الدقيقة بالعربي
+      statsEl.innerHTML='<span class="b"><b>'+items.length+'</b> عنوان</span><span class="b"><b>'+words+'</b> كلمة</span>'+
+        '<span class="b"><b>~'+secs+'</b> ثانية</span>';
+      btnPlay.disabled=!synth; btnCopy.disabled=false; btnStop.disabled=false;
+    }).catch(function(e){
+      scriptEl.textContent='مش قادر أقرا البيانات ('+e.message+').';
+    });
+  }
+
+  function speak(){
+    if(!synth || !text) return;
+    synth.cancel();
+    utter=new SpeechSynthesisUtterance(text);
+    if(voice) utter.voice=voice;
+    utter.lang = voice ? voice.lang : 'ar-EG';
+    utter.rate=Number(rate.value)||1;
+    utter.onend=function(){ speaking=false; btnPause.disabled=true; };
+    utter.onerror=function(){ speaking=false; btnPause.disabled=true; };
+    speaking=true; btnPause.disabled=false;
+    synth.speak(utter);
+  }
+
+  btnBuild.addEventListener('click',build);
+  btnPlay.addEventListener('click',speak);
+  btnPause.addEventListener('click',function(){
+    if(!synth) return;
+    if(synth.paused){ synth.resume(); btnPause.textContent='إيقاف مؤقت'; }
+    else { synth.pause(); btnPause.textContent='استكمال'; }
+  });
+  btnStop.addEventListener('click',function(){ if(synth) synth.cancel(); speaking=false; btnPause.textContent='إيقاف مؤقت'; btnPause.disabled=true; });
+  btnCopy.addEventListener('click',function(){
+    navigator.clipboard.writeText(text).then(function(){ btnCopy.textContent='اتنسخ'; setTimeout(function(){btnCopy.textContent='انسخ النص';},1500); },
+      function(){ btnCopy.textContent='النسخ محتاج إذن'; });
+  });
+  build();
+})();
+</script>
+</body>
+</html>

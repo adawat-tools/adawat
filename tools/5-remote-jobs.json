@@ -1,0 +1,242 @@
+{
+ "updated": "2026-12-11 18:59 (توقيت القاهرة)",
+ "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
+ "stats": {
+  "sources_ok": [
+   "RemoteOK",
+   "Remotive"
+  ],
+  "sources_failed": [],
+  "kept": 19
+ },
+ "jobs": [
+  {
+   "t": "Business Operations & Admin Coordinator",
+   "co": "D2B",
+   "cat": "hr, coordinator, customer support",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-10T08:01:04+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-business-operations-admin-coordinator-d2b-1138848",
+   "x": "Position : Business Operations & Admin Coordinator Salary : PHP 65,000 - PHP 75,000 Working Hours & Conditions: Observing AU business hours Holidays : Observing AU holidays ROLE OVERVIEW: Our Client is a well-established…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Financial Analyst",
+   "co": "Transfr",
+   "cat": "analyst, saas, salesforce",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "80000–100000",
+   "d": "2026-12-10T08:00:53+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-financial-analyst-transfr-1138847",
+   "x": "We are seeking a detail-oriented, analytically minded Financial Analyst to join our FP&A and Commissions team at Transfr! This is a unique opportunity to be part of a fast-growing team and have a direct impact on the com…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Real Estate & Property Law Specialist",
+   "co": "Turing Enterprise Inc.",
+   "cat": "education, finance, legal",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-10T08:00:48+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-real-estate-property-law-specialist-turing-enterprise-inc-1138846",
+   "x": "About Turing: Based in San Francisco, California, Turing is the world’s leading research accelerator for frontier AI labs and a trusted partner for global enterprises deploying advanced AI systems. Turing supports custom…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Amazon Marketplace Manager",
+   "co": "Hadley Designs",
+   "cat": "amazon, exec, marketing",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-10T00:00:19+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-amazon-marketplace-manager-hadley-designs-1138828",
+   "x": "Urgent Hiring. Applications are reviewed on a rolling basis. The selection process may take up to 4 weeks, but early applicants are strongly encouraged. Own Your Catalog Like a Business, and Win on Amazon. Hadley Designs…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Forward Deployed Product Manager New Verticals",
+   "co": "Midstream Health",
+   "cat": "product manager, exec, sys admin",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-10T00:00:13+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-forward-deployed-product-manager-new-verticals-midstream-health-1138826",
+   "x": "Opportunity We're looking for a Forward Deployed Product Manager to help define what's next for Midstream, identifying and building new product opportunities that expand the value we deliver to health systems. You'll wor…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Field Marketing Associate",
+   "co": "Skydio",
+   "cat": "infosec, technical, customer support",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-09T16:00:11+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-field-marketing-associate-skydio-1138817",
+   "x": "Skydio is the leading US drone company and the world leader in autonomous flight, the key technology for the future of drones and aerial mobility. The Skydio team combines deep expertise in artificial intelligence, best-…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Burmese speaking Interpreter",
+   "co": "Expansion International",
+   "cat": "sys admin, education, customer support",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-09T16:00:06+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-burmese-speaking-interpreter-expansion-international-1138816",
+   "x": "About the Opportunity Expansion International is partnering with our client, a healthcare interpreting and language services provider, to build out a team of Medical Video Remote Interpreters across multiple languages, i…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "🏖️Affiliate Manager Sales Manager Job Code 179582160868857",
+   "co": "Coconut",
+   "cat": "dev, exec, technical",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-09T08:00:08+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-affiliate-manager-sales-manager-job-code-179582160868857-coconut-1138807",
+   "x": "At Coconut 🥥, we connect founders and businesses with top-tier remote talent while prioritizing meaningful, reliable partnerships. We believe success happens when everyone wins. Clients achieve their goals, and our virtu…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Partnerships Manager",
+   "co": "Deblock",
+   "cat": "exec, finance, ruby",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-09T00:00:17+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-partnerships-manager-deblock-1138786",
+   "x": "Deblock is the fastest growing consumer fintech in Europe and is on a mission to give everyone full control of their money. We combine banking-grade compliance with on-chain technology to build a radically better way to…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Inside Sales Contractor",
+   "co": "Credit Wellness, LLC",
+   "cat": "Sales",
+   "type": "full_time",
+   "loc": "Worldwide",
+   "sal": "OTE $25k - $35k",
+   "d": "2026-12-08T21:48:02",
+   "u": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+   "x": "About Us We are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their first year while working…",
+   "s": "Remotive"
+  },
+  {
+   "t": "Paid Media Specialist",
+   "co": "Noventra Group Europe",
+   "cat": "marketing, ads, facebook ads",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "60000–90000",
+   "d": "2026-12-08T18:15:49+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-paid-media-specialist-noventra-group-europe-1138780",
+   "x": "Drive digital growth for Europe's most iconic luxury brands through Meta Ads and Google Ads — as Noventra Group expands across Asia and the Americas. View Role Brief [Apply for this Role] Compensation $65k – $85k per yea…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Telugu Localization Translator (Localization)",
+   "co": "Duolingo",
+   "cat": "other",
+   "type": "عن بُعد",
+   "loc": "Worldwide",
+   "sal": "",
+   "d": "2026-12-08T16:20:12+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-telugu-localization-translator-localization-duolingo-1138774",
+   "x": "Our mission at Duolingo is to develop the best education in the world and make it universally available. But we’ve got more left to do — and that's where you come in! Come join our Localization team and help us create th…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Entry Level Market Specialist ( Full Training Provide",
+   "co": "HILLSIDE ASSETS LIMITED",
+   "cat": "other, crypto, finance",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "50000–70000",
+   "d": "2026-12-08T15:23:45+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-entry-level-market-specialist-full-training-provide-hillside-assets-limited-1138770",
+   "x": "Apply URL* https://hillside-assets.com/work/remoteok HILLSIDE ASSETS LIMITED is an international company working with digital assets, market research, and data-driven trading solutions. We are building a team of speciali…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Client Executive",
+   "co": "Clarium",
+   "cat": "saas, sys admin, consulting",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-07T16:00:06+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-client-executive-clarium-1138717",
+   "x": "Why Clarium? The healthcare industry overspends on its supply chain by over $25B each year, the result of fragmented data, inefficient workflows, and wasted supplies. Clarium is fixing that. Our AI-powered platform, Astr…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Tier III Service Desk Engineer",
+   "co": "Unio Digital",
+   "cat": "Information Technology",
+   "type": "full_time",
+   "loc": "Worldwide",
+   "sal": "",
+   "d": "2026-12-07T01:10:52",
+   "u": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+   "x": "Unió Digital is an Arizona-based managed service provider (MSP) delivering Managed IT Services, Low Voltage Cabling, Access Control, Video Surveillance, and Intrusion Services. We believe technology should be intuitive,…",
+   "s": "Remotive"
+  },
+  {
+   "t": "Freelance Writer",
+   "co": "IAPWE",
+   "cat": "Writing",
+   "type": "freelance",
+   "loc": "Worldwide",
+   "sal": "$50-$75 /hour",
+   "d": "2026-12-04T16:53:08",
+   "u": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+   "x": "Our organization is seeking content writers to create articles and blog posts on a variety of topics. The rate of pay is $20 per 100 words (this comes out to approximately $100 per article or $50 per hour). Some topics y…",
+   "s": "Remotive"
+  },
+  {
+   "t": "Freelance Copywriter",
+   "co": "Coalition Technologies",
+   "cat": "Writing",
+   "type": "freelance",
+   "loc": "Worldwide",
+   "sal": "$20k -$35k",
+   "d": "2026-12-02T20:02:27",
+   "u": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+   "x": "CT Marketing Agency is seeking skilled Freelance Copywriters to write high-quality, SEO-driven content for eCommerce and lead generation websites. This is a freelance, project-based writing role. The ideal candidate has…",
+   "s": "Remotive"
+  },
+  {
+   "t": "Full-Stack Developer",
+   "co": "Fluence International, Inc.",
+   "cat": "Software Development",
+   "type": "contract",
+   "loc": "Worldwide",
+   "sal": "$3.5k–$5k/month",
+   "d": "2026-11-29T18:56:57",
+   "u": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+   "x": "We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic-assisted therapy and mental health. You…",
+   "s": "Remotive"
+  },
+  {
+   "t": "Remote Office Assistant",
+   "co": "Coalition Technologies",
+   "cat": "Marketing",
+   "type": "full_time",
+   "loc": "Worldwide",
+   "sal": "$35,3k- $52k",
+   "d": "2026-11-11T20:17:48",
+   "u": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+   "x": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role…",
+   "s": "Remotive"
+  }
+ ]
+}

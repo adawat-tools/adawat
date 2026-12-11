@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدلة التوفير وحاسبات الفواتير — صندوق الأدوات</title>
+<meta name="description" content="احسب فاتورة الكهرباء من أجهزتك، واعرف الجهاز الجديد بيسترجع تمنه امتى، واحسب تكلفة المياه — مع أدلة توفير وصيانة قبل ما تشتري.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ كل الأدوات</a>
+  <h1>أدلة التوفير وحاسبات الفواتير</h1>
+  <p class="lead">اعرف فلوسك بتروح فين: احسب استهلاك أجهزتك بالكيلوواط وسعر الشريحة اللي انت فيها، شوف الجهاز الجديد بيسترجع تمنه امتى، واحسب المية. وتحت كل حاسبة دليل مختصر للصيانة والتوفير قبل ما تشتري حاجة جديدة.</p>
+
+  <div class="tabs">
+    <button data-tab="power" class="active">فاتورة الكهرباء</button>
+    <button data-tab="payback">جهاز جديد يستاهل؟</button>
+    <button data-tab="water">فاتورة المياه</button>
+    <button data-tab="guides">أدلة التوفير</button>
+  </div>
+
+  <section class="tabpane active" id="pane-power">
+    <div class="panel">
+      <div class="row">
+        <div class="field sm"><label for="tariff">سعر الكيلوواط/ساعة (جنيه)</label><input type="number" id="tariff" value="0" min="0" step="0.01"></div>
+        <div class="field sm"><label for="days">أيام الشهر</label><input type="number" id="days" value="30" min="1" max="31"></div>
+        <button id="calcPower">احسب</button>
+      </div>
+      <div class="help">سعر الكيلوواط بيختلف حسب الشريحة والشركة، ومش بنخزنه هنا لأنه بيتغير. خده من آخر فاتورة عندك (الإجمالي ÷ عدد الكيلوواط في الفاتورة).</div>
+    </div>
+    <div class="panel">
+      <table id="appTable">
+        <thead><tr><th>الجهاز</th><th>القدرة (واط)</th><th>ساعات/يوم</th><th>ك.و.س/شهر</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row" style="margin-top:12px"><button id="addApp" class="ghost small">أضف جهاز</button></div>
+    </div>
+    <div class="panel" id="powerOut" hidden><div class="kv" id="powerKpis"></div><p class="mini" id="powerNote"></p></div>
+  </section>
+
+  <section class="tabpane" id="pane-payback">
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label for="newPrice">سعر الجهاز الجديد (جنيه)</label><input type="number" id="newPrice" value="15000" min="0" step="100"></div>
+        <div class="field sm"><label for="oldW">القديم (واط)</label><input type="number" id="oldW" value="2000" min="0" step="10"></div>
+        <div class="field sm"><label for="newW">الجديد (واط)</label><input type="number" id="newW" value="1200" min="0" step="10"></div>
+        <div class="field sm"><label for="hrs">ساعات/يوم</label><input type="number" id="hrs" value="3" min="0" max="24" step="0.5"></div>
+        <div class="field sm"><label for="tariff2">سعر الكيلوواط (جنيه)</label><input type="number" id="tariff2" value="0" min="0" step="0.01"></div>
+        <button id="calcPayback">احسب</button>
+      </div>
+    </div>
+    <div class="panel" id="paybackOut" hidden><div class="kv" id="paybackKpis"></div><p class="mini" id="paybackNote"></p></div>
+  </section>
+
+  <section class="tabpane" id="pane-water">
+    <div class="panel">
+      <div class="row">
+        <div class="field sm"><label for="people">عدد الأفراد</label><input type="number" id="people" value="4" min="1" max="30"></div>
+        <div class="field sm"><label for="lpp">لتر/فرد/يوم</label><input type="number" id="lpp" value="120" min="10" max="600" step="10"></div>
+        <div class="field sm"><label for="m3">سعر المتر المكعب (جنيه)</label><input type="number" id="m3" value="0" min="0" step="0.25"></div>
+        <button id="calcWater">احسب</button>
+      </div>
+      <div class="help">لتر/فرد/يوم تقدير: ١٢٠ لتر رقم شائع للاستخدام المنزلي. عدّله على استهلاكك الحقيقي من الفاتورة لو تعرفه.</div>
+    </div>
+    <div class="panel" id="waterOut" hidden><div class="kv" id="waterKpis"></div><p class="mini" id="waterNote"></p></div>
+  </section>
+
+  <section class="tabpane" id="guides">
+    <div class="panel">
+      <h2>قبل ما تشتري جهاز جديد</h2>
+      <ul>
+        <li>نضّف الفلاتر والمراوح وسدادات الهوا الأول — جهاز مسدود بيستهلك أكتر وبيسخّن.</li>
+        <li>شوف الجوان والخراطيم: تسريب صغير في الغسالة أو السخان بيكلّف أكتر من قطعة الغيار.</li>
+        <li>الجهاز اللي بيفصل كتير أو بيعمل صوت جديد محتاج صيانة، مش استبدال فوري.</li>
+        <li>لو هتشتري، قارن القدرة بالواط مش بالاسم: فرق ٥٠٠ واط على ٣ ساعات في اليوم بيفرق في آخر الشهر — احسبه في حاسبة «جهاز جديد يستاهل؟».</li>
+        <li>قبل الشراء اسأل عن توفر قطع الغيار والضمان المحلي؛ الجهاز الرخيص من غير قطع غيار بيطلع أغلى.</li>
+      </ul>
+      <h2>الكهرباء</h2>
+      <ul>
+        <li>لمبات LED بتسحب جزء بسيط من لمبة الهالوجين لنفس الإضاءة.</li>
+        <li>السخان الكهربائي والتكييف هما أكبر بندين عادةً — ثرموستات أقل بدرجة ووقت تشغيل أقصر بيفرقوا.</li>
+        <li>افصل الأجهزة اللي على وضع الاستعداد لو مش بتستخدمها كتير (رسيفر، شاحنات، شاشة).</li>
+        <li>الغلاية بتسخن الكمية اللي فيها بس — املاها على قد حاجتك بدل ما تغلي لتر كامل.</li>
+        <li>شغّل الغسالة بحمولة كاملة، وعلى برنامج اقتصادي لو متاح.</li>
+      </ul>
+      <h2>المياه</h2>
+      <ul>
+        <li>اقفل كل الصنابير وسجّل العداد، وبعد ساعة شوفه اتحرك ولا لأ — لو اتحرك في تسريب.</li>
+        <li>قطعة تدفق على الصنابير والدش بتقلل التصريف من غير ما تحس.</li>
+        <li>اسقي الزرع الصبح بدري أو بعد المغرب عشان المية متتبخرش.</li>
+        <li>غطّي خزان المية — الشمس والتراب بيعملوا طحالب وبتخليك تغسل الخزان أكتر.</li>
+      </ul>
+      <p class="mini">الأدلة دي نصايح عامة مجانية، مش تقييم فني لجهاز معين. أي رقم مالي بيطلع من الحاسبات فوق بناءً على اللي بتكتبه انت.</p>
+    </div>
+  </section>
+
+  <div class="note">كل الحساب في متصفحك، ومفيش أسعار شرائح مخزّنة هنا لأنها بتتغير — بتكتب سعر الكيلوواط أو المتر من فاتورتك. النتيجة تقديرية وبتفرق عن الفاتورة الحقيقية بسبب الشرائح والرسوم الثابتة.</div>
+</main>
+<footer class="site"><div class="wrap">صندوق الأدوات — حاسبات وأدلة توفير تعمل بدون سيرفر.</div></footer>
+<script>
+(function(){
+  var apps=[["تكييف",1200,6],["سخان كهربائي",2000,1.5],["ثلاجة",150,24],["غسالة",500,1],["مروحة",60,8],["تلفزيون",100,5],["لمبات LED",60,6],["راوتر",10,24]];
+  var tbody=document.querySelector('#appTable tbody');
+  var tariff=document.getElementById('tariff'), days=document.getElementById('days');
+
+  function money(n){ return isFinite(n) ? Math.round(n).toLocaleString('ar-EG')+' ج' : '—'; }
+
+  function row(a){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><input type="text" value="'+a[0]+'" style="min-width:120px"></td>'+
+      '<td><input type="number" value="'+a[1]+'" min="0" step="10" style="width:100px"></td>'+
+      '<td><input type="number" value="'+a[2]+'" min="0" max="24" step="0.5" style="width:90px"></td>'+
+      '<td class="kwh">—</td>';
+    tbody.appendChild(tr);
+  }
+  apps.forEach(row);
+
+  function readRows(){
+    return Array.prototype.map.call(tbody.querySelectorAll('tr'),function(tr){
+      var ins=tr.querySelectorAll('input');
+      return {name:ins[0].value, w:Number(ins[1].value)||0, h:Number(ins[2].value)||0, cell:tr.querySelector('.kwh')};
+    });
+  }
+
+  function calcPower(){
+    var d=Number(days.value)||30, price=Number(tariff.value)||0;
+    var rows=readRows(), total=0;
+    rows.forEach(function(r){
+      var kwh=r.w*r.h*d/1000;
+      total+=kwh;
+      r.cell.textContent=kwh.toFixed(1);
+    });
+    document.getElementById('powerOut').hidden=false;
+    var kp=document.getElementById('powerKpis');
+    kp.innerHTML='<div class="box"><span class="n">'+total.toFixed(1)+'</span><span class="l">كيلوواط/ساعة في '+d+' يوم</span></div>'+
+      '<div class="box"><span class="n">'+(price?money(total*price):'—')+'</span><span class="l">التكلفة التقديرية</span></div>'+
+      '<div class="box"><span class="n">'+(price?money(total*price/d*30):'—')+'</span><span class="l">متوسط شهري (٣٠ يوم)</span></div>';
+    var biggest=rows.slice().sort(function(a,b){return (b.w*b.h)-(a.w*a.h);})[0];
+    document.getElementById('powerNote').textContent = price ? ('أكبر بند عندك: '+biggest.name+' — ابدأ بيه لو عايز تقلل.' ) :
+      'اكتب سعر الكيلوواط من فاتورتك عشان يطلعلك مبلغ بالجنيه؛ الكيلوواط/ساعة اتحسب بالفعل فوق.';
+  }
+
+  function calcPayback(){
+    var price=Number(document.getElementById('newPrice').value)||0,
+        ow=Number(document.getElementById('oldW').value)||0,
+        nw=Number(document.getElementById('newW').value)||0,
+        h=Number(document.getElementById('hrs').value)||0,
+        t=Number(document.getElementById('tariff2').value)||0;
+    var diff=(ow-nw)*h*30/1000;              // ك.و.س موفرة في الشهر
+    var out=document.getElementById('paybackOut'), kp=document.getElementById('paybackKpis'), note=document.getElementById('paybackNote');
+    out.hidden=false;
+    if(diff<=0){ kp.innerHTML='<div class="box"><span class="n">—</span><span class="l">الجديد مش أقل استهلاكاً من القديم بالأرقام دي</span></div>'; note.textContent='راجع القدرة أو الساعات؛ لو الجديد بنفس الاستهلاك أو أعلى مفيش استرداد.'; return; }
+    var saveMoney=diff*t;
+    var months = (t>0 && saveMoney>0) ? price/saveMoney : Infinity;
+    kp.innerHTML='<div class="box"><span class="n">'+diff.toFixed(1)+'</span><span class="l">ك.و.س موفرة شهرياً</span></div>'+
+      '<div class="box"><span class="n">'+(t?money(saveMoney):'—')+'</span><span class="l">وفر شهري</span></div>'+
+      '<div class="box"><span class="n">'+(isFinite(months)? (months<1?'أقل من شهر':Math.round(months)+' شهر') : '—')+'</span><span class="l">مدة استرداد التكلفة</span></div>';
+    note.textContent = t ? 'الحساب على أساس '+h+' ساعة شغل في اليوم وسعر كيلوواط '+t+' ج. لو الاسترداد أطول من عمر الجهاز المتوقع، الشراء مش موفّر.' :
+      'اكتب سعر الكيلوواط عشان يطلعلك الوفر بالجنيه ومدة الاسترداد.';
+  }
+
+  function calcWater(){
+    var p=Number(document.getElementById('people').value)||0,
+        l=Number(document.getElementById('lpp').value)||0,
+        price=Number(document.getElementById('m3').value)||0;
+    var m3=p*l*30/1000;
+    document.getElementById('waterOut').hidden=false;
+    document.getElementById('waterKpis').innerHTML='<div class="box"><span class="n">'+m3.toFixed(1)+'</span><span class="l">متر مكعب شهرياً</span></div>'+
+      '<div class="box"><span class="n">'+Math.round(m3*1000)+'</span><span class="l">لتر شهرياً</span></div>'+
+      '<div class="box"><span class="n">'+(price?money(m3*price):'—')+'</span><span class="l">التكلفة التقديرية</span></div>';
+    document.getElementById('waterNote').textContent = price ? 'الأسعار بتختلف بالشرائح والرسوم الثابتة، فاعتبرها تقدير.' : 'اكتب سعر المتر المكعب من فاتورتك عشان يطلعلك مبلغ.';
+  }
+
+  document.getElementById('calcPower').addEventListener('click',calcPower);
+  document.getElementById('calcPayback').addEventListener('click',calcPayback);
+  document.getElementById('calcWater').addEventListener('click',calcWater);
+  document.getElementById('addApp').addEventListener('click',function(){ row(['جهاز جديد',100,2]); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.remove('active');});
+      Array.prototype.forEach.call(document.querySelectorAll('.tabpane'),function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      document.getElementById('pane-'+b.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
