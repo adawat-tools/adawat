@@ -1,0 +1,11 @@
+{
+  "slug": "profit-margin",
+  "title-ar": "حاسبة ربح الأوردر وهامش الربح",
+  "title-en": "Order profit and margin calculator",
+  "desc-ar": "احسب صافي ربح الأوردر بعد تكلفة المنتج والشحن وعمولة الدفع والإعلان، وشوف هامش الربح وأقصى مبلغ إعلان للطلب وأقل ROAS مقبول.",
+  "desc-en": "Work out per-order profit after product cost, shipping, payment fees and ads, plus the margin, the most you can spend on ads per order and the break-even ROAS.",
+  "lead-ar": "اكتب أرقام الأوردر زي ما هي عندك، والحاسبة تقولك صافي الربح والهامش وأقصى مبلغ إعلان للطلب.",
+  "lead-en": "Put in the order numbers you already have and get the net profit, the margin and the most you can spend on ads per order.",
+  "icon": "R",
+  "accent": "#0f766e"
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة ربح الأوردر وهامش الربح · صندوق الأدوات</title>
+<meta name="description" content="احسب صافي ربح الأوردر بعد تكلفة المنتج والشحن وعمولة الدفع والإعلان، وشوف هامش الربح وأقصى مبلغ إعلان للطلب وأقل ROAS مقبول.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/mini/profit-margin.html">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة ربح الأوردر وهامش الربح · صندوق الأدوات">
+<meta property="og:description" content="احسب صافي ربح الأوردر بعد تكلفة المنتج والشحن وعمولة الدفع والإعلان، وشوف هامش الربح وأقصى مبلغ إعلان للطلب وأقل ROAS مقبول.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/mini/profit-margin.html">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0f766e'/><text y='72' x='50' font-size='58' text-anchor='middle' fill='white'>R</text></svg>">
+<style>
+:root{--accent:#0f766e;--ink:#0f172a;--muted:#5b6577;--line:#e3e8ef;--panel:#fff;--soft:#f4f7f9;--radius:14px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#f7fafc,#eef4f6);color:var(--ink);line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:#0f172a;color:#fff;padding:12px 0}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;color:#fff}
+.brand .dot{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);display:inline-block}
+#lang{font:inherit;font-size:13px;padding:5px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+main{padding:22px 0 48px}
+h1{font-size:26px;line-height:1.35;margin:4px 0 8px}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:5px}
+input,select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #99f6e4;border-color:#14b8a6}
+button.go{font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border:0;border-radius:9px;background:var(--accent);color:#fff;cursor:pointer;margin-top:12px}
+button.go:hover{filter:brightness(1.08)}
+.out{background:#0f172a;color:#e8f5f3;border-radius:var(--radius);padding:16px;margin:12px 0}
+.out .big{font-size:28px;font-weight:800;line-height:1.2;color:#fff}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:14.5px}
+.out .row:last-child{border-bottom:0}
+.out .row span:first-child{color:#a7c4c0}
+.fine{color:var(--muted);font-size:12.5px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;color:var(--muted);font-size:12.5px}
+footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}h1{font-size:22px}.out .big{font-size:24px}}
+@media print{header,footer,button.go{display:none}body{background:#fff}.out{background:#fff;color:#000;border:1px solid #ccc}.out .big,.out .row span{color:#000}}
+</style>
+</head>
+<body data-title-ar="حاسبة ربح الأوردر وهامش الربح · صندوق الأدوات" data-title-en="Order profit and margin calculator · Adawat">
+<header><div class="w"><span class="brand"><span class="dot"></span><span data-ar="صندوق الأدوات" data-en="Adawat">صندوق الأدوات</span></span><button id="lang" type="button" aria-label="AR / EN">EN</button></div></header>
+<main class="w">
+<h1 data-ar="حاسبة ربح الأوردر وهامش الربح" data-en="Order profit and margin calculator">حاسبة ربح الأوردر وهامش الربح</h1>
+<p class="lead" data-ar="اكتب أرقام الأوردر زي ما هي عندك، والحاسبة تقولك صافي الربح والهامش وأقصى مبلغ إعلان للطلب." data-en="Put in the order numbers you already have and get the net profit, the margin and the most you can spend on ads per order.">اكتب أرقام الأوردر زي ما هي عندك، والحاسبة تقولك صافي الربح والهامش وأقصى مبلغ إعلان للطلب.</p>
+<section class="panel">
+  <div class="grid2">
+    <div>
+      <label for="sell" data-ar="سعر البيع (جنيه)" data-en="Selling price (EGP)">سعر البيع (جنيه)</label>
+      <input id="sell" type="number" inputmode="decimal" step="0.01" min="0" value="500">
+    </div>
+    <div>
+      <label for="cost" data-ar="تكلفة المنتج (جنيه)" data-en="Product cost (EGP)">تكلفة المنتج (جنيه)</label>
+      <input id="cost" type="number" inputmode="decimal" step="0.01" min="0" value="250">
+    </div>
+    <div>
+      <label for="ship" data-ar="الشحن (جنيه)" data-en="Shipping (EGP)">الشحن (جنيه)</label>
+      <input id="ship" type="number" inputmode="decimal" step="0.01" min="0" value="60">
+    </div>
+    <div>
+      <label for="ads" data-ar="إعلان للطلب (جنيه)" data-en="Ads per order (EGP)">إعلان للطلب (جنيه)</label>
+      <input id="ads" type="number" inputmode="decimal" step="0.01" min="0" value="100">
+    </div>
+    <div>
+      <label for="fee" data-ar="عمولة الدفع %" data-en="Payment fee %">عمولة الدفع %</label>
+      <input id="fee" type="number" inputmode="decimal" step="0.01" min="0" value="2.75">
+    </div>
+    <div>
+      <label for="returns" data-ar="نسبة المرتجعات %" data-en="Return rate %">نسبة المرتجعات %</label>
+      <input id="returns" type="number" inputmode="decimal" step="0.01" min="0" value="0">
+    </div>
+  </div>
+  <button class="go" id="go" type="button" data-ar="احسب" data-en="Calculate">احسب</button>
+</section>
+<section class="out" id="out" aria-live="polite"></section>
+
+<p class="fine" data-ar="الحساب بيتم في متصفحك، ومفيش أي بيانات بتتبعت لأي سيرفر." data-en="Everything is calculated in your browser; no data is sent anywhere.">الحساب بيتم في متصفحك، ومفيش أي بيانات بتتبعت لأي سيرفر.</p>
+</main>
+<footer><div class="w"><span data-ar="صندوق الأدوات" data-en="Adawat">صندوق الأدوات</span></div></footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة ربح الأوردر وهامش الربح","alternateName":"Order profit and margin calculator","url":"https://adawat-tools.github.io/adawat/mini/profit-margin.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"description":"احسب صافي ربح الأوردر بعد تكلفة المنتج والشحن وعمولة الدفع والإعلان، وشوف هامش الربح وأقصى مبلغ إعلان للطلب وأقل ROAS مقبول."}
+</script>
+<script>
+(function(){
+  var KEY='mini.lang';
+  function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+  function lang(){try{var v=localStorage.getItem(KEY);if(v==='ar'||v==='en')return v;}catch(e){}return 'ar';}
+  function apply(l){
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='en')?'ltr':'rtl';
+    each('[data-ar]',function(el){var v=el.getAttribute(l==='en'?'data-en':'data-ar');if(v!==null)el.innerHTML=v;});
+    each('[data-ar-ph]',function(el){var v=el.getAttribute(l==='en'?'data-en-ph':'data-ar-ph');if(v!==null)el.setAttribute('placeholder',v);});
+    if(document.body.hasAttribute('data-title-ar'))document.title=document.body.getAttribute(l==='en'?'data-title-en':'data-title-ar');
+    var b=document.getElementById('lang');if(b)b.textContent=(l==='en')?'ع':'EN';
+    try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}
+  }
+  window.MT={
+    lang:lang,
+    t:function(ar,en){return lang()==='en'?en:ar;},
+    setLang:function(l){try{localStorage.setItem(KEY,l);}catch(e){}apply(l);},
+    fmt:function(n,d){if(n===null||n===undefined||!isFinite(n))return '—';var dd=(d===undefined)?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd});},
+    money:function(n){return window.MT.fmt(n,2)+' '+window.MT.t('ج.م','EGP');}
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    apply(lang());
+    var b=document.getElementById('lang');
+    if(b)b.addEventListener('click',function(){window.MT.setLang(lang()==='en'?'ar':'en');});
+  });
+})();
+document.addEventListener('DOMContentLoaded', function () {
+  var ids = ['sell', 'cost', 'ship', 'ads', 'fee', 'returns'];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+  var out = document.getElementById('out');
+  function num(id) { var v = parseFloat(el[id].value); return isFinite(v) && v >= 0 ? v : 0; }
+  function render() {
+    var sell = num('sell'), cost = num('cost'), ship = num('ship'), ads = num('ads');
+    var fee = sell * num('fee') / 100;
+    var retLoss = (cost + ship) * num('returns') / 100;
+    var total = cost + ship + fee + ads + retLoss;
+    var profit = sell - total;
+    var margin = sell > 0 ? (profit / sell) * 100 : 0;
+    var maxAds = sell - cost - ship - fee - retLoss;
+    var minRoas = maxAds > 0 ? sell / maxAds : 0;
+    var t = window.MT;
+    var sign = profit < 0 ? '-' : '';
+    out.innerHTML =
+      '<div class="big">' + sign + t.money(Math.abs(profit)) + '</div>' +
+      '<div class="row"><span>' + t.t('صافي الربح للطلب', 'Net profit per order') + '</span><span>' + sign + t.money(Math.abs(profit)) + '</span></div>' +
+      '<div class="row"><span>' + t.t('هامش الربح', 'Profit margin') + '</span><span>' + t.fmt(margin, 1) + '%</span></div>' +
+      '<div class="row"><span>' + t.t('إجمالي التكلفة', 'Total cost') + '</span><span>' + t.money(total) + '</span></div>' +
+      '<div class="row"><span>' + t.t('أقصى إعلان للطلب من غير خسارة', 'Most you can spend on ads per order') + '</span><span>' + t.money(Math.max(maxAds, 0)) + '</span></div>' +
+      '<div class="row"><span>' + t.t('أقل ROAS مقبول', 'Lowest break-even ROAS') + '</span><span>' + (minRoas > 0 ? t.fmt(minRoas, 2) : '—') + '</span></div>' +
+      '<div class="row"><span>' + t.t('عمولة الدفع', 'Payment fee') + '</span><span>' + t.money(fee) + '</span></div>';
+  }
+  ids.forEach(function (id) {
+    el[id].addEventListener('input', render);
+    el[id].addEventListener('change', render);
+  });
+  document.getElementById('go').addEventListener('click', render);
+  window.addEventListener('langchange', render);
+  render();
+});
+
+</script>
+</body>
+</html>
