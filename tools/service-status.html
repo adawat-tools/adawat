@@ -1056,7 +1056,7 @@
     {id:1,name:"GitHub",category:"Cloud",region:"Global",status:"unknown",icon:"🐙",description:"Code hosting, Actions and packages.",url:"https://www.githubstatus.com/api/v2/summary.json"},
     {id:2,name:"Cloudflare",category:"Internet",region:"Global",status:"unknown",icon:"🔗",description:"CDN, DNS and network services.",url:"https://www.cloudflarestatus.com/api/v2/summary.json"},
     {id:3,name:"Discord",category:"Internet",region:"Global",status:"unknown",icon:"💬",description:"Voice, video and messaging.",url:"https://discordstatus.com/api/v2/summary.json"},
-    {id:4,name:"Zoom",category:"Internet",region:"Global",status:"unknown",icon:"📹",description:"Meetings and webinars.",url:"https://status.zoom.us/api/v2/summary.json"},
+    {id:4,name:"Slack",category:"Internet",region:"Global",status:"unknown",icon:"💬",description:"Messaging, calls and workspace availability.",url:"https://slack-status.com/api/v2.0.0/current",kind:"slack"},
     {id:5,name:"OpenAI",category:"Cloud",region:"Global",status:"unknown",icon:"🤖",description:"API and ChatGPT availability.",url:"https://status.openai.com/api/v2/summary.json"},
     {id:6,name:"Vercel",category:"Cloud",region:"Global",status:"unknown",icon:"▲",description:"Hosting and deployments.",url:"https://www.vercel-status.com/api/v2/summary.json"},
     {id:7,name:"npm",category:"Cloud",region:"Global",status:"unknown",icon:"📦",description:"Package registry and downloads.",url:"https://status.npmjs.org/api/v2/summary.json"},
@@ -1537,8 +1537,13 @@
         clearTimeout(to);
         if (!r.ok) throw new Error("http " + r.status);
         const d = await r.json();
-        const ind = (d.status && d.status.indicator) || "none";
-        out[s.name] = MAP[ind] || "degraded";
+        if (s.kind === "slack") {
+          const real = (d.active_incidents || []).filter(i => i.type && i.type !== "notice");
+          out[s.name] = real.length ? "degraded" : "operational";
+        } else {
+          const ind = (d.status && d.status.indicator) || "none";
+          out[s.name] = MAP[ind] || "degraded";
+        }
       } catch (e) {}
     }));
 
