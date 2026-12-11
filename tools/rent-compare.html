@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقارنة الإيجار والسكن — أداة تعمل بدون إنترنت</title>
+<style>
+:root{--ink:#12211f;--muted:#5b6b68;--bg:#f4f6f5;--card:#fff;--line:#dbe4e1;--brand:#0f766e;--brand2:#115e59;--soft:#e7f3f1;--warn:#8a4b00;--warnbg:#fff5e6;--bad:#b3261e;--ok:#0f6b3d}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;font-size:16px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 14px}
+header.top{background:linear-gradient(180deg,var(--brand),var(--brand2));color:#fff;padding:22px 0 18px}
+header.top h1{margin:0 0 6px;font-size:clamp(1.35rem,4.5vw,1.9rem);line-height:1.3}
+header.top p{margin:0;color:#d9f2ee;font-size:.95rem;max-width:60ch}
+main{padding:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.12rem}
+.card h3{margin:14px 0 6px;font-size:1rem}
+p{margin:.5rem 0}
+.small{font-size:.86rem;color:var(--muted)}
+ol,ul{margin:.4rem 0;padding-inline-start:1.25rem}
+li{margin:.25rem 0}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.small{padding:6px 10px;min-height:36px;font-size:.88rem}
+.btn.danger{border-color:#e6c9c6;color:var(--bad);background:#fff}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.offer{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}
+.offer.invalid{border-color:#f0c9c5;background:#fff8f7}
+.offer .head{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.offer .head .tag{background:var(--soft);color:var(--brand2);border-radius:8px;padding:2px 8px;font-size:.8rem;font-weight:600}
+label{display:block;font-size:.82rem;color:var(--muted);margin:8px 0 3px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #9fd6cd;outline-offset:1px}
+input[type=number]{direction:ltr;text-align:right}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:var(--bad);font-size:.82rem;margin-top:6px;display:none}
+.offer.invalid .err{display:block}
+.warn{background:var(--warnbg);color:var(--warn);border:1px solid #f0d9b5;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:8px 0}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right;vertical-align:middle}
+th{background:#f7faf9;font-weight:600;font-size:.85rem;color:var(--muted)}
+td.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best td{background:#f2fbf5}
+.badge{display:inline-block;background:#e6f6ec;color:var(--ok);border-radius:999px;padding:1px 8px;font-size:.75rem;margin-inline-start:6px}
+.chart{margin-top:14px}
+.bar{display:grid;grid-template-columns:minmax(70px,1fr) 3fr auto;gap:8px;align-items:center;margin:6px 0;font-size:.86rem}
+.bar .track{display:block;background:#eef3f1;border-radius:6px;height:14px;overflow:hidden}
+.bar .fill{display:block;height:14px;background:linear-gradient(90deg,#139e8f,#0f766e);border-radius:6px}
+.bar .val{direction:ltr;font-variant-numeric:tabular-nums;color:var(--muted)}
+.summary{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-top:12px}
+.src{font-size:.82rem;color:var(--muted);border-inline-start:3px solid var(--brand);padding-inline-start:10px;margin-top:8px;word-break:break-word}
+.src a{color:var(--brand2)}
+.note{font-size:.86rem;background:#f7faf9;border:1px dashed var(--line);border-radius:10px;padding:10px}
+.limits ul{font-size:.9rem}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:10px 0 30px}
+#selftest{white-space:pre-wrap;direction:ltr;text-align:left;font-size:.78rem;background:#111;color:#b6f7c1;padding:10px;border-radius:8px;margin:10px 0;display:none}
+#selftest.show{display:block}
+@media (max-width:560px){
+ .grid2{grid-template-columns:1fr}.card{padding:13px}
+ #resTable{min-width:0}
+ #resTable thead{display:none}
+ #resTable tbody tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 10px;background:#fff}
+ #resTable tbody tr.best{background:#f2fbf5}
+ #resTable tbody td{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-bottom:1px dashed #edf2f0;padding:7px 0;text-align:left}
+ #resTable tbody td:last-child{border-bottom:0}
+ #resTable tbody td::before{content:attr(data-label);color:var(--muted);font-size:.8rem;text-align:right}
+ #resTable tbody td:first-child{display:block;text-align:right;border-bottom:1px solid var(--line);padding-bottom:8px}
+ #resTable tbody td:first-child::before{content:none}
+}
+@media print{
+ body{background:#fff;font-size:11.5pt}
+ header.top{background:#fff;color:#000;border-bottom:2px solid #000}
+ header.top p{color:#333}
+ .btn,#addOffer,.no-print{display:none!important}
+ .card{border:1px solid #bbb;break-inside:avoid;margin:8px 0}
+ table{min-width:0;font-size:9.5pt}
+ .tablewrap{overflow:visible}
+ .bar .fill{background:#777}
+ a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>مقارنة الإيجار والسكن</h1>
+    <p>اكتب عروض السكن اللي قدامك، والأداة تحسب التكلفة الحقيقية لكل عرض على مدة العقد وتقارنها. كل الحساب بيحصل جوه المتصفح، مفيش إنترنت ولا رفع بيانات.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2>إزاي تستخدمها</h2>
+    <ol>
+      <li>اكتب في كل بطاقة بيانات العرض: الإيجار الشهري، المساحة، الوديعة، مصاريف الخدمات، ومواصلاتك الشهرية لو المكان بعيد.</li>
+      <li>حدّد مدة العقد ونسبة الزيادة السنوية المكتوبة في العقد (أو 0 لو مفيش زيادة).</li>
+      <li>شوف جدول المقارنة تحت: الترتيب على أساس التكلفة الشهرية الفعلية ومجموع العقد. تقدر تطبع الصفحة أو تحفظها PDF من المتصفح.</li>
+    </ol>
+    <p class="small">كل الأرقام بالجنيه المصري. لو خانة سبتها فاضية بتتحسب صفر، إلا الإيجار والمساحة لازم يكونوا أكبر من صفر.</p>
+  </section>
+
+  <section class="card">
+    <div class="row-between">
+      <h2 style="margin:0">العروض</h2>
+      <button id="addOffer" class="btn ghost small" type="button">+ إضافة عرض</button>
+    </div>
+    <div id="offerList" class="offers" style="margin-top:12px"></div>
+    <div id="warn" class="warn" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>المقارنة</h2>
+    <div class="tablewrap">
+      <table id="resTable">
+        <thead>
+          <tr>
+            <th>العرض</th>
+            <th>إيجار شهري</th>
+            <th>جنيه/م²</th>
+            <th>شهري مع الخدمات والمواصلات</th>
+            <th>إجمالي العقد</th>
+            <th>المتوسط الشهري على العقد</th>
+            <th>مطلوب عند التوقيع</th>
+          </tr>
+        </thead>
+        <tbody id="resBody"></tbody>
+      </table>
+    </div>
+    <div id="chart" class="chart" aria-hidden="true"></div>
+    <p id="summary" class="summary"></p>
+    <p class="small">«إجمالي العقد» = الإيجار على كل سنين العقد بعد الزيادة السنوية + الخدمات + المواصلات. الوديعة مش ضمن التكلفة لأنها بترجع، لكنها ظاهرة في «مطلوب عند التوقيع».</p>
+  </section>
+
+  <section class="card">
+    <h2>مرجع رسمي: حركة الإيجارات على مستوى الجمهورية</h2>
+    <p class="small">ده مش سعر إيجار، ده مؤشر رسمي لأسعار المستهلكين لمجموعة «الإيجار الفعلي للمسكن» على مستوى الجمهورية. ينفع تشوف بيه اتجاه السوق العام، ومينفعش تحسب منه إيجار شقة بعينها في منطقة معينة.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>المؤشر</th><th>التغير الشهري</th><th>التغير السنوي</th><th>الفترة</th></tr></thead>
+        <tbody>
+          <tr><td>الإيجار الفعلي للمسكن</td><td class="num">+0.9%</td><td class="num">+26.2%</td><td>نوفمبر 2026</td></tr>
+          <tr><td>الإيجار الفعلي للمسكن</td><td class="num">+0.8%</td><td class="num">+27.7%</td><td>أكتوبر 2026</td></tr>
+          <tr><td>الرقم القياسي العام (كل السلع والخدمات)</td><td class="num">+1.7%</td><td class="num">+14.1%</td><td>نوفمبر 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">المصدر: الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)، بيان «الأرقام القياسية لأسعار المستهلكين — نوفمبر 2026»، منشور 10 ديسمبر 2026 — <a href="https://www.capmas.gov.eg/mediaLanding/news" rel="noreferrer">capmas.gov.eg/mediaLanding/news</a>، وبيان أكتوبر 2026 المنشور 5 نوفمبر 2026 — <a href="https://www.capmas.gov.eg/mediaLanding/news/13557" rel="noreferrer">capmas.gov.eg/mediaLanding/news/13557</a>. <span id="ageCapmas"></span></p>
+  </section>
+
+  <section class="card limits">
+    <h2>حدود الأداة</h2>
+    <ul>
+      <li>الأداة حاسبة أرقام: بتجمع وتقارن اللي إنت كتبته، ومش بتدوّر على عروض ولا بتقيّم مناطق.</li>
+      <li>مش داخلة في الحساب: عمولة السمسرة، وديعة الأثاث، فرق المفروش، فواتير الكهرباء والمياه، الصيانة، ومصاريف النقل لو بتتغير. ضيفها بنفسك لو عايزها في المقارنة.</li>
+      <li>الزيادة السنوية بتتحسب بسيطة على الإيجار الأساسي كل سنة. لو العقد فيه صيغة تانية (زيادة على القيمة التراكمية أو مربوط بمؤشر)، احسبها بنفسك.</li>
+      <li>مفيش أي تقييم لأمان المناطق أو جودة الحياة: الأداة مقارنة تكلفة فقط، والقرار بيرجع لك.</li>
+      <li>مفيش أي بيانات بتتسجل أو بتتبعت: لما تقفل الصفحة بيروح كل حاجة.</li>
+    </ul>
+  </section>
+
+  <pre id="selftest"></pre>
+  <footer>أداة محلية بملف واحد — تعمل بدون إنترنت — <span id="today"></span></footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  window.__errors=[];
+  window.addEventListener("error",function(e){window.__errors.push(String(e.message||e));});
+
+  var list=document.getElementById("offerList");
+  var resBody=document.getElementById("resBody");
+  var chartEl=document.getElementById("chart");
+  var summaryEl=document.getElementById("summary");
+  var warnEl=document.getElementById("warn");
+  var MAX=6;
+
+  function fmt(n){
+    if(!isFinite(n)) return "—";
+    return new Intl.NumberFormat("en-EG",{maximumFractionDigits:0}).format(Math.round(n));
+  }
+  function fmt2(n){
+    if(!isFinite(n)) return "—";
+    return new Intl.NumberFormat("en-EG",{minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
+  }
+  function arAgo(days){
+    if(days<=0) return "بيانات اليوم.";
+    if(days===1) return "عمر البيانات يوم واحد.";
+    if(days===2) return "عمر البيانات يومين.";
+    if(days<=10) return "عمر البيانات "+days+" أيام.";
+    return "عمر البيانات "+days+" يومًا.";
+  }
+  function daysSince(iso){
+    var d=new Date(iso+"T00:00:00");
+    var now=new Date();
+    return Math.max(0,Math.floor((now-d)/86400000));
+  }
+
+  function num(el){ var v=parseFloat(el.value); return isFinite(v)?v:0; }
+
+  function readOffer(card){
+    return {
+      label:(card.querySelector(".f-label").value||"").trim(),
+      rent:num(card.querySelector(".f-rent")),
+      area:num(card.querySelector(".f-area")),
+      depositMonths:num(card.querySelector(".f-deposit")),
+      services:num(card.querySelector(".f-services")),
+      transport:num(card.querySelector(".f-transport")),
+      inc:num(card.querySelector(".f-inc")),
+      years:num(card.querySelector(".f-years")),
+      furnished:card.querySelector(".f-furnished").value
+    };
+  }
+
+  // Pure calculation, also used by the self-test.
+  function computeOffer(o){
+    var years=Math.min(10,Math.max(1,Math.round(o.years||1)));
+    var inc=Math.min(100,Math.max(0,o.inc||0))/100;
+    var rent=Math.max(0,o.rent||0);
+    var services=Math.max(0,o.services||0);
+    var transport=Math.max(0,o.transport||0);
+    var monthlyNow=rent+services+transport;
+    var totalRent=0;
+    for(var y=0;y<years;y++){ totalRent+=rent*12*Math.pow(1+inc,y); }
+    var total=totalRent+(services+transport)*12*years;
+    var months=years*12;
+    return {
+      valid: rent>0 && o.area>0,
+      years:years,
+      monthlyNow:monthlyNow,
+      perM2: o.area>0 ? rent/o.area : NaN,
+      total:total,
+      effMonthly: total/months,
+      cashStart: rent + rent*Math.max(0,o.depositMonths||0) + services,
+      totalRent:totalRent
+    };
+  }
+
+  function offerCard(i){
+    var d=document.createElement("div");
+    d.className="offer";
+    d.innerHTML=''+
+      '<div class="head"><span class="tag">عرض '+(i+1)+'</span>'+
+      '<input class="f-label" type="text" placeholder="اسم العرض أو المنطقة" aria-label="اسم العرض" style="flex:1">'+
+      '<button class="btn small danger del" type="button" title="حذف العرض">حذف</button></div>'+
+      '<div class="grid2">'+
+        '<div><label>الإيجار الشهري (جنيه)</label><input class="f-rent" type="number" inputmode="decimal" min="0" step="50" value="'+(i===0?5000:(i===1?6500:''))+'"></div>'+
+        '<div><label>المساحة (م²)</label><input class="f-area" type="number" inputmode="decimal" min="0" step="1" value="'+(i===0?100:(i===1?120:''))+'"></div>'+
+        '<div><label>وديعة (عدد الشهور)</label><input class="f-deposit" type="number" inputmode="decimal" min="0" max="12" step="0.5" value="2"></div>'+
+        '<div><label>خدمات شهرية (جنيه)</label><input class="f-services" type="number" inputmode="decimal" min="0" step="25" value="150"></div>'+
+        '<div><label>مواصلات شهرية (جنيه)</label><input class="f-transport" type="number" inputmode="decimal" min="0" step="50" value="0"></div>'+
+        '<div><label>زيادة سنوية (%)</label><input class="f-inc" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"></div>'+
+        '<div><label>مدة العقد (سنين)</label><input class="f-years" type="number" inputmode="decimal" min="1" max="10" step="1" value="3"></div>'+
+        '<div><label>التجهيز</label><select class="f-furnished"><option>غير مفروش</option><option>نصف مفروش</option><option>مفروش</option></select></div>'+
+      '</div>'+
+      '<div class="err">اكتب إيجار ومساحة أكبر من صفر عشان العرض يتحسب.</div>';
+    d.querySelector(".del").addEventListener("click",function(){
+      if(list.children.length<=1){return;}
+      d.remove(); renumber(); render();
+    });
+    d.querySelectorAll("input,select").forEach(function(el){el.addEventListener("input",render);});
+    return d;
+  }
+
+  function renumber(){
+    Array.prototype.forEach.call(list.children,function(c,i){
+      c.querySelector(".tag").textContent="عرض "+(i+1);
+    });
+  }
+
+  function render(){
+    var cards=Array.prototype.slice.call(list.children);
+    var rows=[], invalid=0;
+    cards.forEach(function(c){
+      var o=readOffer(c), r=computeOffer(o);
+      c.classList.toggle("invalid",!r.valid);
+      if(!r.valid){invalid++; return;}
+      rows.push({o:o,r:r});
+    });
+
+    resBody.innerHTML="";
+    if(rows.length===0){
+      resBody.innerHTML='<tr><td colspan="7" class="small">محتاج عرض واحد صالح على الأقل: إيجار ومساحة أكبر من صفر.</td></tr>';
+      chartEl.innerHTML=""; summaryEl.textContent=""; 
+    } else {
+      var byEff=rows.slice().sort(function(a,b){return a.r.effMonthly-b.r.effMonthly;});
+      var bestEff=byEff[0];
+      var bestM2=rows.slice().filter(function(x){return isFinite(x.r.perM2);}).sort(function(a,b){return a.r.perM2-b.r.perM2;})[0];
+      var maxTotal=Math.max.apply(null,rows.map(function(x){return x.r.total;}));
+
+      byEff.forEach(function(x,idx){
+        var tr=document.createElement("tr");
+        if(x===bestEff) tr.className="best";
+        var name=x.o.label||("عرض "+(rows.indexOf(x)+1));
+        var badges="";
+        if(x===bestEff) badges+='<span class="badge">أقل متوسط شهري</span>';
+        if(bestM2&&x===bestM2) badges+='<span class="badge">أرخص للمتر</span>';
+        tr.innerHTML='<td data-label="العرض"><div><strong>'+esc(name)+'</strong>'+badges+'<div class="small">'+x.o.furnished+' · '+fmt2(x.o.area)+' م² · '+x.r.years+' سنة</div></div></td>'+
+          '<td class="num" data-label="إيجار شهري">'+fmt(x.o.rent)+'</td>'+
+          '<td class="num" data-label="جنيه/م²">'+(isFinite(x.r.perM2)?fmt2(x.r.perM2):"—")+'</td>'+
+          '<td class="num" data-label="شهري مع الخدمات والمواصلات">'+fmt(x.r.monthlyNow)+'</td>'+
+          '<td class="num" data-label="إجمالي العقد">'+fmt(x.r.total)+'</td>'+
+          '<td class="num" data-label="المتوسط الشهري على العقد">'+fmt(x.r.effMonthly)+'</td>'+
+          '<td class="num" data-label="مطلوب عند التوقيع">'+fmt(x.r.cashStart)+'</td>';
+        resBody.appendChild(tr);
+      });
+
+      chartEl.innerHTML=byEff.map(function(x){
+        var pct=Math.max(4,Math.round(x.r.total/maxTotal*100));
+        var name=x.o.label||("عرض "+(rows.indexOf(x)+1));
+        return '<div class="bar"><span>'+esc(name)+'</span><span class="track"><span class="fill" style="width:'+pct+'%"></span></span><span class="val">'+fmt(x.r.total)+'</span></div>';
+      }).join("");
+
+      var diff=byEff.length>1?(byEff[byEff.length-1].r.effMonthly-byEff[0].r.effMonthly):0;
+      var txt="الأرخص على مدى العقد: "+(byEff[0].o.label||"عرض 1")+" بمتوسط شهري "+fmt(byEff[0].r.effMonthly)+" جنيه.";
+      if(diff>0){ txt+=" الفرق عن أعلى عرض "+fmt(diff)+" جنيه شهريًا، أي "+fmt(diff*12)+" جنيه في السنة."; }
+      if(bestM2){ txt+=" وأرخص سعر للمتر: "+(bestM2.o.label||"عرض")+" بـ"+fmt2(bestM2.r.perM2)+" جنيه/م²."; }
+      summaryEl.textContent=txt;
+    }
+
+    if(invalid>0){
+      warnEl.hidden=false;
+      warnEl.textContent=invalid+" عرض ناقص بيانات (الإيجار أو المساحة صفر) واتستبعد من المقارنة.";
+    } else { warnEl.hidden=true; }
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  document.getElementById("addOffer").addEventListener("click",function(){
+    if(list.children.length>=MAX){ warnEl.hidden=false; warnEl.textContent="الحد الأقصى "+MAX+" عروض في نفس المقارنة."; return; }
+    list.appendChild(offerCard(list.children.length));
+    renumber(); render();
+  });
+
+  // ---- boot ----
+  list.appendChild(offerCard(0));
+  list.appendChild(offerCard(1));
+  document.getElementById("today").textContent="اتفتحت في "+new Date().toLocaleDateString("ar-EG");
+  var ageEl=document.getElementById("ageCapmas");
+  if(ageEl){ ageEl.textContent=arAgo(daysSince("2026-12-10")); }
+  render();
+
+  // ---- self test (?selftest=1) ----
+  function runSelfTest(){
+    var out=[], pass=0, fail=0;
+    function ok(name,cond,info){ out.push((cond?"PASS ":"FAIL ")+name+(info?" :: "+info:"")); cond?pass++:fail++; }
+    var a=computeOffer({rent:5000,area:100,depositMonths:2,services:200,transport:300,inc:10,years:2});
+    ok("monthly now 5500",a.monthlyNow===5500,a.monthlyNow);
+    ok("per m2 50",Math.abs(a.perM2-50)<1e-9,a.perM2);
+    ok("total contract",Math.abs(a.total-(5000*12+5500*12+500*12*2))<1e-6,a.total);
+    ok("eff monthly",Math.abs(a.effMonthly-a.total/24)<1e-9,a.effMonthly);
+    ok("cash at start",a.cashStart===5000+10000+200,a.cashStart);
+    var z=computeOffer({rent:5000,area:100,depositMonths:0,services:0,transport:0,inc:0,years:1});
+    ok("no increase no services total",z.total===60000,z.total);
+    var bad=computeOffer({rent:0,area:0,depositMonths:0,services:0,transport:0,inc:0,years:3});
+    ok("invalid detected",bad.valid===false);
+    var clamped=computeOffer({rent:1000,area:10,depositMonths:0,services:0,transport:0,inc:200,years:99});
+    ok("years clamped to 10",clamped.years===10,clamped.years);
+    var inc100=computeOffer({rent:1000,area:10,depositMonths:0,services:0,transport:0,inc:200,years:2});
+    ok("inc clamped to 100%",Math.abs(inc100.total-(12000+24000))<1e-6,inc100.total);
+    // DOM checks
+    var rows=document.querySelectorAll("#resBody tr").length;
+    ok("two default rows rendered",rows===2,rows);
+    ok("chart bars rendered",document.querySelectorAll("#chart .bar").length===2,document.querySelectorAll("#chart .bar").length);
+    ok("summary filled",document.getElementById("summary").textContent.length>20);
+    var firstInput=document.querySelector(".f-rent");
+    firstInput.value="0"; firstInput.dispatchEvent(new Event("input"));
+    ok("invalid offer warns",document.getElementById("warn").hidden===false);
+    ok("invalid offer excluded from table",document.querySelectorAll("#resBody tr").length===1,document.querySelectorAll("#resBody tr").length);
+    firstInput.value="5000"; firstInput.dispatchEvent(new Event("input"));
+    ok("restored after fix",document.querySelectorAll("#resBody tr").length===2);
+    document.getElementById("addOffer").click();
+    ok("add offer works",document.querySelectorAll("#offerList .offer").length===3);
+    document.querySelectorAll("#offerList .offer")[2].querySelector(".del").click();
+    ok("delete offer works",document.querySelectorAll("#offerList .offer").length===2);
+    ok("no js errors",window.__errors.length===0,window.__errors.join(" | "));
+    out.push("RESULT: "+pass+" passed, "+fail+" failed");
+    var pre=document.getElementById("selftest");
+    pre.classList.add("show");
+    pre.textContent=out.join("\n");
+  }
+  if(location.search.indexOf("selftest")>=0){ runSelfTest(); }
+})();
+</script>
+</body>
+</html>
