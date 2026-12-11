@@ -1,132 +1,101 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مرصد الأزمات والإمداد — صندوق الأدوات</title>
-<meta name="description" content="آخر أخبار الأسعار وسلاسل الإمداد والعملات من مصادر مفتوحة، في صفحة واحدة تتحدث لوحدها كل يوم، مع فلتر للبحث والتصنيف.">
+<title>Prices, supply and currency headlines, refreshed daily — Adawat</title>
+<meta name="description" content="A daily digest of prices, supply-chain and currency headlines gathered from public RSS feeds, sorted into four categories with search and filters. Source link on every item.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/crisis-watch.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do these headlines come from?","acceptedAnswer":{"@type":"Answer","text":"Public RSS feeds from BBC Arabic, Al Jazeera, BBC Business, CNBC, the WSJ markets feed and BBC World. A scheduled job fetches them once a day and keeps only items that match price, supply, currency or boycott keywords."}},{"@type":"Question","name":"How are items categorised?","acceptedAnswer":{"@type":"Answer","text":"By keyword matching on the headline, so a story can land in the nearest category rather than the perfect one. The page says so, and every card links to the original article."}},{"@type":"Question","name":"Do you republish the full article?","acceptedAnswer":{"@type":"Answer","text":"No. You get the headline, a short excerpt, the source and the date, then a link to the publisher."}},{"@type":"Question","name":"How often does it update?","acceptedAnswer":{"@type":"Answer","text":"Once a day, automatically, from a scheduled GitHub Action. The last refresh time is printed on the page."}},{"@type":"Question","name":"Is the list personalised?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account, no tracking and no profile. Filters run in your browser and are forgotten when you close the tab."}}]}</script>
 </head>
-<body>
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> صندوق الأدوات</div><nav><a href="../index.html">كل الأدوات</a></nav></div></header>
+<body data-title-ar="مرصد الأزمات والإمداد — صندوق الأدوات" data-title-en="Prices, supply and currency headlines — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
 <main class="wrap">
-  <a class="back" href="../index.html">→ كل الأدوات</a>
-  <h1>مرصد الأزمات والإمداد</h1>
-  <p class="lead">آخر ما نُشر عن الأسعار وسلاسل الإمداد والعملات وحملات المقاطعة، مجموعة من خلاصات RSS مفتوحة وموضوعة في تصنيفات. الصفحة بتقرا ملف بيانات بيتحدث لوحده كل يوم — كل خبر جنبه مصدره وتاريخه.</p>
+  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
+  <h1 data-ar="مرصد الأزمات والإمداد" data-en="Prices, supply and currency headlines">Prices, supply and currency headlines</h1>
+  <p class="lead" data-ar="آخر ما نُشر عن الأسعار وسلاسل الإمداد والعملات وحملات المقاطعة، مجموعة من خلاصات RSS مفتوحة وموضوعة في تصنيفات. الصفحة بتقرا ملف بيانات بيتحدث لوحده كل يوم — كل خبر جنبه مصدره وتاريخه." data-en="What was just published about prices, supply chains, currencies and boycotts, gathered from open RSS feeds and sorted into categories. The page reads a data file that refreshes itself daily, and every item shows its source and date.">A daily digest of prices, supply-chain and currency headlines from open feeds, with source and date on every item.</p>
 
   <div class="panel">
     <div class="row">
-      <div class="field">
-        <label for="q">دوّر بكلمة</label>
-        <input type="text" id="q" data-testid="q" placeholder="مثال: القمح، الدولار، الشحن">
-      </div>
-      <div class="field sm">
-        <label for="cat">التصنيف</label>
-        <select id="cat" data-testid="cat">
-          <option value="">الكل</option>
-          <option value="prices">أسعار وسلع</option>
-          <option value="supply">إمداد وشحن</option>
-          <option value="money">عملات واقتصاد</option>
-          <option value="boycott">مقاطعة وبدائل</option>
-        </select>
-      </div>
-      <div class="field sm">
-        <label for="days">آخر كم يوم</label>
-        <select id="days" data-testid="days">
-          <option value="0">كل المتاح</option>
-          <option value="3">3 أيام</option>
-          <option value="7">7 أيام</option>
-          <option value="30">30 يوم</option>
-        </select>
-      </div>
-      <button id="reload" class="ghost" data-testid="reload">حدّث الصفحة</button>
+      <div class="field"><label for="q" data-ar="دوّر بكلمة" data-en="Search">Search</label><input type="text" id="q" data-testid="q" placeholder="wheat, dollar, shipping"></div>
+      <div class="field sm"><label for="cat" data-ar="التصنيف" data-en="Category">Category</label>
+        <select id="cat" data-testid="cat"><option value="" data-ar="الكل" data-en="All">All</option><option value="prices" data-ar="أسعار وسلع" data-en="Prices">Prices</option><option value="supply" data-ar="إمداد وشحن" data-en="Supply">Supply</option><option value="money" data-ar="عملات واقتصاد" data-en="Currencies">Currencies</option><option value="boycott" data-ar="مقاطعة وبدائل" data-en="Boycotts">Boycotts</option></select></div>
+      <div class="field sm"><label for="days" data-ar="آخر كم يوم" data-en="Last days">Last days</label>
+        <select id="days" data-testid="days"><option value="0" data-ar="كل المتاح" data-en="All">All</option><option value="3">3</option><option value="7">7</option><option value="30">30</option></select></div>
+      <button id="reload" class="ghost" data-testid="reload" data-ar="حدّث الصفحة" data-en="Reload">Reload</button>
     </div>
     <div class="stat" id="stats"></div>
   </div>
 
   <div id="list" class="grid"></div>
-  <div id="empty" class="panel" hidden>
-    <p class="muted" id="emptyMsg">مفيش بيانات متاحة دلوقتي.</p>
-  </div>
+  <div id="empty" class="panel" hidden><p class="muted" id="emptyMsg" data-ar="مفيش بيانات متاحة دلوقتي." data-en="No data available right now.">No data available right now.</p></div>
 
-  <div class="note">التجميع آلي من خلاصات عامة، والتصنيف بكلمات مفتاحية — يعني ممكن يحط خبر في تصنيف قريب مش بالظبط. العنوان والرابط بيودّوك للمصدر الأصلي، والصفحة مش بتعيد نشر النص.</div>
+  <h2 data-ar="طريقة الاستخدام" data-en="How to use it">How to use it</h2>
+  <ol>
+    <li data-ar="اختار تصنيف أو سيب «الكل»." data-en="Pick a category, or leave it on All.">Pick a category or leave it on All.</li>
+    <li data-ar="اكتب كلمة في البحث (زي wheat أو dollar) عشان تضيّق القايمة." data-en="Type a word in the search box (like wheat or dollar) to narrow the list.">Type a word to narrow the list.</li>
+    <li data-ar="حدد آخر كام يوم عايز تشوفه." data-en="Choose how many days back you want.">Choose how many days back you want.</li>
+    <li data-ar="دوس على أي خبر يفتح المصدر الأصلي في تاب جديد." data-en="Click any item to open the original publisher in a new tab.">Click an item to open the publisher.</li>
+  </ol>
+
+  <h2 data-ar="مثال حقيقي" data-en="A worked example">A worked example</h2>
+  <p data-ar="الصفحة النهاردة فيها ١٩ خبر من ٦ مصادر: زي «البنزين أغلى في مصر.. وهذه السلع والخدمات مرشحة لزيادات جديدة» (الجزيرة، تصنيف أسعار) و«Oil price falls to lowest since August on US-Iran war peace hopes» (BBC Business). لو دوّرت على «oil» بتشوف الاتنين في ثانية." data-en="A recent run carried 19 items from six feeds, for example an Al Jazeera piece on Egyptian fuel and goods prices under the prices category, and a BBC Business story on oil falling on peace hopes. Searching oil surfaces both in a second.">A recent run carried 19 items from six feeds, and searching a word like oil surfaces the related ones instantly.</p>
+
+  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
+  <details><summary data-ar="الأخبار دي جاية منين؟" data-en="Where do the headlines come from?">Where do the headlines come from?</summary><p data-ar="خلاصات RSS عامة: بي بي سي عربي، الجزيرة، BBC Business، CNBC، WSJ Markets، وBBC World. وظيفة مجدولة بتسحبهم مرة كل يوم وتحتفظ باللي فيه كلمة عن الأسعار أو الإمداد أو العملات أو المقاطعة." data-en="Public RSS feeds: BBC Arabic, Al Jazeera, BBC Business, CNBC, the WSJ markets feed and BBC World. A scheduled job fetches them once a day and keeps items matching price, supply, currency or boycott keywords.">Public RSS feeds, fetched once a day.</p></details>
+  <details><summary data-ar="التصنيف دقيق؟" data-en="How accurate is the categorisation?">How accurate is the categorisation?</summary><p data-ar="بكلمات مفتاحية على العنوان، فممكن خبر يقع في تصنيف قريب مش مثالي. مكتوب ده على الصفحة، وكل كارت بيوديك للمصدر." data-en="Keyword matching on the headline, so an item can land in the nearest category rather than the perfect one. The page says so and every card links to the source.">Keyword matching, so it is approximate.</p></details>
+  <details><summary data-ar="بتنشروا المقال كامل؟" data-en="Do you republish the article?">Do you republish the article?</summary><p data-ar="لأ. عنوان ومقتطف قصير ومصدر وتاريخ ولينك للناشر." data-en="No. Headline, short excerpt, source, date and a link to the publisher.">No.</p></details>
+  <details><summary data-ar="بتتحدث امتى؟" data-en="How often does it update?">How often does it update?</summary><p data-ar="مرة كل يوم آليًا، ووقت آخر تحديث مكتوب فوق." data-en="Once a day, automatically. The last refresh time is printed above.">Once a day.</p></details>
+  <details><summary data-ar="فيه تخصيص ليا؟" data-en="Is it personalised?">Is it personalised?</summary><p data-ar="لأ. مفيش حساب ولا تتبع؛ الفلاتر بتشتغل في المتصفح وبتروح لما تقفل التاب." data-en="No. No account, no tracking; filters run in the browser and disappear when you close the tab.">No.</p></details>
+
+  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
+  <p><a href="news-brief.html" data-ar="ملخص صوتي ٦٠ ثانية" data-en="60-second audio brief">60-second audio brief</a> · <a href="news-audio.html" data-ar="خلاصة ٦٠ ثانية" data-en="60-second news digest">60-second news digest</a> · <a href="gold-currency-monitor.html" data-ar="مرصد الذهب والعملات" data-en="Gold and currency monitor">Gold and currency monitor</a> · <a href="agri-prices.html" data-ar="مرصد أسعار الزراعة" data-en="Agriculture price monitor">Agriculture price monitor</a></p>
+
+  <div class="note" data-ar="التجميع آلي من خلاصات عامة، والتصنيف بكلمات مفتاحية — يعني ممكن يحط خبر في تصنيف قريب مش بالظبط. العنوان والرابط بيودّوك للمصدر الأصلي." data-en="Collected automatically from public feeds and classified by keyword, so an item can sit in a nearby category rather than the exact one. Headlines and links take you to the original publisher.">Collected automatically and classified by keyword.</div>
   <p class="mini" id="meta"></p>
 </main>
-<footer class="site"><div class="wrap">صندوق الأدوات — بيانات مفتوحة، تحديث يومي آلي، بدون تسجيل.</div></footer>
+<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
 <script>
+(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
+function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
+Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
+var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
+try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
+window.ADW={lang:lang,apply:apply};
+document.addEventListener('DOMContentLoaded',function(){apply(lang());
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
 (function(){
-  var listEl=document.getElementById('list'), emptyEl=document.getElementById('empty'),
-      emptyMsg=document.getElementById('emptyMsg'), statsEl=document.getElementById('stats'),
-      metaEl=document.getElementById('meta');
-  var q=document.getElementById('q'), cat=document.getElementById('cat'), days=document.getElementById('days');
-  var DATA={items:[],updated:''};
-
-  var CATS={prices:'أسعار وسلع',supply:'إمداد وشحن',money:'عملات واقتصاد',boycott:'مقاطعة وبدائل'};
-
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-
-  function fmtDate(d){
-    if(!d) return '';
-    var t=new Date(d); if(isNaN(t)) return d;
-    try{ return t.toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return d; }
-  }
-
-  function ageDays(d){
-    var t=new Date(d); if(isNaN(t)) return 1e9;
-    return (Date.now()-t.getTime())/86400000;
-  }
-
-  function render(){
-    var term=(q.value||'').trim().toLowerCase();
-    var c=cat.value, maxD=Number(days.value)||0;
-    var out=DATA.items.filter(function(it){
-      if(c && it.c!==c) return false;
-      if(maxD && ageDays(it.d)>maxD) return false;
-      if(term){
-        var hay=(it.t+' '+(it.x||'')+' '+(it.s||'')).toLowerCase();
-        if(hay.indexOf(term)<0) return false;
-      }
-      return true;
-    });
-    listEl.innerHTML=out.map(function(it){
-      return '<a class="card" href="'+esc(it.u)+'" target="_blank" rel="noopener nofollow">'+
-        '<div class="flex" style="justify-content:space-between"><span class="badge">'+esc(CATS[it.c]||'خبر')+'</span>'+
-        '<span class="mini">'+esc(fmtDate(it.d))+'</span></div>'+
-        '<h3 style="margin-top:8px">'+esc(it.t)+'</h3>'+
-        '<p>'+esc(it.x||'')+'</p>'+
-        '<div class="spec">'+esc(it.s||'')+'</div></a>';
-    }).join('');
-    emptyEl.hidden = out.length>0;
-    if(!out.length) emptyMsg.textContent = DATA.items.length ? 'مفيش نتايج مطابقة للفلتر.' : 'ملف البيانات لسه ما اتولّدش — التحديث اليومي هيملاه.';
-    statsEl.innerHTML='<span class="b"><b>'+out.length+'</b> خبر معروض</span>'+
-      '<span class="b"><b>'+DATA.items.length+'</b> إجمالي الأخبار</span>';
-    listEl.setAttribute('data-count', out.length);
-  }
-
-  function load(){
-    fetch('crisis-data.json',{cache:'no-store'}).then(function(r){
-      if(!r.ok) throw new Error('HTTP '+r.status);
-      return r.json();
-    }).then(function(j){
-      DATA={items:(j.items||[]).slice(0,400), updated:j.updated||''};
-      metaEl.textContent = DATA.updated ? ('آخر تحديث للبيانات: '+DATA.updated+' — المصادر: '+(j.sources||'خلاصات عامة')) : '';
-      render();
-    }).catch(function(e){
-      DATA={items:[],updated:''};
-      emptyEl.hidden=false;
-      emptyMsg.textContent='مش قادر أقرا ملف البيانات ('+e.message+'). جرّب تحدّث الصفحة بعد شوية.';
-      render();
-    });
-  }
-
-  q.addEventListener('input',render);
-  cat.addEventListener('change',render);
-  days.addEventListener('change',render);
-  document.getElementById('reload').addEventListener('click',load);
-  load();
-})();
+var listEl=document.getElementById('list'),emptyEl=document.getElementById('empty'),emptyMsg=document.getElementById('emptyMsg'),
+statsEl=document.getElementById('stats'),metaEl=document.getElementById('meta');
+var q=document.getElementById('q'),cat=document.getElementById('cat'),days=document.getElementById('days');
+var DATA={items:[],updated:''};
+var CATS={prices:['أسعار وسلع','Prices'],supply:['إمداد وشحن','Supply'],money:['عملات واقتصاد','Currencies'],boycott:['مقاطعة وبدائل','Boycotts']};
+function EN(){return !window.ADW||window.ADW.lang()==='en';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtDate(d){if(!d)return'';var t=new Date(d);if(isNaN(t))return d;
+try{return t.toLocaleDateString(EN()?'en-GB':'ar-EG',{day:'numeric',month:'short',year:'numeric'});}catch(e){return d;}}
+function ageDays(d){var t=new Date(d);if(isNaN(t))return 1e9;return (Date.now()-t.getTime())/86400000;}
+function render(){
+var term=(q.value||'').trim().toLowerCase(),c=cat.value,maxD=Number(days.value)||0;
+var out=DATA.items.filter(function(it){if(c&&it.c!==c)return false;if(maxD&&ageDays(it.d)>maxD)return false;
+if(term){var hay=(it.t+' '+(it.x||'')+' '+(it.s||'')).toLowerCase();if(hay.indexOf(term)<0)return false;}return true;});
+listEl.innerHTML=out.map(function(it){var cc=CATS[it.c]||['خبر','News'];
+return '<a class="card" href="'+esc(it.u)+'" target="_blank" rel="noopener nofollow"><div class="flex" style="justify-content:space-between"><span class="badge">'+esc(EN()?cc[1]:cc[0])+'</span><span class="mini">'+esc(fmtDate(it.d))+'</span></div><h3 style="margin-top:8px">'+esc(it.t)+'</h3><p>'+esc(it.x||'')+'</p><div class="spec">'+esc(it.s||'')+'</div></a>';}).join('');
+emptyEl.hidden=out.length>0;
+if(!out.length)emptyMsg.textContent=DATA.items.length?(EN()?'No items match these filters.':'مفيش نتايج مطابقة للفلتر.'):(EN()?'The data file has not been generated yet — the daily job fills it.':'ملف البيانات لسه ما اتولّدش — التحديث اليومي هيملاه.');
+statsEl.innerHTML='<span class="b"><b>'+out.length+'</b> '+(EN()?'shown':'خبر معروض')+'</span><span class="b"><b>'+DATA.items.length+'</b> '+(EN()?'total':'إجمالي')+'</span>';}
+function load(){fetch('crisis-data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+.then(function(j){DATA={items:(j.items||[]).slice(0,400),updated:j.updated||''};
+metaEl.textContent=DATA.updated?((EN()?'Last refresh: ':'آخر تحديث للبيانات: ')+DATA.updated+(j.sources?(EN()?' — sources: ':' — المصادر: ')+j.sources:'')):'';render();})
+.catch(function(e){DATA={items:[],updated:''};emptyEl.hidden=false;
+emptyMsg.textContent=(EN()?'Could not read the data file (':'مش قادر أقرا ملف البيانات (')+e.message+').';render();});}
+q.addEventListener('input',render);cat.addEventListener('change',render);days.addEventListener('change',render);
+document.getElementById('reload').addEventListener('click',load);
+document.addEventListener('langchange',render);
+load();})();
 </script>
 </body>
 </html>
