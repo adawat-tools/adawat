@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راتبك في مكان تاني — حاسبات</title>
+<meta name="description" content="حاسبة الراتب المكافئ بين مكانين حسب فرق تكلفة المعيشة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / راتبك في مكان تاني</div>
+  <h1>راتبك في مكان تاني</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">لو هتسافر أو تشتغل عن بُعد من مدينة تانية، الأداة تحسب الراتب اللي يحافظ على نفس مستواك.</p>
+<div class="grid">
+<div><label>راتبك الحالي</label><input id="sal" type="number" value="20000" min="0"></div>
+<div><label>مصاريفك الشهرية دلوقتي</label><input id="c1" type="number" value="14000" min="0"></div>
+<div><label>مصاريفك المتوقعة في المكان الجديد</label><input id="c2" type="number" value="20000" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">الطريقة: نسبة تكلفة المعيشة = مصاريف المكان الجديد ÷ مصاريف مكانك. الراتب المكافئ = راتبك × النسبة. لازم المصاريف تكون لنفس نمط الحياة.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const sal=+$('sal').value||0,c1=+$('c1').value||0,c2=+$('c2').value||0;
+  if(!c1||!c2){$('o').innerHTML='<span class="warn">اكتب مصاريف المكانين.</span>';return;}
+  const ratio=c2/c1,need=sal*ratio;
+  $('o').innerHTML=`<div>نسبة تكلفة المعيشة في المكان الجديد</div><div class="big2">${nf2(ratio*100)}%</div>
+   <div style="margin-top:10px">الراتب اللي يحافظ على نفس مستواك</div><div class="big">${nf(need)}</div>
+   <div style="margin-top:10px">اللي بيفضل منك دلوقتي: <b>${nf(sal-c1)}</b> — وبنفس الراتب في المكان الجديد: <b>${nf(sal-c2)}</b></div>`;
+}
+['sal','c1','c2'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

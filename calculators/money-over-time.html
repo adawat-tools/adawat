@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قيمة مبلغ عبر الزمن — حاسبات</title>
+<meta name="description" content="حاسبة تحويل مبلغ من سنة لسنة حسب متوسط تضخم تدخله بنفسك.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / قيمة مبلغ عبر الزمن</div>
+  <h1>قيمة مبلغ عبر الزمن</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">مبلغ في سنة معينة يعادل كام في سنة تانية، والعكس، بمتوسط تضخم إنت اللي بتحدده.</p>
+<div class="grid">
+<div><label>المبلغ</label><input id="a" type="number" value="10000" min="0"></div>
+<div><label>من سنة</label><input id="y1" type="number" value="2015" min="1950" max="2100"></div>
+<div><label>إلى سنة</label><input id="y2" type="number" value="2026" min="1950" max="2100"></div>
+<div><label>متوسط التضخم السنوي (%)</label><input id="i" type="number" value="15" step="0.1"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<p class="note">المعادلة: المبلغ × (1 + المتوسط)<sup>فرق السنين</sup>. الأداة مش بتجيب أرقام تضخم رسمية، المتوسط افتراض منك.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const a=+$('a').value||0,y1=+$('y1').value||0,y2=+$('y2').value||0,i=(+$('i').value||0)/100;
+  const yrs=y2-y1,f=Math.pow(1+i,yrs);
+  $('o').innerHTML=`<div>${nf(a)} سنة ${y1} تعادل النهاردة (سنة ${y2})</div><div class="big">${nf(a*f)}</div>
+   <div style="margin-top:10px">والعكس: ${nf(a)} النهاردة كانت تعادل سنة ${y1} مبلغ <b>${nf(a/f)}</b></div>
+   <div style="margin-top:6px">فرق السنين: ${Math.abs(yrs)} سنة، بمتوسط ${nf2(+$('i').value||0)}% في السنة.</div>`;
+}
+['a','y1','y2','i'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
