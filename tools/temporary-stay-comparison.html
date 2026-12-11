@@ -1,401 +1,1591 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Temporary-Stay Comparison - flights and hotels, typed prices only</title>
-<!--
-  Offline comparison sheet. No network requests at runtime: no scripts, fonts, images, CSS or
-  data are loaded from anywhere. No prices, fares or availability are bundled or fetched; every
-  price is typed by the person using the page. Nothing here books anything.
-  Localization seam: lang/dir on the root; dynamic strings in the L object.
--->
-<style>
-  :root{
-    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
-    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
-    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10233f">
+  <title>Travel & Long-Stay Cost Comparison Calculator | Adawat</title>
+  <meta name="description" content="Compare travel tickets, monthly accommodation, and living costs across destinations. Estimate three-month relocation budgets and find affordable temporary stays with this free offline calculator.">
+  <!-- Replace the placeholder domain with the real Adawat domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/temporary-stay-comparison.html">
+  <meta property="og:title" content="Travel & Long-Stay Cost Comparison Calculator | Adawat">
+  <meta property="og:description" content="Compare transportation, accommodation, and living expenses for temporary relocation and extended stays.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Any",
+    "description": "A free calculator for comparing travel, accommodation, and living costs across destinations for temporary and long-term stays.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  .wrap{max-width:1180px;margin-inline:auto;padding:20px}
-  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
-  header.top .wrap{padding-block:16px}
-  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
-  .sub{color:var(--muted);font-size:13px;margin:0}
-  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
-  section.card > h2{font-size:15px;margin:0 0 4px}
-  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
-  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
-  .banner strong{color:var(--warn)}
-  .banner.info{border-color:#c6d6f5;background:#eef4ff;color:#20468c}
-  .banner.info strong{color:#20468c}
-  input,select,button,textarea{font:inherit;color:inherit}
-  input[type=text],input[type=number],input[type=date],select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
-  input:focus,select:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
-  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
-  button:hover{background:#f3f5f8}
-  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
-  button.danger{color:var(--bad);border-color:#efc2c5}
-  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-  .fld{flex:1 1 140px;min-width:110px}
-  .fld.wide{flex:2 1 220px}
-  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
-  .checks{display:flex;flex-wrap:wrap;gap:12px;margin-block:8px 0}
-  .checks label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{padding:7px 8px;border-block-end:1px solid var(--line);text-align:start;vertical-align:top}
-  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:#fafbfc;white-space:nowrap}
-  .mono{font-family:var(--mono)}
-  .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap}
-  .b-ok{background:var(--ok-bg);color:var(--ok)}
-  .b-warn{background:var(--warn-bg);color:var(--warn)}
-  .b-bad{background:var(--bad-bg);color:var(--bad)}
-  .b-neutral{background:#eef1f4;color:var(--muted)}
-  .best{background:#f4fbf6}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-block-end:10px}
-  .stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-  .stat .n{font-size:20px;font-weight:700;font-family:var(--mono);line-height:1.15}
-  .stat .k{font-size:12px;color:var(--muted)}
-  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
-  .scroll{overflow-x:auto}
-  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
-  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
-  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} }
-</style>
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How are total relocation costs calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The calculator combines estimated transportation, accommodation, daily living expenses, and an optional emergency reserve for your selected duration."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the prices live booking prices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The included figures are illustrative demonstration estimates. Actual prices must be confirmed with travel and accommodation providers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compare stays longer than one month?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select your intended duration to calculate estimated accommodation and living expenses for stays of up to twelve months."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the calculator include visa requirements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Visa and entry requirements are not automatically checked. Always verify current immigration rules with official government sources."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I save destinations for later?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use the save button to add destinations to your saved comparison list. Your selections are stored locally in your browser."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #10233f;
+      --navy-light: #1b3558;
+      --blue: #2864dc;
+      --blue-light: #edf3ff;
+      --green: #168568;
+      --green-light: #e9f7f1;
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --text: #1b2940;
+      --muted: #758196;
+      --border: #e5eaf1;
+      --orange: #e99b39;
+      --shadow: 0 8px 28px rgba(22, 39, 65, .055);
+      --radius: 15px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 17px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+
+    .brand span { color: #72a4ff; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .header-caption {
+      color: #b8c8df;
+      font-size: 12px;
+    }
+
+    .language-btn {
+      color: white;
+      background: #284263;
+      border: 1px solid #526987;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #10233f, #1b426d);
+      color: white;
+      padding: 44px 0 83px;
+    }
+
+    .hero h1 {
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.2;
+      max-width: 730px;
+      margin: 0 0 13px;
+      letter-spacing: -.8px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: #d2ddec;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 21px;
+    }
+
+    .hero-tag {
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(255,255,255,.16);
+      padding: 5px 11px;
+      border-radius: 30px;
+      font-size: 12px;
+      color: #e6efff;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin-top: -42px;
+      position: relative;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 17px 19px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 3px;
+    }
+
+    .ad-slot {
+      margin: 25px auto;
+      border: 1px dashed #cbd4e1;
+      background: #edf0f5;
+      min-height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 10px;
+      color: #8b95a5;
+      font-size: 12px;
+      padding: 15px;
+    }
+
+    main { padding-bottom: 50px; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 31px 0 15px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 23px;
+      margin: 0;
+      letter-spacing: -.4px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 23px;
+    }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 17px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 7px;
+      color: #47566e;
+    }
+
+    .field input, .field select, .search-input {
+      width: 100%;
+      background: #fbfcfe;
+      border: 1px solid #dce3ed;
+      border-radius: 8px;
+      padding: 11px 12px;
+      outline: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .field input:focus, .field select:focus, .search-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(40,100,220,.09);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] { accent-color: var(--blue); }
+
+    .range-value {
+      font-weight: 800;
+      color: var(--blue);
+      min-width: 53px;
+    }
+
+    .calculator-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 16px 0 0;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 11px;
+      margin: 17px 0;
+    }
+
+    .toolbar select, .toolbar input {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .clear-btn {
+      background: #fff;
+      color: #b64a4a;
+      border: 1px solid #efd6d6;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-weight: 700;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 13px;
+      flex-wrap: wrap;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .destination {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .destination:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .destination-top {
+      background: linear-gradient(120deg, #eaf1fb, #f5f8fc);
+      padding: 16px 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .city {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .country {
+      font-size: 12px;
+      color: #758196;
+    }
+
+    .rank {
+      font-size: 10px;
+      color: var(--green);
+      background: var(--green-light);
+      padding: 4px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .destination-body { padding: 15px 17px; }
+
+    .total-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .total {
+      font-size: 28px;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -.7px;
+      line-height: 1.35;
+    }
+
+    .total small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #f0f2f6;
+      font-size: 12px;
+    }
+
+    .cost-row span:first-child { color: var(--muted); }
+
+    .cost-row strong { color: #35445c; }
+
+    .safety-note {
+      font-size: 10px;
+      color: #8c682f;
+      background: #fff7e8;
+      padding: 7px 9px;
+      border-radius: 6px;
+      margin-top: 11px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .save-btn, .details-btn {
+      flex: 1;
+      padding: 9px 7px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .save-btn {
+      border: 1px solid #d5e1f8;
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .save-btn.saved {
+      color: var(--green);
+      background: var(--green-light);
+      border-color: #cce8dc;
+    }
+
+    .details-btn {
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: white;
+    }
+
+    .saved-panel { margin-top: 28px; }
+
+    .saved-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .saved-item strong { color: var(--navy); }
+
+    .remove-btn {
+      border: none;
+      color: #b64a4a;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 18px;
+      text-align: center;
+      background: #fafbfd;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .content-section { margin-top: 43px; }
+
+    .content-section .panel { margin-top: 14px; }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 17px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      background: var(--blue-light);
+      color: var(--blue);
+      font-weight: 800;
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 8px;
+    }
+
+    .steps strong { color: var(--navy); }
+
+    .steps p {
+      margin: 2px 0 0;
+      color: #69778c;
+      font-size: 13px;
+    }
+
+    .example-box {
+      background: #f5f8ff;
+      border: 1px solid #dfe9ff;
+      border-radius: 11px;
+      padding: 20px;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 17px 0;
+    }
+
+    .example-number {
+      background: white;
+      border-radius: 9px;
+      padding: 13px;
+    }
+
+    .example-number span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .example-number strong {
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .example-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid #dce5f5;
+      font-weight: 700;
+    }
+
+    .example-total strong {
+      color: var(--green);
+      font-size: 24px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 15px;
+      background: white;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    details p {
+      font-size: 13px;
+      color: #68778b;
+      margin: 10px 0 0;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .related-item {
+      text-decoration: none;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      transition: border .2s;
+    }
+
+    .related-item:hover { border-color: var(--blue); }
+
+    .related-icon {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .related-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .related-item p {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 5px 0 0;
+    }
+
+    .disclaimer {
+      margin-top: 35px;
+      background: #fff8eb;
+      border: 1px solid #f1e3c6;
+      border-radius: 10px;
+      padding: 15px 17px;
+      color: #81643b;
+      font-size: 12px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #b9c8dc;
+      padding: 23px 0;
+      font-size: 12px;
+      margin-top: 45px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: white;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    [dir="rtl"] { font-family: Tahoma, Arial, sans-serif; }
+
+    [dir="rtl"] .steps li { flex-direction: row; }
+
+    [dir="rtl"] .destination-top,
+    [dir="rtl"] .section-heading,
+    [dir="rtl"] .saved-item,
+    [dir="rtl"] .example-total,
+    [dir="rtl"] .cost-row { direction: rtl; }
+
+    [dir="rtl"] .toast { direction: rtl; }
+
+    @media(max-width: 850px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .calculator-grid { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 550px) {
+      .container { width: calc(100% - 24px); }
+      .header-caption { display: none; }
+      .hero { padding: 34px 0 72px; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .stat { padding: 12px; }
+      .stat-value { font-size: 21px; }
+      .calculator-grid, .cards { grid-template-columns: 1fr; }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar input { grid-column: span 2; }
+      .example-grid { grid-template-columns: 1fr 1fr; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+      .panel { padding: 16px; }
+      .total { font-size: 26px; }
+    }
+  </style>
 </head>
+
 <body>
-<header class="top">
-  <div class="wrap">
-    <h1>Temporary-Stay Comparison</h1>
-    <p class="sub">Compare the flights and hotel quotes you have already collected. You type the price, its date and what it includes.</p>
+
+<header>
+  <div class="container header-inner">
+    <div class="brand">Adawat<span>.</span></div>
+    <div class="header-right">
+      <span class="header-caption" data-i18n="headerCaption">Free online travel tools</span>
+      <button class="language-btn" id="languageToggle" type="button">العربية</button>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<section class="hero">
+  <div class="container">
+    <h1 data-i18n="heroTitle">Compare Travel & Long-Stay Costs</h1>
+    <p data-i18n="heroDescription">Explore estimated travel expenses, monthly accommodation, and everyday living costs across different destinations. Build a realistic budget before planning your next move.</p>
+    <div class="hero-tags">
+      <span class="hero-tag" data-i18n="tag1">Travel comparison</span>
+      <span class="hero-tag" data-i18n="tag2">Monthly accommodation</span>
+      <span class="hero-tag" data-i18n="tag3">Living cost estimates</span>
+      <span class="hero-tag" data-i18n="tag4">Free offline calculator</span>
+    </div>
+  </div>
+</section>
 
-  <div class="banner" role="note">
-    <strong>No prices, availability or fares are provided by this page.</strong> It has no network access and bundles no travel data.
-    Every price is one you typed, and every price is only as current as the date you typed next to it. Nothing here is a live quote,
-    nothing here is a booking, and nothing here contacts an airline, a hotel or an agency. Book where you found the price, and check the
-    fare rules and cancellation terms there before you pay.
+<div class="container">
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label" data-i18n="stat1Label">Destinations</div>
+      <div class="stat-value" id="destinationCount">16</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="stat2Label">Lowest estimated monthly cost</div>
+      <div class="stat-value" id="lowestCost">$0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="stat3Label">Average monthly cost</div>
+      <div class="stat-value" id="averageCost">$0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="stat4Label">Your saved destinations</div>
+      <div class="stat-value" id="savedCount">0</div>
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-label="Advertisement">
+    <span data-i18n="adText">ADVERTISEMENT · Advertising space</span>
   </div>
 
-  <section class="card no-print">
-    <h2>1. The trip</h2>
-    <div class="row">
-      <div class="fld">
-        <label class="f" for="origin">From</label>
-        <input id="origin" type="text" maxlength="60" placeholder="City or airport">
+  <main>
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 data-i18n="calculatorTitle">Your travel budget calculator</h2>
+          <div class="section-subtitle" data-i18n="calculatorSubtitle">Adjust the settings to compare estimated total expenses.</div>
+        </div>
       </div>
-      <div class="fld">
-        <label class="f" for="dest">To</label>
-        <input id="dest" type="text" maxlength="60" placeholder="City or airport">
+
+      <div class="panel">
+        <div class="calculator-grid">
+          <div class="field">
+            <label for="duration" data-i18n="durationLabel">Length of stay</label>
+            <select id="duration">
+              <option value="1">1 month</option>
+              <option value="2">2 months</option>
+              <option value="3" selected>3 months</option>
+              <option value="6">6 months</option>
+              <option value="9">9 months</option>
+              <option value="12">12 months</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="travelers" data-i18n="travelersLabel">Number of travelers</label>
+            <input type="number" id="travelers" min="1" max="10" value="1">
+          </div>
+
+          <div class="field">
+            <label for="currency" data-i18n="currencyLabel">Display currency</label>
+            <select id="currency">
+              <option value="USD">USD - US Dollar</option>
+              <option value="EUR">EUR - Euro</option>
+              <option value="GBP">GBP - British Pound</option>
+              <option value="EGP">EGP - Egyptian Pound</option>
+              <option value="SAR">SAR - Saudi Riyal</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reserve" data-i18n="reserveLabel">Emergency reserve</label>
+            <div class="range-row">
+              <input type="range" id="reserve" min="0" max="40" step="5" value="10">
+              <span class="range-value" id="reserveValue">10%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="budget" data-i18n="budgetLabel">Maximum monthly budget (USD)</label>
+            <input type="number" id="budget" min="0" placeholder="e.g. 1200">
+          </div>
+
+          <div class="field">
+            <label for="departure" data-i18n="departureLabel">Departure region</label>
+            <select id="departure">
+              <option value="standard" data-i18n="departureStandard">General international estimate</option>
+              <option value="egypt" data-i18n="departureEgypt">Egypt</option>
+              <option value="gulf" data-i18n="departureGulf">Gulf region</option>
+              <option value="europe" data-i18n="departureEurope">Europe</option>
+            </select>
+          </div>
+        </div>
+        <p class="calculator-note" data-i18n="calculatorNote">Estimates are illustrative. Actual ticket prices, accommodation rates, and exchange rates vary by date, availability, and provider.</p>
       </div>
-      <div class="fld" style="flex:0 1 160px">
-        <label class="f" for="dep">Departure</label>
-        <input id="dep" type="date">
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 data-i18n="resultsTitle">Destination comparison</h2>
+          <div class="section-subtitle" data-i18n="resultsSubtitle">Compare estimated budgets for your selected duration.</div>
+        </div>
       </div>
-      <div class="fld" style="flex:0 1 160px">
-        <label class="f" for="ret">Return</label>
-        <input id="ret" type="date">
+
+      <div class="toolbar">
+        <input class="search-input" id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search city or country...">
+        <select id="regionFilter" aria-label="Region filter">
+          <option value="all" data-i18n="allRegions">All regions</option>
+          <option value="Europe" data-i18n="europe">Europe</option>
+          <option value="Asia" data-i18n="asia">Asia</option>
+          <option value="Africa" data-i18n="africa">Africa</option>
+          <option value="Middle East" data-i18n="middleEast">Middle East</option>
+        </select>
+        <select id="sort">
+          <option value="total" data-i18n="sortCheapest">Lowest total cost</option>
+          <option value="monthly" data-i18n="sortMonthly">Lowest monthly cost</option>
+          <option value="rent" data-i18n="sortRent">Lowest accommodation</option>
+          <option value="travel" data-i18n="sortTravel">Lowest travel cost</option>
+          <option value="name" data-i18n="sortName">City name</option>
+        </select>
+        <button class="clear-btn" id="clearFilters" data-i18n="clearButton">Clear</button>
       </div>
-      <div class="fld" style="flex:0 1 110px">
-        <label class="f" for="trav">Travellers</label>
-        <input id="trav" type="number" min="1" step="1" value="1">
+
+      <div class="results-meta">
+        <span id="resultsCount">16 destinations</span>
+        <span><span data-i18n="updatedLabel">Last updated:</span> <span id="lastUpdated"></span></span>
       </div>
-      <div class="fld" style="flex:0 1 110px">
-        <label class="f" for="rooms">Rooms</label>
-        <input id="rooms" type="number" min="1" step="1" value="1">
+
+      <div class="cards" id="destinationCards"></div>
+    </section>
+
+    <section class="saved-panel">
+      <div class="section-heading">
+        <div>
+          <h2 data-i18n="savedTitle">Your saved comparisons</h2>
+          <div class="section-subtitle" data-i18n="savedSubtitle">Keep your preferred destinations together for quick reference.</div>
+        </div>
+        <button class="clear-btn" id="clearSaved" data-i18n="clearSavedButton">Remove all saved</button>
       </div>
+      <div class="panel">
+        <div id="savedList" class="saved-list"></div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 data-i18n="howTitle">How to use</h2>
+      <div class="panel">
+        <ol class="steps">
+          <li>
+            <div>
+              <strong data-i18n="step1Title">Choose your stay duration</strong>
+              <p data-i18n="step1Text">Select how long you expect to stay, from one month to twelve months.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong data-i18n="step2Title">Set your travel preferences</strong>
+              <p data-i18n="step2Text">Enter the number of travelers, currency, emergency reserve, and departure region.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong data-i18n="step3Title">Search and filter destinations</strong>
+              <p data-i18n="step3Text">Search by city, filter by region, and sort destinations by estimated cost.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong data-i18n="step4Title">Compare total expenses</strong>
+              <p data-i18n="step4Text">Review travel tickets, monthly accommodation, everyday living costs, and estimated totals.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong data-i18n="step5Title">Save your preferred destinations</strong>
+              <p data-i18n="step5Text">Save interesting options and remove them whenever your plans change.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 data-i18n="exampleTitle">Real example</h2>
+      <div class="panel">
+        <div class="example-box">
+          <strong data-i18n="exampleIntro">Example: A single traveler planning a three-month stay in Istanbul.</strong>
+          <div class="example-grid">
+            <div class="example-number">
+              <span data-i18n="exampleTravel">Return travel estimate</span>
+              <strong>$350</strong>
+            </div>
+            <div class="example-number">
+              <span data-i18n="exampleRent">Monthly accommodation</span>
+              <strong>$550</strong>
+            </div>
+            <div class="example-number">
+              <span data-i18n="exampleLiving">Monthly living expenses</span>
+              <strong>$400</strong>
+            </div>
+          </div>
+          <div class="example-grid">
+            <div class="example-number">
+              <span data-i18n="exampleDuration">Duration</span>
+              <strong>3 months</strong>
+            </div>
+            <div class="example-number">
+              <span data-i18n="exampleReserve">Emergency reserve</span>
+              <strong>10%</strong>
+            </div>
+            <div class="example-number">
+              <span data-i18n="exampleBase">Base total</span>
+              <strong>$3,200</strong>
+            </div>
+          </div>
+          <div class="example-total">
+            <span data-i18n="exampleFinal">Estimated budget including reserve</span>
+            <strong>$3,520</strong>
+          </div>
+          <p class="calculator-note" data-i18n="exampleExplanation">Calculation: $350 travel + ($550 + $400) × 3 months = $3,200. Add a 10% reserve ($320) for a total of $3,520.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+      <div class="panel faq-list">
+        <details>
+          <summary data-i18n="faq1Q">How are total relocation costs calculated?</summary>
+          <p data-i18n="faq1A">The calculator combines estimated transportation, accommodation, daily living expenses, and an optional emergency reserve for your selected duration.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2Q">Are the prices live booking prices?</summary>
+          <p data-i18n="faq2A">No. The included figures are illustrative demonstration estimates. Actual prices must be confirmed with travel and accommodation providers.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3Q">Can I compare stays longer than one month?</summary>
+          <p data-i18n="faq3A">Yes. Select your intended duration to calculate estimated accommodation and living expenses for stays of up to twelve months.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4Q">Does the calculator include visa requirements?</summary>
+          <p data-i18n="faq4A">No. Visa and entry requirements are not automatically checked. Always verify current immigration rules with official government sources.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq5Q">Can I save destinations for later?</summary>
+          <p data-i18n="faq5A">Yes. Use the save button to add destinations to your saved comparison list. Your selections are stored locally in your browser.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 data-i18n="relatedTitle">Related tools</h2>
+      <div class="section-subtitle" data-i18n="relatedSubtitle">Explore more free tools available on Adawat.</div>
+      <div class="related-grid" style="margin-top:15px">
+        <a href="gold-currency-monitor.html" class="related-item">
+          <div class="related-icon">💱</div>
+          <strong data-i18n="related1Title">Gold & Currency Monitor</strong>
+          <p data-i18n="related1Text">Explore exchange rates and precious metal prices.</p>
+        </a>
+        <a href="../index.html" class="related-item">
+          <div class="related-icon">📋</div>
+          <strong data-i18n="related2Title">Immigration & Visa Guides</strong>
+          <p data-i18n="related2Text">Explore immigration routes and entry information.</p>
+        </a>
+        <a href="shipping-disruption-tracker.html" class="related-item">
+          <div class="related-icon">🚚</div>
+          <strong data-i18n="related3Title">Shipping Disruption Tracker</strong>
+          <p data-i18n="related3Text">Understand shipping costs and supply disruptions.</p>
+        </a>
+        <a href="preparedness-planner.html" class="related-item">
+          <div class="related-icon">🛡️</div>
+          <strong data-i18n="related4Title">Family Emergency Planner</strong>
+          <p data-i18n="related4Text">Prepare household emergency plans and budgets.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong data-i18n="disclaimerTitle">Important information:</strong>
+      <span data-i18n="disclaimerText">This tool uses illustrative sample data and does not provide live prices, verified safety assessments, visa advice, or booking availability. Travel conditions and immigration rules can change rapidly. Check official government advisories, border requirements, transportation providers, and accommodation providers before making decisions. A destination appearing in this comparison does not mean it is currently safe for travel.</span>
     </div>
-    <p class="hint" style="margin-block:8px 0" id="tripNote"></p>
-  </section>
 
-  <section class="card no-print">
-    <h2>2. Add a quote you found</h2>
-    <form id="f">
-      <div class="row">
-        <div class="fld" style="flex:0 1 130px">
-          <label class="f" for="fType">Kind</label>
-          <select id="fType"><option value="flight">Flight</option><option value="hotel">Hotel</option><option value="package">Flight + hotel</option><option value="other">Other</option></select>
-        </div>
-        <div class="fld wide">
-          <label class="f" for="fProvider">Airline, hotel or site</label>
-          <input id="fProvider" type="text" maxlength="60" placeholder="Where you saw it" required>
-        </div>
-        <div class="fld" style="flex:0 1 130px">
-          <label class="f" for="fPrice">Price</label>
-          <input id="fPrice" type="number" min="0" step="any" placeholder="0" required>
-        </div>
-        <div class="fld" style="flex:0 1 90px">
-          <label class="f" for="fCur">Currency</label>
-          <input id="fCur" type="text" maxlength="6" placeholder="EUR">
-        </div>
-        <div class="fld" style="flex:0 1 190px">
-          <label class="f" for="fBasis">That price is for</label>
-          <select id="fBasis">
-            <option value="pp">per person, whole stay</option>
-            <option value="ppn">per person, per night</option>
-            <option value="rpn">per room, per night</option>
-            <option value="total">whole booking</option>
-          </select>
-        </div>
-        <div class="fld" style="flex:0 1 150px">
-          <label class="f" for="fDate">Price seen on</label>
-          <input id="fDate" type="date">
-        </div>
-      </div>
-      <div class="row" style="margin-block-start:10px">
-        <div class="fld" style="flex:0 1 160px">
-          <label class="f" for="fFees">Extra fees not in that price</label>
-          <input id="fFees" type="number" min="0" step="any" placeholder="0">
-        </div>
-        <div class="fld wide">
-          <label class="f" for="fNote">What it includes / conditions</label>
-          <input id="fNote" type="text" maxlength="120" placeholder="e.g. taxes included, 1 bag, no refunds">
-        </div>
-        <div class="fld" style="flex:0 1 auto">
-          <button class="primary" type="submit">Add quote</button>
-        </div>
-      </div>
-      <div class="checks">
-        <label><input type="checkbox" id="cTax"> taxes and fees included in the price</label>
-        <label><input type="checkbox" id="cBag"> checked bag included</label>
-        <label><input type="checkbox" id="cBreak"> breakfast included</label>
-        <label><input type="checkbox" id="cFree"> free cancellation, as stated on the site</label>
-      </div>
-      <p class="hint" id="err" style="margin-block:8px 0"></p>
-    </form>
-  </section>
+  </main>
+</div>
 
-  <section class="card">
-    <h2>3. Side by side</h2>
-    <div class="stats" id="stats"></div>
-    <div id="curWarn"></div>
-    <div class="scroll">
-      <table id="tbl">
-        <thead><tr>
-          <th>Kind</th><th>Provider</th><th>Typed price</th><th>Basis</th><th>Fees added</th><th>Total for this trip</th>
-          <th>Per person</th><th>Per night</th><th>Seen on</th><th>Includes</th><th>vs cheapest</th><th></th>
-        </tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-    <div id="empty" class="empty">No quotes yet. Add the first one above.</div>
-    <div class="toolbar no-print">
-      <button id="btnCsv" type="button">Export CSV</button>
-      <button id="btnPrint" type="button">Print / save as PDF</button>
-      <button id="btnClear" type="button" class="danger">Delete all quotes</button>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>What this page does not do</h2>
-    <ul class="hint" style="padding-inline-start:18px">
-      <li>It does not search flights or hotels, and it does not check availability. It cannot: it has no network access.</li>
-      <li>It does not convert currencies. Quotes in different currencies are listed but not ranked against each other.</li>
-      <li>It does not book, hold, reserve or pay for anything, and it does not send your details anywhere.</li>
-      <li>It does not interpret fare rules, baggage allowances, visa requirements or cancellation policies. Those are on the site you took the quote from.</li>
-      <li>It does not say a price is the best available. It only compares the quotes you typed.</li>
-    </ul>
-  </section>
-
-</main>
 <footer>
-  <div class="wrap">Runs entirely in this browser tab. No network requests, no analytics, no accounts, no fees. Your quotes stay in this browser profile on this device.</div>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> Adawat</span>
+    <span data-i18n="footerText">Free browser tools · Practical comparisons · Your data stays in your browser</span>
+  </div>
 </footer>
 
+<div class="toast" id="toast"></div>
+
 <script>
-(function(){
+(function() {
   "use strict";
 
-  var L = {
-    total: "cheapest total",
-    none: "No quotes yet. Add the first one above.",
-    cheapest: "cheapest",
-    plus: "more",
-    nights: "nights",
-    sameCur: "All quotes are in the same currency, so they can be ranked.",
-    mixedCur: "Quotes in more than one currency are shown but not ranked against each other, because this page does not convert currencies. Add a quote in the same currency to compare it.",
-    needProv: "Add where the price came from.",
-    needPrice: "Add the price you saw.",
-    noNights: "Set a return date before using a per-night basis, or choose a whole-stay basis.",
-    basisPp: "per person, whole stay",
-    basisPpn: "per person, per night",
-    basisRpn: "per room, per night",
-    basisTotal: "whole booking"
+  const destinations = [
+    {id:1,city:"Istanbul",country:"Turkey",region:"Asia",travel:350,rent:550,living:400},
+    {id:2,city:"Tbilisi",country:"Georgia",region:"Asia",travel:420,rent:450,living:330},
+    {id:3,city:"Yerevan",country:"Armenia",region:"Asia",travel:380,rent:420,living:320},
+    {id:4,city:"Cairo",country:"Egypt",region:"Africa",travel:280,rent:300,living:220},
+    {id:5,city:"Alexandria",country:"Egypt",region:"Africa",travel:290,rent:280,living:210},
+    {id:6,city:"Amman",country:"Jordan",region:"Middle East",travel:320,rent:480,living:370},
+    {id:7,city:"Beirut",country:"Lebanon",region:"Middle East",travel:400,rent:550,living:420},
+    {id:8,city:"Kuala Lumpur",country:"Malaysia",region:"Asia",travel:680,rent:500,living:350},
+    {id:9,city:"Bangkok",country:"Thailand",region:"Asia",travel:720,rent:480,living:370},
+    {id:10,city:"Bucharest",country:"Romania",region:"Europe",travel:500,rent:520,living:390},
+    {id:11,city:"Sofia",country:"Bulgaria",region:"Europe",travel:490,rent:470,living:360},
+    {id:12,city:"Belgrade",country:"Serbia",region:"Europe",travel:510,rent:580,living:410},
+    {id:13,city:"Tunis",country:"Tunisia",region:"Africa",travel:310,rent:350,living:260},
+    {id:14,city:"Casablanca",country:"Morocco",region:"Africa",travel:370,rent:480,living:330},
+    {id:15,city:"Baku",country:"Azerbaijan",region:"Asia",travel:390,rent:450,living:340},
+    {id:16,city:"Muscat",country:"Oman",region:"Middle East",travel:460,rent:750,living:500}
+  ];
+
+  const rates = {
+    USD:1,
+    EUR:0.92,
+    GBP:0.78,
+    EGP:49.5,
+    SAR:3.75
   };
 
-  var KEY = "stay.v1";
-  var state = { trip:{ origin:"", dest:"", dep:"", ret:"", trav:1, rooms:1 }, quotes:[] };
-  var $ = function(s, r){ return (r || document).querySelector(s); };
-  var esc = function(s){
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
-      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
+  const currencySymbols = {
+    USD:"$",
+    EUR:"€",
+    GBP:"£",
+    EGP:"E£",
+    SAR:"SAR "
+  };
+
+  const translations = {
+    en: {
+      headerCaption:"Free online travel tools",
+      heroTitle:"Compare Travel & Long-Stay Costs",
+      heroDescription:"Explore estimated travel expenses, monthly accommodation, and everyday living costs across different destinations. Build a realistic budget before planning your next move.",
+      tag1:"Travel comparison",tag2:"Monthly accommodation",tag3:"Living cost estimates",tag4:"Free offline calculator",
+      stat1Label:"Destinations",stat2Label:"Lowest estimated monthly cost",stat3Label:"Average monthly cost",stat4Label:"Your saved destinations",
+      adText:"ADVERTISEMENT · Advertising space",
+      calculatorTitle:"Your travel budget calculator",calculatorSubtitle:"Adjust the settings to compare estimated total expenses.",
+      durationLabel:"Length of stay",travelersLabel:"Number of travelers",currencyLabel:"Display currency",
+      reserveLabel:"Emergency reserve",budgetLabel:"Maximum monthly budget (USD)",departureLabel:"Departure region",
+      departureStandard:"General international estimate",departureEgypt:"Egypt",departureGulf:"Gulf region",departureEurope:"Europe",
+      calculatorNote:"Estimates are illustrative. Actual ticket prices, accommodation rates, and exchange rates vary by date, availability, and provider.",
+      resultsTitle:"Destination comparison",resultsSubtitle:"Compare estimated budgets for your selected duration.",
+      searchPlaceholder:"Search city or country...",allRegions:"All regions",europe:"Europe",asia:"Asia",africa:"Africa",middleEast:"Middle East",
+      sortCheapest:"Lowest total cost",sortMonthly:"Lowest monthly cost",sortRent:"Lowest accommodation",sortTravel:"Lowest travel cost",sortName:"City name",
+      clearButton:"Clear",updatedLabel:"Last updated:",savedTitle:"Your saved comparisons",
+      savedSubtitle:"Keep your preferred destinations together for quick reference.",clearSavedButton:"Remove all saved",
+      howTitle:"How to use",step1Title:"Choose your stay duration",
+      step1Text:"Select how long you expect to stay, from one month to twelve months.",
+      step2Title:"Set your travel preferences",
+      step2Text:"Enter the number of travelers, currency, emergency reserve, and departure region.",
+      step3Title:"Search and filter destinations",
+      step3Text:"Search by city, filter by region, and sort destinations by estimated cost.",
+      step4Title:"Compare total expenses",
+      step4Text:"Review travel tickets, monthly accommodation, everyday living costs, and estimated totals.",
+      step5Title:"Save your preferred destinations",
+      step5Text:"Save interesting options and remove them whenever your plans change.",
+      exampleTitle:"Real example",exampleIntro:"Example: A single traveler planning a three-month stay in Istanbul.",
+      exampleTravel:"Return travel estimate",exampleRent:"Monthly accommodation",exampleLiving:"Monthly living expenses",
+      exampleDuration:"Duration",exampleReserve:"Emergency reserve",exampleBase:"Base total",
+      exampleFinal:"Estimated budget including reserve",
+      exampleExplanation:"Calculation: $350 travel + ($550 + $400) × 3 months = $3,200. Add a 10% reserve ($320) for a total of $3,520.",
+      faqTitle:"Frequently asked questions",
+      faq1Q:"How are total relocation costs calculated?",
+      faq1A:"The calculator combines estimated transportation, accommodation, daily living expenses, and an optional emergency reserve for your selected duration.",
+      faq2Q:"Are the prices live booking prices?",
+      faq2A:"No. The included figures are illustrative demonstration estimates. Actual prices must be confirmed with travel and accommodation providers.",
+      faq3Q:"Can I compare stays longer than one month?",
+      faq3A:"Yes. Select your intended duration to calculate estimated accommodation and living expenses for stays of up to twelve months.",
+      faq4Q:"Does the calculator include visa requirements?",
+      faq4A:"No. Visa and entry requirements are not automatically checked. Always verify current immigration rules with official government sources.",
+      faq5Q:"Can I save destinations for later?",
+      faq5A:"Yes. Use the save button to add destinations to your saved comparison list. Your selections are stored locally in your browser.",
+      relatedTitle:"Related tools",relatedSubtitle:"Explore more free tools available on Adawat.",
+      related1Title:"Gold & Currency Monitor",related1Text:"Explore exchange rates and precious metal prices.",
+      related2Title:"Immigration & Visa Guides",related2Text:"Explore immigration routes and entry information.",
+      related3Title:"Shipping Disruption Tracker",related3Text:"Understand shipping costs and supply disruptions.",
+      related4Title:"Family Emergency Planner",related4Text:"Prepare household emergency plans and budgets.",
+      disclaimerTitle:"Important information:",
+      disclaimerText:"This tool uses illustrative sample data and does not provide live prices, verified safety assessments, visa advice, or booking availability. Travel conditions and immigration rules can change rapidly. Check official government advisories, border requirements, transportation providers, and accommodation providers before making decisions. A destination appearing in this comparison does not mean it is currently safe for travel.",
+      footerText:"Free browser tools · Practical comparisons · Your data stays in your browser",
+      monthly:"Monthly",travel:"Travel",accommodation:"Accommodation",living:"Living costs",
+      estimatedTotal:"Estimated total",perMonth:"/ month",save:"Save destination",saved:"Saved",remove:"Remove",
+      noResults:"No destinations match your search.",emptySaved:"You have not saved any destinations yet.",
+      destination:"destinations",savedMessage:"Destination saved.",removedMessage:"Destination removed.",
+      allCleared:"Saved list cleared.",filtersCleared:"Filters cleared.",
+      month:"month",months:"months",traveler:"traveler",travelers:"travelers",
+      estimate:"Illustrative estimate",overBudget:"Above monthly budget",withinBudget:"Within monthly budget",
+      details:"Cost details",notLive:"Demo data · Not live prices",
+      travelOne:"Estimated return travel per person",livingMonthly:"Estimated monthly living expenses",
+      rentMonthly:"Estimated monthly accommodation",totalFor:"Total for selected stay",
+      departureNotice:"Travel costs are general estimates, not quotes for your selected departure region."
+    },
+
+    ar: {
+      headerCaption:"أدوات سفر مجانية عبر الإنترنت",
+      heroTitle:"قارن تكاليف السفر والإقامة الطويلة",
+      heroDescription:"استكشف تقديرات نفقات السفر والإقامة الشهرية وتكاليف المعيشة اليومية في وجهات مختلفة. أنشئ ميزانية واقعية قبل التخطيط لانتقالك القادم.",
+      tag1:"مقارنة السفر",tag2:"الإقامة الشهرية",tag3:"تقديرات تكاليف المعيشة",tag4:"حاسبة مجانية دون إنترنت",
+      stat1Label:"الوجهات",stat2Label:"أقل تكلفة شهرية تقديرية",stat3Label:"متوسط التكلفة الشهرية",stat4Label:"الوجهات المحفوظة",
+      adText:"مساحة إعلانية · إعلان",
+      calculatorTitle:"حاسبة ميزانية السفر",calculatorSubtitle:"عدّل الإعدادات لمقارنة إجمالي النفقات التقديرية.",
+      durationLabel:"مدة الإقامة",travelersLabel:"عدد المسافرين",currencyLabel:"عملة العرض",
+      reserveLabel:"احتياطي الطوارئ",budgetLabel:"الحد الأقصى للميزانية الشهرية (دولار)",departureLabel:"منطقة المغادرة",
+      departureStandard:"تقدير دولي عام",departureEgypt:"مصر",departureGulf:"منطقة الخليج",departureEurope:"أوروبا",
+      calculatorNote:"الأرقام تقديرية للتوضيح. تختلف أسعار التذاكر والإقامة وأسعار الصرف الفعلية حسب التاريخ والتوافر ومقدم الخدمة.",
+      resultsTitle:"مقارنة الوجهات",resultsSubtitle:"قارن الميزانيات التقديرية وفق مدة الإقامة التي اخترتها.",
+      searchPlaceholder:"ابحث عن مدينة أو دولة...",allRegions:"كل المناطق",europe:"أوروبا",asia:"آسيا",africa:"أفريقيا",middleEast:"الشرق الأوسط",
+      sortCheapest:"أقل تكلفة إجمالية",sortMonthly:"أقل تكلفة شهرية",sortRent:"أقل تكلفة إقامة",sortTravel:"أقل تكلفة سفر",sortName:"اسم المدينة",
+      clearButton:"مسح",updatedLabel:"آخر تحديث:",savedTitle:"مقارناتك المحفوظة",
+      savedSubtitle:"احتفظ بالوجهات المفضلة لديك للرجوع إليها بسهولة.",clearSavedButton:"حذف جميع المحفوظات",
+      howTitle:"كيفية الاستخدام",step1Title:"اختر مدة الإقامة",
+      step1Text:"حدد المدة التي تتوقع الإقامة خلالها، من شهر واحد وحتى اثني عشر شهراً.",
+      step2Title:"حدد تفضيلات السفر",
+      step2Text:"أدخل عدد المسافرين والعملة واحتياطي الطوارئ ومنطقة المغادرة.",
+      step3Title:"ابحث وصنّف الوجهات",
+      step3Text:"ابحث باسم المدينة، وحدد المنطقة، ورتب الوجهات حسب التكلفة التقديرية.",
+      step4Title:"قارن إجمالي النفقات",
+      step4Text:"راجع تكلفة تذاكر السفر والإقامة الشهرية ومصاريف المعيشة اليومية والإجمالي التقديري.",
+      step5Title:"احفظ الوجهات المفضلة",
+      step5Text:"احفظ الخيارات المناسبة واحذفها متى تغيرت خططك.",
+      exampleTitle:"مثال عملي",exampleIntro:"مثال: مسافر واحد يخطط للإقامة في إسطنبول لمدة ثلاثة أشهر.",
+      exampleTravel:"تقدير تكلفة السفر ذهاباً وعودة",exampleRent:"الإقامة الشهرية",exampleLiving:"مصاريف المعيشة الشهرية",
+      exampleDuration:"المدة",exampleReserve:"احتياطي الطوارئ",exampleBase:"الإجمالي الأساسي",
+      exampleFinal:"الميزانية التقديرية شاملة الاحتياطي",
+      exampleExplanation:"الحساب: 350 دولاراً للسفر + (550 + 400) × 3 أشهر = 3,200 دولار. أضف احتياطياً بنسبة 10% (320 دولاراً) ليصبح الإجمالي 3,520 دولاراً.",
+      faqTitle:"الأسئلة الشائعة",
+      faq1Q:"كيف يتم حساب إجمالي تكاليف الانتقال؟",
+      faq1A:"تجمع الحاسبة تقديرات النقل والإقامة ومصاريف المعيشة اليومية واحتياطي الطوارئ الاختياري وفق مدة الإقامة المحددة.",
+      faq2Q:"هل الأسعار المعروضة أسعار حجز مباشرة؟",
+      faq2A:"لا. الأرقام الموجودة تقديرات توضيحية تجريبية. يجب التأكد من الأسعار الفعلية لدى شركات السفر ومقدمي خدمات الإقامة.",
+      faq3Q:"هل يمكنني مقارنة إقامة تزيد على شهر؟",
+      faq3A:"نعم. اختر المدة المطلوبة لحساب تكاليف الإقامة والمعيشة التقديرية لفترات تصل إلى اثني عشر شهراً.",
+      faq4Q:"هل تتضمن الحاسبة متطلبات التأشيرة؟",
+      faq4A:"لا. لا يتم التحقق تلقائياً من التأشيرات أو شروط الدخول. تحقق دائماً من قواعد الهجرة الحالية لدى المصادر الحكومية الرسمية.",
+      faq5Q:"هل يمكنني حفظ الوجهات للرجوع إليها لاحقاً؟",
+      faq5A:"نعم. استخدم زر الحفظ لإضافة الوجهات إلى قائمة المقارنة المحفوظة. يتم تخزين اختياراتك محلياً في متصفحك.",
+      relatedTitle:"أدوات ذات صلة",relatedSubtitle:"اكتشف المزيد من الأدوات المجانية على أدوات.",
+      related1Title:"متابعة الذهب والعملات",related1Text:"استكشف أسعار الصرف وأسعار المعادن النفيسة.",
+      related2Title:"أدلة الهجرة والتأشيرات",related2Text:"استكشف مسارات الهجرة ومعلومات الدخول.",
+      related3Title:"متتبع اضطرابات الشحن",related3Text:"تابع تكاليف الشحن واضطرابات سلاسل الإمداد.",
+      related4Title:"مخطط طوارئ الأسرة",related4Text:"جهّز خطط الطوارئ والميزانيات المنزلية.",
+      disclaimerTitle:"معلومات مهمة:",
+      disclaimerText:"تستخدم هذه الأداة بيانات تجريبية توضيحية ولا تقدم أسعاراً مباشرة أو تقييماً مؤكداً للسلامة أو استشارات تأشيرات أو توافراً للحجوزات. قد تتغير ظروف السفر وقواعد الهجرة بسرعة. راجع التحذيرات الحكومية الرسمية وشروط الحدود وشركات النقل ومقدمي الإقامة قبل اتخاذ القرارات. ظهور وجهة في هذه المقارنة لا يعني أنها آمنة للسفر إليها حالياً.",
+      footerText:"أدوات مجانية للمتصفح · مقارنات عملية · بياناتك تبقى في متصفحك",
+      monthly:"شهرياً",travel:"السفر",accommodation:"الإقامة",living:"المعيشة",
+      estimatedTotal:"الإجمالي التقديري",perMonth:"/ شهر",save:"حفظ الوجهة",saved:"تم الحفظ",remove:"حذف",
+      noResults:"لا توجد وجهات تطابق بحثك.",emptySaved:"لم تقم بحفظ أي وجهات حتى الآن.",
+      destination:"وجهات",savedMessage:"تم حفظ الوجهة.",removedMessage:"تم حذف الوجهة.",
+      allCleared:"تم مسح قائمة المحفوظات.",filtersCleared:"تم مسح عوامل التصفية.",
+      month:"شهر",months:"أشهر",traveler:"مسافر",travelers:"مسافرين",
+      estimate:"تقدير توضيحي",overBudget:"أعلى من الميزانية الشهرية",withinBudget:"ضمن الميزانية الشهرية",
+      details:"تفاصيل التكلفة",notLive:"بيانات تجريبية · ليست أسعاراً مباشرة",
+      travelOne:"تقدير السفر ذهاباً وعودة للشخص الواحد",livingMonthly:"مصاريف المعيشة الشهرية التقديرية",
+      rentMonthly:"تكلفة الإقامة الشهرية التقديرية",totalFor:"الإجمالي لمدة الإقامة المختارة",
+      departureNotice:"تكاليف السفر تقديرات عامة وليست عروض أسعار فعلية وفق منطقة المغادرة المختارة."
+    }
+  };
+
+  let language = "en";
+  let saved = [];
+
+  try {
+    const stored = localStorage.getItem("adawat_idea10_saved");
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) saved = parsed.filter(id => destinations.some(d => d.id === id));
+    }
+  } catch(e) {
+    saved = [];
+  }
+
+  const $ = id => document.getElementById(id);
+  const t = key => translations[language][key] || translations.en[key] || key;
+
+  function formatMoney(value) {
+    const currency = $("currency").value;
+    const converted = value * rates[currency];
+    const symbol = currencySymbols[currency];
+
+    return symbol + converted.toLocaleString(language === "ar" ? "ar-EG" : "en-US", {
+      maximumFractionDigits: 0
     });
-  };
-  var uid = function(){ return "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
-  var n = function(v){ var x = parseFloat(v); return isFinite(x) && x >= 0 ? x : 0; };
-  var fmt = function(v, d){ return new Intl.NumberFormat(undefined, { maximumFractionDigits: d == null ? 2 : d }).format(v); };
+  }
 
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
-  function load(){
+  function getValues() {
+    const duration = Math.max(1, Math.min(12, Number($("duration").value) || 3));
+    const travelers = Math.max(1, Math.min(10, Number($("travelers").value) || 1));
+    const reserve = Number($("reserve").value);
+    const budget = Number($("budget").value) || 0;
+
+    return {duration,travelers,reserve,budget};
+  }
+
+  function calculate(d) {
+    const v = getValues();
+    const travel = d.travel * v.travelers;
+    const rent = d.rent * v.duration;
+    const living = d.living * v.duration * v.travelers;
+    const base = travel + rent + living;
+    const reserve = base * v.reserve / 100;
+    const total = base + reserve;
+    const monthly = d.rent + d.living * v.travelers;
+
+    return {travel,rent,living,base,reserve,total,monthly};
+  }
+
+  function updateStats() {
+    const monthlyCosts = destinations.map(d => d.rent + d.living);
+    const lowest = Math.min(...monthlyCosts);
+    const average = monthlyCosts.reduce((a,b) => a+b,0) / monthlyCosts.length;
+
+    $("destinationCount").textContent = destinations.length;
+    $("lowestCost").textContent = formatMoney(lowest);
+    $("averageCost").textContent = formatMoney(average);
+    $("savedCount").textContent = saved.length;
+  }
+
+  function getFiltered() {
+    const query = $("search").value.trim().toLowerCase();
+    const region = $("regionFilter").value;
+    const sort = $("sort").value;
+
+    let items = destinations.filter(d => {
+      const matchesSearch = (d.city + " " + d.country).toLowerCase().includes(query);
+      const matchesRegion = region === "all" || d.region === region;
+      const calc = calculate(d);
+      const matchesBudget = getValues().budget === 0 || d.rent + d.living <= getValues().budget;
+
+      return matchesSearch && matchesRegion && matchesBudget;
+    });
+
+    items.sort((a,b) => {
+      const ca = calculate(a);
+      const cb = calculate(b);
+
+      if (sort === "monthly") return ca.monthly - cb.monthly;
+      if (sort === "rent") return a.rent - b.rent;
+      if (sort === "travel") return ca.travel - cb.travel;
+      if (sort === "name") return a.city.localeCompare(b.city);
+      return ca.total - cb.total;
+    });
+
+    return items;
+  }
+
+  function createCard(d) {
+    const c = calculate(d);
+    const isSaved = saved.includes(d.id);
+    const v = getValues();
+    const overBudget = v.budget > 0 && c.monthly > v.budget;
+
+    const card = document.createElement("article");
+    card.className = "destination";
+
+    const top = document.createElement("div");
+    top.className = "destination-top";
+
+    const heading = document.createElement("div");
+    const city = document.createElement("div");
+    city.className = "city";
+    city.textContent = d.city;
+
+    const country = document.createElement("div");
+    country.className = "country";
+    country.textContent = d.country + " · " + d.region;
+
+    heading.append(city,country);
+
+    const rank = document.createElement("span");
+    rank.className = "rank";
+    rank.textContent = t("estimate");
+
+    top.append(heading,rank);
+
+    const body = document.createElement("div");
+    body.className = "destination-body";
+
+    const label = document.createElement("div");
+    label.className = "total-label";
+    label.textContent = t("estimatedTotal") + " · " + v.duration + " " + (v.duration === 1 ? t("month") : t("months"));
+
+    const total = document.createElement("div");
+    total.className = "total";
+    total.textContent = formatMoney(c.total);
+
+    const perMonth = document.createElement("small");
+    perMonth.textContent = " " + t("perMonth");
+    total.append(perMonth);
+
+    const rows = [
+      [t("travel"),formatMoney(c.travel)],
+      [t("accommodation"),formatMoney(c.rent)],
+      [t("living"),formatMoney(c.living)],
+      [t("monthly"),formatMoney(c.monthly)]
+    ];
+
+    body.append(label,total);
+
+    rows.forEach(([name,value]) => {
+      const row = document.createElement("div");
+      row.className = "cost-row";
+
+      const a = document.createElement("span");
+      a.textContent = name;
+
+      const b = document.createElement("strong");
+      b.textContent = value;
+
+      row.append(a,b);
+      body.append(row);
+    });
+
+    const note = document.createElement("div");
+    note.className = "safety-note";
+    note.textContent = overBudget ? t("overBudget") : t("notLive");
+    body.append(note);
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const saveButton = document.createElement("button");
+    saveButton.className = "save-btn" + (isSaved ? " saved" : "");
+    saveButton.textContent = isSaved ? "✓ " + t("saved") : "+ " + t("save");
+    saveButton.type = "button";
+    saveButton.addEventListener("click", () => toggleSaved(d.id));
+
+    const detailsButton = document.createElement("button");
+    detailsButton.className = "details-btn";
+    detailsButton.textContent = t("details");
+    detailsButton.type = "button";
+    detailsButton.addEventListener("click", () => showDetails(d));
+
+    actions.append(saveButton,detailsButton);
+    body.append(actions);
+
+    card.append(top,body);
+    return card;
+  }
+
+  function renderCards() {
+    const container = $("destinationCards");
+    container.replaceChildren();
+
+    const items = getFiltered();
+
+    $("resultsCount").textContent = items.length + " " + t("destination");
+
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.style.gridColumn = "1/-1";
+      empty.textContent = t("noResults");
+      container.append(empty);
+    } else {
+      items.forEach(d => container.append(createCard(d)));
+    }
+  }
+
+  function renderSaved() {
+    const container = $("savedList");
+    container.replaceChildren();
+
+    if (!saved.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = t("emptySaved");
+      container.append(empty);
+    } else {
+      saved.forEach(id => {
+        const d = destinations.find(item => item.id === id);
+        if (!d) return;
+
+        const c = calculate(d);
+        const row = document.createElement("div");
+        row.className = "saved-item";
+
+        const label = document.createElement("div");
+        const name = document.createElement("strong");
+        name.textContent = d.city + ", " + d.country;
+
+        const cost = document.createElement("span");
+        cost.textContent = " · " + formatMoney(c.total);
+
+        label.append(name,cost);
+
+        const remove = document.createElement("button");
+        remove.className = "remove-btn";
+        remove.textContent = t("remove");
+        remove.type = "button";
+        remove.addEventListener("click", () => toggleSaved(id));
+
+        row.append(label,remove);
+        container.append(row);
+      });
+    }
+
+    updateStats();
+  }
+
+  function saveStorage() {
     try {
-      var raw = localStorage.getItem(KEY);
-      if(!raw) return;
-      var d = JSON.parse(raw);
-      if(d && d.trip && Array.isArray(d.quotes)) state = d;
-    } catch(e){}
+      localStorage.setItem("adawat_idea10_saved",JSON.stringify(saved));
+    } catch(e) {
+      notify("Storage is unavailable in this browser.");
+    }
   }
 
-  function nights(){
-    var a = $("#dep").value, b = $("#ret").value;
-    if(!a || !b) return 0;
-    var d1 = new Date(a + "T00:00:00"), d2 = new Date(b + "T00:00:00");
-    var diff = Math.round((d2 - d1) / 86400000);
-    return diff > 0 ? diff : 0;
+  let toastTimer;
+
+  function notify(message) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"),2200);
   }
 
-  function tripNote(){
-    var nt = nights();
-    $("#tripNote").textContent = nt > 0
-      ? nt + " " + L.nights + " between those dates, " + n($("#trav").value) + " traveller(s), " + n($("#rooms").value) + " room(s). Night counts are used only for per-night prices."
-      : "Add both dates to use per-night prices. Whole-stay prices work without them.";
+  function toggleSaved(id) {
+    if (saved.includes(id)) {
+      saved = saved.filter(x => x !== id);
+      notify(t("removedMessage"));
+    } else {
+      saved.push(id);
+      notify(t("savedMessage"));
+    }
+
+    saveStorage();
+    renderAll();
   }
 
-  function totalOf(q){
-    var nt = nights(), t = n($("#trav").value) || 1, rm = n($("#rooms").value) || 1;
-    var base = n(q.price), mult = 1;
-    if(q.basis === "pp") mult = t;
-    else if(q.basis === "ppn") mult = t * (nt || 1);
-    else if(q.basis === "rpn") mult = rm * (nt || 1);
-    return base * mult + n(q.fees);
+  function showDetails(d) {
+    const c = calculate(d);
+    const v = getValues();
+
+    const message = [
+      d.city + ", " + d.country,
+      "",
+      t("travelOne") + ": " + formatMoney(c.travel),
+      t("rentMonthly") + ": " + formatMoney(d.rent),
+      t("livingMonthly") + ": " + formatMoney(d.living),
+      t("totalFor") + ": " + formatMoney(c.total),
+      "",
+      t("departureNotice")
+    ].join("\n");
+
+    alert(message);
   }
 
-  function render(){
-    var nt = nights(), t = n($("#trav").value) || 1;
-    var rows = state.quotes.map(function(q){ return { q: q, total: totalOf(q) }; });
-    var currencies = [];
-    rows.forEach(function(r){ if(r.q.cur && currencies.indexOf(r.q.cur) < 0) currencies.push(r.q.cur); });
-    var single = currencies.length <= 1;
-    var best = null;
-    if(single && rows.length) best = rows.reduce(function(a, b){ return b.total < a.total ? b : a; });
-
-    $("#tbl").hidden = rows.length === 0;
-    $("#empty").hidden = rows.length > 0;
-    $("#curWarn").innerHTML = (!single && rows.length > 1) ? '<div class="banner" style="margin-block:0 12px">' + esc(L.mixedCur) + "</div>" : "";
-    $("#stats").innerHTML = rows.length ? (
-      '<div class="stat"><div class="n">' + rows.length + '</div><div class="k">quotes entered</div></div>' +
-      '<div class="stat"><div class="n">' + (best ? fmt(best.total, 2) + " " + esc(best.q.cur || "") : "-") + '</div><div class="k">' + esc(L.total) + (single ? "" : " (not ranked)") + '</div></div>' +
-      '<div class="stat"><div class="n">' + (nt || "-") + '</div><div class="k">' + esc(L.nights) + "</div></div>"
-    ) : "";
-
-    $("#tbody").innerHTML = rows.map(function(r){
-      var q = r.q;
-      var isBest = best && r === best;
-      var delta = "";
-      if(single && best && !isBest) delta = "+" + fmt(r.total - best.total, 2) + " " + esc(q.cur || "");
-      else if(isBest) delta = '<span class="badge b-ok">' + esc(L.cheapest) + "</span>";
-      var inc = [];
-      if(q.tax) inc.push("taxes");
-      if(q.bag) inc.push("bag");
-      if(q.breakfast) inc.push("breakfast");
-      if(q.free) inc.push("free cancellation");
-      var basisTxt = q.basis === "pp" ? L.basisPp : q.basis === "ppn" ? L.basisPpn : q.basis === "rpn" ? L.basisRpn : L.basisTotal;
-      return '<tr class="' + (isBest ? "best" : "") + '">' +
-        "<td>" + esc(q.type) + "</td>" +
-        "<td>" + esc(q.provider) + "</td>" +
-        '<td class="mono">' + fmt(n(q.price), 2) + " " + esc(q.cur || "") + "</td>" +
-        "<td>" + esc(basisTxt) + "</td>" +
-        '<td class="mono">' + (n(q.fees) ? fmt(n(q.fees), 2) + " " + esc(q.cur || "") : "-") + "</td>" +
-        '<td class="mono"><strong>' + fmt(r.total, 2) + " " + esc(q.cur || "") + "</strong></td>" +
-        '<td class="mono">' + fmt(r.total / t, 2) + "</td>" +
-        '<td class="mono">' + (nt ? fmt(r.total / nt, 2) : "-") + "</td>" +
-        '<td class="mono">' + esc(q.date || "not given") + "</td>" +
-        '<td style="font-size:12px">' + esc(inc.length ? inc.join(", ") : "nothing marked") + (q.note ? '<span class="hint" style="display:block;margin:0">' + esc(q.note) + "</span>" : "") + "</td>" +
-        '<td class="mono">' + delta + "</td>" +
-        '<td><button class="tiny danger" type="button" data-del="' + esc(q.id) + '">Delete</button></td>' +
-      "</tr>";
-    }).join("");
+  function renderAll() {
+    updateStats();
+    renderCards();
+    renderSaved();
   }
 
-  function syncTrip(){
-    state.trip = {
-      origin: $("#origin").value.trim(), dest: $("#dest").value.trim(),
-      dep: $("#dep").value, ret: $("#ret").value,
-      trav: n($("#trav").value) || 1, rooms: n($("#rooms").value) || 1
-    };
-    save();
-  }
+  function applyLanguage() {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    $("languageToggle").textContent = language === "en" ? "العربية" : "English";
 
-  $("#f").addEventListener("submit", function(e){
-    e.preventDefault();
-    var provider = $("#fProvider").value.trim();
-    var price = $("#fPrice").value;
-    var basis = $("#fBasis").value;
-    var err = "";
-    if(!provider) err = L.needProv;
-    else if(price === "" || !isFinite(parseFloat(price))) err = L.needPrice;
-    else if((basis === "ppn" || basis === "rpn") && !nights()) err = L.noNights;
-    $("#err").textContent = err;
-    if(err) return;
-    state.quotes.push({
-      id: uid(), type: $("#fType").value, provider: provider, price: parseFloat(price),
-      cur: $("#fCur").value.trim().toUpperCase(), basis: basis, date: $("#fDate").value,
-      fees: $("#fFees").value === "" ? 0 : parseFloat($("#fFees").value),
-      note: $("#fNote").value.trim(),
-      tax: $("#cTax").checked, bag: $("#cBag").checked, breakfast: $("#cBreak").checked, free: $("#cFree").checked
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.getAttribute("data-i18n");
+      if (translations[language][key]) element.textContent = translations[language][key];
     });
-    save();
-    $("#fProvider").value = ""; $("#fPrice").value = ""; $("#fFees").value = ""; $("#fNote").value = "";
-    $("#cTax").checked = $("#cBag").checked = $("#cBreak").checked = $("#cFree").checked = false;
-    render();
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+      const key = element.getAttribute("data-i18n-placeholder");
+      element.placeholder = t(key);
+    });
+
+    renderAll();
+  }
+
+  $("languageToggle").addEventListener("click",() => {
+    language = language === "en" ? "ar" : "en";
+    applyLanguage();
   });
 
-  $("#tbody").addEventListener("click", function(e){
-    var b = e.target.closest("[data-del]");
-    if(!b) return;
-    state.quotes = state.quotes.filter(function(q){ return q.id !== b.getAttribute("data-del"); });
-    save(); render();
+  ["duration","travelers","currency","reserve","budget","departure"].forEach(id => {
+    $(id).addEventListener("input",() => {
+      if (id === "reserve") $("reserveValue").textContent = $("reserve").value + "%";
+      renderAll();
+    });
+    $(id).addEventListener("change",renderAll);
   });
 
-  ["#dep","#ret","#trav","#rooms"].forEach(function(s){
-    $(s).addEventListener("change", function(){ syncTrip(); tripNote(); render(); });
-    $(s).addEventListener("input", function(){ syncTrip(); tripNote(); render(); });
-  });
-  ["#origin","#dest"].forEach(function(s){ $(s).addEventListener("change", syncTrip); });
-
-  $("#btnCsv").addEventListener("click", function(){
-    var cols = ["type","provider","price","cur","basis","fees","total","date","tax","bag","breakfast","free","note"];
-    var q = function(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
-    var lines = [cols.join(",")].concat(state.quotes.map(function(x){
-      var row = Object.assign({}, x, { total: totalOf(x).toFixed(2) });
-      return cols.map(function(c){ return q(row[c]); }).join(",");
-    }));
-    var blob = new Blob([lines.join("\r\n")], { type: "text/csv" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "stay-comparison.csv";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-  });
-  $("#btnPrint").addEventListener("click", function(){ window.print(); });
-  $("#btnClear").addEventListener("click", function(){
-    if(!state.quotes.length) return;
-    if(!window.confirm("Delete every quote in this sheet? This cannot be undone.")) return;
-    state.quotes = []; save(); render();
+  ["search","regionFilter","sort"].forEach(id => {
+    $(id).addEventListener(id === "search" ? "input" : "change",renderCards);
   });
 
-  load();
-  $("#origin").value = state.trip.origin || ""; $("#dest").value = state.trip.dest || "";
-  $("#dep").value = state.trip.dep || ""; $("#ret").value = state.trip.ret || "";
-  $("#trav").value = state.trip.trav || 1; $("#rooms").value = state.trip.rooms || 1;
-  tripNote();
-  render();
+  $("clearFilters").addEventListener("click",() => {
+    $("search").value = "";
+    $("regionFilter").value = "all";
+    $("sort").value = "total";
+    $("budget").value = "";
+    renderAll();
+    notify(t("filtersCleared"));
+  });
+
+  $("clearSaved").addEventListener("click",() => {
+    saved = [];
+    saveStorage();
+    renderAll();
+    notify(t("allCleared"));
+  });
+
+  $("year").textContent = new Date().getFullYear();
+
+  const now = new Date();
+  $("lastUpdated").textContent = now.toLocaleDateString("en-US",{
+    year:"numeric",month:"short",day:"numeric"
+  });
+
+  $("reserveValue").textContent = $("reserve").value + "%";
+
+  renderAll();
 })();
 </script>
+
 </body>
 </html>
