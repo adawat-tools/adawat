@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولد خطة مشروع صغير</title>
+<style>
+  :root{
+    --ink:#251f21; --ink2:#585254; --hair:#eae9ea; --teal:#73a89a; --teal-ink:#3d6b60;
+    --red:#ed313e; --red-soft:#fdecee; --sand:#f4efec; --well:#faf8f7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#fff; color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;
+    font-size:15px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:18px 14px 64px}
+  .eyebrow{font-size:12px;color:var(--ink2);margin:0;letter-spacing:.06em}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 8px;letter-spacing:-.01em}
+  h2{font-size:18px;line-height:1.4;margin:0 0 2px}
+  h3{font-size:15px;margin:18px 0 8px}
+  p{margin:0 0 10px}
+  .lede{color:var(--ink2);font-size:14px;margin:0 0 8px}
+  .meta{font-size:12px;color:var(--ink2);margin:0}
+  .callout{background:var(--well);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:13.5px;color:var(--ink2)}
+  .callout strong{color:var(--ink)}
+  section{border:1px solid var(--hair);border-radius:14px;padding:14px;margin:14px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .sec-num{font-size:12px;color:var(--ink2);white-space:nowrap}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:620px){ .grid.two{grid-template-columns:1fr 1fr} }
+  .field{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+  .field > label{font-size:13px;color:var(--ink2)}
+  .inp{
+    font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #d9d6d7;
+    border-radius:8px;padding:9px 10px;min-height:44px;min-width:0;max-width:100%;width:100%
+  }
+  .inp:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .cost-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+  .cost-row .inp[data-cost-label]{flex:1 1 auto;min-width:0}
+  .cost-row .inp[data-cost-amount]{flex:0 0 118px;width:118px;text-align:center}
+  .btn-del{
+    flex:0 0 auto;min-height:44px;min-width:44px;border:1px solid #d9d6d7;background:#fff;
+    border-radius:8px;color:var(--ink2);font:inherit;font-size:18px;cursor:pointer;line-height:1
+  }
+  .btn-del:hover{border-color:var(--red);color:var(--red)}
+  button{
+    font:inherit;font-size:14px;min-height:44px;padding:10px 16px;border-radius:10px;
+    border:1px solid #d9d6d7;background:#fff;color:var(--ink);cursor:pointer
+  }
+  button:hover{border-color:var(--ink2)}
+  button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  button.ghost{background:var(--well)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .total-line{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--hair);padding-top:10px;margin-top:6px;font-size:14px}
+  .total-line b{font-weight:600}
+  .stat{border:1px solid var(--hair);border-radius:12px;padding:12px 14px;background:#fff}
+  .stat .k{font-size:12.5px;color:var(--ink2);margin:0 0 2px}
+  .stat .v{font-size:21px;font-weight:600;margin:0;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .stat .f{font-size:12px;color:var(--ink2);margin:6px 0 0}
+  .stat.teal{border-color:#cfe3dd;background:#f7fbfa}
+  .stat.teal .v{color:var(--teal-ink)}
+  .stat.red{border-color:#f6c9ce;background:var(--red-soft)}
+  .stat.red .v{color:#a5202a}
+  .chip{display:inline-block;font-size:12px;line-height:1.5;padding:3px 9px;border-radius:999px;border:1px solid var(--hair);color:var(--ink2);background:#fff;white-space:nowrap}
+  .chip-ok{border-color:#cfe3dd;background:#f1f7f5;color:var(--teal-ink)}
+  .chip-bad{border-color:#f6c9ce;background:var(--red-soft);color:#a5202a}
+  .hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+  .hint.warn{color:#a5202a}
+  ol.plan{margin:6px 0 0;padding-inline-start:22px;list-style-type:arabic-indic}
+  ol.plan li{margin:6px 0}
+  textarea.out{
+    width:100%;font:inherit;font-size:13px;line-height:1.7;border:1px solid var(--hair);
+    border-radius:10px;padding:10px;background:var(--well);color:var(--ink);resize:vertical;min-height:180px
+  }
+  footer{border-top:1px solid var(--hair);margin-top:22px;padding-top:14px;font-size:12px;color:var(--ink2)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:420px){
+    h1{font-size:21px}
+    .cost-row .inp[data-cost-amount]{flex-basis:96px;width:96px}
+    .stat .v{font-size:19px}
+  }
+  @media print{
+    section{break-inside:avoid;border-color:#ccc}
+    .no-print{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">أداة حساب محلية</p>
+    <h1>مولد خطة مشروع صغير</h1>
+    <p class="lede">تدخّل تكاليفك وسعرك وهدفك، والأداة تحسب التكلفة ونقطة التعادل وخطة أول ٣ شهور. كل الحساب بيتم جوه المتصفح على جهازك، بدون إنترنت وبدون إرسال بيانات.</p>
+    <p class="meta">آخر مراجعة: ١١ ديسمبر ٢٠٢٦ · يعمل بدون إنترنت · ملف واحد</p>
+  </header>
+
+  <div class="callout">
+    <p style="margin:0"><strong>قبل ما تبدأ:</strong> كل الأرقام اللي بتدخلها انت، والنتايج حساب رياضي على مدخلاتك. دي مش توقع مبيعات، ولا ضمان ربح، ولا نصيحة استثمار. الأسعار والتكاليف في السوق بتتغير، فراجع الأرقام كل شهر.</p>
+  </div>
+
+  <section aria-labelledby="in-h">
+    <div class="sec-head">
+      <h2 id="in-h">١) بيانات المشروع</h2>
+      <span class="sec-num">الخطوة ١ من ٣</span>
+    </div>
+    <div class="grid two">
+      <div class="field">
+        <label for="p-name">اسم المشروع</label>
+        <input class="inp" type="text" id="p-name" data-name placeholder="مثال: مونتاج ريلز للسوشيال" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="p-activity">النشاط في سطر</label>
+        <input class="inp" type="text" id="p-activity" data-activity placeholder="مثال: تحرير فيديو قصير للمتاجر" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="p-currency">العملة</label>
+        <select class="inp" id="p-currency" data-currency>
+          <option value="ج.م">ج.م — جنيه مصري</option>
+          <option value="ر.س">ر.س — ريال سعودي</option>
+          <option value="د.إ">د.إ — درهم إماراتي</option>
+          <option value="د.ك">د.ك — دينار كويتي</option>
+          <option value="$">$ — دولار</option>
+          <option value="€">€ — يورو</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="p-hours">ساعات شغلك في الأسبوع (اختياري)</label>
+        <input class="inp" type="number" id="p-hours" data-hours min="0" max="168" step="1" inputmode="numeric" placeholder="مثال: 20">
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cost-h">
+    <div class="sec-head">
+      <h2 id="cost-h">٢) التكاليف</h2>
+      <span class="sec-num">الخطوة ٢ من ٣</span>
+    </div>
+
+    <h3>تكاليف البداية (مرة واحدة)</h3>
+    <div data-startup-list></div>
+    <div class="actions no-print">
+      <button type="button" class="ghost" data-add-startup>+ بند تكلفة بداية</button>
+    </div>
+    <div class="total-line"><span>إجمالي تكاليف البداية</span><b data-startup-total>0</b></div>
+
+    <h3>تكاليف شهرية ثابتة</h3>
+    <div data-monthly-list></div>
+    <div class="actions no-print">
+      <button type="button" class="ghost" data-add-monthly>+ بند تكلفة شهرية</button>
+    </div>
+    <div class="total-line"><span>إجمالي التكاليف الشهرية الثابتة</span><b data-monthly-total>0</b></div>
+
+    <h3>السعر والوحدة</h3>
+    <div class="grid two">
+      <div class="field">
+        <label for="p-price">سعر بيع الوحدة</label>
+        <input class="inp" type="number" id="p-price" data-price min="0" step="any" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="p-var">التكلفة المتغيرة للوحدة (مواد، توصيل، عمولة)</label>
+        <input class="inp" type="number" id="p-var" data-varcost min="0" step="any" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="p-units">الوحدات المستهدفة في الشهر</label>
+        <input class="inp" type="number" id="p-units" data-units min="0" step="1" inputmode="numeric" placeholder="0">
+      </div>
+    </div>
+    <p class="hint" data-input-hint>لسه محتاج: سعر الوحدة، التكلفة المتغيرة، والوحدات المستهدفة.</p>
+  </section>
+
+  <section aria-labelledby="res-h">
+    <div class="sec-head">
+      <h2 id="res-h">٣) النتيجة</h2>
+      <span class="sec-num">الخطوة ٣ من ٣</span>
+    </div>
+    <div class="grid two">
+      <div class="stat">
+        <p class="k">هامش الوحدة</p>
+        <p class="v" data-r-margin>—</p>
+        <p class="f">سعر الوحدة − التكلفة المتغيرة</p>
+      </div>
+      <div class="stat">
+        <p class="k">نقطة التعادل شهريًا</p>
+        <p class="v" data-r-breakeven>—</p>
+        <p class="f">التكاليف الثابتة ÷ هامش الوحدة، مقرّبة لأعلى</p>
+      </div>
+      <div class="stat">
+        <p class="k">إيراد نقطة التعادل</p>
+        <p class="v" data-r-breakeven-rev>—</p>
+        <p class="f">عدد وحدات التعادل × سعر الوحدة</p>
+      </div>
+      <div class="stat" data-r-net-card>
+        <p class="k">الصافي الحسابي عند هدفك الشهري</p>
+        <p class="v" data-r-net>—</p>
+        <p class="f">(الوحدات × هامش الوحدة) − التكاليف الثابتة، قبل أي التزامات تانية</p>
+      </div>
+      <div class="stat">
+        <p class="k">استرداد تكاليف البداية</p>
+        <p class="v" data-r-payback>—</p>
+        <p class="f">تكاليف البداية ÷ الصافي الشهري، لو الهدف اتحقق كل شهر</p>
+      </div>
+      <div class="stat">
+        <p class="k">حالة الخطة</p>
+        <p class="v" data-r-status>—</p>
+        <p class="f" data-r-status-note>لسه مفيش أرقام كفاية.</p>
+      </div>
+    </div>
+    <p class="hint" data-warn></p>
+  </section>
+
+  <section aria-labelledby="plan-h">
+    <div class="sec-head">
+      <h2 id="plan-h">٤) الخطة المقترحة</h2>
+      <span class="sec-num">بتتولّد من أرقامك</span>
+    </div>
+    <div data-plan></div>
+    <p class="hint">الخطة مسودة قابلة للتعديل، والمواعيد فيها تقديرية لحد ما تحددها بنفسك.</p>
+  </section>
+
+  <section class="no-print" aria-labelledby="out-h">
+    <div class="sec-head"><h2 id="out-h">نسخ أو طباعة</h2></div>
+    <div class="actions">
+      <button type="button" class="primary" data-act-build>تجهيز نص الخطة</button>
+      <button type="button" data-act-copy>نسخ</button>
+      <button type="button" data-act-print>طباعة</button>
+      <button type="button" data-act-example>مثال أرقام</button>
+      <button type="button" data-act-reset>تصفير</button>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="out">نص الخطة بيتجمّع من بياناتك فوق</label>
+      <textarea class="out" id="out" readonly data-out></textarea>
+    </div>
+    <p class="hint" data-save-note>الحفظ المحلي جاهز.</p>
+  </section>
+
+  <footer>
+    الأداة ملف واحد يعمل بدون إنترنت: مفيش سيرفر، ولا مكتبات خارجية، ولا إرسال بيانات. المدخلات بتتحفظ في متصفحك على الجهاز ده بس. الأرقام كلها من إدخالك، والنتايج حساب رياضي مش توقع ولا ضمان ربح.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "instinct.projectplan.v1";
+  var DEFAULTS = {
+    name:"", activity:"", currency:"ج.م", hours:"",
+    startup:[{label:"", amount:""}],
+    monthly:[{label:"", amount:""}],
+    price:"", varcost:"", units:""
+  };
+
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : null; }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  var S = load();
+
+  function load(){
+    try{
+      var raw = window.localStorage.getItem(KEY);
+      if(!raw) return clone(DEFAULTS);
+      var p = JSON.parse(raw) || {};
+      var s = clone(DEFAULTS);
+      for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) s[k] = p[k]; }
+      if(!Array.isArray(s.startup) || !s.startup.length) s.startup = [{label:"", amount:""}];
+      if(!Array.isArray(s.monthly) || !s.monthly.length) s.monthly = [{label:"", amount:""}];
+      return s;
+    }catch(e){ return clone(DEFAULTS); }
+  }
+  function save(){
+    try{
+      window.localStorage.setItem(KEY, JSON.stringify(S));
+      $("[data-save-note]").textContent = "الحفظ المحلي جاهز: البيانات هتفضل موجودة لما تفتح الملف تاني على نفس الجهاز.";
+    }catch(e){
+      $("[data-save-note]").textContent = "المتصفح ده مش بيسمح بالحفظ المحلي، فالبيانات هتفضل في الجلسة الحالية بس.";
+    }
+  }
+
+  function fmt(n){
+    if(n === null || !isFinite(n)) return "—";
+    var r = Math.round(n * 100) / 100;
+    var parts = String(Math.abs(r)).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (r < 0 ? "-" : "") + parts.join(".") + " " + (S.currency || "");
+  }
+  function fmtNum(n){
+    if(n === null || !isFinite(n)) return "—";
+    var r = Math.round(n * 100) / 100;
+    var parts = String(r).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+
+  /* ---------- صفوف التكاليف ---------- */
+  function renderRows(listName, containerSel){
+    var list = S[listName];
+    var box = $(containerSel);
+    box.innerHTML = "";
+    list.forEach(function(item, i){
+      var row = document.createElement("div");
+      row.className = "cost-row";
+      var lab = document.createElement("input");
+      lab.className = "inp"; lab.type = "text"; lab.setAttribute("data-cost-label","");
+      lab.placeholder = listName === "startup" ? "بند (مثال: معدات تصوير)" : "بند (مثال: اشتراك برنامج)";
+      lab.value = item.label || "";
+      lab.setAttribute("aria-label", "اسم بند التكلفة " + (i+1));
+      lab.addEventListener("input", function(){ item.label = lab.value; save(); renderPlan(); });
+      var amt = document.createElement("input");
+      amt.className = "inp"; amt.type = "number"; amt.setAttribute("data-cost-amount","");
+      amt.min = "0"; amt.step = "any"; amt.inputMode = "decimal";
+      amt.placeholder = "0";
+      amt.value = item.amount === 0 || item.amount ? item.amount : "";
+      amt.setAttribute("aria-label", "مبلغ بند التكلفة " + (i+1));
+      amt.addEventListener("input", function(){ item.amount = amt.value; save(); recalc(); });
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "btn-del"; del.textContent = "×";
+      del.setAttribute("aria-label", "حذف البند " + (i+1));
+      del.addEventListener("click", function(){
+        if(list.length === 1){ list[0] = {label:"", amount:""}; }
+        else { list.splice(i, 1); }
+        save(); renderRows(listName, containerSel); recalc();
+      });
+      row.appendChild(lab); row.appendChild(amt); row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  function sumList(list){
+    var t = 0, any = false;
+    list.forEach(function(it){
+      var v = num(it.amount);
+      if(v !== null && v > 0){ t += v; any = true; }
+    });
+    return {total: t, any: any};
+  }
+
+  /* ---------- الحساب ---------- */
+  function compute(){
+    var st = sumList(S.startup);
+    var mo = sumList(S.monthly);
+    var price = num(S.price);
+    var varc = num(S.varcost);
+    var units = num(S.units);
+    var out = {
+      startupTotal: st.total, monthlyTotal: mo.total,
+      price: price, varcost: varc, units: units,
+      margin: null, marginPct: null, breakEven: null, breakEvenRev: null,
+      net: null, payback: null, status: "waiting", notes: []
+    };
+    if(price !== null && varc !== null){
+      out.margin = price - varc;
+      out.marginPct = price > 0 ? (out.margin / price * 100) : null;
+    }
+    if(out.margin !== null && out.margin > 0 && mo.total > 0){
+      out.breakEven = Math.ceil(mo.total / out.margin);
+      out.breakEvenRev = out.breakEven * price;
+    }
+    if(out.margin !== null && units !== null){
+      out.net = units * out.margin - mo.total;
+    }
+    if(out.net !== null && out.net > 0 && st.total > 0){
+      out.payback = st.total / out.net;
+    }
+    return out;
+  }
+
+  function statusOf(c){
+    if(c.price === null || c.varcost === null || c.units === null){
+      return {key:"waiting", text:"محتاج أرقام", note:"كمّل سعر الوحدة والتكلفة المتغيرة والوحدات المستهدفة."};
+    }
+    if(c.margin <= 0){
+      return {key:"bad", text:"السعر مش بيغطي", note:"التكلفة المتغيرة أكبر من أو تساوي سعر البيع، فكل وحدة زيادة بتزوّد الخسارة."};
+    }
+    if(c.units < (c.breakEven || 0)){
+      return {key:"below", text:"تحت التعادل", note:"الهدف الشهري أقل من عدد وحدات التعادل، فالصافي الحسابي بالسالب."};
+    }
+    return {key:"ok", text:"فوق التعادل", note:"الهدف الشهري بيغطي التكاليف الثابتة حسابيًا."};
+  }
+
+  /* ---------- العرض ---------- */
+  function recalc(){
+    var c = compute();
+    var st = $("[data-startup-total]"), mo = $("[data-monthly-total]");
+    st.textContent = fmt(c.startupTotal);
+    mo.textContent = fmt(c.monthlyTotal);
+
+    $("[data-r-margin]").textContent = c.margin === null ? "—" : fmt(c.margin);
+    var beEl = $("[data-r-breakeven]");
+    beEl.textContent = c.breakEven === null ? "—" : fmtNum(c.breakEven) + " وحدة";
+    $("[data-r-breakeven-rev]").textContent = c.breakEvenRev === null ? "—" : fmt(c.breakEvenRev);
+    var netCard = $("[data-r-net-card]");
+    var netEl = $("[data-r-net]");
+    netEl.textContent = c.net === null ? "—" : fmt(c.net);
+    netCard.className = "stat" + (c.net === null ? "" : (c.net < 0 ? " red" : " teal"));
+    $("[data-r-payback]").textContent = c.payback === null
+      ? (c.net !== null && c.net <= 0 ? "مش متاح بالهدف الحالي" : "—")
+      : "حوالي " + fmtNum(c.payback) + " شهر";
+
+    var s = statusOf(c);
+    $("[data-r-status]").textContent = s.text;
+    $("[data-r-status-note]").textContent = s.note;
+
+    var hint = $("[data-input-hint]");
+    var missing = [];
+    if(c.price === null) missing.push("سعر الوحدة");
+    if(c.varcost === null) missing.push("التكلفة المتغيرة");
+    if(c.units === null) missing.push("الوحدات المستهدفة");
+    if(missing.length){
+      hint.className = "hint";
+      hint.textContent = "لسه محتاج: " + missing.join("، ") + ".";
+    }else{
+      hint.className = "hint";
+      hint.textContent = c.margin !== null && c.margin > 0
+        ? "هامش الوحدة = " + fmtNum(c.price) + " − " + fmtNum(c.varcost) + " = " + fmtNum(c.margin) + "."
+        : "راجع السعر والتكلفة المتغيرة.";
+    }
+
+    var warn = $("[data-warn]");
+    if(c.margin !== null && c.margin <= 0){
+      warn.className = "hint warn";
+      warn.textContent = "تحذير: هامش الوحدة صفر أو سالب. قبل أي خطة، لازم السعر يبقى أعلى من التكلفة المتغيرة.";
+    }else if(c.margin !== null && c.monthlyTotal === 0){
+      warn.className = "hint warn";
+      warn.textContent = "ملاحظة: مفيش تكاليف شهرية ثابتة مسجلة، فنقطة التعادل هتفضل صفر. ضيف الإيجار أو الاشتراكات لو موجودة.";
+    }else if(c.breakEven !== null && c.units !== null && c.units >= c.breakEven){
+      warn.className = "hint";
+      warn.textContent = "الصافي الحسابي بيفترض إن كل الوحدات المستهدفة اتباعت بنفس السعر ونفس التكلفة المتغيرة.";
+    }else{
+      warn.className = "hint";
+      warn.textContent = "";
+    }
+
+    renderPlan();
+    return c;
+  }
+
+  /* ---------- الخطة ---------- */
+  function planItems(){
+    var c = compute();
+    var items = [];
+    var cur = S.currency || "ج.م";
+    var name = (S.name || "").trim() || "المشروع";
+
+    items.push("قبل الإطلاق: ثبّت تكاليف البداية (" + fmt(c.startupTotal) + ") والتكاليف الشهرية الثابتة (" + fmt(c.monthlyTotal) + ") في سجل واحد، وحدّد إيه اللي هيتدفع مرة واحدة وإيه اللي بيتكرر كل شهر.");
+
+    if(c.price !== null && c.varcost !== null){
+      if(c.margin > 0){
+        items.push("التسعير: سعر الوحدة " + fmt(c.price) + " بهامش " + fmt(c.margin) + " للوحدة" +
+          (c.marginPct !== null ? " (نسبة الهامش حوالي " + fmtNum(Math.round(c.marginPct * 10) / 10) + "٪)" : "") +
+          ". أي خصم بيقلل الهامش بنفس القيمة، فراجع أثر الخصم قبل ما تعرضه.");
+      }else{
+        items.push("التسعير: السعر الحالي " + fmt(c.price) + " مش بيغطي التكلفة المتغيرة " + fmt(c.varcost) + ". لازم قرار تسعير أو تكلفة قبل بدء البيع.");
+      }
+    }else{
+      items.push("التسعير: دخّل سعر الوحدة والتكلفة المتغيرة عشان الهامش ونقطة التعادل يتحسبوا.");
+    }
+
+    if(c.breakEven !== null){
+      items.push("الشهر الأول: هدف التعادل " + fmtNum(c.breakEven) + " وحدة شهريًا، أي إيراد " + fmt(c.breakEvenRev) + "، عشان تغطي التكاليف الثابتة بس.");
+    }else{
+      items.push("الشهر الأول: نقطة التعادل لسه مش محسوبة. محتاج هامش وحدة موجب وتكاليف شهرية مسجلة.");
+    }
+
+    if(c.net !== null){
+      items.push("الشهر الأول: عند هدف " + fmtNum(c.units) + " وحدة، الصافي الحسابي " + fmt(c.net) + " قبل أي التزامات تانية (ضرائب، سحب شخصي، مصاريف مش مسجلة).");
+    }
+
+    if(c.payback !== null){
+      items.push("الشهر الثاني والثالث: لو الهدف اتكرر كل شهر بنفس الأرقام، تكاليف البداية بتتغطى حسابيًا بعد حوالي " + fmtNum(c.payback) + " شهر. ده حساب على أرقامك، ومش وعد إن الهدف هيتحقق.");
+    }else if(c.net !== null && c.net <= 0){
+      items.push("الشهر الثاني والثالث: بالهدف الحالي مفيش صافي موجب، فتكاليف البداية مش بتتغطى. راجع السعر أو التكلفة أو حجم الهدف.");
+    }
+
+    if(S.hours){
+      var h = num(S.hours);
+      if(h !== null && h > 0 && c.units !== null && c.units > 0){
+        items.push("الطاقة: " + fmtNum(h) + " ساعة في الأسبوع لهدف " + fmtNum(c.units) + " وحدة شهريًا، يعني حوالي " + fmtNum(Math.round(h * 4.33 / c.units * 10) / 10) + " ساعة لكل وحدة. لو الرقم مش واقعي، عدّل الهدف.");
+      }
+    }
+
+    items.push("المراجعة الشهرية: سجّل المصاريف الفعلية والإيراد الفعلي جنب أرقام الخطة، وحدّث التكاليف المتغيرة أول ما تتغير، لأن كل الأرقام هنا مبنية على مدخلاتك.");
+    items.push("المخاطر: حدّد أسوأ شهر متوقع (وحدات أقل بـ 30٪ مثلًا) واحسب الصافي عليه، وخلي قرار الصرف مبني على الرقم الأقل مش الأفضل.");
+
+    return {name: name, items: items, calc: c};
+  }
+
+  function renderPlan(){
+    var p = planItems();
+    var box = $("[data-plan]");
+    box.innerHTML = "";
+    var h = document.createElement("p");
+    h.className = "lede";
+    h.textContent = "خطة مبدئية لـ" + p.name + " — بتتحدّث مع أي تغيير في الأرقام.";
+    box.appendChild(h);
+    var ol = document.createElement("ol");
+    ol.className = "plan";
+    p.items.forEach(function(t){
+      var li = document.createElement("li");
+      li.textContent = t;
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    var f = document.createElement("p");
+    f.className = "hint";
+    f.textContent = "الأرقام محسوبة على مدخلاتك بتاريخ اليوم؛ مفيش فيها توقع مبيعات ولا ضمان ربح.";
+    box.appendChild(f);
+  }
+
+  function buildText(){
+    var c = compute();
+    var p = planItems();
+    var L = [];
+    L.push("خطة مشروع: " + p.name);
+    if(S.activity) L.push("النشاط: " + S.activity);
+    L.push("العملة: " + (S.currency || "ج.م"));
+    L.push("");
+    L.push("التكاليف:");
+    S.startup.forEach(function(it){
+      if(it.label || it.amount) L.push("- بداية: " + (it.label || "بند") + " = " + (num(it.amount) === null ? "—" : fmt(num(it.amount))));
+    });
+    L.push("- إجمالي تكاليف البداية: " + fmt(c.startupTotal));
+    S.monthly.forEach(function(it){
+      if(it.label || it.amount) L.push("- شهري: " + (it.label || "بند") + " = " + (num(it.amount) === null ? "—" : fmt(num(it.amount))));
+    });
+    L.push("- إجمالي التكاليف الشهرية الثابتة: " + fmt(c.monthlyTotal));
+    L.push("");
+    L.push("الحساب:");
+    L.push("- سعر الوحدة: " + (c.price === null ? "—" : fmt(c.price)));
+    L.push("- التكلفة المتغيرة للوحدة: " + (c.varcost === null ? "—" : fmt(c.varcost)));
+    L.push("- هامش الوحدة: " + (c.margin === null ? "—" : fmt(c.margin)));
+    L.push("- نقطة التعادل: " + (c.breakEven === null ? "—" : fmtNum(c.breakEven) + " وحدة شهريًا") +
+      (c.breakEvenRev === null ? "" : " (إيراد " + fmt(c.breakEvenRev) + ")"));
+    L.push("- الوحدات المستهدفة شهريًا: " + (c.units === null ? "—" : fmtNum(c.units)));
+    L.push("- الصافي الحسابي عند الهدف: " + (c.net === null ? "—" : fmt(c.net)));
+    L.push("- استرداد تكاليف البداية: " + (c.payback === null ? "غير متاح بالهدف الحالي" : "حوالي " + fmtNum(c.payback) + " شهر"));
+    L.push("");
+    L.push("الخطة:");
+    p.items.forEach(function(t, i){ L.push((i+1) + ". " + t); });
+    L.push("");
+    L.push("ملاحظة: كل الأرقام من مدخلات المستخدم، والنتايج حساب رياضي مش توقع ولا ضمان ربح.");
+    return L.join("\n");
+  }
+
+  /* ---------- الأحداث ---------- */
+  function bindFields(){
+    var nameEl = $("[data-name]"), actEl = $("[data-activity]"), curEl = $("[data-currency]"), hoursEl = $("[data-hours]");
+    nameEl.value = S.name || ""; actEl.value = S.activity || ""; curEl.value = S.currency || "ج.م"; hoursEl.value = S.hours || "";
+    nameEl.addEventListener("input", function(){ S.name = nameEl.value; save(); renderPlan(); });
+    actEl.addEventListener("input", function(){ S.activity = actEl.value; save(); renderPlan(); });
+    curEl.addEventListener("change", function(){ S.currency = curEl.value; save(); recalc(); });
+    hoursEl.addEventListener("input", function(){ S.hours = hoursEl.value; save(); renderPlan(); });
+
+    var priceEl = $("[data-price]"), varEl = $("[data-varcost]"), unitsEl = $("[data-units]");
+    priceEl.value = S.price === 0 || S.price ? S.price : "";
+    varEl.value = S.varcost === 0 || S.varcost ? S.varcost : "";
+    unitsEl.value = S.units === 0 || S.units ? S.units : "";
+    priceEl.addEventListener("input", function(){ S.price = priceEl.value; save(); recalc(); });
+    varEl.addEventListener("input", function(){ S.varcost = varEl.value; save(); recalc(); });
+    unitsEl.addEventListener("input", function(){ S.units = unitsEl.value; save(); recalc(); });
+  }
+
+  $("[data-add-startup]").addEventListener("click", function(){
+    S.startup.push({label:"", amount:""});
+    save(); renderRows("startup", "[data-startup-list]"); recalc();
+  });
+  $("[data-add-monthly]").addEventListener("click", function(){
+    S.monthly.push({label:"", amount:""});
+    save(); renderRows("monthly", "[data-monthly-list]"); recalc();
+  });
+
+  $("[data-act-build]").addEventListener("click", function(){ $("[data-out]").value = buildText(); });
+  $("[data-act-copy]").addEventListener("click", function(){
+    var out = $("[data-out]");
+    if(!out.value) out.value = buildText();
+    out.focus(); out.select();
+    var done = false;
+    try{ done = document.execCommand("copy"); }catch(e){ done = false; }
+    if(!done && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out.value).catch(function(){});
+    }
+    $("[data-save-note]").textContent = "النص اتجهّز في الصندوق؛ لو النسخ اتمنع من المتصفح، حدّد النص وانسخه يدويًا.";
+  });
+  $("[data-act-print]").addEventListener("click", function(){
+    var out = $("[data-out]");
+    if(!out.value) out.value = buildText();
+    window.print();
+  });
+  $("[data-act-example]").addEventListener("click", function(){
+    S.name = "مونتاج ريلز للمتاجر";
+    S.activity = "تحرير فيديو قصير مع صوت ونصوص";
+    S.currency = "ج.م";
+    S.hours = "20";
+    S.startup = [{label:"جهاز كمبيوتر أو تطويره", amount:"15000"},{label:"ميكروفون", amount:"2500"},{label:"تراخيص برامج", amount:"1200"}];
+    S.monthly = [{label:"إنترنت", amount:"400"},{label:"اشتراك برنامج مونتاج", amount:"600"},{label:"إعلانات بسيطة", amount:"500"}];
+    S.price = "700"; S.varcost = "120"; S.units = "8";
+    save(); bindFields(); renderRows("startup", "[data-startup-list]"); renderRows("monthly", "[data-monthly-list]"); recalc();
+    $("[data-out]").value = buildText();
+    $("[data-save-note]").textContent = "دي أرقام مثال للتوضيح بس، مش أسعار سوق. استبدلها بأرقامك قبل أي قرار.";
+  });
+  $("[data-act-reset]").addEventListener("click", function(){
+    if(!window.confirm("هتمسح كل الأرقام من المتصفح. نكمّل؟")) return;
+    S = clone(DEFAULTS);
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    bindFields();
+    renderRows("startup", "[data-startup-list]");
+    renderRows("monthly", "[data-monthly-list]");
+    $("[data-out]").value = "";
+    recalc();
+  });
+
+  bindFields();
+  renderRows("startup", "[data-startup-list]");
+  renderRows("monthly", "[data-monthly-list]");
+  recalc();
+
+  /* خطاف للاختبار الآلي فقط */
+  window.__projectPlan = {
+    state: function(){ return clone(S); },
+    compute: compute,
+    text: buildText,
+    set: function(obj){
+      for(var k in obj){ if(Object.prototype.hasOwnProperty.call(obj,k)) S[k] = obj[k]; }
+      bindFields(); renderRows("startup", "[data-startup-list]"); renderRows("monthly", "[data-monthly-list]"); recalc();
+    }
+  };
+})();
+</script>
+</body>
+</html>
