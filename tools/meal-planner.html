@@ -1,451 +1,119 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مخطط ميزانية وجبات بأسعارك أنت</title>
-<style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1b1c1e;--muted:#5c6066;--line:#dcd8d0;--a:#0f5f5c;--a-soft:#e6f0ef;--warn-bg:#fbeade;--warn:#8a3a12;--r:12px}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:17px;line-height:1.75}
-.wrap{max-width:920px;margin:0 auto;padding:18px 14px 64px}
-h1{font-size:1.5rem;line-height:1.4;margin:.2em 0 .3em}
-h2{font-size:1.18rem;margin:0 0 .5em}
-h3{font-size:1rem;margin:.9em 0 .4em}
-p{margin:.5em 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
-.head{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin:14px 0}
-.lede{color:var(--muted);margin:0 0 10px}
-.meta{display:grid;gap:8px;margin-top:12px}
-.meta div{border-inline-start:3px solid var(--line);padding-inline-start:10px;font-size:.95rem}
-.meta b{display:block;font-size:.85rem;color:var(--muted);font-weight:600}
-label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
-input,select,button{font:inherit;color:inherit}
-input[type=number],input[type=text]{width:100%;min-height:46px;padding:9px 12px;border:1px solid #c9c4ba;border-radius:10px;background:#fff}
-input[type=number]{direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
-:focus-visible{outline:3px solid #0f5f5c;outline-offset:2px}
-button{min-height:46px;padding:9px 14px;border-radius:10px;border:1px solid var(--a);background:var(--a);color:#fff;font-weight:600;cursor:pointer}
-button.ghost{background:#fff;color:var(--a)}
-button.del{background:#fff;color:#8a1f1f;border-color:#c9b3b3;padding:6px 10px;min-height:40px;font-size:.9rem}
-button:hover{filter:brightness(.95)}
-.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
-.hint{font-weight:400;color:var(--muted);font-size:.85rem;display:block;margin-top:3px}
-.rowitem{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fcfbf9}
-.rowitem .f{min-width:0}
-.rowitem .f.name{grid-column:1 / -1}
-.rowitem .tot{display:flex;flex-direction:column;justify-content:flex-end}
-.rowitem .tot b{font-size:1.05rem}
-.rowitem .act{display:flex;align-items:flex-end;justify-content:flex-end}
-@media(min-width:720px){
-  .rowitem{grid-template-columns:1.5fr 1fr 1fr .9fr auto;align-items:end}
-  .rowitem .f.name{grid-column:auto}
-}
-.totals{display:grid;gap:10px;grid-template-columns:1fr}
-@media(min-width:640px){.totals{grid-template-columns:1fr 1fr 1fr}}
-.tbox{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
-.tbox .k{font-size:.85rem;color:var(--muted);font-weight:600}
-.tbox .v{font-size:1.35rem;font-weight:700;line-height:1.35}
-.tbox .e{font-size:.8rem;color:var(--muted);direction:ltr;text-align:left}
-.formula{background:#f7f6f3;border:1px dashed #cfc9be;border-radius:10px;padding:10px 12px;margin:10px 0;overflow-x:auto}
-.eq{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;line-height:2}
-.note{background:var(--a-soft);border-radius:10px;padding:10px 12px;font-size:.93rem}
-.warnbox{background:var(--warn-bg);border-radius:10px;padding:10px 12px;font-size:.93rem}
-.err{color:#8a1f1f;font-weight:600;font-size:.9rem;min-height:1.2em}
-.rowline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-ul.tight{margin:.3em 0;padding-inline-start:20px}
-ul.tight li{margin:.25em 0}
-footer{color:var(--muted);font-size:.86rem;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
-@media print{body{background:#fff;font-size:12pt}.noprint{display:none!important}.card,.head,.tbox{box-shadow:none;break-inside:avoid}button{display:none}}
-</style>
+<title>Meal budget planner at your own prices — Adawat</title>
+<meta name="description" content="Plan meals at the prices you actually pay: set a weekly cap, list your meals and how often you eat them, and see weekly, monthly and yearly totals plus cost per serving.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/meal-planner.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do the meal prices come from?","acceptedAnswer":{"@type":"Answer","text":"From you. The planner never guesses a price; you type what a meal costs where you shop, so the totals match your receipts rather than an average."}},{"@type":"Question","name":"How are the monthly and yearly totals worked out?","acceptedAnswer":{"@type":"Answer","text":"Weekly cost times four for the month and times 52 for the year, which is why the year is not simply twelve months of the weekly figure."}},{"@type":"Question","name":"What does cost per serving mean?","acceptedAnswer":{"@type":"Answer","text":"The pack price divided by the number of servings in it. It lets you compare two packs of different sizes fairly, which is the whole point of unit pricing."}},{"@type":"Question","name":"Does it plan the nutrition?","acceptedAnswer":{"@type":"Answer","text":"No. It is a money planner only. Calories, protein and dietary needs are not modelled here; the calories calculator covers those separately."}},{"@type":"Question","name":"Is my plan saved?","acceptedAnswer":{"@type":"Answer","text":"It stays in your browser between visits and is never uploaded. Clearing site data removes it."}}]}</script>
 </head>
-<body>
-<div class="wrap">
-<div class="head">
-  <h1>مخطط ميزانية وجبات بأسعارك أنت</h1>
-  <p class="lede">تُدخل أسعار الوجبات التي تعرفها أنت، فتجمعها الأداة وتضربها في عدد الحصص وتخرج بمجموع أسبوعي وشهري وسنوي. كل رقم يظهر هنا هو حاصل جمع أو ضرب لأرقام كتبتها أنت.</p>
-  <div class="meta">
-    <div><b>ما هذه الأداة</b> آلة جمع وضرب للمال. تجمع تكلفة الحصص التي تدخلها، وتحوّل مجموع الأسبوع إلى شهر وسنة بمعاملات مكتوبة أسفل الشاشة، وتجمع قائمة مشتريات إن أردت.</div>
-    <div><b>ما ليست</b> ليست دليل تغذية ولا نصيحة صحية، ولا تقترح ما تأكله، ولا تعرف أسعار السوق ولا تقدّرها، ولا تقول إن مبلغًا ما «كافٍ» أو «قليل». لا تعرف عدد السعرات ولا البروتين ولا أي هدف غذائي، ولا تحسب شيئًا من ذلك.</div>
-    <div><b>الأرقام المرجعية</b> لا يوجد في هذه الصفحة أي رقم مصدره جهة خارجية: لا أسعار ولا متوسطات ولا مؤشرات. كل سعر فيها من إدخالك، ولذلك لا يوجد تاريخ قراءة بيانات بجانب أي رقم. تاريخ بناء الصفحة: 11 ديسمبر 2026.</div>
-  </div>
-</div>
+<body data-title-ar="مخطط ميزانية وجبات بأسعارك أنت — صندوق الأدوات" data-title-en="Meal budget planner — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
+  <h1 data-ar="مخطط ميزانية وجبات بأسعارك أنت" data-en="Meal budget planner at your own prices">Meal budget planner at your own prices</h1>
+  <p class="lead" data-ar="حدد سقف أسبوعي، اكتب وجباتك وكم مرة بتاكلها في الأسبوع بسعرها الحقيقي عندك، وشوف الإجمالي أسبوعي وشهري وسنوي — وقارنه بسقفك. وفي الآخر حاسبة صغيرة لسعر الحصة من العبوة." data-en="Set a weekly cap, list the meals you eat and how often, at the price you actually pay, then see the weekly, monthly and yearly total against your cap — plus a small per-serving calculator for packs.">Set a weekly cap and list your meals at your own prices to see what the week, month and year cost.</p>
 
-<div class="card">
-  <h2>١. العملة والسقف</h2>
-  <div class="rowline">
-    <div style="flex:1;min-width:220px">
-      <label for="ccy">رمز أو اسم العملة (اختياري)</label>
-      <input id="ccy" type="text" placeholder="مثال: ج.م" autocomplete="off">
-    </div>
-    <div style="flex:1;min-width:220px">
-      <label for="cap">سقف شهري تقارن به (اختياري)</label>
-      <input id="cap" type="number" inputmode="decimal" min="0" step="any" placeholder="اتركه فارغًا إن لم ترد المقارنة">
+  <div class="panel">
+    <h2 style="margin-top:0" data-ar="١. العملة والسقف" data-en="1. Currency and cap">1. Currency and cap</h2>
+    <div class="row">
+      <div class="field sm"><label for="ccy" data-ar="العملة" data-en="Currency">Currency</label><input type="text" id="ccy" value="EGP" maxlength="6"></div>
+      <div class="field sm"><label for="cap" data-ar="سقف أسبوعي (اختياري)" data-en="Weekly cap (optional)">Weekly cap (optional)</label><input type="number" id="cap" value="0" min="0" step="10"></div>
     </div>
   </div>
-  <span class="hint">السقف لا يغيّر أي حساب؛ يُستخدم فقط لعرض الفرق بينه وبين مجموعك الشهري.</span>
-</div>
 
-<div class="card">
-  <h2>٢. الوجبات</h2>
-  <p class="hint" style="margin-top:-4px">لكل وجبة: تكلفة الحصة الواحدة وعدد الحصص في الأسبوع. إن كنت تعرف تكلفة العبوة كاملة، استخدم الحاسبة الصغيرة في القسم ٤ ثم اكتب الناتج هنا.</p>
-  <div id="meals"></div>
-  <div class="rowline" style="margin-top:12px">
-    <button type="button" id="addMeal">إضافة وجبة</button>
-    <span class="hint" style="margin:0" id="mealCount"></span>
+  <div class="panel">
+    <h2 style="margin-top:0" data-ar="٢. الوجبات" data-en="2. Meals">2. Meals</h2>
+    <table id="meals"><thead><tr><th data-ar="الوجبة" data-en="Meal">Meal</th><th data-ar="سعرها" data-en="Cost">Cost</th><th data-ar="مرات/أسبوع" data-en="Times/week">Times/week</th><th data-ar="الإجمالي" data-en="Total">Total</th></tr></thead><tbody></tbody></table>
+    <div class="row" style="margin-top:10px"><button id="addMeal" class="ghost small" data-ar="أضف وجبة" data-en="Add a meal">Add a meal</button><button id="calc" data-ar="احسب" data-en="Calculate">Calculate</button></div>
+    <p class="mini" id="mealCount"></p>
   </div>
-  <p class="err" id="errMeals" role="status" aria-live="polite"></p>
-</div>
 
-<div class="card">
-  <h2>٣. المجاميع</h2>
-  <div class="totals">
-    <div class="tbox"><div class="k">مجموع الأسبوع</div><div class="v num" id="wk">—</div><div class="e" id="wkE">جمع (تكلفة الحصة × الحصص)</div></div>
-    <div class="tbox"><div class="k">مجموع الشهر</div><div class="v num" id="mo">—</div><div class="e" id="moE">الأسبوع × 52 ÷ 12</div></div>
-    <div class="tbox"><div class="k">مجموع السنة</div><div class="v num" id="yr">—</div><div class="e" id="yrE">الأسبوع × 52</div></div>
+  <div class="panel" id="capBox" hidden>
+    <h2 style="margin-top:0" data-ar="٣. المجاميع" data-en="3. Totals">3. Totals</h2>
+    <div class="kv" id="totals"></div>
+    <p class="mini" id="capNote"></p>
   </div>
-  <div class="formula">
-    <span class="hint" style="margin:0 0 4px">المعادلات المستخدمة، مكتوبة كي تراجعها:</span>
-    <div class="eq">W = &#931; (c &#215; q)</div>
-    <div class="eq">M = W &#215; 52 &#247; 12</div>
-    <div class="eq">Y = W &#215; 52</div>
-  </div>
-  <p style="font-size:.93rem">الرموز: <b>W</b> مجموع الأسبوع، <b>M</b> مجموع الشهر، <b>Y</b> مجموع السنة، <b>c</b> تكلفة الحصة كما كتبتها، <b>q</b> عدد الحصص في الأسبوع كما كتبته، <b>&#931;</b> جمع كل صفوف الجدول. المجاميع الثلاثة تخرج من نفس المعادلة الأولى، فلا رقم فيها إلا من إدخالك.</p>
-  <p style="font-size:.92rem;color:var(--muted)">الرقمان 52 و12 هما عدد الأسابيع في السنة وعدد الأشهر فيها، وليسا تقديرًا لشهرك. المتوسط الشهري يفترض 52 ÷ 12 = 4.333 أسبوعًا في الشهر، وهو أقل من 4.5 وأكثر من 4. إن أردت شهرًا بأربعة أسابيع بالضبط فاضرب المجموع الأسبوعي في 4 بنفسك.</p>
-  <div id="capBox" class="note" hidden></div>
-</div>
 
-<div class="card">
-  <h2>٤. حاسبة صغيرة: تكلفة الحصة من عبوة</h2>
-  <p class="hint" style="margin-top:-4px">تفيد إن كنت تعرف سعر العبوة كاملة وعدد الحصص التي تكفي له. الناتج رقم تحسبه الأداة من رقمين تدخلهما؛ انسخه إلى القسم ٢ إن أردت.</p>
-  <div class="rowline">
-    <div style="flex:1;min-width:180px">
-      <label for="pkPrice">سعر العبوة</label>
-      <input id="pkPrice" type="number" inputmode="decimal" min="0" step="any">
+  <div class="panel">
+    <h2 style="margin-top:0" data-ar="٤. تكلفة الحصة من عبوة" data-en="4. Cost per serving from a pack">4. Cost per serving from a pack</h2>
+    <div class="row">
+      <div class="field sm"><label for="pkPrice" data-ar="سعر العبوة" data-en="Pack price">Pack price</label><input type="number" id="pkPrice" value="0" min="0" step="0.5"></div>
+      <div class="field sm"><label for="pkServ" data-ar="عدد الحصص في العبوة" data-en="Servings in the pack">Servings in the pack</label><input type="number" id="pkServ" value="0" min="0" step="1"></div>
+      <button id="pkCalc" data-ar="احسب" data-en="Calculate">Calculate</button>
     </div>
-    <div style="flex:1;min-width:180px">
-      <label for="pkServ">عدد الحصص في العبوة</label>
-      <input id="pkServ" type="number" inputmode="decimal" min="0" step="any">
-    </div>
-    <div style="flex:1;min-width:180px">
-      <div class="tbox" style="border:none;padding:0">
-        <div class="k">تكلفة الحصة</div>
-        <div class="v num" id="pkOut">—</div>
-        <div class="e" id="pkEq">سعر العبوة ÷ عدد الحصص</div>
-      </div>
-    </div>
+    <div class="result" id="pkOut">—</div>
   </div>
-  <p class="err" id="errPk" role="status" aria-live="polite"></p>
-</div>
 
-<div class="card">
-  <h2>٥. قائمة مشتريات (اختيارية)</h2>
-  <p class="hint" style="margin-top:-4px">بنود تشتريها مرة واحدة أو كل أسبوع. مجموعها منفصل عن مجموع الوجبات ولا يُضاف إليه، حتى لا يُحسب البند نفسه مرتين.</p>
-  <div id="items"></div>
-  <div class="rowline" style="margin-top:12px">
-    <button type="button" id="addItem">إضافة بند</button>
-  </div>
-  <div class="tbox" style="margin-top:12px">
-    <div class="k">مجموع قائمة المشتريات</div>
-    <div class="v num" id="shopTotal">—</div>
-    <div class="e">جمع (سعر الوحدة × الكمية)</div>
-  </div>
-</div>
+  <h2 data-ar="طريقة الاستخدام" data-en="How to use it">How to use it</h2>
+  <ol>
+    <li data-ar="اكتب عملتك، وحط سقف أسبوعي لو عندك سقف." data-en="Set your currency and, if you have one, a weekly cap.">Set currency and cap.</li>
+    <li data-ar="اكتب كل وجبة بتشتريها أو بتطبخها بسعرها الحقيقي وكم مرة في الأسبوع." data-en="List each meal you buy or cook at its real price and how often you have it.">List meals at real prices.</li>
+    <li data-ar="دوس احسب، وشوف الإجمالي مقابل السقف." data-en="Press Calculate and compare the total with your cap.">Calculate and compare.</li>
+    <li data-ar="استخدم حاسبة الحصة لمقارنة عبوتين بحجمين مختلفين." data-en="Use the per-serving calculator to compare two packs of different sizes.">Compare packs per serving.</li>
+  </ol>
 
-<div class="card">
-  <h2>٦. ما لا تحسبه هذه الصفحة</h2>
-  <ul class="tight">
-    <li>لا تعرف أي سعر. كل رقم فيها مكتوب بيدك، وما لم تكتبه لا يظهر.</li>
-    <li>لا تضيف ضرائب ولا خدمة ولا توصيل ولا هدرًا. إن أردت احتسابها، أضفها كبند في قائمة المشتريات أو ارفع سعر الحصة بنفسك.</li>
-    <li>مجموع الوجبات ومجموع المشتريات منفصلان عن قصد. لا تُخصم بنود القائمة من الوجبات تلقائيًا، لأن الأداة لا تعرف أي بند يدخل في أي وجبة.</li>
-    <li>لا تقدم أي توصية غذائية أو صحية، ولا تهدف إلى كمية سعرات أو مغذيات، ولا تقول إن مبلغًا كافٍ أو غير كافٍ. السقف في القسم ١ رقم تدخله أنت، والفرق المعروض حساب فقط.</li>
-    <li>لا تحفظ شيئًا خارج جهازك. لا شبكة، ولا إرسال، ولا حساب.</li>
-  </ul>
-</div>
+  <h2 data-ar="مثال حقيقي" data-en="A worked example">A worked example</h2>
+  <p data-ar="فطار ٢٠ ج × ٧ مرات = ١٤٠، وغدا ٦٠ ج × ٥ = ٣٠٠، وعشا ٣٥ ج × ٦ = ٢١٠ → الأسبوع ٦٥٠ ج، الشهر (×٤) ٢٬٦٠٠ ج، والسنة (×٥٢) ٣٣٬٨٠٠ ج. لو السقف الأسبوعي ٦٠٠ ج، الأداة بتقولك إنك فوقه بـ٥٠ ج في الأسبوع." data-en="Breakfast 20 × 7 = 140, lunch 60 × 5 = 300, dinner 35 × 6 = 210, so the week is 650, the month (×4) is 2,600 and the year (×52) is 33,800. With a 600 weekly cap the planner tells you that you are 50 over each week.">Breakfast 20 × 7 plus lunch 60 × 5 plus dinner 35 × 6 gives 650 a week, 2,600 a month and 33,800 a year.</p>
 
-<div class="card noprint">
-  <div class="rowline">
-    <button type="button" id="btnPrint">طباعة أو حفظ PDF</button>
-    <button type="button" class="ghost" id="btnCsv">تنزيل CSV</button>
-    <button type="button" class="ghost" id="btnClear">مسح كل شيء</button>
-  </div>
-  <span class="hint">الحفظ التلقائي داخل المتصفح مفعّل إن كان مسموحًا؛ وإلا تعمل الصفحة كما هي دون حفظ.</span>
-</div>
+  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
+  <details><summary data-ar="أسعار الوجبات جاية منين؟" data-en="Where do the meal prices come from?">Where do the meal prices come from?</summary><p data-ar="منك. المخطط مش بيخمّن سعر؛ بتكتب سعر الوجبة عندك، فالإجمالي يطابق فواتيرك مش متوسط عام." data-en="From you. The planner never guesses a price; you type what a meal costs where you shop, so totals match your receipts.">From you.</p></details>
+  <details><summary data-ar="الشهري والسنوي بيتحسبوا إزاي؟" data-en="How are the monthly and yearly totals worked out?">How are monthly and yearly totals worked out?</summary><p data-ar="الأسبوعي × ٤ للشهر، و× ٥٢ للسنة — عشان كده السنة مش ١٢ شهر من رقم الأسبوع." data-en="Weekly times four for the month and times 52 for the year, which is why the year is not twelve times the weekly figure.">Weekly ×4 and ×52.</p></details>
+  <details><summary data-ar="سعر الحصة يعني إيه؟" data-en="What does cost per serving mean?">What does cost per serving mean?</summary><p data-ar="سعر العبوة ÷ عدد الحصص فيها. بيخليك تقارن عبوتين بأحجام مختلفة بعدل." data-en="Pack price divided by servings in it, so two packs of different sizes can be compared fairly.">Price divided by servings.</p></details>
+  <details><summary data-ar="بيخطط التغذية؟" data-en="Does it plan nutrition?">Does it plan nutrition?</summary><p data-ar="لأ. ده مخطط فلوس بس؛ السعرات والبروتين في حاسبة السعرات." data-en="No. It is a money planner only; calories and protein live in the calories calculator.">No.</p></details>
+  <details><summary data-ar="الخطة بتتحفظ؟" data-en="Is my plan saved?">Is my plan saved?</summary><p data-ar="بتفضل في متصفحك بين الزيارات ومش بتترفع. مسح بيانات الموقع بيشيلها." data-en="It stays in your browser between visits and is never uploaded; clearing site data removes it.">In your browser only.</p></details>
 
-<footer>
-  <p>ملف واحد يعمل بالنقر المزدوج عليه، بدون شبكة وبدون أي ملف أو مكتبة أو خط خارجي. لا تُرسل أي بيانات من هذا الجهاز إلى أي مكان.</p>
-  <p>تاريخ بناء الصفحة: 11 ديسمبر 2026. لا تحتوي الصفحة على أي بيانات من جهة خارجية، وكل الأرقام فيها من إدخال المستخدم.</p>
-</footer>
-</div>
+  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
+  <p><a href="unit-price.html" data-ar="سعر الوحدة ومقارنة العبوات" data-en="Unit price comparison">Unit price comparison</a> · <a href="frugal.html" data-ar="أدلة التوفير" data-en="Frugal guides">Frugal guides</a> · <a href="../calculators/meal-budget.html" data-ar="ميزانية الوجبات" data-en="Meal budget">Meal budget</a> · <a href="../tools/calories.html" data-ar="حاسبات اللياقة" data-en="Fitness calculators">Fitness calculators</a></p>
 
+  <div class="note" data-ar="الصفحة دي مخطط فلوس بس. مش بتحسب سعرات ولا قيم غذائية ولا بدائل صحية — دي في حاسبة السعرات." data-en="This page is a money planner only. It does not model calories, nutrition or healthier swaps — the calories calculator covers those.">Money only, not nutrition.</div>
+</main>
+<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
 <script>
+(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
+function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
+Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
+var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
+try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
+window.ADW={lang:lang,apply:apply};
+document.addEventListener('DOMContentLoaded',function(){apply(lang());
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
 (function(){
-"use strict";
-var $ = function(id){ return document.getElementById(id); };
-var KEY = "meal-budget-1";
-var uid = 1;
-var state = {ccy:"", cap:"", meals:[], items:[]};
-
-function num(v){ v = String(v === null || v === undefined ? "" : v).trim(); if(v === "") return null; var n = Number(v); return isFinite(n) ? n : null; }
-function fmt(v, dp){
-  if(v === null || v === undefined || !isFinite(v)) return "\u2014";
-  return new Intl.NumberFormat("en-US", {maximumFractionDigits: dp === undefined ? 2 : dp, minimumFractionDigits: 0}).format(v);
-}
-function money(v){ var s = fmt(v); return state.ccy ? s + " " + state.ccy : s; }
-function say(id, msg){ $(id).textContent = msg || ""; }
-
-function mkField(labelText, inputEl, cls){
-  var w = document.createElement("div");
-  w.className = "f" + (cls ? " " + cls : "");
-  var l = document.createElement("label");
-  l.setAttribute("for", inputEl.id); l.textContent = labelText;
-  w.appendChild(l); w.appendChild(inputEl);
-  return w;
-}
-function mkInput(type, id, val, ph, extra){
-  var i = document.createElement("input");
-  i.type = type; i.id = id; i.value = val === null || val === undefined ? "" : val;
-  if(ph) i.placeholder = ph;
-  if(type === "number"){ i.inputMode = "decimal"; i.step = "any"; i.min = "0"; }
-  if(extra) Object.keys(extra).forEach(function(k){ i.setAttribute(k, extra[k]); });
-  return i;
-}
-
-function renderMeals(){
-  var box = $("meals"); box.textContent = "";
-  state.meals.forEach(function(m){
-    var row = document.createElement("div");
-    row.className = "rowitem"; row.dataset.id = m.id;
-    var nm = mkInput("text", "mn" + m.id, m.name, "اسم الوجبة", {"data-k":"name","autocomplete":"off","aria-label":"اسم الوجبة " + m.id});
-    var cost = mkInput("number", "mc" + m.id, m.cost, "0", {"data-k":"cost","aria-label":"تكلفة الحصة للوجبة " + m.id});
-    var qty = mkInput("number", "mq" + m.id, m.qty, "0", {"data-k":"qty","aria-label":"عدد الحصص في الأسبوع للوجبة " + m.id});
-    row.appendChild(mkField("اسم الوجبة", nm, "name"));
-    row.appendChild(mkField("تكلفة الحصة", cost));
-    row.appendChild(mkField("حصص في الأسبوع", qty));
-    var tot = document.createElement("div"); tot.className = "f tot";
-    var k = document.createElement("span"); k.className = "hint"; k.style.margin = "0"; k.textContent = "تكلفة أسبوعية";
-    var b = document.createElement("b"); b.className = "num"; b.id = "mt" + m.id; b.textContent = "\u2014";
-    tot.appendChild(k); tot.appendChild(b);
-    row.appendChild(tot);
-    var act = document.createElement("div"); act.className = "act";
-    var del = document.createElement("button");
-    del.type = "button"; del.className = "del"; del.textContent = "حذف";
-    del.setAttribute("data-del", m.id);
-    del.setAttribute("aria-label", "حذف الصف رقم " + m.id);
-    act.appendChild(del); row.appendChild(act);
-    box.appendChild(row);
-  });
-  $("mealCount").textContent = state.meals.length ? "عدد الوجبات في الجدول: " + state.meals.length : "الجدول فارغ. أضف وجبة لبدء الجمع.";
-}
-function renderItems(){
-  var box = $("items"); box.textContent = "";
-  state.items.forEach(function(it){
-    var row = document.createElement("div");
-    row.className = "rowitem"; row.dataset.id = it.id;
-    var nm = mkInput("text", "in" + it.id, it.name, "اسم البند", {"data-k":"name","autocomplete":"off","aria-label":"اسم البند " + it.id});
-    var price = mkInput("number", "ip" + it.id, it.price, "0", {"data-k":"price","aria-label":"سعر الوحدة للبند " + it.id});
-    var qty = mkInput("number", "iq" + it.id, it.qty, "1", {"data-k":"qty","aria-label":"الكمية للبند " + it.id});
-    row.appendChild(mkField("اسم البند", nm, "name"));
-    row.appendChild(mkField("سعر الوحدة", price));
-    row.appendChild(mkField("الكمية", qty));
-    var tot = document.createElement("div"); tot.className = "f tot";
-    var k = document.createElement("span"); k.className = "hint"; k.style.margin = "0"; k.textContent = "المجموع";
-    var b = document.createElement("b"); b.className = "num"; b.id = "it" + it.id; b.textContent = "\u2014";
-    tot.appendChild(k); tot.appendChild(b);
-    row.appendChild(tot);
-    var act = document.createElement("div"); act.className = "act";
-    var del = document.createElement("button");
-    del.type = "button"; del.className = "del"; del.textContent = "حذف";
-    del.setAttribute("data-del", it.id);
-    del.setAttribute("aria-label", "حذف البند رقم " + it.id);
-    act.appendChild(del); row.appendChild(act);
-    box.appendChild(row);
-  });
-}
-
-function compute(){
-  var weekly = 0, neg = false, any = false;
-  state.meals.forEach(function(m){
-    var c = num(m.cost), q = num(m.qty);
-    var line = (c !== null && q !== null) ? c * q : null;
-    if(c !== null && c < 0 || q !== null && q < 0) neg = true;
-    if(line !== null){ weekly += line; any = true; }
-    var cell = $("mt" + m.id);
-    if(cell) cell.textContent = line === null ? "\u2014" : money(line);
-  });
-  var mo = any ? weekly * 52 / 12 : null, yr = any ? weekly * 52 : null;
-  $("wk").textContent = any ? money(weekly) : "\u2014";
-  $("mo").textContent = mo === null ? "\u2014" : money(mo);
-  $("yr").textContent = yr === null ? "\u2014" : money(yr);
-  say("errMeals", neg ? "في الجدول رقم سالب. الأداة تجمع كما هو مكتوب، فالرقم السالب يُنقص المجموع. صحّحه إن لم يكن مقصودًا." : "");
-
-  var shop = 0, anyItem = false;
-  state.items.forEach(function(it){
-    var p = num(it.price), q = num(it.qty);
-    var line = (p !== null && q !== null) ? p * q : null;
-    if(line !== null){ shop += line; anyItem = true; }
-    var cell = $("it" + it.id);
-    if(cell) cell.textContent = line === null ? "\u2014" : money(line);
-  });
-  $("shopTotal").textContent = anyItem ? money(shop) : "\u2014";
-
-  var cap = num(state.cap), box = $("capBox");
-  if(cap !== null && mo !== null){
-    var d = mo - cap;
-    var txt = "السقف الشهري الذي أدخلته: " + money(cap) + ". مجموع الشهر: " + money(mo) + ". ";
-    if(Math.abs(d) < 0.005) txt += "الفرق صفر: الرقمان متساويان.";
-    else if(d > 0) txt += "المجموع أعلى من السقف بمقدار " + money(d) + ".";
-    else txt += "المجموع أقل من السقف بمقدار " + money(-d) + ".";
-    txt += " هذه مقارنة طرح فقط بين رقمين أدخلتهما، وليست حكمًا على المبلغ.";
-    box.textContent = txt; box.hidden = false;
-  } else {
-    box.hidden = true; box.textContent = "";
-  }
-  save();
-}
-
-function computePk(){
-  var p = num($("pkPrice").value), s = num($("pkServ").value);
-  if(p === null || s === null){ $("pkOut").textContent = "\u2014"; say("errPk", ""); return; }
-  if(s <= 0){ $("pkOut").textContent = "\u2014"; say("errPk", "عدد الحصص يجب أن يكون أكبر من صفر، وإلا فلا قسمة."); return; }
-  if(p < 0){ say("errPk", "سعر العبوة سالب. صحّحه إن لم يكن مقصودًا."); } else { say("errPk", ""); }
-  var v = p / s;
-  $("pkOut").textContent = money(v);
-  $("pkEq").textContent = fmt(p) + " \u00f7 " + fmt(s) + " = " + fmt(v, 3);
-}
-
-function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
-}
-function load(){
-  try{
-    var raw = localStorage.getItem(KEY);
-    if(!raw) return false;
-    var d = JSON.parse(raw);
-    if(!d || !Array.isArray(d.meals) || !Array.isArray(d.items)) return false;
-    state.ccy = typeof d.ccy === "string" ? d.ccy : "";
-    state.cap = typeof d.cap === "string" ? d.cap : "";
-    state.meals = d.meals.map(function(m){ return {id: uid++, name: String(m.name || ""), cost: String(m.cost === undefined ? "" : m.cost), qty: String(m.qty === undefined ? "" : m.qty)}; });
-    state.items = d.items.map(function(m){ return {id: uid++, name: String(m.name || ""), price: String(m.price === undefined ? "" : m.price), qty: String(m.qty === undefined ? "" : m.qty)}; });
-    return true;
-  }catch(e){ return false; }
-}
-
-function exportCsv(){
-  var rows = [["النوع","البند","سعر الحصة أو الوحدة","العدد","المجموع"]];
-  var weekly = 0;
-  state.meals.forEach(function(m){
-    var c = num(m.cost), q = num(m.qty);
-    var line = (c !== null && q !== null) ? c * q : "";
-    if(typeof line === "number") weekly += line;
-    rows.push(["وجبة", m.name || "", m.cost === "" ? "" : m.cost, m.qty === "" ? "" : m.qty, typeof line === "number" ? line.toFixed(2) : ""]);
-  });
-  rows.push(["","","","مجموع الأسبوع", weekly.toFixed(2)]);
-  rows.push(["","","","مجموع الشهر (×52÷12)", (weekly * 52 / 12).toFixed(2)]);
-  rows.push(["","","","مجموع السنة (×52)", (weekly * 52).toFixed(2)]);
-  var shop = 0;
-  state.items.forEach(function(it){
-    var p = num(it.price), q = num(it.qty);
-    var line = (p !== null && q !== null) ? p * q : "";
-    if(typeof line === "number") shop += line;
-    rows.push(["بند", it.name || "", it.price === "" ? "" : it.price, it.qty === "" ? "" : it.qty, typeof line === "number" ? line.toFixed(2) : ""]);
-  });
-  rows.push(["","","","مجموع المشتريات", shop.toFixed(2)]);
-  var csv = rows.map(function(r){
-    return r.map(function(c){ var s = String(c); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }).join(",");
-  }).join("\r\n");
-  try{
-    var blob = new Blob(["\ufeff" + csv], {type: "text/csv;charset=utf-8"});
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "meal-budget.csv";
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-    say("errMeals", "");
-  }catch(e){
-    say("errMeals", "تعذّر تنزيل الملف من هذا المتصفح. يمكنك الطباعة أو حفظ PDF بدلًا منه.");
-  }
-}
-
-function addMeal(focus){
-  var m = {id: uid++, name: "", cost: "", qty: ""};
-  state.meals.push(m); renderMeals(); compute();
-  if(focus){ var e = $("mn" + m.id); if(e) e.focus(); }
-  return m;
-}
-function addItem(focus){
-  var it = {id: uid++, name: "", price: "", qty: ""};
-  state.items.push(it); renderItems(); compute();
-  if(focus){ var e = $("in" + it.id); if(e) e.focus(); }
-  return it;
-}
-
-function bindRows(container, list){
-  $(container).addEventListener("input", function(ev){
-    var t = ev.target;
-    if(!t || !t.dataset || !t.dataset.k) return;
-    var row = t.closest(".rowitem");
-    if(!row) return;
-    var id = Number(row.dataset.id);
-    var rec = state[list].filter(function(x){ return x.id === id; })[0];
-    if(!rec) return;
-    var k = t.dataset.k;
-    if(list === "meals"){ if(k === "name") rec.name = t.value; else if(k === "cost") rec.cost = t.value; else if(k === "qty") rec.qty = t.value; }
-    else { if(k === "name") rec.name = t.value; else if(k === "price") rec.price = t.value; else if(k === "qty") rec.qty = t.value; }
-    compute();
-  });
-  $(container).addEventListener("click", function(ev){
-    var b = ev.target.closest("button[data-del]");
-    if(!b) return;
-    var id = Number(b.getAttribute("data-del"));
-    var idx = -1;
-    state[list].forEach(function(x, i){ if(x.id === id) idx = i; });
-    if(idx < 0) return;
-    state[list].splice(idx, 1);
-    if(list === "meals") renderMeals(); else renderItems();
-    compute();
-    var btn = list === "meals" ? $("addMeal") : $("addItem");
-    if(btn) btn.focus();
-  });
-}
-
-function init(){
-  var restored = load();
-  if(!restored){
-    state.meals = [{id: uid++, name: "", cost: "", qty: ""}];
-    state.items = [];
-  }
-  $("ccy").value = state.ccy;
-  $("cap").value = state.cap;
-  renderMeals(); renderItems();
-  bindRows("meals", "meals"); bindRows("items", "items");
-  $("ccy").addEventListener("input", function(){ state.ccy = $("ccy").value; compute(); });
-  $("cap").addEventListener("input", function(){ state.cap = $("cap").value; compute(); });
-  $("addMeal").addEventListener("click", function(){ addMeal(true); });
-  $("addItem").addEventListener("click", function(){ addItem(true); });
-  $("pkPrice").addEventListener("input", computePk);
-  $("pkServ").addEventListener("input", computePk);
-  $("btnPrint").addEventListener("click", function(){ window.print(); });
-  $("btnCsv").addEventListener("click", exportCsv);
-  var armed = false, t = null;
-  $("btnClear").addEventListener("click", function(){
-    var b = $("btnClear");
-    if(!armed){
-      armed = true; b.textContent = "اضغط مرة أخرى للمسح";
-      t = setTimeout(function(){ armed = false; b.textContent = "مسح كل شيء"; }, 4000);
-      return;
-    }
-    clearTimeout(t); armed = false; b.textContent = "مسح كل شيء";
-    state = {ccy:"", cap:"", meals:[{id: uid++, name:"", cost:"", qty:""}], items:[]};
-    $("ccy").value = ""; $("cap").value = ""; $("pkPrice").value = ""; $("pkServ").value = "";
-    renderMeals(); renderItems(); compute(); computePk();
-    var e = $("mn" + state.meals[0].id); if(e) e.focus();
-  });
-  compute(); computePk();
-}
-if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", init); } else { init(); }
-})();
-
+var tbody=document.querySelector('#meals tbody'),capBox=document.getElementById('capBox');
+function EN(){return !window.ADW||window.ADW.lang()==='en';}
+function ccy(){return (document.getElementById('ccy').value||'').trim();}
+function money(n){return isFinite(n)?(Math.round(n*100)/100).toLocaleString(EN()?'en-US':'ar-EG')+' '+ccy():'—';}
+function row(name,cost,times){
+ var tr=document.createElement('tr');
+ tr.innerHTML='<td><input type="text" value="'+(name||'')+'" style="min-width:140px"></td>'+
+ '<td><input type="number" value="'+(cost||0)+'" min="0" step="1" style="width:110px"></td>'+
+ '<td><input type="number" value="'+(times||1)+'" min="0" step="1" style="width:90px"></td><td class="tot">—</td>';
+ tbody.appendChild(tr);}
+row(EN()?'Breakfast':'فطار',20,7);row(EN()?'Lunch':'غدا',60,5);row(EN()?'Dinner':'عشا',35,6);
+function calc(){
+ var rows=Array.prototype.map.call(tbody.querySelectorAll('tr'),function(tr){var i=tr.querySelectorAll('input');
+ return{c:Number(i[1].value)||0,t:Number(i[2].value)||0,cell:tr.querySelector('.tot')};});
+ var wk=0;rows.forEach(function(r){var v=r.c*r.t;wk+=v;r.cell.textContent=money(v);});
+ var mo=wk*4,yr=wk*52,cap=Number(document.getElementById('cap').value)||0;
+ capBox.hidden=false;
+ document.getElementById('totals').innerHTML='<div class="box"><span class="n">'+money(wk)+'</span><span class="l">'+(EN()?'per week':'في الأسبوع')+'</span></div>'+
+ '<div class="box"><span class="n">'+money(mo)+'</span><span class="l">'+(EN()?'per month (×4)':'في الشهر (×4)')+'</span></div>'+
+ '<div class="box"><span class="n">'+money(yr)+'</span><span class="l">'+(EN()?'per year (×52)':'في السنة (×52)')+'</span></div>'+
+ (cap?'<div class="box"><span class="n" style="color:'+(wk>cap?'#b91c1c':'#15803d')+'">'+(wk>cap?'+':'')+money(wk-cap)+'</span><span class="l">'+(EN()?'against your weekly cap':'مقابل سقفك الأسبوعي')+'</span></div>':'');
+ document.getElementById('capNote').textContent=cap?(wk>cap?(EN()?'You are over the cap by '+money(wk-cap)+' a week, about '+money((wk-cap)*4)+' a month.':'انت فوق السقف بـ'+money(wk-cap)+' في الأسبوع، حوالي '+money((wk-cap)*4)+' في الشهر.'):(EN()?'You are under the cap by '+money(cap-wk)+' a week.':'انت تحت السقف بـ'+money(cap-wk)+' في الأسبوع.')):(EN()?'Add a weekly cap to compare.':'حط سقف أسبوعي للمقارنة.');
+ document.getElementById('mealCount').textContent=(EN()?'Meals: ':'عدد الوجبات: ')+rows.length;}
+document.getElementById('calc').addEventListener('click',calc);
+document.getElementById('addMeal').addEventListener('click',function(){row(EN()?'New meal':'وجبة جديدة',0,1);calc();});
+document.getElementById('pkCalc').addEventListener('click',function(){
+ var p=Number(document.getElementById('pkPrice').value)||0,s=Number(document.getElementById('pkServ').value)||0;
+ document.getElementById('pkOut').textContent=(!p||!s)?(EN()?'Enter the pack price and the number of servings.':'اكتب سعر العبوة وعدد الحصص.'):(EN()?'Cost per serving: ':'سعر الحصة: ')+money(p/s);});
+document.getElementById('ccy').addEventListener('change',calc);
+document.addEventListener('langchange',calc);
+calc();})();
 </script>
 </body>
 </html>
