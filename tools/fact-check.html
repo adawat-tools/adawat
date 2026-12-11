@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة فحص وسجل مصادر للتحقق من خبر أو صورة</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1b1c1e;--muted:#5c6066;--line:#dcd8d0;--a:#2f4a6d;--a-soft:#e8edf4;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:17px;line-height:1.75}
+.wrap{max-width:920px;margin:0 auto;padding:18px 14px 64px}
+h1{font-size:1.5rem;line-height:1.4;margin:.2em 0 .3em}
+h2{font-size:1.18rem;margin:0 0 .5em}
+h3{font-size:1.02rem;margin:1em 0 .4em;color:var(--a)}
+p{margin:.5em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.head{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin:14px 0}
+.lede{color:var(--muted);margin:0 0 10px}
+.meta{display:grid;gap:8px;margin-top:12px}
+.meta div{border-inline-start:3px solid var(--line);padding-inline-start:10px;font-size:.95rem}
+.meta b{display:block;font-size:.85rem;color:var(--muted);font-weight:600}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=text],input[type=url],input[type=date],select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid #c9c4ba;border-radius:10px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:3px solid #2f4a6d;outline-offset:2px}
+button{min-height:46px;padding:9px 14px;border-radius:10px;border:1px solid var(--a);background:var(--a);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:#fff;color:var(--a)}
+button.del{background:#fff;color:#8a1f1f;border-color:#c9b3b3;padding:6px 10px;min-height:40px;font-size:.9rem}
+button:hover{filter:brightness(.95)}
+.hint{font-weight:400;color:var(--muted);font-size:.85rem;display:block;margin-top:3px}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:none}
+.chk input[type=checkbox]{width:24px;height:24px;margin:2px 0 0;accent-color:#2f4a6d}
+.chk label.q{display:block;cursor:pointer;padding:3px 0}
+.chk .q{font-weight:600;font-size:.97rem;margin:0}
+.chk .n{font-weight:400;color:var(--muted);font-size:.8rem;display:block}
+.chk .found{margin-top:6px}
+.chk .found input{min-height:42px;font-size:.95rem}
+.chk.done .q{text-decoration:none;color:var(--ink)}
+.logitem{display:grid;gap:10px;grid-template-columns:1fr;padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fcfbf9}
+@media(min-width:760px){.logitem{grid-template-columns:1.2fr 1.2fr .8fr .8fr .9fr auto;align-items:end}}
+.logitem .f{min-width:0}
+.logitem .act{display:flex;align-items:flex-end;justify-content:flex-end}
+.tbox{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.tbox .k{font-size:.85rem;color:var(--muted);font-weight:600}
+.tbox .v{font-size:1.25rem;font-weight:700}
+.note{background:var(--a-soft);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.warnbox{background:#fbeade;border-radius:10px;padding:10px 12px;font-size:.93rem}
+.err{color:#8a1f1f;font-weight:600;font-size:.9rem;min-height:1.2em}
+.rowline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+ul.tight{margin:.3em 0;padding-inline-start:20px}
+ul.tight li{margin:.25em 0}
+footer{color:var(--muted);font-size:.86rem;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+@media print{body{background:#fff;font-size:11.5pt}.noprint{display:none!important}.card,.head{box-shadow:none;break-inside:avoid}button{display:none}.logitem{border:1px solid #bbb}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+  <h1>قائمة فحص وسجل مصادر: خبر أو صورة</h1>
+  <p class="lede">أسئلة تمشي عليها بالترتيب، ومكان تسجّل فيه ما وجدته وأين وجدته. الأداة لا تبحث عنك ولا تحكم على شيء؛ قيمتها في ترتيب الأسئلة وفي السجل الذي يبقى بعد أن تنتهي.</p>
+  <div class="meta">
+    <div><b>ما هذه الأداة</b> قائمة أسئلة منظمة، وسجل لما تحققت منه: أين بحثت، ومتى، وماذا ظهر لك. تصلح لادعاء مكتوب أو صورة أو مقطع تصل إليك وتريد أن تعرف ما ينقصك قبل أن تنقله.</div>
+    <div><b>ما ليست</b> ليست كاشفة زيف ولا أداة كشف تلاعب بالصور، ولا تعطي درجة ثقة ولا نسبة صدق، ولا تصدر حكمًا بأن شيئًا صحيح أو كاذب. لا تفتح الإنترنت ولا تبحث بالصور ولا تقرأ بيانات الصورة. لا تعرف إن كانت الصورة معدّلة، ولا تحاول أن تعرف.</div>
+    <div><b>الأرقام المرجعية</b> لا يوجد في هذه الصفحة أي بيانات من جهة خارجية، ولا قائمة جهات موثوقة ولا قائمة مصادر ممنوعة، لأن مثل هذه القوائم تتغير وتحتاج مرجعًا مرخَّصًا محدَّثًا. تاريخ بناء الصفحة: 11 ديسمبر 2026.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>١. الادعاء كما وصل إليك</h2>
+  <div class="grid2">
+    <div style="grid-column:1/-1">
+      <label for="claim">نص الادعاء، بالحرف إن أمكن</label>
+      <textarea id="claim" placeholder="اكتب ما قيل لك أو ما قرأته، دون تعديل ودون إضافة رأيك."></textarea>
+    </div>
+    <div>
+      <label for="who">من نشره أول مرة كما وصل إليك</label>
+      <input id="who" type="text" placeholder="اسم أو حساب أو «وصل إليّ بلا صاحب»" autocomplete="off">
+    </div>
+    <div>
+      <label for="where">أين ظهر: رابط أو اسم المنصة أو المكان</label>
+      <input id="where" type="text" placeholder="رابط، أو اسم مجموعة، أو «مقابلة شخصية»" autocomplete="off">
+    </div>
+    <div>
+      <label for="when">التاريخ الذي يقول الادعاء إنه حدث فيه</label>
+      <input id="when" type="text" placeholder="كما ذُكر، أو «غير مذكور»" autocomplete="off">
+    </div>
+    <div>
+      <label for="seen">تاريخ وصوله إليك</label>
+      <input id="seen" type="date">
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>٢. قائمة الفحص</h2>
+  <p class="hint" style="margin-top:-4px">لكل بند: مربع تأشير، وسطر تكتب فيه ما وجدته. اتركه فارغًا إن لم تتحقق منه بعد. لا شيء هنا إلزامي، والقائمة لا تُغلق عليك أي باب.</p>
+  <div id="checklist"></div>
+  <p class="err" id="errChk" role="status" aria-live="polite"></p>
+</div>
+
+<div class="card">
+  <h2>٣. سجل المصادر</h2>
+  <p class="hint" style="margin-top:-4px">سطر لكل شيء تحققت منه: صفحة فتحتها، ملف قرأته، شخص سألته، أداة بحث استخدمتها. سجّل ما ظهر لك، لا ما تتمناه.</p>
+  <div id="log"></div>
+  <div class="rowline" style="margin-top:12px">
+    <button type="button" id="addLog">إضافة سطر</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>٤. خلاصتي أنا</h2>
+  <p class="hint" style="margin-top:-4px">هذا الحقل لك وحدك. الأداة لا تكتب فيه ولا تستنتج شيئًا نيابة عنك، ولا تضيف إليه أي حكم.</p>
+  <label for="conclusion">ما وصلت إليه، وما بقي مجهولًا، وما ستفعله قبل أن تنقل الخبر</label>
+  <textarea id="conclusion" placeholder="مثال: وجدت الصورة منشورة قبل التاريخ المذكور، ولم أجد المصدر الأولي. لن أنقلها حتى أجد مصدرًا."></textarea>
+  <div class="rowline" style="margin-top:12px">
+    <div class="tbox" style="flex:1;min-width:240px">
+      <div class="k">تقدّم القائمة</div>
+      <div class="v" id="progress">0 / 0</div>
+      <span class="hint" style="margin:0">عدد البنود التي أشّرتها. هذا عدّ لخطوات أنجزتها، وليس درجة ثقة ولا حكمًا على الادعاء.</span>
+    </div>
+    <div class="tbox" style="flex:1;min-width:240px">
+      <div class="k">أسطر السجل</div>
+      <div class="v" id="logCount">0</div>
+      <span class="hint" style="margin:0">عدد ما سجّلته، بغض النظر عمّا وجدته.</span>
+    </div>
+  </div>
+</div>
+
+<div class="card noprint">
+  <div class="rowline">
+    <button type="button" id="btnPrint">طباعة أو حفظ PDF</button>
+    <button type="button" class="ghost" id="btnTxt">تنزيل السجل كنص</button>
+    <button type="button" class="ghost" id="btnCopy">نسخ السجل</button>
+    <button type="button" class="ghost" id="btnClear">مسح كل شيء</button>
+  </div>
+  <p class="err" id="errOut" role="status" aria-live="polite"></p>
+</div>
+
+<div class="card">
+  <h2>٥. كيف تُستخدم بإنصاف</h2>
+  <ul class="tight">
+    <li>الغرض من القائمة أن تعرف ما لم تتحقق منه بعد، لا أن تثبت أن الادعاء خطأ. البند الذي لم تتحقق منه يبقى «لم أتحقق»، ولا يصبح نتيجة.</li>
+    <li>«لم أجد شيئًا» نتيجة مسجَّلة، وليست فشلًا. اكتبها كما هي؛ إنها تفيد من يقرأ سجلك بعدك.</li>
+    <li>سجّل التاريخ مع كل سطر. ما لم تجده اليوم قد يظهر غدًا، والسجل بلا تاريخ يفقد معناه.</li>
+    <li>إن كان الادعاء يخص شخصًا أو جهة، فتذكّر أن السجل الذي تكتبه قد يُقرأ لاحقًا؛ اكتب ما تحققت منه، وليس ما تظنه.</li>
+    <li>لا تحتوي الصفحة على قوائم جهات موثوقة أو غير موثوقة. من يقرر من يوثق به هو أنت، وبناءً على ما تسجله هنا.</li>
+  </ul>
+</div>
+
+<footer>
+  <p>ملف واحد يعمل بالنقر المزدوج عليه، بدون شبكة وبدون أي ملف أو مكتبة أو خط خارجي، ولا يفتح أي اتصال. لا تُرسل أي بيانات من هذا الجهاز إلى أي مكان.</p>
+  <p>تاريخ بناء الصفحة: 11 ديسمبر 2026. لا تحتوي الصفحة على أي بيانات من جهة خارجية، ولا تحمل أي حكم على أي خبر أو صورة.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var KEY = "verify-log-1";
+var uid = 1;
+var CHECKS = [
+  {g:"أ. عن الادعاء نفسه", items:[
+    "هل يمكن كتابة الادعاء في جملة واحدة، بلا «يقال» أو «ربما»؟",
+    "من أول من نشره؟ هل عرفت صاحبه أم وصل إليك بلا صاحب؟",
+    "هل هناك مصدر أولي يمكن فتحه: بيان، وثيقة، تقرير، تسجيل، قرار؟",
+    "هل وصلت إلى المصدر الأولي نفسه، أم إلى نقل عنه؟",
+    "هل النص الذي تقرأه كامل، أم مقتطف من سياق أطول؟",
+    "هل التاريخ المذكور في الادعاء منطقي مع تاريخ نشره؟"
+  ]},
+  {g:"ب. عن الصورة أو المقطع", items:[
+    "هل هذه هي الصورة نفسها كما ظهرت أول مرة، أم لقطة شاشة أو إعادة تصوير؟",
+    "هل بحثت عن الصورة نفسها بالبحث العكسي، وسجّلت ما ظهر؟",
+    "ما أقدم ظهور وجدته لها، وبأي تاريخ؟",
+    "هل السياق في أقدم ظهور مطابق للسياق الذي وصلت به إليك؟",
+    "هل ترى قصًا أو إطارًا أو ختمًا أو جزءًا مبتورًا؟",
+    "هل في الصورة تفاصيل يمكن التحقق منها باستقلال: لافتة، لوحة، طقس، ظل، لغة؟"
+  ]},
+  {g:"ج. عن الناشر", items:[
+    "من يقف خلف الجهة التي نشرت؟ وهل لها صفحة تعريف؟",
+    "هل المادة منقولة عن جهة أخرى، وهل ذكرت ذلك؟",
+    "هل تاريخ النشر ظاهر؟ وهل أُعيد نشر مادة قديمة كأنها جديدة؟",
+    "هل نشرت جهة مستقلة أخرى الشيء نفسه؟"
+  ]},
+  {g:"د. عن الأرقام والاقتباسات", items:[
+    "هل الأرقام المذكورة موجودة في وثيقة يمكن فتحها؟",
+    "هل الاقتباس كامل، وهل تعرف قائله وسياقه؟",
+    "هل في المصدر نفسه ما يناقض الادعاء؟"
+  ]}
+];
+var STATUS = ["لم أتحقق بعد","تحققت: وجدت شيئًا","تحققت: لم أجد شيئًا","تعذّر الوصول","غير منطبق"];
+var state = {claim:{claim:"",who:"",where:"",when:"",seen:""}, checks:{}, log:[], conclusion:""};
+var TOTAL = CHECKS.reduce(function(a,g){ return a + g.items.length; }, 0);
+
+function say(id, m){ $(id).textContent = m || ""; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function buildChecklist(){
+  var box = $("checklist"); box.textContent = "";
+  var idx = 0;
+  CHECKS.forEach(function(grp){
+    var h = document.createElement("h3"); h.textContent = grp.g; box.appendChild(h);
+    grp.items.forEach(function(q){
+      var id = "c" + idx;
+      var row = document.createElement("div"); row.className = "chk"; row.dataset.id = id;
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.id = id; cb.setAttribute("data-role","done");
+      cb.checked = !!(state.checks[id] && state.checks[id].done);
+      cb.setAttribute("aria-label", q);
+      var body = document.createElement("div");
+      var lab = document.createElement("label"); lab.className = "q"; lab.setAttribute("for", id);
+      lab.textContent = q;
+      var num = document.createElement("span"); num.className = "n"; num.textContent = "البند " + (idx + 1) + " من " + TOTAL;
+      var fw = document.createElement("div"); fw.className = "found";
+      var fi = document.createElement("input");
+      fi.type = "text"; fi.id = id + "f"; fi.setAttribute("data-role","found");
+      fi.placeholder = "ما وجدته، أو اتركه فارغًا";
+      fi.value = (state.checks[id] && state.checks[id].found) || "";
+      fi.setAttribute("aria-label", "ما وجدته في البند " + (idx + 1));
+      fw.appendChild(fi);
+      body.appendChild(lab); body.appendChild(num); body.appendChild(fw);
+      row.appendChild(cb); row.appendChild(body);
+      if(cb.checked) row.classList.add("done");
+      box.appendChild(row);
+      idx++;
+    });
+  });
+  updateProgress();
+}
+function updateProgress(){
+  var n = 0;
+  Object.keys(state.checks).forEach(function(k){ if(state.checks[k] && state.checks[k].done) n++; });
+  $("progress").textContent = n + " / " + TOTAL;
+  $("logCount").textContent = String(state.log.length);
+}
+
+function buildLog(){
+  var box = $("log"); box.textContent = "";
+  state.log.forEach(function(it){
+    var row = document.createElement("div"); row.className = "logitem"; row.dataset.id = it.id;
+    function field(lbl, inputEl){ var w = document.createElement("div"); w.className = "f";
+      var l = document.createElement("label"); l.setAttribute("for", inputEl.id); l.textContent = lbl;
+      w.appendChild(l); w.appendChild(inputEl); return w; }
+    var a = document.createElement("input"); a.type = "text"; a.id = "lw" + it.id;
+    a.value = it.what || ""; a.placeholder = "صفحة، ملف، شخص، أداة"; a.setAttribute("data-k","what"); a.autocomplete = "off";
+    var b = document.createElement("input"); b.type = "text"; b.id = "lh" + it.id;
+    b.value = it.where || ""; b.placeholder = "الرابط أو المكان"; b.setAttribute("data-k","where"); b.autocomplete = "off";
+    var c = document.createElement("input"); c.type = "date"; c.id = "ld" + it.id;
+    c.value = it.date || ""; c.setAttribute("data-k","date");
+    var d = document.createElement("input"); d.type = "text"; d.id = "lf" + it.id;
+    d.value = it.found || ""; d.placeholder = "ما ظهر لك"; d.setAttribute("data-k","found"); d.autocomplete = "off";
+    var e = document.createElement("select"); e.id = "ls" + it.id; e.setAttribute("data-k","status");
+    STATUS.forEach(function(s){ var o = document.createElement("option"); o.value = s; o.textContent = s; if(it.status === s) o.selected = true; e.appendChild(o); });
+    row.appendChild(field("ما الذي تحققت منه", a));
+    row.appendChild(field("أين", b));
+    row.appendChild(field("تاريخ التحقق", c));
+    row.appendChild(field("ما وجدته", d));
+    row.appendChild(field("الحالة", e));
+    var act = document.createElement("div"); act.className = "act";
+    var del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "حذف";
+    del.setAttribute("data-del", it.id); del.setAttribute("aria-label", "حذف سطر السجل رقم " + it.id);
+    act.appendChild(del); row.appendChild(act);
+    box.appendChild(row);
+  });
+}
+
+function addLog(focus){
+  var it = {id: uid++, what:"", where:"", date:"", found:"", status: STATUS[0]};
+  state.log.push(it); buildLog(); updateProgress(); save();
+  if(focus){ var e = $("lw" + it.id); if(e) e.focus(); }
+}
+
+function collect(){
+  state.claim.claim = $("claim").value;
+  state.claim.who = $("who").value;
+  state.claim.where = $("where").value;
+  state.claim.when = $("when").value;
+  state.claim.seen = $("seen").value;
+  state.conclusion = $("conclusion").value;
+  save();
+}
+
+function asText(){
+  var L = [];
+  L.push("سجل تحقق");
+  var dd = new Date(), pp = function(n){ return (n < 10 ? "0" : "") + n; };
+  L.push("تاريخ التصدير: " + dd.getFullYear() + "-" + pp(dd.getMonth() + 1) + "-" + pp(dd.getDate()) + " " + pp(dd.getHours()) + ":" + pp(dd.getMinutes()) + " (بتوقيت هذا الجهاز)");
+  L.push("");
+  L.push("== الادعاء ==");
+  L.push("النص: " + ($("claim").value || "(فارغ)"));
+  L.push("أول من نشره كما وصل: " + ($("who").value || "(فارغ)"));
+  L.push("أين ظهر: " + ($("where").value || "(فارغ)"));
+  L.push("التاريخ المذكور في الادعاء: " + ($("when").value || "(فارغ)"));
+  L.push("تاريخ وصوله إليّ: " + ($("seen").value || "(فارغ)"));
+  L.push("");
+  L.push("== قائمة الفحص ==");
+  var idx = 0;
+  CHECKS.forEach(function(grp){
+    L.push("");
+    L.push("[" + grp.g + "]");
+    grp.items.forEach(function(q){
+      var id = "c" + idx;
+      var rec = state.checks[id] || {};
+      L.push((rec.done ? "[x] " : "[ ] ") + (idx + 1) + ". " + q);
+      if(rec.found) L.push("      ما وجدته: " + rec.found);
+      idx++;
+    });
+  });
+  L.push("");
+  L.push("== سجل المصادر ==");
+  if(!state.log.length) L.push("(لا أسطر)");
+  state.log.forEach(function(it, i){
+    L.push((i + 1) + ") ما تحققت منه: " + (it.what || "(فارغ)"));
+    L.push("   أين: " + (it.where || "(فارغ)"));
+    L.push("   تاريخ التحقق: " + (it.date || "(فارغ)"));
+    L.push("   ما وجدته: " + (it.found || "(فارغ)"));
+    L.push("   الحالة: " + (it.status || STATUS[0]));
+  });
+  L.push("");
+  L.push("== خلاصتي ==");
+  L.push($("conclusion").value || "(فارغة)");
+  L.push("");
+  L.push("عدد البنود المؤشَّرة: " + $("progress").textContent + " (عدد خطوات، وليس درجة ثقة)");
+  return L.join("\n");
+}
+
+function download(){
+  try{
+    var blob = new Blob(["\ufeff" + asText()], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "verification-log.txt";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    say("errOut","");
+  }catch(e){ say("errOut","تعذّر تنزيل الملف من هذا المتصفح. جرّب الطباعة أو النسخ."); }
+}
+function copyText(){
+  var t = asText();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    ta.remove();
+    say("errOut", ok ? "تم النسخ إلى الحافظة." : "تعذّر النسخ من هذا المتصفح. استخدم تنزيل النص أو الطباعة.");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ say("errOut","تم النسخ إلى الحافظة."); }, fallback);
+  } else { fallback(); }
+}
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(!d) return;
+    if(d.claim) state.claim = d.claim;
+    if(d.checks) state.checks = d.checks;
+    if(Array.isArray(d.log)) state.log = d.log.map(function(x){ return {id: uid++, what:String(x.what||""), where:String(x.where||""), date:String(x.date||""), found:String(x.found||""), status: STATUS.indexOf(x.status) >= 0 ? x.status : STATUS[0]}; });
+    if(typeof d.conclusion === "string") state.conclusion = d.conclusion;
+  }catch(e){}
+}
+
+function init(){
+  load();
+  $("claim").value = state.claim.claim || "";
+  $("who").value = state.claim.who || "";
+  $("where").value = state.claim.where || "";
+  $("when").value = state.claim.when || "";
+  $("seen").value = state.claim.seen || "";
+  $("conclusion").value = state.conclusion || "";
+  buildChecklist(); buildLog();
+  ["claim","who","where","when","seen","conclusion"].forEach(function(id){
+    $(id).addEventListener("input", collect);
+    $(id).addEventListener("change", collect);
+  });
+  $("checklist").addEventListener("change", function(ev){
+    var t = ev.target;
+    if(!t || t.getAttribute("data-role") !== "done") return;
+    var row = t.closest(".chk"); if(!row) return;
+    var id = row.dataset.id;
+    state.checks[id] = state.checks[id] || {done:false, found:""};
+    state.checks[id].done = t.checked;
+    row.classList.toggle("done", t.checked);
+    updateProgress(); save();
+  });
+  $("checklist").addEventListener("input", function(ev){
+    var t = ev.target;
+    if(!t || t.getAttribute("data-role") !== "found") return;
+    var row = t.closest(".chk"); if(!row) return;
+    var id = row.dataset.id;
+    state.checks[id] = state.checks[id] || {done:false, found:""};
+    state.checks[id].found = t.value;
+    save();
+  });
+  $("log").addEventListener("input", function(ev){
+    var t = ev.target; if(!t || !t.getAttribute("data-k")) return;
+    var row = t.closest(".logitem"); if(!row) return;
+    var id = Number(row.dataset.id);
+    var rec = state.log.filter(function(x){ return x.id === id; })[0]; if(!rec) return;
+    rec[t.getAttribute("data-k")] = t.value; save();
+  });
+  $("log").addEventListener("change", function(ev){
+    var t = ev.target; if(!t || !t.getAttribute("data-k")) return;
+    var row = t.closest(".logitem"); if(!row) return;
+    var id = Number(row.dataset.id);
+    var rec = state.log.filter(function(x){ return x.id === id; })[0]; if(!rec) return;
+    rec[t.getAttribute("data-k")] = t.value; save();
+  });
+  $("log").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-del]"); if(!b) return;
+    var id = Number(b.getAttribute("data-del"));
+    state.log = state.log.filter(function(x){ return x.id !== id; });
+    buildLog(); updateProgress(); save(); $("addLog").focus();
+  });
+  $("addLog").addEventListener("click", function(){ addLog(true); });
+  $("btnPrint").addEventListener("click", function(){ window.print(); });
+  $("btnTxt").addEventListener("click", download);
+  $("btnCopy").addEventListener("click", copyText);
+  var armed = false, tmr = null;
+  $("btnClear").addEventListener("click", function(){
+    var b = $("btnClear");
+    if(!armed){
+      armed = true; b.textContent = "اضغط مرة أخرى للمسح";
+      tmr = setTimeout(function(){ armed = false; b.textContent = "مسح كل شيء"; }, 4000);
+      return;
+    }
+    clearTimeout(tmr); armed = false; b.textContent = "مسح كل شيء";
+    state = {claim:{claim:"",who:"",where:"",when:"",seen:""}, checks:{}, log:[], conclusion:""};
+    ["claim","who","where","when","seen","conclusion"].forEach(function(id){ $(id).value = ""; });
+    buildChecklist(); buildLog(); say("errOut","تم المسح من هذه الصفحة."); $("claim").focus();
+  });
+  updateProgress();
+}
+if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", init); } else { init(); }
+})();
+
+</script>
+</body>
+</html>
