@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خلاصة 60 ثانية | ملخصات الأخبار الجيوسياسية العاجلة</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#0f1b2d;--mut:#5b6b82;--line:#e1e7f0;--pri:#1d5fd1;--pri2:#e8f0fd;--hi:#d92d3a;--mid:#e08a00;--lo:#1a9a5b;--ad:#fff7e0;--adb:#e5c35a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--ink:#e8eefb;--mut:#92a3bf;--line:#243049;--pri:#5b9bff;--pri2:#16264a;--hi:#ff6470;--mid:#f5a524;--lo:#3ecf8e;--ad:#2a2410;--adb:#6b5a1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0f2a5c,#1d5fd1);color:#fff;padding:18px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:1.35rem}
+header small{opacity:.85}
+.upd{background:rgba(255,255,255,.15);padding:6px 12px;border-radius:99px;font-size:.85rem;display:flex;gap:8px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+.ad{margin:16px 0;border:2px dashed var(--adb);background:var(--ad);border-radius:12px;text-align:center;padding:16px;color:var(--mut);font-size:.9rem}
+.ad b{display:block;color:var(--ink);font-size:1rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--pri)}
+.stat span{font-size:.82rem;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bar input,.bar select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;min-width:0}
+.bar input{flex:1 1 220px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px}
+button:hover{border-color:var(--pri)}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel h2{margin:0 0 10px;font-size:1.05rem}
+.list{max-height:560px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.item:hover,.item.on{border-color:var(--pri);background:var(--pri2)}
+.item h3{margin:0;font-size:.97rem}
+.meta{font-size:.78rem;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.sev{width:10px;height:10px;border-radius:50%;margin-top:8px;flex:none}
+.s3{background:var(--hi)}.s2{background:var(--mid)}.s1{background:var(--lo)}
+.tag{background:var(--pri2);color:var(--pri);padding:0 8px;border-radius:99px}
+.star{margin-inline-start:auto;padding:2px 9px;flex:none}
+.pts{padding:0;list-style:none;margin:10px 0}
+.pts li{padding:8px 12px;border-inline-start:4px solid var(--pri);background:var(--pri2);border-radius:8px;margin-bottom:6px}
+svg{width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+svg text{fill:var(--ink);font-size:11px}
+.tl{list-style:none;padding:0;margin:10px 0;border-inline-start:2px solid var(--line)}
+.tl li{position:relative;padding:2px 14px 8px 0;padding-inline-start:14px;font-size:.9rem}
+.tl li:before{content:"";position:absolute;inset-inline-start:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.tl b{color:var(--pri)}
+.player{display:flex;align-items:center;gap:10px;margin:10px 0}
+.track{flex:1;height:10px;background:var(--line);border-radius:99px;cursor:pointer;overflow:hidden;direction:ltr}
+.fill{height:100%;width:0;background:var(--pri)}
+.time{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--mut);direction:ltr;min-width:78px;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.empty{color:var(--mut);text-align:center;padding:18px;font-size:.9rem}
+.saved{margin-top:16px}
+.srow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border:0}
+.note{font-size:.78rem;color:var(--mut);text-align:center;padding:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.list{max-height:360px}}
+</style>
+</head>
+
+<body>
+<header><div class="wrap">
+<div><h1>⚡ خلاصة 60 ثانية</h1><small>ملخصات صوتية ومرئية محايدة للأخبار الجيوسياسية العاجلة</small></div>
+<div class="upd"><span class="dot"></span><span>آخر تحديث: <b id="upd">—</b></span><button id="refresh" style="padding:2px 10px">↻ تحديث</button></div>
+</div></header>
+
+<main class="wrap">
+<div class="ad"><b>📢 مساحة بانر إعلاني (728×90)</b>هنا يظهر إعلان المدونة الإخبارية أو إعلان شبكة الإعلانات — مساحة تجريبية</div>
+
+<section class="stats">
+<div class="stat"><b id="s1">0</b><span>خبر معروض</span></div>
+<div class="stat"><b id="s2">0</b><span>أخبار عالية الخطورة</span></div>
+<div class="stat"><b id="s3">0</b><span>محفوظة</span></div>
+<div class="stat"><b id="s4">0</b><span>إجمالي مدة الملخصات (ث)</span></div>
+</section>
+
+<section class="bar">
+<input id="q" type="search" placeholder="🔍 ابحث في العناوين والملخصات...">
+<select id="fr"></select>
+<select id="fc"></select>
+<select id="so"><option value="new">الأحدث أولاً</option><option value="sev">الأخطر أولاً</option><option value="old">الأقدم أولاً</option></select>
+<button id="reset">✕ مسح الفلاتر</button>
+</section>
+
+<section class="grid">
+<div class="panel"><h2>🔴 قائمة الأخبار العاجلة</h2><div class="list" id="list"></div></div>
+<div class="panel" id="detail"></div>
+</section>
+
+<section class="panel saved">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">⭐ قائمتي المحفوظة</h2><button id="clearSaved">🗑 مسح الكل</button></div>
+<div id="savedList"></div>
+
+</section>
+<p class="note">جميع الأحداث والأسماء والأرقام في هذه الصفحة بيانات تجريبية لأغراض العرض فقط، ولا تمثل أخباراً حقيقية. الصوت وهمي (محاكاة لشريط التشغيل).</p>
+</main>
+
+<script>
+const NEWS=[
+{id:1,t:"اتفاق هدنة مؤقتة على الحدود الشمالية لـ72 ساعة",r:"الشرق الأوسط",c:"دبلوماسية",s:2,m:8,p:["أعلنت وساطة إقليمية هدنة مؤقتة لمدة 72 ساعة.","تشمل الهدنة فتح ممرين لإدخال المساعدات.","الطرفان يؤكدان أن الاتفاق غير دائم ويخضع للمراجعة."],tl:[["اليوم 08:00","بدء مفاوضات غير مباشرة"],["اليوم 14:30","إعلان الهدنة"],["غداً","اجتماع تقييم أولي"]],n:[[20,30,"عاصمة الوساطة"],[50,60,"الحدود"],[82,35,"ممر المساعدات"]]},
+{id:2,t:"ارتفاع التوتر في ممر ملاحي حيوي وتحويل مسارات السفن",r:"الشرق الأوسط",c:"طاقة وملاحة",s:3,m:15,p:["شركات شحن تعلن تحويل مسارات عدد من السفن.","زيادة ملحوظة في أقساط التأمين البحري.","أسواق الطاقة تتفاعل بتقلبات سعرية محدودة."],tl:[["أمس","تحذير ملاحي من جهة إقليمية"],["اليوم 06:00","تحويل أول دفعة سفن"],["اليوم 12:00","اجتماع طارئ لشركات التأمين"]],n:[[15,55,"ميناء الانطلاق"],[50,25,"الممر"],[85,60,"ميناء الوصول"]]},
+{id:3,t:"قمة طارئة لوزراء الخارجية حول أمن الطاقة",r:"أوروبا",c:"دبلوماسية",s:1,m:22,p:["انعقدت القمة بحضور 12 وزير خارجية.","تتركز المحادثات على تنويع مصادر الإمدادات.","لا قرارات ملزمة قبل اجتماع الشهر المقبل."],tl:[["09:00","وصول الوفود"],["11:30","جلسة مغلقة"],["16:00","بيان ختامي مقتضب"]],n:[[25,40,"مقر القمة"],[60,30,"دول الإمداد"],[78,65,"دول المستوردة"]]},
+{id:4,t:"تقارير عن تحريك وحدات عسكرية قرب منطقة حدودية متنازع عليها",r:"آسيا",c:"عسكري",s:3,m:30,p:["مصادر ميدانية تتحدث عن تحريك وحدات إلى المنطقة.","الجهات الرسمية لم تؤكد حجم الانتشار بعد.","دعوات دولية لضبط النفس وفتح قنوات اتصال."],tl:[["أمس مساءً","رصد حركة آليات"],["اليوم 07:00","بيان نفي جزئي"],["اليوم 13:00","اتصال بين القيادتين"]],n:[[18,60,"القاعدة"],[48,45,"المنطقة المتنازع عليها"],[80,30,"نقطة المراقبة"]]},
+{id:5,t:"عقوبات اقتصادية جديدة على قطاع التصدير الصناعي",r:"أوروبا",c:"اقتصاد",s:2,m:41,p:["حزمة عقوبات تستهدف شركات تصدير صناعية.","تتضمن قيوداً على التقنيات ذات الاستخدام المزدوج.","الطرف المستهدف يتوعد بإجراءات مقابلة."],tl:[["الأسبوع الماضي","تسريبات عن مسودة القرار"],["اليوم 10:00","إقرار الحزمة"],["بعد أسبوعين","دخول التنفيذ"]],n:[[22,35,"جهة القرار"],[55,55,"الشركات المستهدفة"],[84,30,"أسواق التصدير"]]},
+{id:6,t:"انقطاع جزئي للاتصالات بعد هجوم سيبراني على بنية تحتية",r:"أفريقيا",c:"أمن سيبراني",s:2,m:55,p:["انقطاع جزئي في خدمات الإنترنت بعدة مدن.","الفرق الفنية تعمل على استعادة الخدمة تدريجياً.","لم تُحدد الجهة المنفذة حتى الآن."],tl:[["03:10","بدء الأعطال"],["05:00","إعلان حالة الطوارئ الفنية"],["اليوم 15:00","استعادة 60% من الخدمة"]],n:[[30,30,"مركز البيانات"],[55,60,"المدن المتأثرة"],[80,40,"محطة الربط"]]},
+{id:7,t:"مفاوضات ممرات إنسانية لإجلاء مدنيين من منطقة محاصرة",r:"أوروبا",c:"إنساني",s:3,m:68,p:["منظمات إغاثة تطالب بممرات آمنة فورية.","طرفا النزاع يتبادلان الاتهامات بعرقلة المرور.","وكالات دولية تجهز قوافل على الحدود."],tl:[["أمس","نداء عاجل من الإغاثة"],["اليوم 11:00","اجتماع تقني"],["غداً صباحاً","موعد محتمل لأول قافلة"]],n:[[20,50,"المنطقة المحاصرة"],[52,30,"نقطة التجمع"],[85,55,"مخيم الاستقبال"]]},
+{id:8,t:"ارتفاع أسعار الغاز بعد توقف صيانة مفاجئ لمنشأة تصدير",r:"أوروبا",c:"طاقة وملاحة",s:1,m:80,p:["توقف مفاجئ لمنشأة رئيسية للتصدير.","ارتفاع الأسعار الفورية خلال جلسة واحدة.","الشركة المشغلة تتوقع العودة خلال أيام."],tl:[["06:00","إعلان التوقف"],["09:30","قفزة في الأسعار"],["بعد 4 أيام","العودة المتوقعة"]],n:[[25,45,"المنشأة"],[55,30,"خط الأنابيب"],[85,55,"المستوردون"]]},
+{id:9,t:"مناورات بحرية مشتركة تثير ردوداً إقليمية",r:"آسيا",c:"عسكري",s:2,m:95,p:["بدء مناورات بحرية مشتركة بمشاركة أربع دول.","دولة مجاورة تعتبرها رسالة استفزازية.","المنظمون: التدريب دفاعي وروتيني."],tl:[["اليوم 05:00","انطلاق المناورات"],["اليوم 12:00","بيان اعتراض إقليمي"],["بعد 5 أيام","موعد الختام"]],n:[[15,40,"قاعدة بحرية"],[50,60,"منطقة المناورات"],[84,35,"دولة معترضة"]]},
+{id:10,t:"اجتماع أممي طارئ بشأن النزاع الحدودي في إقليم جبلي",r:"أفريقيا",c:"دبلوماسية",s:2,m:120,p:["دعوة لجلسة طارئة بطلب من ثلاث دول.","مشروع قرار يدعو لوقف إطلاق النار ومراقبين.","فرص التمرير غير مؤكدة بسبب خلافات الأعضاء."],tl:[["أمس","تقديم مشروع القرار"],["اليوم 18:00","بدء الجلسة"],["غداً","تصويت محتمل"]],n:[[20,35,"مقر الاجتماع"],[55,60,"الإقليم الجبلي"],[82,30,"دول الحدود"]]},
+{id:11,t:"تحذيرات سفر جديدة لعدة دول بعد اضطرابات أمنية",r:"الشرق الأوسط",c:"إنساني",s:1,m:150,p:["وزارات خارجية تصدر تحذيرات سفر محدثة.","شركات طيران تعدل جداول بعض الرحلات.","الدعوة للتحقق من القنوات الرسمية قبل السفر."],tl:[["الصباح","تحذير أول"],["الظهر","تعديل جداول الرحلات"],["المساء","تحديث مرتقب"]],n:[[20,55,"المنطقة المضطربة"],[50,35,"مطار بديل"],[82,55,"دول التحذير"]]},
+{id:12,t:"اتفاق تبادل أسرى برعاية طرف ثالث",r:"آسيا",c:"إنساني",s:2,m:180,p:["الاتفاق يشمل تبادل دفعة أولى من الأسرى.","التنفيذ تحت إشراف منظمة إنسانية دولية.","تفاصيل المرحلة الثانية لم تُعلن."],tl:[["الأسبوع الماضي","جولة تفاوض سرية"],["اليوم 09:00","الإعلان الرسمي"],["غداً","التبادل الأول"]],n:[[18,35,"طرف أ"],[50,55,"نقطة التبادل"],[82,35,"طرف ب"]]},
+{id:13,t:"ركود في الأسواق الناشئة بعد موجة تقلبات العملات",r:"أفريقيا",c:"اقتصاد",s:1,m:210,p:["تراجع عدة عملات محلية أمام الدولار.","بنوك مركزية تدرس رفع أسعار الفائدة.","محللون: التأثير مؤقت إذا استقرت الأسواق."],tl:[["الأسبوع","بداية التراجع"],["اليوم","اجتماعات طارئة للبنوك"],["الأسبوع المقبل","قرارات الفائدة"]],n:[[22,40,"البنك المركزي"],[55,55,"سوق العملات"],[84,35,"المستثمرون"]]},
+{id:14,t:"أنباء عن هجمات طائرات مسيّرة على منشأة طاقة",r:"الشرق الأوسط",c:"عسكري",s:3,m:240,p:["تقارير أولية عن هجوم مسيّرات على منشأة.","لم يتأكد حجم الأضرار ولا الجهة المنفذة.","تحذير من انتشار معلومات غير موثقة."],tl:[["02:00","سماع انفجارات"],["04:30","بيان رسمي موجز"],["اليوم 11:00","فرق تقييم الأضرار"]],n:[[20,55,"نقطة الانطلاق"],[52,35,"المنشأة"],[84,55,"مدينة قريبة"]]}
+];
+const $=id=>document.getElementById(id);
+const SEV={1:"منخفضة",2:"متوسطة",3:"عالية"};
+const KEY="g60_saved";
+let saved=[],sel=null,timer=null,pos=0;
+try{saved=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){saved=[]}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const ago=m=>m<60?`منذ ${m} د`:`منذ ${Math.floor(m/60)} ساعة`;
+const norm=s=>s.replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").toLowerCase();
+function script(n){return `[مقدمة] خبر عاجل: ${n.t}.\n[النقطة 1] ${n.p[0]}\n[النقطة 2] ${n.p[1]}\n[النقطة 3] ${n.p[2]}\n[خاتمة] هذه خلاصة 60 ثانية — تابعونا للتحديثات.`}
+function fill(sel,label,vals){sel.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${v}</option>`).join("")}
+fill($("fr"),"كل المناطق",[...new Set(NEWS.map(n=>n.r))]);
+
+fill($("fc"),"كل التصنيفات",[...new Set(NEWS.map(n=>n.c))]);
+function filtered(){
+ const q=norm($("q").value.trim()),r=$("fr").value,c=$("fc").value,o=$("so").value;
+ let a=NEWS.filter(n=>(!r||n.r===r)&&(!c||n.c===c)&&(!q||norm(n.t+" "+n.p.join(" ")+" "+n.c+" "+n.r).includes(q)));
+ a.sort((x,y)=>o==="new"?x.m-y.m:o==="old"?y.m-x.m:y.s-x.s||x.m-y.m);
+ return a;
+}
+function renderList(){
+ const a=filtered();
+ $("list").innerHTML=a.length?a.map(n=>`<div class="item ${sel===n.id?"on":""}" data-id="${n.id}"><span class="sev s${n.s}" title="${SEV[n.s]}"></span><div><h3>${n.t}</h3><div class="meta"><span class="tag">${n.c}</span><span>${n.r}</span><span>${ago(n.m)}</span></div></div><button class="star" data-save="${n.id}">${saved.includes(n.id)?"★":"☆"}</button></div>`).join(""):'<div class="empty">لا توجد نتائج مطابقة.</div>';
+ $("s1").textContent=a.length;
+ $("s2").textContent=a.filter(n=>n.s===3).length;
+ $("s4").textContent=a.length*60;
+}
+function renderSaved(){
+ $("s3").textContent=saved.length;
+ const a=saved.map(id=>NEWS.find(n=>n.id===id)).filter(Boolean);
+ $("savedList").innerHTML=a.length?a.map(n=>`<div class="srow"><span style="cursor:pointer" data-id="${n.id}">${n.t}</span><button data-del="${n.id}">حذف ✕</button></div>`).join(""):'<div class="empty">لم تحفظ أي خبر بعد. اضغط ☆ بجانب الخبر لحفظه.</div>';
+}
+function mapSvg(n){
+ const pts=n.n,line=pts.map(p=>`${p[0]*3},${p[1]*2}`).join(" ");
+ let g='';for(let i=1;i<10;i++)g+=`<line x1="${i*30}" y1="0" x2="${i*30}" y2="200" stroke="var(--line)"/>`;for(let i=1;i<7;i++)g+=`<line x1="0" y1="${i*30}" x2="300" y2="${i*30}" stroke="var(--line)"/>`;
+ return `<svg viewBox="0 0 300 200" role="img" aria-label="خريطة مبسطة">${g}<polyline points="${line}" fill="none" stroke="var(--pri)" stroke-width="2" stroke-dasharray="5 4"/>${pts.map((p,i)=>`<circle cx="${p[0]*3}" cy="${p[1]*2}" r="7" fill="${i===1?"var(--hi)":"var(--pri)"}"><animate attributeName="r" values="7;10;7" dur="2s" repeatCount="indefinite"/></circle><text x="${p[0]*3}" y="${p[1]*2-13}" text-anchor="middle">${p[2]}</text>`).join("")}</svg>`;
+}
+function fmt(s){return `0:${String(Math.floor(s)).padStart(2,"0")} / 1:00`.replace("0:60 / 1:00","1:00 / 1:00")}
+function stop(){clearInterval(timer);timer=null;const b=$("play");if(b)b.textContent="▶ تشغيل"}
+function setPos(v){pos=Math.max(0,Math.min(60,v));$("fill").style.width=(pos/60*100)+"%";$("tm").textContent=fmt(pos)}
+function togglePlay(){
+ if(timer){stop();return}
+ if(pos>=60)setPos(0);
+ $("play").textContent="⏸ إيقاف";
+ timer=setInterval(()=>{setPos(pos+0.25);if(pos>=60)stop()},250);
+
+}
+function show(id){
+ stop();pos=0;sel=id;
+ const n=NEWS.find(x=>x.id===id);if(!n)return;
+ $("detail").innerHTML=`<h2>🎬 ملخص 60 ثانية</h2><div class="meta"><span class="tag">${n.c}</span><span>${n.r}</span><span>خطورة: ${SEV[n.s]}</span><span>${ago(n.m)}</span></div><h3 style="margin:8px 0">${n.t}</h3>
+ <div class="player"><button class="pri" id="play">▶ تشغيل</button><div class="track" id="track"><div class="fill" id="fill"></div></div><span class="time" id="tm">0:00 / 1:00</span></div>
+ <ul class="pts">${n.p.map(p=>`<li>${p}</li>`).join("")}</ul>
+ ${mapSvg(n)}
+ <ul class="tl">${n.tl.map(t=>`<li><b>${t[0]}</b> — ${t[1]}</li>`).join("")}</ul>
+ <div class="row"><button class="pri" id="copy">📋 نسخ السكريبت</button><button id="saveD">${saved.includes(n.id)?"★ محفوظ":"☆ حفظ"}</button></div>
+ <p class="meta" id="msg"></p>`;
+ $("play").onclick=togglePlay;
+ $("track").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*60)};
+ $("saveD").onclick=()=>toggleSave(n.id);
+ $("copy").onclick=()=>{
+  const txt=script(n);
+  const ok=()=>{$("msg").textContent="✓ تم نسخ السكريبت";setTimeout(()=>{const m=$("msg");if(m)m.textContent=""},2000)};
+  const fb=()=>{const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){$("msg").textContent="تعذر النسخ"}t.remove()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+ };
+ renderList();
+}
+function toggleSave(id){
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+ persist();renderList();renderSaved();
+ const b=$("saveD");if(b&&sel===id)b.textContent=saved.includes(id)?"★ محفوظ":"☆ حفظ";
+}
+$("list").onclick=e=>{
+ const s=e.target.closest("[data-save]");
+ if(s){toggleSave(+s.dataset.save);return}
+ const i=e.target.closest("[data-id]");if(i)show(+i.dataset.id);
+};
+
+$("savedList").onclick=e=>{
+ const d=e.target.closest("[data-del]");
+ if(d){saved=saved.filter(x=>x!==+d.dataset.del);persist();renderList();renderSaved();const b=$("saveD");if(b&&sel)b.textContent=saved.includes(sel)?"★ محفوظ":"☆ حفظ";return}
+ const i=e.target.closest("[data-id]");if(i){show(+i.dataset.id);$("detail").scrollIntoView({behavior:"smooth"})}
+};
+$("clearSaved").onclick=()=>{if(saved.length&&confirm("حذف كل العناصر المحفوظة؟")){saved=[];persist();renderList();renderSaved();const b=$("saveD");if(b)b.textContent="☆ حفظ"}};
+["q","fr","fc","so"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",renderList));
+$("reset").onclick=()=>{$("q").value="";$("fr").value="";$("fc").value="";$("so").value="new";renderList()};
+function stamp(){$("upd").textContent=new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+$("refresh").onclick=()=>{stamp();renderList()};
+stamp();renderList();renderSaved();show(NEWS[0].id);
+</script>
+</body>
+</html>
