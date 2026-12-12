@@ -95,7 +95,7 @@
     <div class="row">
       <div class="fld" style="flex:2 1 260px">
         <label class="f" for="q">بحث</label>
-        <input id="q" type="search" placeholder="Country, topic or page name (e.g. Canada family, asylum, work permit)">
+        <input id="q" type="search" placeholder="البلد أو الموضوع أو اسم الصفحة (مثال: كندا لمّ الشمل، لجوء، تصريح عمل)">
       </div>
       <div class="fld" style="flex:0 1 220px">
         <label class="f" for="country">البلد أو المنطقة</label>
@@ -214,7 +214,7 @@
     var countries = [];
     DATA.forEach(function(d){ if(countries.indexOf(d.country) < 0) countries.push(d.country); });
     countries.sort();
-    $("#country").innerHTML = '<option value="">All</option>' + countries.map(function(c){
+    $("#country").innerHTML = '<option value="">الكل</option>' + countries.map(function(c){
       return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
     }).join("");
     var topics = [ ["", L.topicAll], ["asylum", L.topicAsylum], ["family", L.topicFamily], ["work", L.topicWork], ["general", L.topicGeneral] ];
@@ -235,7 +235,7 @@
 
   function renderList(){
     var rows = DATA.filter(matches);
-    $("#count").textContent = rows.length + " " + L.shown + " (of " + DATA.length + ")";
+    $("#count").textContent = rows.length + " " + L.shown + " من " + DATA.length + ")";
     if(!rows.length){ $("#list").innerHTML = '<div class="empty">' + esc(L.noResults) + "</div>"; return; }
     $("#list").innerHTML = rows.map(function(d, i){
       var key = d.url;
