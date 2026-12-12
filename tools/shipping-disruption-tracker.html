@@ -1,1340 +1,445 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102a43">
-  <meta name="description" content="Track global shipping disruptions, compare alternative freight routes, monitor container rates, and discover regional sourcing opportunities with this free supply chain tracking tool.">
-  <title>Shipping Disruption & Supply Chain Tracker | Adawat</title>
-  <!-- Replace the placeholder canonical domain with the real domain before publishing. -->
-  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/shipping-disruption-tracker.html">
-  <meta property="og:title" content="Shipping Disruption & Supply Chain Tracker | Adawat">
-  <meta property="og:description" content="Monitor shipping disruptions, freight rates, alternative routes, and regional supply chain opportunities.">
-  <meta property="og:type" content="website">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Shipping Disruption & Supply Chain Tracker - Adawat",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Any",
-    "description": "A free browser tool for exploring sample shipping disruptions, comparing freight routes, and tracking regional sourcing opportunities.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping &amp; Supply Disruption Tracker - offline log for merchants</title>
+<!--
+  Offline tracker. No network requests at runtime: no scripts, fonts, images, CSS or data
+  are loaded from anywhere. It bundles no feed and cannot fetch one; every event is logged
+  by hand. Localization seam: lang/dir on the root; dynamic strings in the L object.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
+    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
+    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What does this shipping tracker do?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It organizes sample shipping disruptions, freight costs, alternative routes, estimated transit times, and regional sourcing opportunities in one searchable interface."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are the shipping prices live?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The included prices are illustrative demonstration data. They are not live carrier quotations and should be verified with freight providers."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How can I compare alternative shipping routes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Search for a route, filter by disruption status, and compare estimated transit times and container prices."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I save shipping opportunities?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Use the Save button on any result to add it to your locally stored saved list. You can remove individual entries or clear the list."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does this tool provide customs or shipping advice?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It provides general planning information and illustrative comparisons, not professional logistics, customs, legal, or financial advice. Verify all information with qualified providers."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <style>
-    :root {
-      --navy: #102a43;
-      --navy-light: #243f58;
-      --blue: #2376c9;
-      --blue-light: #eaf3fc;
-      --teal: #139b91;
-      --green: #18845c;
-      --green-light: #e9f7f0;
-      --orange: #c77a24;
-      --orange-light: #fff4e5;
-      --red: #c34d4d;
-      --red-light: #fff0ef;
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --text: #263747;
-      --muted: #718096;
-      --border: #e2e9f0;
-      --radius: 13px;
-      --shadow: 0 4px 18px rgba(20, 43, 65, .055);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    button, input, select { font: inherit; }
-
-    button { cursor: pointer; }
-
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container {
-      width: min(1160px, calc(100% - 36px));
-      margin: auto;
-    }
-
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 18px 0;
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .site-name {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -.8px;
-    }
-
-    .site-name span { color: #69d5c8; }
-
-    .header-caption {
-      color: #bdccda;
-      font-size: 12px;
-      margin-top: -3px;
-    }
-
-    .language-btn {
-      border: 1px solid #577087;
-      background: transparent;
-      color: white;
-      border-radius: 8px;
-      padding: 8px 15px;
-      font-weight: 700;
-    }
-
-    .language-btn:hover { background: #29445e; }
-
-    .hero {
-      background: linear-gradient(115deg, #102a43, #20516d);
-      color: white;
-      padding: 38px 0 43px;
-    }
-
-    .eyebrow {
-      color: #83ded0;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-size: 11px;
-    }
-
-    h1 {
-      font-size: clamp(25px, 4vw, 37px);
-      line-height: 1.2;
-      max-width: 780px;
-      margin: 12px 0;
-      letter-spacing: -.8px;
-    }
-
-    .hero p {
-      color: #d4e0eb;
-      max-width: 730px;
-      margin: 0;
-      font-size: 15px;
-    }
-
-    main { padding-bottom: 55px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-      margin-top: -23px;
-      position: relative;
-    }
-
-    .stat-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 17px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-label { color: var(--muted); font-size: 12px; }
-
-    .stat-value {
-      display: block;
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-top: 2px;
-    }
-
-    .ad-slot {
-      margin: 25px 0;
-      background: #edf1f5;
-      border: 1px dashed #aebbc8;
-      border-radius: 10px;
-      min-height: 85px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      color: #8290a0;
-      gap: 2px;
-    }
-
-    .ad-slot strong {
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .ad-slot span { font-size: 12px; }
-
-    .section-heading {
-      font-size: 20px;
-      color: var(--navy);
-      margin: 0 0 5px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin: 0 0 18px;
-      font-size: 13px;
-    }
-
-    .panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 21px;
-      box-shadow: var(--shadow);
-      margin-bottom: 23px;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(130px, 1fr));
-      gap: 11px;
-      margin-bottom: 17px;
-    }
-
-    .field {
-      width: 100%;
-      min-width: 0;
-      padding: 11px 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      outline: none;
-      color: var(--text);
-    }
-
-    .field:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(35,118,201,.09);
-    }
-
-    .toolbar-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 15px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .updated {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 7px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 12px;
-      transition: .15s;
-    }
-
-    .btn-primary { background: var(--blue); color: white; }
-    .btn-primary:hover { background: #185fa6; }
-    .btn-light { background: var(--blue-light); color: var(--blue); }
-    .btn-danger { background: var(--red-light); color: var(--red); }
-    .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
-
-    .results-meta {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 14px 0 10px;
-    }
-
-    .table-wrap { overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 780px;
-      font-size: 12px;
-    }
-
-    th {
-      text-align: start;
-      background: #f5f8fb;
-      color: #65778b;
-      font-weight: 700;
-      padding: 12px 10px;
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 13px 10px;
-      border-bottom: 1px solid #edf1f5;
-      vertical-align: middle;
-    }
-
-    tbody tr:hover { background: #fafcff; }
-
-    .route-name {
-      font-weight: 700;
-      color: var(--navy);
-      display: block;
-    }
-
-    .route-type {
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 4px 8px;
-      border-radius: 20px;
-      font-size: 10px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .status-stable { color: var(--green); background: var(--green-light); }
-    .status-warning { color: var(--orange); background: var(--orange-light); }
-    .status-critical { color: var(--red); background: var(--red-light); }
-
-    .price { font-weight: 800; color: var(--navy); white-space: nowrap; }
-    .muted { color: var(--muted); }
-
-    .save-btn {
-      padding: 6px 9px;
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--blue);
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .save-btn.saved {
-      color: var(--green);
-      background: var(--green-light);
-      border-color: #cce9d9;
-    }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 30px;
-    }
-
-    .saved-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    .saved-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      background: #f7fafc;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-    }
-
-    .saved-item strong {
-      display: block;
-      font-size: 12px;
-      color: var(--navy);
-    }
-
-    .saved-item small { color: var(--muted); }
-
-    .remove-btn {
-      border: 0;
-      background: transparent;
-      color: var(--red);
-      font-weight: 700;
-      font-size: 11px;
-    }
-
-    .disclaimer {
-      margin-top: 17px;
-      padding: 12px 14px;
-      background: #fff8eb;
-      border: 1px solid #f3e2c3;
-      color: #80602e;
-      border-radius: 8px;
-      font-size: 11px;
-    }
-
-    .content-section { margin-top: 36px; }
-
-    .info-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 21px;
-      box-shadow: var(--shadow);
-    }
-
-    .steps {
-      counter-reset: steps;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .steps li {
-      position: relative;
-      padding: 0 0 17px 42px;
-      counter-increment: steps;
-    }
-
-    .steps li:last-child { padding-bottom: 0; }
-
-    .steps li::before {
-      content: counter(steps);
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 29px;
-      height: 29px;
-      background: var(--blue-light);
-      color: var(--blue);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-    }
-
-    [dir="rtl"] .steps li {
-      padding: 0 42px 17px 0;
-    }
-
-    [dir="rtl"] .steps li::before {
-      left: auto;
-      right: 0;
-    }
-
-    .example-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 13px;
-      margin-top: 15px;
-    }
-
-    .example-box {
-      background: #f5f8fb;
-      border-radius: 9px;
-      padding: 15px;
-    }
-
-    .example-box small { color: var(--muted); display: block; }
-    .example-box strong { color: var(--navy); font-size: 19px; }
-
-    .saving {
-      background: var(--green-light);
-      color: var(--green);
-      padding: 14px;
-      border-radius: 9px;
-      margin-top: 13px;
-      font-weight: 700;
-    }
-
-    .faq-list { display: grid; gap: 10px; }
-
-    details {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 14px 16px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    details p { color: #637386; margin-bottom: 0; font-size: 13px; }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .related-card {
-      display: block;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 15px;
-      color: var(--text);
-      transition: .15s;
-    }
-
-    .related-card:hover {
-      border-color: #9fc3e8;
-      text-decoration: none;
-      transform: translateY(-2px);
-    }
-
-    .related-card strong {
-      color: var(--navy);
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .related-card span { font-size: 12px; color: var(--muted); }
-
-    footer {
-      padding: 25px 0;
-      background: var(--navy);
-      color: #c6d4e0;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    footer strong { color: white; }
-
-    [dir="rtl"] body { font-family: Tahoma, Arial, sans-serif; }
-
-    [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
-
-    [dir="rtl"] .toolbar-bottom,
-    [dir="rtl"] .results-meta { flex-direction: row-reverse; }
-
-    @media (max-width: 800px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .related-grid { grid-template-columns: repeat(2, 1fr); }
-      .toolbar { grid-template-columns: 1fr 1fr; }
-      .toolbar input { grid-column: 1 / -1; }
-    }
-
-    @media (max-width: 520px) {
-      .container { width: calc(100% - 24px); }
-      .hero { padding: 30px 0 38px; }
-      .stats { gap: 8px; }
-      .stat-card { padding: 12px; }
-      .stat-value { font-size: 21px; }
-      .toolbar { grid-template-columns: 1fr; }
-      .toolbar input { grid-column: auto; }
-      .panel { padding: 14px; }
-      .saved-list, .example-grid { grid-template-columns: 1fr; }
-      .related-grid { grid-template-columns: 1fr 1fr; }
-      .header-caption { font-size: 10px; }
-      .site-name { font-size: 22px; }
-    }
-  </style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1180px;margin-inline:auto;padding:20px}
+  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
+  header.top .wrap{padding-block:16px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
+  section.card > h2{font-size:15px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
+  .banner strong{color:var(--warn)}
+  .banner.info{border-color:#c6d6f5;background:#eef4ff;color:#20468c}
+  .banner.info strong{color:#20468c}
+  input,select,button,textarea{font:inherit;color:inherit}
+  input[type=text],input[type=number],input[type=date],select,textarea{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
+  button:hover{background:#f3f5f8}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
+  button.danger{color:var(--bad);border-color:#efc2c5}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .fld{flex:1 1 150px;min-width:120px}
+  .fld.wide{flex:2 1 240px}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 8px;border-block-end:1px solid var(--line);text-align:start;vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700;background:#fafbfc;white-space:nowrap}
+  .mono{font-family:var(--mono)}
+  .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}
+  .b-warn{background:var(--warn-bg);color:var(--warn)}
+  .b-bad{background:var(--bad-bg);color:var(--bad)}
+  .b-neutral{background:#eef1f4;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-block-end:6px}
+  .stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .stat .n{font-size:22px;font-weight:700;font-family:var(--mono);line-height:1.1}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .bars{margin-block-start:8px}
+  .bar{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;margin-block:4px}
+  .bar .track{background:#eef1f4;border-radius:999px;height:10px;overflow:hidden}
+  .bar .fill{background:var(--accent);height:100%}
+  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+  .scroll{overflow-x:auto}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
+  .src{font-size:13px;color:var(--muted)}
+  .src li{margin-block:7px}
+  .src a{color:var(--accent)}
+  .age-note{font-size:11.5px;color:var(--muted);display:block}
+  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
+  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} }
+</style>
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/shipping-disruption-tracker.html">
+<link rel="alternate" hreflang="en" href="https://adawat-tools.github.io/adawat/tools/shipping-disruption-tracker.html">
+<link rel="alternate" hreflang="ar" href="https://adawat-tools.github.io/adawat/calculators/shipping-disruption-tracker.html">
+<link rel="alternate" hreflang="x-default" href="https://adawat-tools.github.io/adawat/tools/shipping-disruption-tracker.html">
+<meta name="description" content="Log shipping disruptions once, keep them on your device, filter your own history and add up expected delays. No feed, no subscription, no account.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Shipping & Supply Disruption Tracker","description":"Log shipping disruptions once, keep them on your device, filter your own history and add up expected delays. No feed, no account.","url":"https://adawat-tools.github.io/adawat/tools/shipping-disruption-tracker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"publisher":{"@type":"Organization","name":"Adawat","url":"https://adawat-tools.github.io/adawat/"}}</script>
 </head>
-
 <body>
-
-<header>
-  <div class="container header-inner">
-    <div>
-      <div class="site-name">Adawat<span>.</span></div>
-      <div class="header-caption" data-i18n="headerCaption">Free browser tools for everyday decisions</div>
-    </div>
-    <button class="language-btn" id="languageToggle" type="button">العربية AR</button>
+<header class="top">
+  <div class="wrap">
+    <h1>Shipping &amp; Supply Disruption Tracker</h1>
+    <p class="sub">Log a disruption once, keep it on this device, and read your own history back. No feed, no subscription, no account.</p>
+    <p class="sub"><a href="../calculators/shipping-disruption-tracker.html" hreflang="ar" lang="ar">النسخة العربية</a></p>
   </div>
 </header>
 
-<section class="hero">
-  <div class="container">
-    <div class="eyebrow" data-i18n="eyebrow">LOGISTICS & SUPPLY CHAIN</div>
-    <h1 data-i18n="mainTitle">Shipping Disruption & Supply Chain Tracker</h1>
-    <p data-i18n="heroDescription">Explore shipping route disruptions, compare alternative freight costs, monitor estimated transit times, and identify regional sourcing opportunities in one place.</p>
+<main class="wrap">
+
+  <div class="banner" role="note">
+    <strong>Every event here is typed by a person.</strong> This page has no network access and bundles no alert feed, so it cannot
+    tell you that a port is congested or that a carrier has a backlog. What it does is keep your own record straight: what you heard,
+    from where, on what date, and what it cost you in days. Open the official sources below yourself, then log what you find.
   </div>
-</section>
 
-<main class="container">
-
-  <section class="stats" aria-label="Shipping statistics">
-    <div class="stat-card">
-      <span class="stat-label" data-i18n="statRoutes">Tracked routes</span>
-      <strong class="stat-value" id="totalRoutes">16</strong>
-    </div>
-    <div class="stat-card">
-      <span class="stat-label" data-i18n="statDisruptions">Disrupted routes</span>
-      <strong class="stat-value" id="disruptedRoutes">5</strong>
-    </div>
-    <div class="stat-card">
-      <span class="stat-label" data-i18n="statStable">Stable routes</span>
-      <strong class="stat-value" id="stableRoutes">8</strong>
-    </div>
-    <div class="stat-card">
-      <span class="stat-label" data-i18n="statAverage">Average container cost</span>
-      <strong class="stat-value" id="averagePrice">$3,250</strong>
-    </div>
+  <section class="card no-print">
+    <h2>1. Log a disruption</h2>
+    <p class="hint">Only the date and a description are required. Everything else helps you filter later.</p>
+    <form id="f">
+      <div class="row">
+        <div class="fld" style="flex:0 1 160px">
+          <label class="f" for="fDate">Date you learned of it</label>
+          <input id="fDate" type="date" required>
+        </div>
+        <div class="fld">
+          <label class="f" for="fCarrier">Carrier / forwarder</label>
+          <input id="fCarrier" type="text" maxlength="60" placeholder="e.g. Maersk, DHL, your forwarder">
+        </div>
+        <div class="fld" style="flex:0 1 130px">
+          <label class="f" for="fMode">Mode</label>
+          <select id="fMode">
+            <option value="sea">Sea</option><option value="air">Air</option>
+            <option value="road">Road</option><option value="rail">Rail</option>
+            <option value="multimodal">Multimodal</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label class="f" for="fFrom">From</label>
+          <input id="fFrom" type="text" maxlength="60" placeholder="e.g. Ningbo">
+        </div>
+        <div class="fld">
+          <label class="f" for="fTo">To</label>
+          <input id="fTo" type="text" maxlength="60" placeholder="e.g. Alexandria">
+        </div>
+      </div>
+      <div class="row" style="margin-block-start:10px">
+        <div class="fld">
+          <label class="f" for="fType">Type</label>
+          <select id="fType">
+            <option>Port congestion</option><option>Customs delay</option><option>Strike or labour action</option>
+            <option>Weather</option><option>Capacity or equipment shortage</option><option>Route or canal disruption</option>
+            <option>Documentation problem</option><option>Carrier service change</option><option>Other</option>
+          </select>
+        </div>
+        <div class="fld" style="flex:0 1 120px">
+          <label class="f" for="fSev">Severity</label>
+          <select id="fSev"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+        </div>
+        <div class="fld" style="flex:0 1 150px">
+          <label class="f" for="fDelay">Expected delay (days)</label>
+          <input id="fDelay" type="number" min="0" step="1" placeholder="0">
+        </div>
+        <div class="fld" style="flex:0 1 140px">
+          <label class="f" for="fStatus">Status</label>
+          <select id="fStatus"><option value="open">Open</option><option value="resolved">Resolved</option></select>
+        </div>
+        <div class="fld">
+          <label class="f" for="fRef">Your reference</label>
+          <input id="fRef" type="text" maxlength="40" placeholder="Booking, BL or order no.">
+        </div>
+      </div>
+      <div class="row" style="margin-block-start:10px">
+        <div class="fld wide">
+          <label class="f" for="fDesc">What happened</label>
+          <input id="fDesc" type="text" maxlength="160" required placeholder="One line: what changed, for which shipment">
+        </div>
+        <div class="fld wide">
+          <label class="f" for="fSrc">Where you read it</label>
+          <input id="fSrc" type="text" maxlength="120" placeholder="e.g. carrier notice, port authority page, forwarder email">
+        </div>
+        <div class="fld" style="flex:0 1 160px">
+          <label class="f" for="fSrcDate">Date of that source</label>
+          <input id="fSrcDate" type="date">
+        </div>
+        <div class="fld" style="flex:0 1 auto">
+          <button class="primary" type="submit">Add to log</button>
+        </div>
+      </div>
+      <p class="hint" id="err" style="margin-block:8px 0"></p>
+    </form>
   </section>
 
-  <div class="ad-slot" aria-label="Advertisement placeholder">
-    <strong data-i18n="adLabel">Advertisement</strong>
-    <span data-i18n="adText">Reserved advertising space</span>
-  </div>
-
-  <section class="panel" id="tracker">
-    <h2 class="section-heading" data-i18n="trackerTitle">Shipping intelligence dashboard</h2>
-    <p class="section-subtitle" data-i18n="trackerSubtitle">Search, filter, and compare illustrative freight information across international trade routes.</p>
-
-    <div class="toolbar">
-      <input class="field" type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search routes, ports, countries, or suppliers...">
-      <select class="field" id="statusFilter" aria-label="Filter by status">
-        <option value="all" data-i18n="allStatuses">All statuses</option>
-        <option value="Stable" data-i18n="stableOption">Stable</option>
-        <option value="Warning" data-i18n="warningOption">Warning</option>
-        <option value="Critical" data-i18n="criticalOption">Critical</option>
-      </select>
-      <select class="field" id="sortSelect" aria-label="Sort results">
-        <option value="price" data-i18n="sortPrice">Sort: Lowest price</option>
-        <option value="days" data-i18n="sortDays">Sort: Fastest transit</option>
-        <option value="status" data-i18n="sortStatus">Sort: Disruption level</option>
-        <option value="origin" data-i18n="sortOrigin">Sort: Origin</option>
-      </select>
+  <section class="card">
+    <h2>2. Your log</h2>
+    <div class="stats" id="stats"></div>
+    <div class="bars" id="bars"></div>
+    <div class="row" style="margin-block-start:12px">
+      <div class="fld" style="flex:2 1 220px">
+        <label class="f" for="q">Search</label>
+        <input id="q" type="search" placeholder="Carrier, route, type, note">
+      </div>
+      <div class="fld" style="flex:0 1 140px">
+        <label class="f" for="fltStatus">Status</label>
+        <select id="fltStatus"><option value="">All</option><option value="open">Open</option><option value="resolved">Resolved</option></select>
+      </div>
+      <div class="fld" style="flex:0 1 140px">
+        <label class="f" for="fltMode">Mode</label>
+        <select id="fltMode"><option value="">All</option><option value="sea">Sea</option><option value="air">Air</option><option value="road">Road</option><option value="rail">Rail</option><option value="multimodal">Multimodal</option></select>
+      </div>
     </div>
-
-    <div class="toolbar-bottom">
-      <span class="updated" id="lastUpdated">Last updated: December 11, 2026</span>
-      <button class="btn btn-outline" id="resetButton" type="button" data-i18n="clearFilters">Clear filters</button>
-    </div>
-
-    <div class="results-meta">
-      <span id="resultCount">16 results</span>
-      <span data-i18n="currencyNote">Illustrative USD prices per 40ft container</span>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-i18n="routeHeader">Route / Corridor</th>
-            <th data-i18n="statusHeader">Status</th>
-            <th data-i18n="daysHeader">Transit time</th>
-            <th data-i18n="priceHeader">Container price</th>
-            <th data-i18n="supplierHeader">Regional source</th>
-            <th data-i18n="actionHeader">Action</th>
-          </tr>
-        </thead>
-        <tbody id="resultsBody"></tbody>
+    <div class="scroll" style="margin-block-start:12px">
+      <table id="tbl">
+        <thead><tr>
+          <th>Learned</th><th>Carrier</th><th>Mode</th><th>Route</th><th>Type</th><th>Severity</th>
+          <th>Delay</th><th>Status</th><th>What happened</th><th>Source</th><th></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
       </table>
     </div>
-
-    <div class="disclaimer" data-i18n="dataDisclaimer">
-      Demo data only: these prices, disruption levels, transit times, and sourcing examples are fictional planning estimates, not live market information or carrier quotations. Always obtain verified quotes before making decisions.
+    <div id="empty" class="empty">Nothing logged yet. Add the first event above.</div>
+    <div class="toolbar no-print">
+      <button id="btnCsv" type="button">Export CSV</button>
+      <button id="btnJson" type="button">Export JSON</button>
+      <button id="btnImport" type="button">Import JSON</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+      <button id="btnPrint" type="button">Print / save as PDF</button>
+      <button id="btnClearAll" type="button" class="danger">Delete all entries</button>
     </div>
   </section>
 
-  <section class="panel">
-    <div class="toolbar-bottom">
-      <div>
-        <h2 class="section-heading" data-i18n="savedTitle">Saved opportunities</h2>
-        <p class="section-subtitle" style="margin:3px 0 0" data-i18n="savedSubtitle">Keep useful routes and sourcing options for later comparison.</p>
-      </div>
-      <button class="btn btn-danger" id="clearSaved" type="button" data-i18n="clearSaved">Clear saved list</button>
-    </div>
-    <div class="saved-list" id="savedList"></div>
+  <section class="card">
+    <h2>Official and public sources to check yourself</h2>
+    <p class="hint">I opened each of these on 2026-12-11 and confirmed it loaded. None of them is wired into this page: you read them in your own browser, then type what you found into the log. Publisher terms differ, so check before republishing anything you read there.</p>
+    <ul class="src">
+      <li><a href="https://www.imo.org/" target="_blank" rel="noopener noreferrer">International Maritime Organization</a><span class="age-note">UN specialised agency for shipping. Circulars and notices on safety and security. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.emsa.europa.eu/" target="_blank" rel="noopener noreferrer">European Maritime Safety Agency</a><span class="age-note">EU agency: maritime safety and pollution information, incident reporting. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.maritime.dot.gov/" target="_blank" rel="noopener noreferrer">US Maritime Administration (MARAD)</a><span class="age-note">US government shipping advisories, including security advisories for specific regions. Checked 2026-12-11.</span></li>
+      <li><a href="https://pancanal.com/en/" target="_blank" rel="noopener noreferrer">Panama Canal Authority</a><span class="age-note">Operator of the canal: transit conditions, draft and slot notices. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.suezcanal.gov.eg/English/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Suez Canal Authority</a><span class="age-note">Operator of the canal: navigation and toll notices. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.ukmto.org/" target="_blank" rel="noopener noreferrer">UK Maritime Trade Operations (UKMTO)</a><span class="age-note">Maritime security reporting and advisories for the Red Sea, Gulf of Aden and Indian Ocean. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.mpa.gov.sg/" target="_blank" rel="noopener noreferrer">Maritime and Port Authority of Singapore</a><span class="age-note">Port notices for one of the largest transshipment hubs. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.portofrotterdam.com/en/news-and-press-releases" target="_blank" rel="noopener noreferrer">Port of Rotterdam - news and press releases</a><span class="age-note">European gateway port: operational news. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.cbp.gov/trade" target="_blank" rel="noopener noreferrer">US Customs and Border Protection - trade</a><span class="age-note">US import requirements, customs notices. Checked 2026-12-11.</span></li>
+      <li><a href="https://taxation-customs.ec.europa.eu/" target="_blank" rel="noopener noreferrer">European Commission - Taxation and Customs Union</a><span class="age-note">EU customs rules and notices. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.wcoomd.org/" target="_blank" rel="noopener noreferrer">World Customs Organization</a><span class="age-note">Customs standards, classification and valuation material. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.fedex.com/en-us/service-alerts.html" target="_blank" rel="noopener noreferrer">FedEx service alerts</a><span class="age-note">Carrier's own public service-alert page. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.dhl.com/global-en/home/tracking/service-updates.html" target="_blank" rel="noopener noreferrer">DHL service updates</a><span class="age-note">Carrier's own public service-update page. Checked 2026-12-11.</span></li>
+    </ul>
+    <p class="hint" style="margin-block-start:10px">If a carrier publishes an API or paid data feed, this offline page cannot use it. Wiring one in would mean a server, a key and licence terms, which this tool deliberately does not have.</p>
   </section>
 
-  <section class="content-section">
-    <h2 class="section-heading" data-i18n="howTitle">How to use</h2>
-    <p class="section-subtitle" data-i18n="howSubtitle">Follow these simple steps to compare shipping opportunities.</p>
-    <div class="info-card">
-      <ol class="steps">
-        <li data-i18n="step1">Search for a shipping route, departure port, destination, or regional supplier using the search field.</li>
-        <li data-i18n="step2">Filter routes by their disruption status to identify stable, warning, or critical corridors.</li>
-        <li data-i18n="step3">Sort the results by container price, estimated transit time, disruption level, or origin.</li>
-        <li data-i18n="step4">Compare the estimated shipping costs and transit times to find potentially suitable alternatives.</li>
-        <li data-i18n="step5">Save promising opportunities to your personal list for later review. Your selections stay in this browser.</li>
-        <li data-i18n="step6">Contact the relevant freight provider or supplier to verify availability, actual quotations, customs requirements, and delivery conditions.</li>
-      </ol>
-    </div>
+  <section class="card">
+    <h2>FAQ</h2>
+    <p class="hint"><strong>Does it alert me about disruptions?</strong><br>No. It has no network access and bundles no alert feed, so it cannot tell you a port is congested. It stores what you log, filters it, and adds up the expected delays you typed.</p>
+    <p class="hint"><strong>Where do the events come from?</strong><br>From you. Every event is typed by a person, with the date you learned of it and the source you read. The sources section lists official pages to check yourself.</p>
+    <p class="hint"><strong>Is my log sent anywhere?</strong><br>No. There are no network requests, no analytics and no accounts. The log lives in this browser profile on this device, so export it if you want a copy you control.</p>
   </section>
-
-  <section class="content-section">
-    <h2 class="section-heading" data-i18n="exampleTitle">Real example</h2>
-    <p class="section-subtitle" data-i18n="exampleSubtitle">An illustrative comparison for a small importer shipping goods from Asia to Europe.</p>
-    <div class="info-card">
-      <p data-i18n="exampleIntro">Imagine an importer moving one 40ft container of merchandise from Shanghai to Rotterdam. The usual Suez route is facing disruption, so the importer considers an alternative route around the Cape of Good Hope.</p>
-
-      <div class="example-grid">
-        <div class="example-box">
-          <small data-i18n="normalRoute">Alternative route: Cape of Good Hope</small>
-          <strong>$3,800</strong>
-          <span class="muted" data-i18n="normalDays">Estimated transit: 38 days</span>
-        </div>
-        <div class="example-box">
-          <small data-i18n="usualRoute">Usual route: Suez Canal</small>
-          <strong>$2,900</strong>
-          <span class="muted" data-i18n="usualDays">Estimated transit: 30 days</span>
-        </div>
-      </div>
-
-      <div class="saving" data-i18n="exampleResult">Comparison: The alternative route costs $900 more per container and takes approximately 8 additional days. The importer must weigh the extra cost against the risk of disruption and potential delivery delays.</div>
-
-      <p class="muted" style="font-size:11px;margin-bottom:0" data-i18n="exampleDisclaimer">These numbers are hypothetical and intended to demonstrate the comparison process, not to represent current freight market rates.</p>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <h2 class="section-heading" data-i18n="faqTitle">Frequently asked questions</h2>
-    <p class="section-subtitle" data-i18n="faqSubtitle">Important information about using the shipping tracker.</p>
-
-    <div class="faq-list">
-      <details>
-        <summary data-i18n="faqQ1">What does this shipping tracker do?</summary>
-        <p data-i18n="faqA1">It organizes sample shipping disruptions, freight costs, alternative routes, estimated transit times, and regional sourcing opportunities in one searchable interface.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ2">Are the shipping prices live?</summary>
-        <p data-i18n="faqA2">No. The included prices are illustrative demonstration data. They are not live carrier quotations and should be verified with freight providers.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ3">How can I compare alternative shipping routes?</summary>
-        <p data-i18n="faqA3">Search for a route, filter by disruption status, and compare estimated transit times and container prices.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ4">Can I save shipping opportunities?</summary>
-        <p data-i18n="faqA4">Yes. Use the Save button on any result to add it to your locally stored saved list. You can remove individual entries or clear the list.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ5">Does this tool provide customs or shipping advice?</summary>
-        <p data-i18n="faqA5">It provides general planning information and illustrative comparisons, not professional logistics, customs, legal, or financial advice. Verify all information with qualified providers.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <h2 class="section-heading" data-i18n="relatedTitle">Related tools</h2>
-    <p class="section-subtitle" data-i18n="relatedSubtitle">Explore other free tools available on Adawat.</p>
-
-    <div class="related-grid">
-      <a class="related-card" href="gold-currency-monitor.html">
-        <strong data-i18n="related1Title">Gold & Currency Tracker</strong>
-        <span data-i18n="related1Description">Explore gold prices and currency exchange comparisons.</span>
-      </a>
-      <a class="related-card" href="immigration-directory.html">
-        <strong data-i18n="related2Title">Migration & Visa Guides</strong>
-        <span data-i18n="related2Description">Explore immigration, work visa, and relocation information.</span>
-      </a>
-      <a class="related-card" href="preparedness-planner.html">
-        <strong data-i18n="related3Title">Family Emergency Planner</strong>
-        <span data-i18n="related3Description">Organize essential household emergency preparations.</span>
-      </a>
-      <a class="related-card" href="service-status.html">
-        <strong data-i18n="related4Title">Service Outage Monitor</strong>
-        <span data-i18n="related4Description">Explore service availability and outage information.</span>
-      </a>
-    </div>
-  </section>
-
 </main>
-
 <footer>
-  <div class="container">
-    <strong>Adawat</strong>
-    <p data-i18n="footerText">Free browser tools designed to make everyday decisions easier.</p>
-    <span>© <span id="year">2026</span> Adawat. <span data-i18n="rights">All rights reserved.</span></span>
-  </div>
+  <div class="wrap">Runs entirely in this browser tab. No network requests, no analytics, no accounts, no fees. Your log is stored in this browser profile on this device only; export a copy to keep it safe.</div>
 </footer>
 
 <script>
-(function () {
+(function(){
   "use strict";
 
-  const data = [
-    {
-      id: 1, origin: "Shanghai, China", destination: "Rotterdam, Netherlands",
-      route: "Suez Canal", status: "Warning", days: 30, price: 2900,
-      supplier: "Turkey", type: "Asia – Europe"
-    },
-    {
-      id: 2, origin: "Shanghai, China", destination: "Rotterdam, Netherlands",
-      route: "Cape of Good Hope", status: "Stable", days: 38, price: 3800,
-      supplier: "Turkey", type: "Alternative corridor"
-    },
-    {
-      id: 3, origin: "Ningbo, China", destination: "Hamburg, Germany",
-      route: "Suez Canal", status: "Critical", days: 34, price: 4200,
-      supplier: "Poland", type: "Asia – Europe"
-    },
-    {
-      id: 4, origin: "Singapore", destination: "Jebel Ali, UAE",
-      route: "Indian Ocean", status: "Stable", days: 9, price: 1250,
-      supplier: "UAE", type: "Asia – Middle East"
-    },
-    {
-      id: 5, origin: "Mumbai, India", destination: "Jeddah, Saudi Arabia",
-      route: "Arabian Sea", status: "Stable", days: 12, price: 1650,
-      supplier: "Saudi Arabia", type: "South Asia – Gulf"
-    },
-    {
-      id: 6, origin: "Shanghai, China", destination: "Piraeus, Greece",
-      route: "Cape of Good Hope", status: "Warning", days: 35, price: 3450,
-      supplier: "Greece", type: "Asia – Mediterranean"
-    },
-    {
-      id: 7, origin: "Istanbul, Turkey", destination: "Alexandria, Egypt",
-      route: "Eastern Mediterranean", status: "Stable", days: 5, price: 850,
-      supplier: "Egypt", type: "Regional sourcing"
-    },
-    {
-      id: 8, origin: "Jebel Ali, UAE", destination: "Dammam, Saudi Arabia",
-      route: "Gulf Shipping", status: "Stable", days: 4, price: 700,
-      supplier: "Saudi Arabia", type: "Gulf regional"
-    },
-    {
-      id: 9, origin: "Rotterdam, Netherlands", destination: "Alexandria, Egypt",
-      route: "Mediterranean Sea", status: "Stable", days: 11, price: 1550,
-      supplier: "Egypt", type: "Europe – North Africa"
-    },
-    {
-      id: 10, origin: "Guangzhou, China", destination: "Dubai, UAE",
-      route: "Indian Ocean", status: "Warning", days: 22, price: 2550,
-      supplier: "UAE", type: "Asia – Gulf"
-    },
-    {
-      id: 11, origin: "Mersin, Turkey", destination: "Jeddah, Saudi Arabia",
-      route: "Red Sea", status: "Critical", days: 14, price: 2100,
-      supplier: "Saudi Arabia", type: "Mediterranean – Red Sea"
-    },
-    {
-      id: 12, origin: "Port Klang, Malaysia", destination: "Colombo, Sri Lanka",
-      route: "Indian Ocean", status: "Stable", days: 6, price: 950,
-      supplier: "Sri Lanka", type: "Regional Asia"
-    },
-    {
-      id: 13, origin: "Barcelona, Spain", destination: "Casablanca, Morocco",
-      route: "Western Mediterranean", status: "Stable", days: 7, price: 1100,
-      supplier: "Morocco", type: "Europe – North Africa"
-    },
-    {
-      id: 14, origin: "Busan, South Korea", destination: "Los Angeles, USA",
-      route: "Pacific Ocean", status: "Warning", days: 18, price: 3200,
-      supplier: "Mexico", type: "Asia – North America"
-    },
-    {
-      id: 15, origin: "Santos, Brazil", destination: "Antwerp, Belgium",
-      route: "Atlantic Ocean", status: "Critical", days: 26, price: 3900,
-      supplier: "Belgium", type: "South America – Europe"
-    },
-    {
-      id: 16, origin: "Mumbai, India", destination: "Mombasa, Kenya",
-      route: "Indian Ocean", status: "Stable", days: 13, price: 1750,
-      supplier: "Kenya", type: "South Asia – East Africa"
-    }
-  ];
-
-  const translations = {
-    en: {
-      headerCaption: "Free browser tools for everyday decisions",
-      eyebrow: "LOGISTICS & SUPPLY CHAIN",
-      mainTitle: "Shipping Disruption & Supply Chain Tracker",
-      heroDescription: "Explore shipping route disruptions, compare alternative freight costs, monitor estimated transit times, and identify regional sourcing opportunities in one place.",
-      statRoutes: "Tracked routes",
-      statDisruptions: "Disrupted routes",
-      statStable: "Stable routes",
-      statAverage: "Average container cost",
-      adLabel: "Advertisement",
-      adText: "Reserved advertising space",
-      trackerTitle: "Shipping intelligence dashboard",
-      trackerSubtitle: "Search, filter, and compare illustrative freight information across international trade routes.",
-      searchPlaceholder: "Search routes, ports, countries, or suppliers...",
-      allStatuses: "All statuses",
-      stableOption: "Stable",
-      warningOption: "Warning",
-      criticalOption: "Critical",
-      sortPrice: "Sort: Lowest price",
-      sortDays: "Sort: Fastest transit",
-      sortStatus: "Sort: Disruption level",
-      sortOrigin: "Sort: Origin",
-      clearFilters: "Clear filters",
-      currencyNote: "Illustrative USD prices per 40ft container",
-      routeHeader: "Route / Corridor",
-      statusHeader: "Status",
-      daysHeader: "Transit time",
-      priceHeader: "Container price",
-      supplierHeader: "Regional source",
-      actionHeader: "Action",
-      dataDisclaimer: "Demo data only: these prices, disruption levels, transit times, and sourcing examples are fictional planning estimates, not live market information or carrier quotations. Always obtain verified quotes before making decisions.",
-      savedTitle: "Saved opportunities",
-      savedSubtitle: "Keep useful routes and sourcing options for later comparison.",
-      clearSaved: "Clear saved list",
-      howTitle: "How to use",
-      howSubtitle: "Follow these simple steps to compare shipping opportunities.",
-      step1: "Search for a shipping route, departure port, destination, or regional supplier using the search field.",
-      step2: "Filter routes by their disruption status to identify stable, warning, or critical corridors.",
-      step3: "Sort the results by container price, estimated transit time, disruption level, or origin.",
-      step4: "Compare the estimated shipping costs and transit times to find potentially suitable alternatives.",
-      step5: "Save promising opportunities to your personal list for later review. Your selections stay in this browser.",
-      step6: "Contact the relevant freight provider or supplier to verify availability, actual quotations, customs requirements, and delivery conditions.",
-      exampleTitle: "Real example",
-      exampleSubtitle: "An illustrative comparison for a small importer shipping goods from Asia to Europe.",
-      exampleIntro: "Imagine an importer moving one 40ft container of merchandise from Shanghai to Rotterdam. The usual Suez route is facing disruption, so the importer considers an alternative route around the Cape of Good Hope.",
-      normalRoute: "Alternative route: Cape of Good Hope",
-      normalDays: "Estimated transit: 38 days",
-      usualRoute: "Usual route: Suez Canal",
-      usualDays: "Estimated transit: 30 days",
-      exampleResult: "Comparison: The alternative route costs $900 more per container and takes approximately 8 additional days. The importer must weigh the extra cost against the risk of disruption and potential delivery delays.",
-      exampleDisclaimer: "These numbers are hypothetical and intended to demonstrate the comparison process, not to represent current freight market rates.",
-      faqTitle: "Frequently asked questions",
-      faqSubtitle: "Important information about using the shipping tracker.",
-      faqQ1: "What does this shipping tracker do?",
-      faqA1: "It organizes sample shipping disruptions, freight costs, alternative routes, estimated transit times, and regional sourcing opportunities in one searchable interface.",
-      faqQ2: "Are the shipping prices live?",
-      faqA2: "No. The included prices are illustrative demonstration data. They are not live carrier quotations and should be verified with freight providers.",
-      faqQ3: "How can I compare alternative shipping routes?",
-      faqA3: "Search for a route, filter by disruption status, and compare estimated transit times and container prices.",
-      faqQ4: "Can I save shipping opportunities?",
-      faqA4: "Yes. Use the Save button on any result to add it to your locally stored saved list. You can remove individual entries or clear the list.",
-      faqQ5: "Does this tool provide customs or shipping advice?",
-      faqA5: "It provides general planning information and illustrative comparisons, not professional logistics, customs, legal, or financial advice. Verify all information with qualified providers.",
-      relatedTitle: "Related tools",
-      relatedSubtitle: "Explore other free tools available on Adawat.",
-      related1Title: "Gold & Currency Tracker",
-      related1Description: "Explore gold prices and currency exchange comparisons.",
-      related2Title: "Migration & Visa Guides",
-      related2Description: "Explore immigration, work visa, and relocation information.",
-      related3Title: "Family Emergency Planner",
-      related3Description: "Organize essential household emergency preparations.",
-      related4Title: "Service Outage Monitor",
-      related4Description: "Explore service availability and outage information.",
-      footerText: "Free browser tools designed to make everyday decisions easier.",
-      rights: "All rights reserved.",
-      lastUpdated: "Last updated",
-      results: "results",
-      save: "Save",
-      saved: "Saved",
-      remove: "Remove",
-      noResults: "No matching shipping routes found. Try changing your search or filters.",
-      noSaved: "You have not saved any opportunities yet.",
-      confirmClear: "Remove all saved opportunities?",
-      clearDone: "Saved list cleared.",
-      stable: "Stable",
-      warning: "Warning",
-      critical: "Critical",
-      days: "days",
-      container: "40ft container",
-      routeType: "Route type",
-      updatedValue: "December 11, 2026"
-    },
-
-    ar: {
-      headerCaption: "أدوات مجانية عبر المتصفح لاتخاذ قرارات يومية أفضل",
-      eyebrow: "الخدمات اللوجستية وسلاسل الإمداد",
-      mainTitle: "متتبع اضطرابات الشحن وسلاسل الإمداد",
-      heroDescription: "تابع اضطرابات طرق الشحن، وقارن تكاليف المسارات البديلة، وراقب أوقات النقل التقديرية، واكتشف فرص التوريد الإقليمية من مكان واحد.",
-      statRoutes: "مسارات الشحن المتاحة",
-      statDisruptions: "المسارات المتأثرة",
-      statStable: "المسارات المستقرة",
-      statAverage: "متوسط تكلفة الحاوية",
-      adLabel: "إعلان",
-      adText: "مساحة مخصصة للإعلانات",
-      trackerTitle: "لوحة معلومات الشحن",
-      trackerSubtitle: "ابحث وصنّف وقارن بيانات الشحن التوضيحية عبر مسارات التجارة الدولية.",
-      searchPlaceholder: "ابحث عن المسارات أو الموانئ أو الدول أو الموردين...",
-      allStatuses: "كل الحالات",
-      stableOption: "مستقر",
-      warningOption: "تحذير",
-      criticalOption: "حرج",
-      sortPrice: "الترتيب: أقل سعر",
-      sortDays: "الترتيب: أسرع وقت نقل",
-      sortStatus: "الترتيب: مستوى الاضطراب",
-      sortOrigin: "الترتيب: بلد الانطلاق",
-      clearFilters: "مسح عوامل التصفية",
-      currencyNote: "أسعار توضيحية بالدولار لحاوية 40 قدمًا",
-      routeHeader: "المسار / الممر الملاحي",
-      statusHeader: "الحالة",
-      daysHeader: "مدة النقل",
-      priceHeader: "سعر الحاوية",
-      supplierHeader: "مصدر إقليمي",
-      actionHeader: "الإجراء",
-      dataDisclaimer: "بيانات تجريبية فقط: الأسعار ومستويات الاضطراب ومدد النقل وأمثلة التوريد المعروضة تقديرات افتراضية للتخطيط وليست معلومات سوقية مباشرة أو عروض أسعار من شركات الشحن. احصل دائمًا على عروض أسعار مؤكدة قبل اتخاذ القرارات.",
-      savedTitle: "الفرص المحفوظة",
-      savedSubtitle: "احتفظ بالمسارات وخيارات التوريد المفيدة لمقارنتها لاحقًا.",
-      clearSaved: "مسح القائمة المحفوظة",
-      howTitle: "كيفية الاستخدام",
-      howSubtitle: "اتبع هذه الخطوات البسيطة لمقارنة فرص الشحن.",
-      step1: "ابحث عن مسار الشحن أو ميناء المغادرة أو الوجهة أو المورد الإقليمي باستخدام مربع البحث.",
-      step2: "صفِّ المسارات حسب حالة الاضطراب للتعرف على الممرات المستقرة أو التي تواجه تحذيرات أو مخاطر حرجة.",
-      step3: "رتّب النتائج حسب سعر الحاوية أو مدة النقل التقديرية أو مستوى الاضطراب أو بلد الانطلاق.",
-      step4: "قارن تكاليف الشحن ومدد النقل التقديرية للعثور على بدائل مناسبة محتملة.",
-      step5: "احفظ الفرص الواعدة في قائمتك الشخصية لمراجعتها لاحقًا. تظل اختياراتك محفوظة في هذا المتصفح.",
-      step6: "تواصل مع شركة الشحن أو المورد المعني للتحقق من التوافر والأسعار الفعلية ومتطلبات الجمارك وشروط التسليم.",
-      exampleTitle: "مثال تطبيقي",
-      exampleSubtitle: "مقارنة توضيحية لمستورد صغير يشحن بضائع من آسيا إلى أوروبا.",
-      exampleIntro: "لنفترض أن مستوردًا ينقل حاوية بضائع واحدة بطول 40 قدمًا من شنغهاي إلى روتردام. يواجه المسار المعتاد عبر قناة السويس اضطرابات، لذلك يفكر المستورد في استخدام مسار بديل حول رأس الرجاء الصالح.",
-      normalRoute: "المسار البديل: رأس الرجاء الصالح",
-      normalDays: "مدة النقل التقديرية: 38 يومًا",
-      usualRoute: "المسار المعتاد: قناة السويس",
-      usualDays: "مدة النقل التقديرية: 30 يومًا",
-      exampleResult: "المقارنة: يكلف المسار البديل 900 دولار إضافية لكل حاوية، ويستغرق نحو 8 أيام إضافية. يجب على المستورد موازنة التكلفة الإضافية مقابل مخاطر الاضطرابات واحتمال تأخر التسليم.",
-      exampleDisclaimer: "هذه الأرقام افتراضية وتهدف إلى توضيح طريقة المقارنة، ولا تمثل أسعار سوق الشحن الحالية.",
-      faqTitle: "الأسئلة الشائعة",
-      faqSubtitle: "معلومات مهمة حول استخدام متتبع الشحن.",
-      faqQ1: "ما وظيفة متتبع الشحن هذا؟",
-      faqA1: "ينظم بيانات تجريبية عن اضطرابات الشحن وتكاليف النقل والمسارات البديلة ومدد النقل التقديرية وفرص التوريد الإقليمية في واجهة واحدة قابلة للبحث.",
-      faqQ2: "هل أسعار الشحن محدثة لحظيًا؟",
-      faqA2: "لا. الأسعار الموجودة بيانات توضيحية تجريبية، وليست عروض أسعار مباشرة من شركات الشحن، ويجب التأكد منها لدى مزودي الخدمات.",
-      faqQ3: "كيف يمكنني مقارنة مسارات الشحن البديلة؟",
-      faqA3: "ابحث عن المسار المطلوب، ثم صفِّ النتائج حسب حالة الاضطراب وقارن مدد النقل التقديرية وأسعار الحاويات.",
-      faqQ4: "هل يمكنني حفظ فرص الشحن؟",
-      faqA4: "نعم. استخدم زر الحفظ في أي نتيجة لإضافتها إلى القائمة المحفوظة محليًا. يمكنك إزالة العناصر بشكل فردي أو مسح القائمة بالكامل.",
-      faqQ5: "هل تقدم الأداة استشارات جمركية أو نصائح شحن متخصصة؟",
-      faqA5: "تقدم الأداة معلومات عامة ومقارنات توضيحية، وليست استشارة مهنية في الخدمات اللوجستية أو الجمارك أو القانون أو التمويل. تحقق من المعلومات لدى مزودي الخدمات المؤهلين.",
-      relatedTitle: "أدوات ذات صلة",
-      relatedSubtitle: "اكتشف أدوات مجانية أخرى متاحة على أدوات.",
-      related1Title: "متتبع الذهب والعملات",
-      related1Description: "استكشف أسعار الذهب ومقارنات أسعار صرف العملات.",
-      related2Title: "أدلة الهجرة والتأشيرات",
-      related2Description: "استكشف معلومات الهجرة وتأشيرات العمل والانتقال.",
-      related3Title: "مخطط طوارئ الأسرة",
-      related3Description: "نظّم الاستعدادات المنزلية الأساسية لحالات الطوارئ.",
-      related4Title: "متتبع انقطاع الخدمات",
-      related4Description: "استكشف معلومات توافر الخدمات والانقطاعات.",
-      footerText: "أدوات مجانية عبر المتصفح لمساعدتك على اتخاذ قرارات يومية أفضل.",
-      rights: "جميع الحقوق محفوظة.",
-      lastUpdated: "آخر تحديث",
-      results: "نتيجة",
-      save: "حفظ",
-      saved: "محفوظ",
-      remove: "إزالة",
-      noResults: "لم يتم العثور على مسارات شحن مطابقة. حاول تغيير البحث أو عوامل التصفية.",
-      noSaved: "لم تقم بحفظ أي فرص حتى الآن.",
-      confirmClear: "هل تريد إزالة جميع الفرص المحفوظة؟",
-      clearDone: "تم مسح القائمة المحفوظة.",
-      stable: "مستقر",
-      warning: "تحذير",
-      critical: "حرج",
-      days: "يومًا",
-      container: "حاوية 40 قدمًا",
-      routeType: "نوع المسار",
-      updatedValue: "11 ديسمبر 2026"
-    }
+  var L = {
+    none: "Nothing logged yet. Add the first event above.",
+    openEvents: "Open events",
+    totalEvents: "Events in log",
+    delaySum: "Expected delay, open events",
+    highSev: "High severity, open",
+    byMode: "Open events by mode",
+    needDesc: "Add one line saying what happened.",
+    needDate: "Add the date you learned of it.",
+    confirmClear: "Delete every entry in this log? This cannot be undone.",
+    confirmOne: "Delete this entry?",
+    days: "days"
   };
 
-  const $ = id => document.getElementById(id);
-
-  let language = "en";
-  let savedIds = [];
-
-  try {
-    const stored = JSON.parse(localStorage.getItem("adawat_shipping_saved") || "[]");
-    if (Array.isArray(stored)) {
-      savedIds = stored.filter(id => data.some(item => item.id === id));
-    }
-  } catch (error) {
-    savedIds = [];
-  }
-
-  function t(key) {
-    return translations[language][key] || translations.en[key] || key;
-  }
-
-  function formatPrice(value) {
-    return "$" + value.toLocaleString("en-US");
-  }
-
-  function getStatusClass(status) {
-    return status.toLowerCase();
-  }
-
-  function getStatusLabel(status) {
-    const keys = {
-      Stable: "stable",
-      Warning: "warning",
-      Critical: "critical"
-    };
-    return t(keys[status]);
-  }
-
-  function renderStats() {
-    const disrupted = data.filter(item => item.status !== "Stable").length;
-    const stable = data.filter(item => item.status === "Stable").length;
-    const average = Math.round(data.reduce((sum, item) => sum + item.price, 0) / data.length);
-
-    $("totalRoutes").textContent = data.length;
-    $("disruptedRoutes").textContent = disrupted;
-    $("stableRoutes").textContent = stable;
-    $("averagePrice").textContent = formatPrice(average);
-  }
-
-  function getFilteredData() {
-    const query = $("searchInput").value.trim().toLowerCase();
-    const status = $("statusFilter").value;
-    const sort = $("sortSelect").value;
-
-    let results = data.filter(item => {
-      const searchable = [
-        item.origin,
-        item.destination,
-        item.route,
-        item.supplier,
-        item.type,
-        item.status
-      ].join(" ").toLowerCase();
-
-      const matchesQuery = !query || searchable.includes(query);
-      const matchesStatus = status === "all" || item.status === status;
-
-      return matchesQuery && matchesStatus;
+  var KEY = "ship.v1";
+  var state = { rows: [] };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
     });
+  };
+  var uid = function(){ return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+  var todayIso = function(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
 
-    const statusOrder = { Critical: 0, Warning: 1, Stable: 2 };
-
-    results.sort((a, b) => {
-      if (sort === "price") return a.price - b.price;
-      if (sort === "days") return a.days - b.days;
-      if (sort === "status") return statusOrder[a.status] - statusOrder[b.status];
-      if (sort === "origin") return a.origin.localeCompare(b.origin);
-      return 0;
-    });
-
-    return results;
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
   }
-
-  function renderResults() {
-    const results = getFilteredData();
-    const tbody = $("resultsBody");
-
-    $("resultCount").textContent = results.length + " " + t("results");
-
-    if (!results.length) {
-      tbody.innerHTML = '<tr><td colspan="6" class="empty">' + t("noResults") + '</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = results.map(item => {
-      const isSaved = savedIds.includes(item.id);
-
-      return `
-        <tr>
-          <td>
-            <span class="route-name">${escapeHTML(item.origin)} → ${escapeHTML(item.destination)}</span>
-            <span class="route-type">${escapeHTML(item.route)} · ${escapeHTML(item.type)}</span>
-          </td>
-          <td><span class="status status-${getStatusClass(item.status)}">${getStatusLabel(item.status)}</span></td>
-          <td>${item.days} ${t("days")}</td>
-          <td><span class="price">${formatPrice(item.price)}</span></td>
-          <td>${escapeHTML(item.supplier)}</td>
-          <td>
-            <button class="save-btn ${isSaved ? "saved" : ""}" data-save="${item.id}" type="button">
-              ${isSaved ? "✓ " + t("saved") : "+ " + t("save")}
-            </button>
-          </td>
-        </tr>
-      `;
-    }).join("");
-
-    tbody.querySelectorAll("[data-save]").forEach(button => {
-      button.addEventListener("click", () => {
-        toggleSaved(Number(button.dataset.save));
-      });
-    });
-  }
-
-  function renderSaved() {
-    const container = $("savedList");
-
-    if (!savedIds.length) {
-      container.innerHTML = '<div class="empty" style="grid-column:1/-1">' + t("noSaved") + '</div>';
-      return;
-    }
-
-    container.innerHTML = savedIds.map(id => {
-      const item = data.find(entry => entry.id === id);
-      if (!item) return "";
-
-      return `
-        <div class="saved-item">
-          <div>
-            <strong>${escapeHTML(item.origin)} → ${escapeHTML(item.destination)}</strong>
-            <small>${escapeHTML(item.route)} · ${formatPrice(item.price)} · ${item.days} ${t("days")}</small>
-          </div>
-          <button class="remove-btn" type="button" data-remove="${id}">${t("remove")}</button>
-        </div>
-      `;
-    }).join("");
-
-    container.querySelectorAll("[data-remove]").forEach(button => {
-      button.addEventListener("click", () => {
-        const id = Number(button.dataset.remove);
-        savedIds = savedIds.filter(saved => saved !== id);
-        persistSaved();
-        renderAll();
-      });
-    });
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[char]);
-  }
-
-  function persistSaved() {
+  function load(){
     try {
-      localStorage.setItem("adawat_shipping_saved", JSON.stringify(savedIds));
-    } catch (error) {
-      // The interface continues to work if local storage is unavailable.
-    }
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && Array.isArray(d.rows)) state.rows = d.rows;
+    } catch(e){}
   }
 
-  function toggleSaved(id) {
-    if (savedIds.includes(id)) {
-      savedIds = savedIds.filter(item => item !== id);
-    } else {
-      savedIds.push(id);
-    }
-
-    persistSaved();
-    renderAll();
+  function sevBadge(s){
+    var cls = s === "high" ? "b-bad" : s === "low" ? "b-neutral" : "b-warn";
+    return '<span class="badge ' + cls + '">' + esc(s) + "</span>";
+  }
+  function statusBadge(s){
+    return '<span class="badge ' + (s === "open" ? "b-warn" : "b-ok") + '">' + esc(s) + "</span>";
   }
 
-  function applyLanguage() {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-      const key = element.dataset.i18n;
-      if (translations[language][key]) {
-        element.textContent = translations[language][key];
+  function filtered(){
+    var q = $("#q").value.trim().toLowerCase();
+    var st = $("#fltStatus").value, md = $("#fltMode").value;
+    return state.rows.filter(function(r){
+      if(st && r.status !== st) return false;
+      if(md && r.mode !== md) return false;
+      if(q){
+        var hay = [r.carrier, r.from, r.to, r.type, r.desc, r.src, r.ref].join(" ").toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
       }
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-      const key = element.dataset.i18nPlaceholder;
-      element.placeholder = t(key);
-    });
-
-    $("languageToggle").textContent = language === "en" ? "العربية AR" : "English EN";
-
-    $("lastUpdated").textContent = t("lastUpdated") + ": " + t("updatedValue");
-
-    renderAll();
+      return true;
+    }).sort(function(a, b){ return (b.date || "").localeCompare(a.date || ""); });
   }
 
-  function renderAll() {
-    renderStats();
-    renderResults();
-    renderSaved();
+  function renderStats(){
+    var open = state.rows.filter(function(r){ return r.status === "open"; });
+    var delay = open.reduce(function(n, r){ return n + (parseInt(r.delay, 10) || 0); }, 0);
+    var high = open.filter(function(r){ return r.sev === "high"; }).length;
+    $("#stats").innerHTML =
+      '<div class="stat"><div class="n">' + open.length + '</div><div class="k">' + esc(L.openEvents) + "</div></div>" +
+      '<div class="stat"><div class="n">' + state.rows.length + '</div><div class="k">' + esc(L.totalEvents) + "</div></div>" +
+      '<div class="stat"><div class="n">' + delay + '</div><div class="k">' + esc(L.delaySum) + "</div></div>" +
+      '<div class="stat"><div class="n">' + high + '</div><div class="k">' + esc(L.highSev) + "</div></div>";
+    var modes = ["sea","air","road","rail","multimodal"];
+    var counts = modes.map(function(m){ return { m: m, n: open.filter(function(r){ return r.mode === m; }).length }; });
+    var max = Math.max.apply(null, counts.map(function(c){ return c.n; }).concat([1]));
+    $("#bars").innerHTML = counts.map(function(c){
+      return '<div class="bar"><span>' + esc(c.m) + '</span><span class="track"><span class="fill" style="width:' +
+        Math.round((c.n / max) * 100) + '%"></span></span><span class="mono">' + c.n + "</span></div>";
+    }).join("");
   }
 
-  $("searchInput").addEventListener("input", renderResults);
-  $("statusFilter").addEventListener("change", renderResults);
-  $("sortSelect").addEventListener("change", renderResults);
+  function renderTable(){
+    var rows = filtered();
+    $("#tbl").hidden = rows.length === 0;
+    $("#empty").hidden = rows.length > 0;
+    $("#empty").textContent = state.rows.length ? "No entries match those filters." : L.none;
+    $("#tbody").innerHTML = rows.map(function(r){
+      return "<tr data-id=\"" + esc(r.id) + "\">" +
+        '<td class="mono">' + esc(r.date || "") + "</td>" +
+        "<td>" + esc(r.carrier || "-") + "</td>" +
+        '<td class="mono">' + esc(r.mode) + "</td>" +
+        "<td>" + esc((r.from || "?") + " &rarr; " + (r.to || "?")) + "</td>" +
+        "<td>" + esc(r.type) + "</td>" +
+        "<td>" + sevBadge(r.sev) + "</td>" +
+        '<td class="mono">' + (r.delay === "" || r.delay == null ? "-" : esc(r.delay)) + "</td>" +
+        "<td>" + statusBadge(r.status) + "</td>" +
+        "<td>" + esc(r.desc) + "</td>" +
+        '<td style="max-width:220px"><span class="age-note">' + esc(r.src || "no source noted") + (r.srcDate ? " &middot; " + esc(r.srcDate) : "") + "</span></td>" +
+        '<td style="white-space:nowrap"><button class="tiny" data-toggle="' + esc(r.id) + '" type="button">' + (r.status === "open" ? "Resolve" : "Reopen") + "</button> " +
+        '<button class="tiny danger" data-del="' + esc(r.id) + '" type="button">Delete</button></td>' +
+      "</tr>";
+    }).join("");
+  }
 
-  $("resetButton").addEventListener("click", () => {
-    $("searchInput").value = "";
-    $("statusFilter").value = "all";
-    $("sortSelect").value = "price";
-    renderResults();
+  function render(){ renderStats(); renderTable(); }
+
+  $("#f").addEventListener("submit", function(e){
+    e.preventDefault();
+    var desc = $("#fDesc").value.trim();
+    var date = $("#fDate").value;
+    var err = !date ? L.needDate : (!desc ? L.needDesc : "");
+    $("#err").textContent = err;
+    if(err) return;
+    state.rows.push({
+      id: uid(), date: date, carrier: $("#fCarrier").value.trim(), mode: $("#fMode").value,
+      from: $("#fFrom").value.trim(), to: $("#fTo").value.trim(), type: $("#fType").value,
+      sev: $("#fSev").value, delay: $("#fDelay").value, status: $("#fStatus").value,
+      ref: $("#fRef").value.trim(), desc: desc, src: $("#fSrc").value.trim(), srcDate: $("#fSrcDate").value
+    });
+    save();
+    $("#fDesc").value = ""; $("#fDelay").value = ""; $("#fRef").value = "";
+    render();
   });
 
-  $("clearSaved").addEventListener("click", () => {
-    if (!savedIds.length) return;
-
-    if (window.confirm(t("confirmClear"))) {
-      savedIds = [];
-      persistSaved();
-      renderAll();
+  $("#tbody").addEventListener("click", function(e){
+    var t = e.target.closest("[data-toggle]");
+    if(t){
+      var r = state.rows.find(function(x){ return x.id === t.getAttribute("data-toggle"); });
+      if(r){ r.status = r.status === "open" ? "resolved" : "open"; save(); render(); }
+      return;
+    }
+    var d = e.target.closest("[data-del]");
+    if(d){
+      if(!window.confirm(L.confirmOne)) return;
+      state.rows = state.rows.filter(function(x){ return x.id !== d.getAttribute("data-del"); });
+      save(); render();
     }
   });
 
-  $("languageToggle").addEventListener("click", () => {
-    language = language === "en" ? "ar" : "en";
-    applyLanguage();
+  $("#q").addEventListener("input", renderTable);
+  $("#fltStatus").addEventListener("change", renderTable);
+  $("#fltMode").addEventListener("change", renderTable);
+
+  function download(name, text, mime){
+    var blob = new Blob([text], { type: mime || "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  $("#btnCsv").addEventListener("click", function(){
+    var cols = ["date","carrier","mode","from","to","type","sev","delay","status","ref","desc","src","srcDate"];
+    var q = function(v){ var s = String(v == null ? "" : v); return '"' + s.replace(/"/g, '""') + '"'; };
+    var lines = [cols.join(",")].concat(filtered().map(function(r){ return cols.map(function(c){ return q(r[c]); }).join(","); }));
+    download("shipping-log-" + todayIso() + ".csv", lines.join("\r\n"), "text/csv");
+  });
+  $("#btnJson").addEventListener("click", function(){
+    download("shipping-log-" + todayIso() + ".json", JSON.stringify({ tool: "shipping-disruption-tracker", exported_at: new Date().toISOString(), rows: state.rows }, null, 2), "application/json");
+  });
+  $("#btnImport").addEventListener("click", function(){ $("#importFile").click(); });
+  $("#importFile").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var d = JSON.parse(String(rd.result));
+        var rows = d && Array.isArray(d.rows) ? d.rows : (Array.isArray(d) ? d : null);
+        if(!rows) throw new Error("shape");
+        rows.forEach(function(r){
+          if(!r || !r.date) return;
+          state.rows.push({
+            id: uid(), date: r.date, carrier: r.carrier || "", mode: r.mode || "sea",
+            from: r.from || "", to: r.to || "", type: r.type || "Other", sev: r.sev || "medium",
+            delay: r.delay == null ? "" : r.delay, status: r.status === "resolved" ? "resolved" : "open",
+            ref: r.ref || "", desc: r.desc || "", src: r.src || "", srcDate: r.srcDate || ""
+          });
+        });
+        save(); render();
+        $("#err").textContent = "Imported " + rows.length + " entr" + (rows.length === 1 ? "y" : "ies") + " from the file you picked.";
+      } catch(e){
+        $("#err").textContent = "That file could not be read as an export from this tool. Nothing was changed.";
+      }
+    };
+    rd.readAsText(f);
+    this.value = "";
+  });
+  $("#btnPrint").addEventListener("click", function(){ window.print(); });
+  $("#btnClearAll").addEventListener("click", function(){
+    if(!state.rows.length) return;
+    if(!window.confirm(L.confirmClear)) return;
+    state.rows = []; save(); render();
   });
 
-  $("year").textContent = new Date().getFullYear();
-
-  renderStats();
-  renderResults();
-  renderSaved();
-  applyLanguage();
-
+  load();
+  $("#fDate").value = todayIso();
+  render();
 })();
 </script>
-
 </body>
 </html>
