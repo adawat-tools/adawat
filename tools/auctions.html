@@ -1,1798 +1,291 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Discover liquidation sales, public auctions, distressed business assets, and discounted commercial equipment. Search, filter, compare, and save auction opportunities by location and category.">
-  <title>Liquidation & Auction Tracker | Adawat</title>
-  <!-- Replace the placeholder domain with the real domain before publishing. -->
-  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/auctions.html">
-  <meta property="og:title" content="Liquidation & Auction Tracker | Adawat">
-  <meta property="og:description" content="Find public auctions, liquidation sales, and discounted business assets in one searchable directory.">
-  <meta property="og:type" content="website">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Liquidation & Auction Tracker",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "An offline-friendly directory for exploring demo liquidation listings, public auctions, and distressed commercial assets."
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المزادات والتصفيات العلنية: من أين تُنشر رسميًا وكيف تُقرأ شروطها</title>
+<style>
+  :root{
+    --ink:#16181a; --muted:#5a6068; --line:#d9d6cf; --bg:#fbfaf6; --card:#ffffff;
+    --accent:#0b5f4a; --warn:#7a4a00; --warnbg:#fff5e3; --warnline:#e3b168;
   }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is a liquidation auction?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A liquidation auction is a sale in which business assets, inventory, equipment, or property are offered to recover outstanding obligations or close operations."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are the listings on this tool real-time?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The current offline version uses illustrative demonstration listings. Always verify actual auction information with the official organizer."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I find restaurant and factory equipment?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Listings can be filtered by categories such as restaurant equipment, industrial machinery, vehicles, electronics, and office furniture."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How can I save an interesting auction?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Use the Save button on any listing. Saved listings remain in your browser using local storage until you remove them or clear the list."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I verify an auction before buying?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Contact the official auction organizer, confirm the legal ownership and sale conditions, inspect the assets, verify outstanding fees, and review payment and collection deadlines."
-        }
-      }
-    ]
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.9;
+    -webkit-text-size-adjust:100%;
   }
-  </script>
-
-  <style>
-    :root {
-      --bg: #f4f6fa;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --ink: #172235;
-      --muted: #718096;
-      --line: #e4e9f0;
-      --primary: #2457d6;
-      --primary-dark: #1945b3;
-      --green: #16845d;
-      --green-soft: #e7f6ef;
-      --orange: #bd7622;
-      --orange-soft: #fff4e4;
-      --red: #c34c4c;
-      --shadow: 0 8px 30px rgba(20,35,60,.055);
-      --radius: 15px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
-
-    .container {
-      width: min(1160px, calc(100% - 36px));
-      margin: auto;
-    }
-
-    header {
-      background: #111d30;
-      color: white;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .header-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      width: 39px;
-      height: 39px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      background: #2859d1;
-      color: white;
-      font-weight: 800;
-      font-size: 19px;
-    }
-
-    .brand-name {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: .3px;
-    }
-
-    .brand-subtitle {
-      display: block;
-      font-size: 10px;
-      color: #aebbd0;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .language-btn {
-      border: 1px solid #46546b;
-      background: transparent;
-      color: white;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-
-    .language-btn:hover { background: #26364f; }
-
-    .hero {
-      background: #111d30;
-      color: white;
-      padding: 45px 0 75px;
-    }
-
-    .hero-content { max-width: 730px; }
-
-    .eyebrow {
-      color: #9bb8ff;
-      text-transform: uppercase;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      margin-bottom: 13px;
-    }
-
-    h1 {
-      font-size: clamp(27px, 4vw, 39px);
-      line-height: 1.2;
-      margin: 0 0 15px;
-      letter-spacing: -.8px;
-    }
-
-    .hero p {
-      color: #bac6d9;
-      font-size: 15px;
-      max-width: 660px;
-      margin: 0;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 24px;
-    }
-
-    .hero-tag {
-      padding: 6px 11px;
-      border: 1px solid #35445e;
-      color: #d2def2;
-      border-radius: 30px;
-      font-size: 11px;
-    }
-
-    main { padding-bottom: 65px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-      margin-top: -37px;
-      position: relative;
-    }
-
-    .stat-card {
-      background: white;
-      padding: 19px 20px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .stat-value {
-      font-size: 27px;
-      line-height: 1.3;
-      font-weight: 800;
-      letter-spacing: -.5px;
-    }
-
-    .stat-note {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 3px;
-    }
-
-    .ad-slot {
-      margin: 24px 0;
-      min-height: 83px;
-      border: 1px dashed #c7d0df;
-      background: #eef1f6;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #8995a7;
-      text-align: center;
-      gap: 3px;
-    }
-
-    .ad-label {
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      font-weight: 800;
-    }
-
-    .ad-message { font-size: 12px; }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 23px;
-      margin-bottom: 20px;
-    }
-
-    .panel-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 19px;
-    }
-
-    h2 {
-      font-size: 19px;
-      margin: 0;
-      letter-spacing: -.3px;
-    }
-
-    h3 { margin: 0; }
-
-    .muted {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .updated {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .filters {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: #66758a;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      background: white;
-      border: 1px solid #dce3ed;
-      border-radius: 8px;
-      color: var(--ink);
-      outline: none;
-      min-width: 0;
-    }
-
-    .field input:focus, .field select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(36,87,214,.09);
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .toolbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: 1px solid #dce3ed;
-      background: white;
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .btn:hover { background: #f2f5fa; }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      color: white;
-    }
-
-    .btn-danger {
-      color: var(--red);
-      border-color: #f0dada;
-    }
-
-    .results-count {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .listings {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px;
-      padding-top: 17px;
-    }
-
-    .listing {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 17px;
-      transition: border-color .2s, transform .2s;
-      background: white;
-      min-width: 0;
-    }
-
-    .listing:hover {
-      border-color: #b6c8ed;
-      transform: translateY(-2px);
-    }
-
-    .listing-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .category {
-      color: var(--primary);
-      background: #edf2ff;
-      border-radius: 5px;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 8px;
-      display: inline-block;
-      margin-bottom: 9px;
-    }
-
-    .status {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
-
-    .status-upcoming {
-      color: var(--green);
-      background: var(--green-soft);
-    }
-
-    .status-active {
-      color: var(--orange);
-      background: var(--orange-soft);
-    }
-
-    .status-closed {
-      color: #687385;
-      background: #edf0f4;
-    }
-
-    .listing h3 {
-      font-size: 15px;
-      line-height: 1.45;
-      margin: 0 0 7px;
-    }
-
-    .listing-description {
-      color: var(--muted);
-      font-size: 11px;
-      min-height: 37px;
-      margin-bottom: 13px;
-    }
-
-    .listing-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 11px 0;
-      border-top: 1px solid #eef1f5;
-      border-bottom: 1px solid #eef1f5;
-    }
-
-    .meta-label {
-      color: #8994a5;
-      font-size: 10px;
-    }
-
-    .meta-value {
-      font-size: 12px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-
-    .listing-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 13px;
-    }
-
-    .price {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--green);
-    }
-
-    .save-btn {
-      border: 1px solid #dce4f2;
-      background: #f7f9fd;
-      border-radius: 7px;
-      padding: 7px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .save-btn.saved {
-      color: var(--green);
-      border-color: #c6e6d6;
-      background: var(--green-soft);
-    }
-
-    .demo-note {
-      margin-top: 16px;
-      background: #fff8e9;
-      color: #80632d;
-      border: 1px solid #f1e4c7;
-      border-radius: 8px;
-      padding: 11px 13px;
-      font-size: 11px;
-    }
-
-    .empty {
-      padding: 40px 15px;
-      text-align: center;
-      color: var(--muted);
-      grid-column: 1 / -1;
-    }
-
-    .empty-icon {
-      font-size: 29px;
-      margin-bottom: 8px;
-    }
-
-    .saved-panel { border-top: 3px solid var(--green); }
-
-    .saved-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .saved-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-    }
-
-    .saved-item-title {
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .saved-item-meta {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 3px;
-    }
-
-    .remove-btn {
-      background: none;
-      border: 0;
-      color: var(--red);
-      font-weight: 700;
-      font-size: 11px;
-      padding: 6px;
-    }
-
-    .content-section {
-      margin-top: 30px;
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 25px;
-    }
-
-    .content-section > h2 { margin-bottom: 17px; }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 17px;
-    }
-
-    .step {
-      display: flex;
-      gap: 13px;
-    }
-
-    .step-number {
-      flex: 0 0 29px;
-      width: 29px;
-      height: 29px;
-      display: grid;
-      place-items: center;
-      background: #edf2ff;
-      color: var(--primary);
-      font-weight: 800;
-      border-radius: 8px;
-    }
-
-    .step strong {
-      display: block;
-      margin-bottom: 3px;
-      font-size: 13px;
-    }
-
-    .step p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .example-box {
-      background: #f5f8ff;
-      border: 1px solid #e0e9fc;
-      border-radius: 12px;
-      padding: 19px;
-    }
-
-    .example-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .calculation {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 15px 0;
-    }
-
-    .calc-cell {
-      background: white;
-      border: 1px solid #e5ebf5;
-      border-radius: 9px;
-      padding: 12px;
-    }
-
-    .calc-cell span {
-      color: var(--muted);
-      font-size: 10px;
-      display: block;
-    }
-
-    .calc-cell strong {
-      display: block;
-      font-size: 17px;
-      margin-top: 4px;
-    }
-
-    .saving-result {
-      color: var(--green);
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .faq-item {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .faq-item:last-child { border-bottom: 0; }
-
-    .faq-question {
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .faq-answer {
-      color: var(--muted);
-      font-size: 12px;
-      margin: 0;
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .related-link {
-      display: block;
-      text-decoration: none;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 14px;
-      transition: border-color .2s;
-    }
-
-    .related-link:hover { border-color: var(--primary); }
-
-    .related-link strong {
-      display: block;
-      font-size: 12px;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .related-link span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    footer {
-      background: #111d30;
-      color: #b5c1d4;
-      padding: 25px 0;
-      font-size: 11px;
-      text-align: center;
-    }
-
-    footer strong { color: white; }
-
-    [dir="rtl"] {
-      font-family: Arial, Tahoma, sans-serif;
-    }
-
-    [dir="rtl"] .listing-top,
-    [dir="rtl"] .listing-footer,
-    [dir="rtl"] .saved-item,
-    [dir="rtl"] .toolbar,
-    [dir="rtl"] .toolbar-left,
-    [dir="rtl"] .header-inner {
-      direction: rtl;
-    }
-
-    [dir="rtl"] .step { flex-direction: row; }
-    [dir="rtl"] .brand { flex-direction: row; }
-    [dir="rtl"] .related-link { text-align: right; }
-    [dir="rtl"] .language-btn { font-family: Arial, Tahoma, sans-serif; }
-
-    @media (max-width: 760px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .filters { grid-template-columns: repeat(2, 1fr); }
-      .listings { grid-template-columns: 1fr; }
-      .hero { padding: 35px 0 65px; }
-    }
-
-    @media (max-width: 480px) {
-      .container { width: calc(100% - 24px); }
-      .header-inner { min-height: 65px; }
-      .brand-subtitle { font-size: 8px; }
-      .brand-name { font-size: 17px; }
-      .stats { gap: 8px; }
-      .stat-card { padding: 13px; }
-      .stat-value { font-size: 23px; }
-      .filters { grid-template-columns: 1fr; }
-      .panel, .content-section { padding: 16px; }
-      .steps, .related-grid { grid-template-columns: 1fr; }
-      .calculation { grid-template-columns: 1fr; }
-      .listing-description { min-height: auto; }
-    }
-  </style>
+  .wrap{max-width:880px;margin:0 auto;padding:22px 18px 64px}
+  header.doc{
+    background:var(--card); border:1px solid var(--line);
+    border-inline-start:7px solid var(--accent);
+    border-radius:10px; padding:18px 18px 14px; margin-bottom:22px;
+  }
+  header.doc h1{font-size:1.4rem; line-height:1.55; margin:0 0 10px}
+  .kicker{color:var(--accent); font-weight:700; font-size:.86rem; letter-spacing:.02em; margin:0 0 6px}
+  .headgrid{display:grid; gap:10px; grid-template-columns:1fr; margin-top:12px}
+  @media(min-width:700px){ .headgrid{grid-template-columns:1fr 1fr} }
+  .headbox{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fcfcfa}
+  .headbox h2{font-size:.9rem; margin:0 0 4px; color:var(--muted); font-weight:700}
+  .headbox p{margin:0; font-size:.95rem}
+  .datebar{margin-top:12px; font-size:.9rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:10px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:22px}
+  nav.toc h2{font-size:1rem;margin:0 0 8px}
+  nav.toc ol{margin:0;padding-inline-start:22px}
+  nav.toc li{margin:2px 0}
+  nav.toc a{color:var(--accent);text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section{margin:0 0 26px}
+  h2.sec{font-size:1.18rem; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line)}
+  h3{font-size:1.02rem; margin:18px 0 6px}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px; padding-inline-start:24px}
+  li{margin:4px 0}
+  a{color:#0a5b8a; word-break:break-word; overflow-wrap:anywhere}
+  .note{background:var(--warnbg); border:1px solid var(--warnline); border-radius:10px; padding:12px 14px; margin:0 0 18px}
+  .note strong{color:var(--warn)}
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; background:var(--card)}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:.9rem}
+  th,td{text-align:start; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line)}
+  th{background:#f2f0e9; font-size:.85rem; white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .u{font-size:.82rem; line-height:1.55; color:#0a4f7a}
+  .u span{display:block; color:var(--muted); font-size:.78rem; margin-top:2px}
+  ul.check{list-style:none; padding-inline-start:0}
+  ul.check li{position:relative; padding-inline-start:30px; margin:7px 0}
+  ul.check li::before{content:"\2610"; position:absolute; inset-inline-start:0; top:0; color:var(--accent); font-size:1.1rem}
+  .unk{background:#f6f4ee;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .unk h3{margin-top:0}
+  .steps{counter-reset:s; list-style:none; padding-inline-start:0}
+  .steps li{counter-increment:s; position:relative; padding-inline-start:38px; margin:10px 0}
+  .steps li::before{content:counter(s); position:absolute; inset-inline-start:0; top:2px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-size:.85rem; display:flex; align-items:center; justify-content:center}
+  footer{margin-top:34px; padding-top:14px; border-top:2px solid var(--line); color:var(--muted); font-size:.86rem}
+  .tag{display:inline-block; font-size:.76rem; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); background:#f7f6f1}
+
+  @media (max-width:620px){
+    .tblwrap{border:0; background:transparent; overflow:visible; border-radius:0}
+    table{min-width:0; display:block; width:100%}
+    thead{display:none}
+    tbody{display:block}
+    tr{display:block; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin:0 0 10px}
+    td{display:block; border:0; padding:3px 0; font-size:.92rem}
+    td::before{content:attr(data-l); display:block; font-size:.74rem; color:var(--muted); font-weight:700}
+    td.u{font-size:.86rem}
+  }
+  @media print{
+    body{background:#fff; font-size:11.5pt; line-height:1.6}
+    .wrap{max-width:none; padding:0}
+    nav.toc{display:none}
+    a{color:#000; text-decoration:none}
+    .tblwrap{overflow:visible; border:0}
+    table{min-width:0; font-size:8.5pt}
+    th{background:#eee}
+    section{break-inside:avoid}
+  }
+</style>
 </head>
-
 <body>
+<div class="wrap">
 
-<header>
-  <div class="container header-inner">
-    <div class="brand">
-      <div class="brand-mark">A</div>
-      <div>
-        <div class="brand-name">Adawat</div>
-        <span class="brand-subtitle" data-i18n="brandSubtitle">FREE BROWSER TOOLS</span>
-      </div>
+<header class="doc">
+  <p class="kicker">دليل قراءة وثائق رسمية: لا شراء ولا متابعة</p>
+  <h1>المزادات والتصفيات العلنية: من ينشرها رسميًا، وما تقوله الشروط عادة، وما تتحقق منه قبل المزايدة</h1>
+  <div class="headgrid">
+    <div class="headbox">
+      <h2>ما هذا المستند</h2>
+      <p>دليل للوصول إلى إعلانات المزادات العلنية من مصادرها الرسمية في مصر، ولفهم ما تنص عليه كراسات الشروط عادة، وما يجب أن تتحقق منه بنفسك قبل أي مزايدة.</p>
     </div>
-
-    <div class="header-actions">
-      <button class="language-btn" id="languageToggle" type="button" aria-label="Switch language">العربية</button>
+    <div class="headbox">
+      <h2>ما ليس هذا المستند</h2>
+      <p>ليس منصة شراء، ولا يسجّلك في مزاد، ولا يشتري شيئًا، ولا ينشئ تنبيهًا، ولا يتابع أي مزاد أو موعد. لا يقدّر قيمة أي أصل، ولا يقول إن صفقة جيدة.</p>
     </div>
   </div>
+  <p class="datebar">تواريخ قراءة المصادر: <strong>11 ديسمبر 2026</strong>. المستند صورة ثابتة في هذا التاريخ؛ الإعلانات والمواعيد والأسعار تتغير بعده، والصفحات الرسمية هي المرجع.</p>
 </header>
 
-<section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="eyebrow" data-i18n="eyebrow">BUSINESS ASSET INTELLIGENCE</div>
-      <h1 data-i18n="heroTitle">Liquidation & Auction Tracker</h1>
-      <p data-i18n="heroDescription">
-        Discover discounted commercial equipment, distressed business assets, and public auction opportunities. Search by location, category, price, and sale date.
-      </p>
-      <div class="hero-tags">
-        <span class="hero-tag" data-i18n="tag1">Public Auctions</span>
-        <span class="hero-tag" data-i18n="tag2">Business Liquidations</span>
-        <span class="hero-tag" data-i18n="tag3">Used Equipment</span>
-        <span class="hero-tag" data-i18n="tag4">Free Search</span>
-      </div>
-    </div>
+<nav class="toc" aria-label="المحتويات">
+  <h2>المحتويات</h2>
+  <ol>
+    <li><a href="#who">من ينشر المزاد العلني في مصر</a></li>
+    <li><a href="#law">الإطار القانوني كما تذكره الجهات نفسها</a></li>
+    <li><a href="#find">كيف تجد إعلان المزاد</a></li>
+    <li><a href="#terms">ما تقوله الشروط عادة</a></li>
+    <li><a href="#check">ما تتحقق منه قبل المزايدة</a></li>
+    <li><a href="#steps">ما تتضمنه العملية عادة</a></li>
+    <li><a href="#gap">التصفية والمزادات القضائية</a></li>
+    <li><a href="#sources">المصادر الرسمية وتواريخ القراءة</a></li>
+    <li><a href="#unknown">ما لم أتحقق منه</a></li>
+  </ol>
+</nav>
+
+<section id="who">
+  <h2 class="sec">1. من ينشر المزاد العلني في مصر</h2>
+  <h3>الهيئة العامة للخدمات الحكومية (GAGS)</h3>
+  <p>صفحة الهيئة عن المزادات تشرح دورها بنصها: تخطيط ومتابعة وإعداد برامج البيع المختلفة بالمزاد العلني التي تفوّضها بها الجهات الحكومية، لأصناف السيارات والرواكد والخردة والمستغنى عنها، وكذلك الموجودة بالمنافذ الجمركية المختلفة، بالإضافة إلى العقارات والأراضي والمركبات المسلَّمة لجهاز مشروعات الخدمة الوطنية. أي أن الجهة البائعة في كثير من الحالات هي جهة حكومية، والهيئة تنفّذ البيع نيابة عنها.</p>
+  <p>الصفحة: gags.gov.eg/Auction، والموقع الرسمي: gags.gov.eg.</p>
+
+  <h3>مصلحة الجمارك المصرية</h3>
+  <p>تنشر المصلحة أخبارًا وإعلانات عن مزادات بيع البضائع المهملة والمصادرة والمتنازل عنها في المنافذ. صفحة الأخبار الرسمية: <a href="https://customs.gov.eg/Home/NewsList">customs.gov.eg/Home/NewsList</a>.</p>
+</section>
+
+<section id="law">
+  <h2 class="sec">2. الإطار القانوني كما تذكره الجهات نفسها</h2>
+  <ul>
+    <li>صفحة الهيئة العامة للخدمات الحكومية تشير إلى <strong>قانون التعاقدات الحكومية رقم 182 لسنة 2018</strong> ضمن موادها المنشورة.</li>
+    <li>وفي تقرير منشور على موقع مصلحة الجمارك عن جلسة مزاد (بتاريخ 9 سبتمبر 2023)، يُذكر أن البيع تم «وفقًا لأحكام القانون رقم 182 لسنة 2018 بشأن تنظيم التعاقدات التي تبرمها الجهات العامة ولائحته التنفيذية الصادرة بالقرار 692 لسنة 2019»، وأن الشراء في المزاد يتم «طبقًا للترتيب الوارد بكراسة الشروط».</li>
+  </ul>
+  <p>هذان المصدران يثبتان الإحالة إلى القانون، ولا يغنيان عن قراءة نص القانون ولائحته من مصدرهما الرسمي، وهو ما لم أفعله (انظر البند 9).</p>
+</section>
+
+<section id="find">
+  <h2 class="sec">3. كيف تجد إعلان المزاد</h2>
+  <ol class="steps">
+    <li><strong>ابدأ من الجهة، لا من محرك البحث.</strong> إعلان المزاد يُنشر على موقع الجهة التي تديره أو التي تفوّض به.</li>
+    <li><strong>الهيئة العامة للخدمات الحكومية:</strong> افتح الصفحة الرئيسية واقرأ المنشورات المؤرخة، وصفحة المزادات لمعرفة نطاق عمل الهيئة.</li>
+    <li><strong>مصلحة الجمارك:</strong> افتح <a href="https://customs.gov.eg/Home/NewsList">صفحة الأخبار</a> واقرأ الإعلانات المؤرخة، ومنها ما يخص المزادات.</li>
+    <li><strong>اقرأ الإعلان نفسه، لا عنوانه.</strong> الإعلان هو ما يحدد موعد الجلسة ومكانها والأصناف وثمن كراسة الشروط.</li>
+    <li><strong>احتفظ بنسخة.</strong> احفظ الإعلان والكراسة بتاريخ التنزيل؛ فالصفحة قد تتغير بعد الجلسة.</li>
+  </ol>
+  <div class="note">
+    <p><strong>تنبيه مهم:</strong> لم أتحقق من وجود فهرس واحد ثابت ومؤرخ لكل المزادات على أي من الموقعين. ما تحققت منه هو أن الإعلانات والأخبار المؤرخة هي القناة المنشورة، وأن صفحات مثل «المزادات» تشرح الدور ولا تعرض قائمة جلسات. لذلك: ابحث في الأبواب المؤرخة بنفسك، ولا تعتمد على هذا المستند كقائمة.</p>
   </div>
 </section>
 
-<main><div class="container"><div id="demoDataNotice" role="note" style="margin:14px 0 0;padding:12px 14px;border:1px solid #f0c36d;background:#fff8e6;border-radius:10px;font-size:13.5px;line-height:1.7;color:#5a4300"><b data-i18n="demoNoticeTitle">تنبيه: بيانات توضيحية فقط</b><span data-i18n="demoNoticeBody"> كل الإعلانات في الصفحة دي سجلات تجريبية (١٦ إعلانًا) معمولة لتجربة البحث والفلاتر. مفيش بيانات حية ولا إعلانات مزادات حقيقية، والأرقام والتواريخ والأسعار مش مؤكدة. تحقق من المصادر الرسمية قبل أي شراء أو دفع.</span></div></div>
-
-  <div class="container">
-
-    <section class="stats" aria-label="Statistics">
-      <div class="stat-card">
-        <div class="stat-label" data-i18n="statListings">Total Listings</div>
-        <div class="stat-value" id="totalListings">16</div>
-        <div class="stat-note" data-i18n="statListingsNote">Demo opportunities</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label" data-i18n="statCities">Cities Covered</div>
-        <div class="stat-value" id="totalCities">12</div>
-        <div class="stat-note" data-i18n="statCitiesNote">Across the sample dataset</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label" data-i18n="statActive">Active Auctions</div>
-        <div class="stat-value" id="activeAuctions">6</div>
-        <div class="stat-note" data-i18n="statActiveNote">Open or accepting bids</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label" data-i18n="statSaved">Saved Opportunities</div>
-        <div class="stat-value" id="savedCount">0</div>
-        <div class="stat-note" data-i18n="statSavedNote">Stored in this browser</div>
-      </div>
-    </section>
-
-    <div class="ad-slot">
-      <span class="ad-label" data-i18n="adLabel">ADVERTISEMENT</span>
-      <span class="ad-message" data-i18n="adMessage">Advertising space — reserved for future placements</span>
-    </div>
-
-    <section class="panel">
-      <div class="panel-heading">
-        <div>
-          <h2 data-i18n="explorerTitle">Auction & Liquidation Explorer</h2>
-          <div class="muted" data-i18n="explorerSubtitle">Explore commercial assets and upcoming sales.</div>
-        </div>
-        <div class="updated">
-          <span data-i18n="lastUpdated">Last updated:</span>
-          <strong id="lastUpdatedValue">Today</strong>
-        </div>
-      </div>
-
-      <div class="filters">
-        <div class="field">
-          <label data-i18n="searchLabel" for="searchInput">Search listings</label>
-          <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search equipment, city, or organizer...">
-        </div>
-
-        <div class="field">
-          <label data-i18n="categoryLabel" for="categoryFilter">Category</label>
-          <select id="categoryFilter">
-            <option value="all" data-i18n="allCategories">All categories</option>
-            <option value="restaurant" data-i18n="restaurant">Restaurant Equipment</option>
-            <option value="industrial" data-i18n="industrial">Industrial Machinery</option>
-            <option value="vehicles" data-i18n="vehicles">Vehicles</option>
-            <option value="electronics" data-i18n="electronics">Electronics</option>
-            <option value="office" data-i18n="office">Office Furniture</option>
-            <option value="retail" data-i18n="retail">Retail & Inventory</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label data-i18n="statusLabel" for="statusFilter">Auction status</label>
-          <select id="statusFilter">
-            <option value="all" data-i18n="allStatuses">All statuses</option>
-            <option value="upcoming" data-i18n="upcoming">Upcoming</option>
-            <option value="active" data-i18n="active">Active</option>
-            <option value="closed" data-i18n="closed">Closed</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label data-i18n="sortLabel" for="sortFilter">Sort by</label>
-          <select id="sortFilter">
-            <option value="date" data-i18n="sortDate">Auction date</option>
-            <option value="priceLow" data-i18n="sortPriceLow">Price: Low to high</option>
-            <option value="priceHigh" data-i18n="sortPriceHigh">Price: High to low</option>
-            <option value="name" data-i18n="sortName">Name A–Z</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <span class="results-count" id="resultsCount">16 listings found</span>
-          <button class="btn" id="clearFilters" type="button" data-i18n="clearFilters">Clear filters</button>
-        </div>
-        <button class="btn btn-primary" id="showSaved" type="button" data-i18n="viewSaved">View saved items</button>
-      </div>
-
-      <div class="listings" id="listingsContainer"></div>
-
-      <div class="demo-note">
-        <strong data-i18n="demoTitle">Important:</strong>
-        <span data-i18n="demoMessage">These are fictional demonstration records, not verified auction announcements. Check official sources before making payments or purchases.</span>
-      </div>
-    </section>
-
-    <section class="panel saved-panel" id="savedPanel">
-      <div class="panel-heading">
-        <div>
-          <h2 data-i18n="savedTitle">Your Saved Opportunities</h2>
-          <div class="muted" data-i18n="savedSubtitle">A separate list of listings you want to revisit.</div>
-        </div>
-        <button class="btn btn-danger" id="clearSaved" type="button" data-i18n="clearSaved">Clear saved list</button>
-      </div>
-      <div class="saved-list" id="savedList"></div>
-    </section>
-
-    <section class="content-section">
-      <h2 data-i18n="howTitle">How to use</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="step-number">1</span>
-          <div>
-            <strong data-i18n="step1Title">Search opportunities</strong>
-            <p data-i18n="step1Text">Enter a keyword, equipment name, city, or auction organizer to find relevant listings instantly.</p>
-          </div>
-        </div>
-
-        <div class="step">
-          <span class="step-number">2</span>
-          <div>
-            <strong data-i18n="step2Title">Apply filters</strong>
-            <p data-i18n="step2Text">Choose an equipment category and auction status to narrow down the available records.</p>
-          </div>
-        </div>
-
-        <div class="step">
-          <span class="step-number">3</span>
-          <div>
-            <strong data-i18n="step3Title">Compare prices</strong>
-            <p data-i18n="step3Text">Sort opportunities by estimated price or auction date to identify promising deals.</p>
-          </div>
-        </div>
-
-        <div class="step">
-          <span class="step-number">4</span>
-          <div>
-            <strong data-i18n="step4Title">Save interesting items</strong>
-            <p data-i18n="step4Text">Click Save to add a listing to your personal browser-based list. Remove individual items whenever necessary.</p>
-          </div>
-        </div>
-
-        <div class="step">
-          <span class="step-number">5</span>
-          <div>
-            <strong data-i18n="step5Title">Verify before bidding</strong>
-            <p data-i18n="step5Text">Contact the official organizer, inspect the assets, and review the legal terms before committing money.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section">
-      <h2 data-i18n="exampleTitle">Real example</h2>
-      <div class="example-box">
-        <div class="example-title" data-i18n="exampleSubtitle">Evaluating a restaurant equipment liquidation</div>
-        <p class="muted" data-i18n="exampleDescription">
-          Imagine a restaurant closing in Alexandria and selling a commercial kitchen package through a public auction.
-        </p>
-
-        <div class="calculation">
-          <div class="calc-cell">
-            <span data-i18n="exampleMarket">Estimated market value</span>
-            <strong>EGP 180,000</strong>
-          </div>
-          <div class="calc-cell">
-            <span data-i18n="exampleBid">Winning auction bid</span>
-            <strong>EGP 95,000</strong>
-          </div>
-          <div class="calc-cell">
-            <span data-i18n="exampleCosts">Transport and repairs</span>
-            <strong>EGP 15,000</strong>
-          </div>
-        </div>
-
-        <p class="saving-result">
-          <span data-i18n="exampleSavings">Estimated savings:</span>
-          EGP 70,000 (38.9%)
-        </p>
-
-        <p class="muted" data-i18n="exampleCaution">
-          Calculation: 180,000 − 95,000 − 15,000 = 70,000 EGP. This is an illustrative scenario, not a guaranteed saving or a verified sale.
-        </p>
-      </div>
-    </section>
-
-    <section class="content-section">
-      <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
-
-      <div class="faq-item">
-        <div class="faq-question" data-i18n="faqQ1">1. What is a liquidation auction?</div>
-        <p class="faq-answer" data-i18n="faqA1">A liquidation auction is a sale in which business assets, inventory, equipment, or property are offered to recover outstanding obligations or close operations.</p>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" data-i18n="faqQ2">2. Are the listings on this tool real-time?</div>
-        <p class="faq-answer" data-i18n="faqA2">No. The current offline version uses illustrative demonstration listings. Always verify actual auction information with the official organizer.</p>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" data-i18n="faqQ3">3. Can I find restaurant and factory equipment?</div>
-        <p class="faq-answer" data-i18n="faqA3">Yes. Listings can be filtered by categories such as restaurant equipment, industrial machinery, vehicles, electronics, and office furniture.</p>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" data-i18n="faqQ4">4. How can I save an interesting auction?</div>
-        <p class="faq-answer" data-i18n="faqA4">Use the Save button on any listing. Saved listings remain in your browser using local storage until you remove them or clear the list.</p>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" data-i18n="faqQ5">5. How do I verify an auction before buying?</div>
-        <p class="faq-answer" data-i18n="faqA5">Contact the official auction organizer, confirm the legal ownership and sale conditions, inspect the assets, verify outstanding fees, and review payment and collection deadlines.</p>
-      </div>
-    </section>
-
-    <section class="content-section">
-      <h2 data-i18n="relatedTitle">Related tools</h2>
-      <div class="related-grid">
-        <a class="related-link" href="gold-currency-monitor.html">
-          <strong data-i18n="related1Title">Business Cost Calculator</strong>
-          <span data-i18n="related1Text">Estimate the costs of launching and operating a small business.</span>
-        </a>
-
-        <a class="related-link" href="recession-proof-jobs.html">
-          <strong data-i18n="related2Title">Market Price Monitor</strong>
-          <span data-i18n="related2Text">Explore price movements and compare market values.</span>
-        </a>
-
-        <a class="related-link" href="micro-business-ideas.html">
-          <strong data-i18n="related3Title">Zero-Capital Project Planner</strong>
-          <span data-i18n="related3Text">Explore business ideas that require little or no initial capital.</span>
-        </a>
-
-        <a class="related-link" href="company-distress.html">
-          <strong data-i18n="related4Title">Corporate Distress Tracker</strong>
-          <span data-i18n="related4Text">Understand company financial distress and liquidation risks.</span>
-        </a>
-      </div>
-    </section>
-
+<section id="terms">
+  <h2 class="sec">4. ما تقوله الشروط عادة</h2>
+  <p>ما يلي مأخوذ من وصف منشور على موقع مصلحة الجمارك لجلسة مزاد جرت في سبتمبر 2023. هو وصف لجلسة واحدة، وليس نموذجًا لكل مزاد، والشروط الملزمة هي شروط الكراسة الخاصة بكل مزاد.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>البند</th><th>ما ذُكر في الوصف المنشور</th><th>ما يعنيه لك عمليًا</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="البند">كراسة الشروط</td>
+          <td data-l="ما ذُكر في الوصف المنشور">شراء كراسة المزاد شرط لدخول المزاد.</td>
+          <td data-l="ما يعنيه لك عمليًا">لا يمكنك المشاركة بالاعتماد على الإعلان وحده؛ الكراسة هي التي تحمل التفاصيل والالتزامات.</td>
+        </tr>
+        <tr>
+          <td data-l="البند">طريقة البيع</td>
+          <td data-l="ما ذُكر في الوصف المنشور">يباع كل لوط على حدة، ودون عمولة.</td>
+          <td data-l="ما يعنيه لك عمليًا">السعر والالتزامات تخص اللوط الذي ترسو عليه، لا الجلسة ككل.</td>
+        </tr>
+        <tr>
+          <td data-l="البند">التأمين</td>
+          <td data-l="ما ذُكر في الوصف المنشور">إذا لم يرسُ أي لوط على المشترك، يُسترد التأمين؛ وإذا رسا، يُخصم التأمين من سعر اللوط.</td>
+          <td data-l="ما يعنيه لك عمليًا">التأمين ليس رسم دخول ضائعًا، لكنه مرتبط بنتيجة الجلسة. اقرأ شروطه في الكراسة.</td>
+        </tr>
+        <tr>
+          <td data-l="البند">مصدر الأصناف</td>
+          <td data-l="ما ذُكر في الوصف المنشور">تنازلات ومصادرات المصلحة الواردة من الخارج.</td>
+          <td data-l="ما يعنيه لك عمليًا">طبيعة الأصل ومصدره تظهر في الكراسة، وهي التي تحدد ما تتحمله بعد الرسو.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-</main>
+  <p>المصدر: تقرير منشور على موقع مصلحة الجمارك بتاريخ 9 سبتمبر 2023، <a href="https://customs.gov.eg/Home/NewsDetail/95">customs.gov.eg/Home/NewsDetail/95</a>. وتقرير آخر بتاريخ 1 سبتمبر 2023، <a href="https://customs.gov.eg/Home/NewsDetail/97">customs.gov.eg/Home/NewsDetail/97</a>.</p>
+</section>
+
+<section id="check">
+  <h2 class="sec">5. ما تتحقق منه قبل المزايدة</h2>
+  <ul class="check">
+    <li><strong>من الجهة البائعة فعلًا،</strong> وبأي صفة تبيع (مالكة أم منفّذة لبيع نيابة عن جهة أخرى).</li>
+    <li><strong>الكراسة نفسها</strong> بإصدارها وتاريخها، لا ملخصًا عنها.</li>
+    <li><strong>قيمة التأمين وشروط استرداده</strong> ومتى يُصادر.</li>
+    <li><strong>هل البيع «كما هو»</strong> وما إذا كانت المعاينة شرطًا أو متاحة، وأين ومتى.</li>
+    <li><strong>ما يتحمله المشتري بعد الرسو:</strong> النقل، والتخليص، والرسوم، والضرائب، والإزالة من الموقع، والمواعيد.</li>
+    <li><strong>مواعيد السداد</strong> وما يترتب على التأخر فيه.</li>
+    <li><strong>حالة الأصل وما يثبته الفحص:</strong> أوراق الملكية، واللوحات، والفحص الفني، وسجل الأصل إن وُجد.</li>
+    <li><strong>ما لا تشمله الكراسة صراحة</strong> (توصيل، ضمان، إصلاح، إلغاء رسو).</li>
+    <li><strong>شروط الإلغاء أو التأجيل</strong> من جانب الجهة البائعة، وأثرها على التأمين.</li>
+    <li><strong>قنوات التواصل الرسمية</strong> المذكورة في الإعلان للاستفسار قبل الجلسة.</li>
+  </ul>
+  <div class="note">
+    <p><strong>ملاحظة على الأرقام:</strong> لا يذكر هذا المستند أي سعر أو تأمين أو رسم؛ فكل ذلك يخص كل مزاد على حدة ويُقرأ في كراسته. أي رقم تراه في صفحة قديمة لا يصلح لمزاد جديد.</p>
+  </div>
+</section>
+
+<section id="steps">
+  <h2 class="sec">6. ما تتضمنه العملية عادة</h2>
+  <ol class="steps">
+    <li>إعلان مؤرخ من الجهة، يحدد الجلسة والأصناف والشروط العامة.</li>
+    <li>شراء كراسة الشروط، وهي شرط للدخول بحسب ما نشرته المصلحة.</li>
+    <li>معاينة أو فحص بحسب ما تسمح به الكراسة.</li>
+    <li>تقديم التأمين بالطريقة التي تحددها الكراسة قبل الجلسة.</li>
+    <li>حضور الجلسة والمزايدة على اللوطات، لوطًا لوطًا.</li>
+    <li>الرسو: يُخصم التأمين من الثمن؛ وعدم الرسو: يُسترد التأمين بحسب الشروط.</li>
+    <li>السداد والتسليم وما يتبعهما من نقل وتخليص ورسوم، وفق الكراسة.</li>
+  </ol>
+  <p>هذه صورة عامة مبنية على ما سبق. التفاصيل الملزمة دائمًا في الكراسة والإعلان الخاصين بكل جلسة.</p>
+</section>
+
+<section id="gap">
+  <h2 class="sec">7. التصفية والمزادات القضائية</h2>
+  <p>«التصفية» و«البيع بالمزاد العلني» بحكم قضائي موضوعان مختلفان عن بيع فائض الجهات الحكومية، ولهما جهات وإجراءات مختلفة. لم أتحقق من مصدر رسمي منشور يصلح للاعتماد عليه في هذا الجزء، ولهذا لا يقدّم المستند أي رابط أو إجراء هنا بدلًا من التخمين.</p>
+  <p>ما تحققت منه يخص: بيع الأصناف الحكومية والمهمل الجمركي عبر الجهتين المذكورتين في البند 1.</p>
+</section>
+
+<section id="sources">
+  <h2 class="sec">8. المصادر الرسمية وتواريخ القراءة</h2>
+  <p>كلها جهات حكومية. لم يُستخدم أي خبر أو موقع وسيط أو صفحة إعلانات مدفوعة. تاريخ القراءة للجميع: 11 ديسمبر 2026.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>المصدر</th><th>النطاق</th><th>الرابط</th><th>ما يثبته</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="المصدر">الهيئة العامة للخدمات الحكومية: الصفحة الرئيسية</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط">www.gags.gov.eg/</td>
+          <td data-l="ما يثبته">الموقع الرسمي للهيئة والمنشورات المؤرخة، وإشارتها إلى قانون التعاقدات الحكومية 182/2018.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">الهيئة العامة للخدمات الحكومية: المزادات</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط">www.gags.gov.eg/Auction</td>
+          <td data-l="ما يثبته">نطاق عمل الهيئة في برامج البيع بالمزاد العلني نيابة عن الجهات الحكومية، والأصناف المشمولة.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">مصلحة الجمارك المصرية: الأخبار</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://customs.gov.eg/Home/NewsList">https://customs.gov.eg/Home/NewsList</a></td>
+          <td data-l="ما يثبته">القناة الرسمية المؤرخة التي تُنشر فيها الإعلانات والأخبار، ومنها ما يخص المزادات.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">مصلحة الجمارك: تقرير جلسة مزاد</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://customs.gov.eg/Home/NewsDetail/95">https://customs.gov.eg/Home/NewsDetail/95</a><span>9 سبتمبر 2023</span></td>
+          <td data-l="ما يثبته">الإحالة إلى القانون 182/2018 ولائحته (قرار 692/2019)، وشرط شراء الكراسة، والبيع لوطًا لوطًا دون عمولة، وقاعدة التأمين.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">مصلحة الجمارك: تقرير جلسة مزاد</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://customs.gov.eg/Home/NewsDetail/97">https://customs.gov.eg/Home/NewsDetail/97</a><span>1 سبتمبر 2023</span></td>
+          <td data-l="ما يثبته">مثال آخر على الإعلان/التقرير المؤرخ لجلسة مزاد على مهمل الجمارك.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="unknown">
+  <h2 class="sec">9. ما لم أتحقق منه</h2>
+  <div class="unk">
+    <h3>نقاط أُعلنها بدل أن أملأها</h3>
+    <ul>
+      <li><strong>فهرس مزادات ثابت ومؤرخ:</strong> لم أجد على الموقعين صفحة واحدة تجمع الجلسات القادمة بتواريخها. ما تحققت منه هو الإعلانات والأخبار المؤرخة. <span class="tag">غير محدد</span></li>
+      <li><strong>نص قانون التعاقدات الحكومية 182/2018 ولائحته:</strong> تحققت من الإحالة إليه في مصادر الجهتين، ولم أقرأ نصه من مصدره الرسمي. <span class="tag">غير مقروء</span></li>
+      <li><strong>المزادات القضائية وتصفية الشركات:</strong> لم أتحقق من مصدر رسمي منشور يصلح للاعتماد عليه. لا روابط ولا إجراءات هنا. <span class="tag">غير مغطى</span></li>
+      <li><strong>حالة أي جلسة أو أصل اليوم:</strong> لم أتحقق منها، والمستند لا يتابع شيئًا ولا ينبه إلى شيء. <span class="tag">غير محدد</span></li>
+      <li><strong>ملاحظة فنية عن الموقع:</strong> شهادة الأمان (HTTPS) لموقع الهيئة العامة للخدمات الحكومية لم تُقبل عند الفحص عبر المتصفح، وفتحت الصفحات عبر الرابط غير المشفّر (http) الذي يعمل. هذا لا يغيّر محتوى الصفحات، لكنه سبب لأن تتحقق من الرابط بنفسك قبل الاعتماد عليه. <span class="tag">ملاحظة فحص</span></li>
+      <li><strong>بلدان أخرى:</strong> لم تُقرأ. المستند يغطي مصر فقط. <span class="tag">غير مغطى</span></li>
+    </ul>
+  </div>
+</section>
 
 <footer>
-  <div class="container">
-    <strong>Adawat</strong> — <span data-i18n="footerText">Free browser tools for smarter decisions.</span>
-    <div style="margin-top:5px" data-i18n="footerDisclaimer">Demonstration data only. Always verify auction details with official sources.</div>
-  </div>
+  <p>أُعدّ هذا المستند بتاريخ 11 ديسمبر 2026، ومصادره الرسمية مذكورة بروابطها وتواريخ قراءتها. لا يبيع ولا يشتري ولا يسجّل في مزاد، ولا ينشئ تنبيهًا، ولا يتابع أي موعد. الشروط الملزمة هي شروط الكراسة والإعلان الخاصين بكل جلسة، وعند التعارض بين أي سطر هنا وتلك الشروط، فالكراسة هي المرجع.</p>
 </footer>
 
-<script>
-(function () {
-  "use strict";
-
-  const listings = [
-    {
-      id: 1,
-      title: "Commercial Kitchen Equipment Package",
-      category: "restaurant",
-      city: "Alexandria",
-      country: "Egypt",
-      price: 95000,
-      currency: "EGP",
-      date: "2026-12-18",
-      status: "upcoming",
-      organizer: "Commercial Asset Sales Office",
-      description: "Ovens, stainless steel counters, refrigerators, and commercial kitchen appliances."
-    },
-    {
-      id: 2,
-      title: "Industrial CNC Milling Machine",
-      category: "industrial",
-      city: "Cairo",
-      country: "Egypt",
-      price: 285000,
-      currency: "EGP",
-      date: "2026-12-14",
-      status: "active",
-      organizer: "Industrial Liquidation Services",
-      description: "Used CNC milling equipment from a manufacturing facility closure."
-    },
-    {
-      id: 3,
-      title: "Delivery Fleet Vehicles",
-      category: "vehicles",
-      city: "Giza",
-      country: "Egypt",
-      price: 320000,
-      currency: "EGP",
-      date: "2026-12-22",
-      status: "upcoming",
-      organizer: "Corporate Asset Recovery",
-      description: "Three commercial delivery vehicles offered as a liquidation lot."
-    },
-    {
-      id: 4,
-      title: "Office Computer and Electronics Lot",
-      category: "electronics",
-      city: "Cairo",
-      country: "Egypt",
-      price: 68000,
-      currency: "EGP",
-      date: "2026-12-12",
-      status: "active",
-      organizer: "Business Closure Auction Group",
-      description: "Desktop computers, monitors, printers, networking equipment."
-    },
-    {
-      id: 5,
-      title: "Restaurant Seating and Furniture",
-      category: "restaurant",
-      city: "Mansoura",
-      country: "Egypt",
-      price: 42000,
-      currency: "EGP",
-      date: "2026-12-25",
-      status: "upcoming",
-      organizer: "Public Liquidation Office",
-      description: "Dining tables, chairs, service counters, and display furniture."
-    },
-    {
-      id: 6,
-      title: "Warehouse Forklift and Handling Equipment",
-      category: "industrial",
-      city: "10th of Ramadan",
-      country: "Egypt",
-      price: 175000,
-      currency: "EGP",
-      date: "2026-12-11",
-      status: "active",
-      organizer: "Industrial Auctions Office",
-      description: "Forklift, pallet trucks, and warehouse handling equipment."
-    },
-    {
-      id: 7,
-      title: "Retail Store Shelving and Inventory",
-      category: "retail",
-      city: "Tanta",
-      country: "Egypt",
-      price: 35000,
-      currency: "EGP",
-      date: "2026-12-30",
-      status: "upcoming",
-      organizer: "Retail Closure Sales",
-      description: "Metal shelving, display units, and remaining shop fixtures."
-    },
-    {
-      id: 8,
-      title: "Executive Office Furniture",
-      category: "office",
-      city: "New Cairo",
-      country: "Egypt",
-      price: 56000,
-      currency: "EGP",
-      date: "2026-12-10",
-      status: "closed",
-      organizer: "Office Liquidation Department",
-      description: "Desks, meeting tables, office chairs, and storage cabinets."
-    },
-    {
-      id: 9,
-      title: "Commercial Bakery Machinery",
-      category: "restaurant",
-      city: "Cairo",
-      country: "Egypt",
-      price: 145000,
-      currency: "EGP",
-      date: "2027-01-05",
-      status: "upcoming",
-      organizer: "Commercial Property Liquidation",
-      description: "Industrial mixers, bakery ovens, dough equipment, and trays."
-    },
-    {
-      id: 10,
-      title: "Printing Press and Production Equipment",
-      category: "industrial",
-      city: "Shubra",
-      country: "Egypt",
-      price: 410000,
-      currency: "EGP",
-      date: "2026-12-16",
-      status: "active",
-      organizer: "Factory Asset Auctions",
-      description: "Printing machinery and related production equipment."
-    },
-    {
-      id: 11,
-      title: "Used Restaurant Refrigeration Units",
-      category: "restaurant",
-      city: "Hurghada",
-      country: "Egypt",
-      price: 49000,
-      currency: "EGP",
-      date: "2026-12-28",
-      status: "upcoming",
-      organizer: "Hospitality Equipment Sales",
-      description: "Commercial freezers, refrigerators, and cooling units."
-    },
-    {
-      id: 12,
-      title: "Company Passenger Vehicle",
-      category: "vehicles",
-      city: "Ismailia",
-      country: "Egypt",
-      price: 230000,
-      currency: "EGP",
-      date: "2026-12-13",
-      status: "active",
-      organizer: "Corporate Vehicle Liquidation",
-      description: "Previously used company passenger vehicle."
-    },
-    {
-      id: 13,
-      title: "Hotel Furniture Clearance",
-      category: "office",
-      city: "Sharm El Sheikh",
-      country: "Egypt",
-      price: 125000,
-      currency: "EGP",
-      date: "2027-01-09",
-      status: "upcoming",
-      organizer: "Hospitality Asset Recovery",
-      description: "Beds, bedside cabinets, wardrobes, desks, and lounge furniture."
-    },
-    {
-      id: 14,
-      title: "Electrical and Electronic Workshop Tools",
-      category: "electronics",
-      city: "Banha",
-      country: "Egypt",
-      price: 27000,
-      currency: "EGP",
-      date: "2026-12-08",
-      status: "closed",
-      organizer: "Workshop Closure Auctions",
-      description: "Testing devices, electrical tools, and repair equipment."
-    },
-    {
-      id: 15,
-      title: "Supermarket Refrigeration and Shelving",
-      category: "retail",
-      city: "Zagazig",
-      country: "Egypt",
-      price: 88000,
-      currency: "EGP",
-      date: "2026-12-20",
-      status: "active",
-      organizer: "Retail Business Recovery",
-      description: "Display refrigerators, checkout counters, and shelving units."
-    },
-    {
-      id: 16,
-      title: "Complete Small Factory Equipment Lot",
-      category: "industrial",
-      city: "Suez",
-      country: "Egypt",
-      price: 520000,
-      currency: "EGP",
-      date: "2027-01-12",
-      status: "upcoming",
-      organizer: "Factory Liquidation Office",
-      description: "Production machines, compressors, tools, and electrical equipment."
-    }
-  ];
-
-  const translations = {
-    en: {
-      brandSubtitle: "FREE BROWSER TOOLS",
-      eyebrow: "BUSINESS ASSET INTELLIGENCE",
-      heroTitle: "Liquidation & Auction Tracker",
-      heroDescription: "Discover discounted commercial equipment, distressed business assets, and public auction opportunities. Search by location, category, price, and sale date.",
-      tag1: "Public Auctions",
-      tag2: "Business Liquidations",
-      tag3: "Used Equipment",
-      tag4: "Free Search",
-      statListings: "Total Listings",
-      statListingsNote: "Demo opportunities",
-      statCities: "Cities Covered",
-      statCitiesNote: "Across the sample dataset",
-      statActive: "Active Auctions",
-      statActiveNote: "Open or accepting bids",
-      statSaved: "Saved Opportunities",
-      statSavedNote: "Stored in this browser",
-      adLabel: "ADVERTISEMENT",
-      adMessage: "Advertising space — reserved for future placements",
-      explorerTitle: "Auction & Liquidation Explorer",
-      explorerSubtitle: "Explore commercial assets and upcoming sales.",
-      lastUpdated: "Last updated:",
-      searchLabel: "Search listings",
-      searchPlaceholder: "Search equipment, city, or organizer...",
-      categoryLabel: "Category",
-      allCategories: "All categories",
-      restaurant: "Restaurant Equipment",
-      industrial: "Industrial Machinery",
-      vehicles: "Vehicles",
-      electronics: "Electronics",
-      office: "Office Furniture",
-      retail: "Retail & Inventory",
-      statusLabel: "Auction status",
-      allStatuses: "All statuses",
-      upcoming: "Upcoming",
-      active: "Active",
-      closed: "Closed",
-      sortLabel: "Sort by",
-      sortDate: "Auction date",
-      sortPriceLow: "Price: Low to high",
-      sortPriceHigh: "Price: High to low",
-      sortName: "Name A–Z",
-      clearFilters: "Clear filters",
-      viewSaved: "View saved items",
-      demoTitle: "Important:",
-      demoMessage: "These are fictional demonstration records, not verified auction announcements. Check official sources before making payments or purchases.",
-      savedTitle: "Your Saved Opportunities",
-      savedSubtitle: "A separate list of listings you want to revisit.",
-      clearSaved: "Clear saved list",
-      howTitle: "How to use",
-      step1Title: "Search opportunities",
-      step1Text: "Enter a keyword, equipment name, city, or auction organizer to find relevant listings instantly.",
-      step2Title: "Apply filters",
-      step2Text: "Choose an equipment category and auction status to narrow down the available records.",
-      step3Title: "Compare prices",
-      step3Text: "Sort opportunities by estimated price or auction date to identify promising deals.",
-      step4Title: "Save interesting items",
-      step4Text: "Click Save to add a listing to your personal browser-based list. Remove individual items whenever necessary.",
-      step5Title: "Verify before bidding",
-      step5Text: "Contact the official organizer, inspect the assets, and review the legal terms before committing money.",
-      exampleTitle: "Real example",
-      exampleSubtitle: "Evaluating a restaurant equipment liquidation",
-      exampleDescription: "Imagine a restaurant closing in Alexandria and selling a commercial kitchen package through a public auction.",
-      exampleMarket: "Estimated market value",
-      exampleBid: "Winning auction bid",
-      exampleCosts: "Transport and repairs",
-      exampleSavings: "Estimated savings:",
-      exampleCaution: "Calculation: 180,000 − 95,000 − 15,000 = 70,000 EGP. This is an illustrative scenario, not a guaranteed saving or a verified sale.",
-      faqTitle: "Frequently Asked Questions",
-      faqQ1: "1. What is a liquidation auction?",
-      faqA1: "A liquidation auction is a sale in which business assets, inventory, equipment, or property are offered to recover outstanding obligations or close operations.",
-      faqQ2: "2. Are the listings on this tool real-time?",
-      faqA2: "No. The current offline version uses illustrative demonstration listings. Always verify actual auction information with the official organizer.",
-      faqQ3: "3. Can I find restaurant and factory equipment?",
-      faqA3: "Yes. Listings can be filtered by categories such as restaurant equipment, industrial machinery, vehicles, electronics, and office furniture.",
-      faqQ4: "4. How can I save an interesting auction?",
-      faqA4: "Use the Save button on any listing. Saved listings remain in your browser using local storage until you remove them or clear the list.",
-      faqQ5: "5. How do I verify an auction before buying?",
-      faqA5: "Contact the official auction organizer, confirm the legal ownership and sale conditions, inspect the assets, verify outstanding fees, and review payment and collection deadlines.",
-      relatedTitle: "Related tools",
-      related1Title: "Business Cost Calculator",
-      related1Text: "Estimate the costs of launching and operating a small business.",
-      related2Title: "Market Price Monitor",
-      related2Text: "Explore price movements and compare market values.",
-      related3Title: "Zero-Capital Project Planner",
-      related3Text: "Explore business ideas that require little or no initial capital.",
-      related4Title: "Corporate Distress Tracker",
-      related4Text: "Understand company financial distress and liquidation risks.",
-      footerText: "Free browser tools for smarter decisions.",
-      footerDisclaimer: "Demonstration data only. Always verify auction details with official sources.",
-      save: "Save",
-      saved: "Saved",
-      remove: "Remove",
-      noResults: "No matching listings found.",
-      noSaved: "You have not saved any opportunities yet.",
-      listingsFound: "listings found",
-      city: "City",
-      auctionDate: "Auction date",
-      organizer: "Organizer",
-      price: "Estimated price",
-      today: "Today",
-      demoData: "Demo data",
-      clearConfirm: "Remove all saved listings from this browser?",
-      statusUpcoming: "Upcoming",
-      statusActive: "Active",
-      statusClosed: "Closed",
-      saveNotice: "Saved to your list.",
-      removeNotice: "Listing removed."
-    },
-    ar: {
-      brandSubtitle: "أدوات مجانية للمتصفح",
-      eyebrow: "ذكاء وتحليل الأصول التجارية",
-      heroTitle: "متتبع الأصول المتعثرة والمزادات العلنية",
-      heroDescription: "اكتشف المعدات التجارية المخفضة وأصول الشركات المتعثرة وفرص المزادات العلنية. ابحث حسب الموقع والفئة والسعر وتاريخ البيع.",
-      tag1: "مزادات علنية",
-      tag2: "تصفية الشركات",
-      tag3: "معدات مستعملة",
-      tag4: "بحث مجاني",
-      statListings: "إجمالي الإعلانات",
-      statListingsNote: "فرص تجريبية",
-      statCities: "المدن المشمولة",
-      statCitiesNote: "ضمن بيانات العرض",
-      statActive: "المزادات النشطة",
-      statActiveNote: "مفتوحة أو تقبل المزايدات",
-      statSaved: "الفرص المحفوظة",
-      statSavedNote: "مخزنة في هذا المتصفح",
-      adLabel: "مساحة إعلانية",
-      adMessage: "مساحة مخصصة للإعلانات المستقبلية",
-      explorerTitle: "مستكشف المزادات والتصفيات",
-      explorerSubtitle: "استكشف الأصول التجارية والمبيعات القادمة.",
-      lastUpdated: "آخر تحديث:",
-      searchLabel: "البحث في الإعلانات",
-      searchPlaceholder: "ابحث عن معدات أو مدينة أو جهة منظمة...",
-      categoryLabel: "الفئة",
-      allCategories: "كل الفئات",
-      restaurant: "معدات المطاعم",
-      industrial: "الآلات الصناعية",
-      vehicles: "المركبات",
-      electronics: "الإلكترونيات",
-      office: "أثاث المكاتب",
-      retail: "التجزئة والمخزون",
-      statusLabel: "حالة المزاد",
-      allStatuses: "كل الحالات",
-      upcoming: "قادم",
-      active: "نشط",
-      closed: "مغلق",
-      sortLabel: "ترتيب حسب",
-      sortDate: "تاريخ المزاد",
-      sortPriceLow: "السعر: من الأقل للأعلى",
-      sortPriceHigh: "السعر: من الأعلى للأقل",
-      sortName: "الاسم أبجديًا",
-      clearFilters: "مسح الفلاتر",
-      viewSaved: "عرض العناصر المحفوظة",
-      demoNoticeTitle: "تنبيه: بيانات توضيحية فقط", demoNoticeBody: " كل الإعلانات في الصفحة دي سجلات تجريبية (١٦ إعلانًا) معمولة لتجربة البحث والفلاتر. مفيش بيانات حية ولا إعلانات مزادات حقيقية، والأرقام والتواريخ والأسعار مش مؤكدة. تحقق من المصادر الرسمية قبل أي شراء أو دفع.", demoTitle: "تنبيه مهم:",
-      demoMessage: "هذه سجلات تجريبية افتراضية وليست إعلانات مزادات مؤكدة. تحقق من المصادر الرسمية قبل الدفع أو الشراء.",
-      savedTitle: "الفرص المحفوظة",
-      savedSubtitle: "قائمة مستقلة بالإعلانات التي تريد الرجوع إليها.",
-      clearSaved: "مسح القائمة المحفوظة",
-      howTitle: "كيفية الاستخدام",
-      step1Title: "ابحث عن الفرص",
-      step1Text: "أدخل كلمة بحث أو اسم معدة أو مدينة أو جهة منظمة للمزاد للعثور على الإعلانات المناسبة فورًا.",
-      step2Title: "استخدم الفلاتر",
-      step2Text: "اختر فئة المعدات وحالة المزاد لتضييق نطاق النتائج المتاحة.",
-      step3Title: "قارن الأسعار",
-      step3Text: "رتب الفرص حسب السعر التقديري أو تاريخ المزاد لاكتشاف الصفقات المناسبة.",
-      step4Title: "احفظ العناصر المهمة",
-      step4Text: "اضغط على زر الحفظ لإضافة الإعلان إلى قائمتك الخاصة في المتصفح. ويمكنك حذف أي عنصر منفرد.",
-      step5Title: "تحقق قبل المزايدة",
-      step5Text: "تواصل مع الجهة المنظمة الرسمية وافحص الأصول وراجع الشروط القانونية قبل دفع أي أموال.",
-      exampleTitle: "مثال عملي",
-      exampleSubtitle: "تقييم تصفية معدات مطعم",
-      exampleDescription: "لنفترض أن مطعمًا في الإسكندرية يغلق أبوابه ويعرض مجموعة معدات مطبخ تجاري للبيع من خلال مزاد علني.",
-      exampleMarket: "القيمة السوقية التقديرية",
-      exampleBid: "سعر الفوز بالمزاد",
-      exampleCosts: "النقل والإصلاحات",
-      exampleSavings: "التوفير التقديري:",
-      exampleCaution: "الحساب: 180,000 ناقص 95,000 ناقص 15,000 = 70,000 جنيه. هذا سيناريو توضيحي وليس توفيرًا مضمونًا أو عملية بيع مؤكدة.",
-      faqTitle: "الأسئلة الشائعة",
-      faqQ1: "1. ما المقصود بمزاد التصفية؟",
-      faqA1: "مزاد التصفية هو عملية بيع لأصول شركة أو مخزونها أو معداتها أو ممتلكاتها بهدف تسوية الالتزامات المالية أو إنهاء النشاط.",
-      faqQ2: "2. هل الإعلانات الموجودة في الأداة محدثة لحظيًا؟",
-      faqA2: "لا. تستخدم النسخة الحالية التي تعمل دون إنترنت إعلانات تجريبية توضيحية. تحقق دائمًا من معلومات المزاد الفعلية لدى الجهة المنظمة الرسمية.",
-      faqQ3: "3. هل يمكن العثور على معدات المطاعم والمصانع؟",
-      faqA3: "نعم. يمكن تصفية الإعلانات حسب فئات مثل معدات المطاعم والآلات الصناعية والمركبات والإلكترونيات وأثاث المكاتب.",
-      faqQ4: "4. كيف أحفظ إعلان مزاد مهمًا؟",
-      faqA4: "استخدم زر الحفظ في أي إعلان. تظل الإعلانات المحفوظة داخل متصفحك باستخدام التخزين المحلي حتى تحذفها أو تمسح القائمة.",
-      faqQ5: "5. كيف أتحقق من المزاد قبل الشراء؟",
-      faqA5: "تواصل مع الجهة المنظمة الرسمية، وتأكد من الملكية القانونية وشروط البيع، وافحص الأصول، وتحقق من الرسوم المستحقة ومواعيد الدفع والاستلام.",
-      relatedTitle: "أدوات ذات صلة",
-      related1Title: "حاسبة تكاليف الأعمال",
-      related1Text: "قدّر تكاليف تأسيس مشروع صغير وتشغيله.",
-      related2Title: "متتبع أسعار السوق",
-      related2Text: "استكشف تغيرات الأسعار وقارن القيم السوقية.",
-      related3Title: "مخطط المشاريع دون رأس مال",
-      related3Text: "اكتشف أفكار مشاريع تحتاج إلى رأس مال أولي قليل أو لا تحتاج إليه.",
-      related4Title: "متتبع تعثر الشركات",
-      related4Text: "افهم المخاطر المالية وتعثر الشركات واحتمالات التصفية.",
-      footerText: "أدوات مجانية للمتصفح لاتخاذ قرارات أكثر ذكاءً.",
-      footerDisclaimer: "بيانات تجريبية فقط. تحقق دائمًا من تفاصيل المزادات عبر المصادر الرسمية.",
-      save: "حفظ",
-      saved: "تم الحفظ",
-      remove: "حذف",
-      noResults: "لم يتم العثور على إعلانات مطابقة.",
-      noSaved: "لم تقم بحفظ أي فرص حتى الآن.",
-      listingsFound: "إعلان متاح",
-      city: "المدينة",
-      auctionDate: "تاريخ المزاد",
-      organizer: "الجهة المنظمة",
-      price: "السعر التقديري",
-      today: "اليوم",
-      demoData: "بيانات تجريبية",
-      clearConfirm: "هل تريد حذف جميع الإعلانات المحفوظة من هذا المتصفح؟",
-      statusUpcoming: "قادم",
-      statusActive: "نشط",
-      statusClosed: "مغلق",
-      saveNotice: "تمت إضافة الإعلان إلى قائمتك.",
-      removeNotice: "تم حذف الإعلان."
-    }
-  };
-
-  let currentLanguage = "en";
-  let savedItems = [];
-
-  try {
-    const stored = JSON.parse(localStorage.getItem("adawat_auction_saved") || "[]");
-    if (Array.isArray(stored)) savedItems = stored.filter(Number.isInteger);
-  } catch (error) {
-    savedItems = [];
-  }
-
-  const $ = id => document.getElementById(id);
-  const t = key => translations[currentLanguage][key] || key;
-
-  const categoryKeys = {
-    restaurant: "restaurant",
-    industrial: "industrial",
-    vehicles: "vehicles",
-    electronics: "electronics",
-    office: "office",
-    retail: "retail"
-  };
-
-  function formatNumber(value) {
-    return new Intl.NumberFormat(
-      currentLanguage === "ar" ? "ar-EG" : "en-US"
-    ).format(value);
-  }
-
-  function formatDate(value) {
-    const date = new Date(value + "T12:00:00");
-    return new Intl.DateTimeFormat(
-      currentLanguage === "ar" ? "ar-EG" : "en-GB",
-      { day: "numeric", month: "short", year: "numeric" }
-    ).format(date);
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
-
-  function persistSaved() {
-    try {
-      localStorage.setItem("adawat_auction_saved", JSON.stringify(savedItems));
-    } catch (error) {
-      console.warn("Local storage is unavailable.");
-    }
-  }
-
-  function getSavedListings() {
-    return listings.filter(item => savedItems.includes(item.id));
-  }
-
-  function updateStats() {
-    $("totalListings").textContent = formatNumber(listings.length);
-    $("totalCities").textContent = formatNumber(new Set(listings.map(item => item.city)).size);
-    $("activeAuctions").textContent = formatNumber(listings.filter(item => item.status === "active").length);
-    $("savedCount").textContent = formatNumber(savedItems.length);
-  }
-
-  function getFilteredListings() {
-    const search = $("searchInput").value.trim().toLowerCase();
-    const category = $("categoryFilter").value;
-    const status = $("statusFilter").value;
-    const sort = $("sortFilter").value;
-
-    let results = listings.filter(item => {
-      const searchable = [
-        item.title,
-        item.city,
-        item.country,
-        item.organizer,
-        item.description,
-        item.category
-      ].join(" ").toLowerCase();
-
-      return (!search || searchable.includes(search)) &&
-        (category === "all" || item.category === category) &&
-        (status === "all" || item.status === status);
-    });
-
-    results.sort((a, b) => {
-      if (sort === "priceLow") return a.price - b.price;
-      if (sort === "priceHigh") return b.price - a.price;
-      if (sort === "name") return a.title.localeCompare(b.title);
-      return a.date.localeCompare(b.date);
-    });
-
-    return results;
-  }
-
-  function renderListings() {
-    const results = getFilteredListings();
-    const container = $("listingsContainer");
-
-    $("resultsCount").textContent =
-      formatNumber(results.length) + " " + t("listingsFound");
-
-    if (!results.length) {
-      container.innerHTML = `
-        <div class="empty">
-          <div class="empty-icon">⌕</div>
-          <strong>${t("noResults")}</strong>
-        </div>`;
-      return;
-    }
-
-    container.innerHTML = results.map(item => {
-      const isSaved = savedItems.includes(item.id);
-      const statusKey = "status" + item.status.charAt(0).toUpperCase() + item.status.slice(1);
-
-      return `
-        <article class="listing">
-          <div class="listing-top">
-            <div>
-              <span class="category">${t(categoryKeys[item.category])}</span>
-              <h3>${escapeHTML(item.title)}</h3>
-            </div>
-            <span class="status status-${item.status}">${t(statusKey)}</span>
-          </div>
-
-          <div class="listing-description">${escapeHTML(item.description)}</div>
-
-          <div class="listing-meta">
-            <div>
-              <div class="meta-label">${t("city")}</div>
-              <div class="meta-value">${escapeHTML(item.city)}</div>
-            </div>
-            <div>
-              <div class="meta-label">${t("auctionDate")}</div>
-              <div class="meta-value">${formatDate(item.date)}</div>
-            </div>
-            <div>
-              <div class="meta-label">${t("organizer")}</div>
-              <div class="meta-value">${escapeHTML(item.organizer)}</div>
-            </div>
-            <div>
-              <div class="meta-label">${t("price")}</div>
-              <div class="meta-value">${formatNumber(item.price)} ${item.currency}</div>
-            </div>
-          </div>
-
-          <div class="listing-footer">
-            <div class="price">${formatNumber(item.price)} ${item.currency}</div>
-            <button
-              type="button"
-              class="save-btn ${isSaved ? "saved" : ""}"
-              data-save-id="${item.id}">
-              ${isSaved ? "✓ " + t("saved") : "+ " + t("save")}
-            </button>
-          </div>
-        </article>`;
-    }).join("");
-  }
-
-  function renderSaved() {
-    const container = $("savedList");
-    const saved = getSavedListings();
-
-    if (!saved.length) {
-      container.innerHTML = `<div class="empty">${t("noSaved")}</div>`;
-    } else {
-      container.innerHTML = saved.map(item => `
-        <div class="saved-item">
-          <div>
-            <div class="saved-item-title">${escapeHTML(item.title)}</div>
-            <div class="saved-item-meta">
-              ${escapeHTML(item.city)} · ${formatDate(item.date)} ·
-              ${formatNumber(item.price)} ${item.currency}
-            </div>
-          </div>
-          <button class="remove-btn" type="button" data-remove-id="${item.id}">
-            ${t("remove")}
-          </button>
-        </div>
-      `).join("");
-    }
-
-    updateStats();
-  }
-
-  function renderAll() {
-    renderListings();
-    renderSaved();
-  }
-
-  function toggleSaved(id) {
-    if (savedItems.includes(id)) {
-      savedItems = savedItems.filter(itemId => itemId !== id);
-    } else {
-      savedItems.push(id);
-    }
-
-    persistSaved();
-    renderAll();
-  }
-
-  function applyLanguage(language) {
-    currentLanguage = language;
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-      const key = element.dataset.i18n;
-      if (translations[language][key] !== undefined) {
-        element.textContent = translations[language][key];
-      }
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-      const key = element.dataset.i18nPlaceholder;
-      element.placeholder = translations[language][key] || "";
-    });
-
-    $("languageToggle").textContent = language === "en" ? "العربية" : "English";
-    $("lastUpdatedValue").textContent = t("today");
-    renderAll();
-  }
-
-  $("languageToggle").addEventListener("click", () => {
-    applyLanguage(currentLanguage === "en" ? "ar" : "en");
-  });
-
-  ["searchInput", "categoryFilter", "statusFilter", "sortFilter"].forEach(id => {
-    $(id).addEventListener(id === "searchInput" ? "input" : "change", renderListings);
-  });
-
-  $("clearFilters").addEventListener("click", () => {
-    $("searchInput").value = "";
-    $("categoryFilter").value = "all";
-    $("statusFilter").value = "all";
-    $("sortFilter").value = "date";
-    renderListings();
-  });
-
-  $("listingsContainer").addEventListener("click", event => {
-    const button = event.target.closest("[data-save-id]");
-    if (!button) return;
-
-    toggleSaved(Number(button.dataset.saveId));
-  });
-
-  $("savedList").addEventListener("click", event => {
-    const button = event.target.closest("[data-remove-id]");
-    if (!button) return;
-
-    toggleSaved(Number(button.dataset.removeId));
-  });
-
-  $("clearSaved").addEventListener("click", () => {
-    if (!savedItems.length) return;
-    if (!window.confirm(t("clearConfirm"))) return;
-
-    savedItems = [];
-    persistSaved();
-    renderAll();
-  });
-
-  $("showSaved").addEventListener("click", () => {
-    $("savedPanel").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  });
-
-  // Initial display: demo records are embedded, so no network is required.
-  applyLanguage("en");
-  updateStats();
-
-  const currentDate = new Date();
-  $("lastUpdatedValue").textContent =
-    new Intl.DateTimeFormat("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    }).format(currentDate);
-
-})();
-</script>
-
+</div>
 </body>
 </html>

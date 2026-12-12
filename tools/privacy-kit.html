@@ -1,1299 +1,603 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101c2b">
-<meta name="description" content="Explore practical digital security, privacy, encryption, offline communication, and device protection guides for journalists, travelers, businesses, and people in high-risk environments.">
-<meta name="keywords" content="digital security, online privacy, encryption, offline security, device protection, operational security, VPN, password security, data protection">
-<!-- Replace the placeholder domain with the real domain before publishing. -->
-<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/privacy-kit.html">
-<meta property="og:title" content="Digital Survival & Privacy Security Guides | Adawat">
-<meta property="og:description" content="Practical digital safety guides, privacy resources, encryption advice, and offline security tools.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://adawat.example/tools/idea-25.html">
-<title>Digital Survival & Privacy Security Guides | Adawat</title>
-
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Adawat Digital Survival and Privacy Guides",
-  "applicationCategory":"SecurityApplication",
-  "operatingSystem":"Any",
-  "offers":{
-    "@type":"Offer",
-    "price":"0",
-    "priceCurrency":"USD"
-  },
-  "description":"An offline-friendly directory of practical digital security and privacy guides."
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {
-      "@type":"Question",
-      "name":"What is digital operational security?",
-      "acceptedAnswer":{"@type":"Answer","text":"Digital operational security is the practice of protecting devices, accounts, communications, and personal information against unauthorized access and exposure."}
-    },
-    {
-      "@type":"Question",
-      "name":"Can I protect my phone without an internet connection?",
-      "acceptedAnswer":{"@type":"Answer","text":"Yes. You can use a strong screen lock, device encryption, offline backups, secure local file storage, and regularly review device permissions without an internet connection."}
-    },
-    {
-      "@type":"Question",
-      "name":"What is end-to-end encryption?",
-      "acceptedAnswer":{"@type":"Answer","text":"End-to-end encryption protects communication so that only the intended participants can read its contents, rather than intermediate service providers."}
-    },
-    {
-      "@type":"Question",
-      "name":"Does a VPN guarantee complete privacy?",
-      "acceptedAnswer":{"@type":"Answer","text":"No. A VPN can protect traffic between your device and its VPN server, but it cannot guarantee anonymity, prevent phishing, or protect a compromised device."}
-    },
-    {
-      "@type":"Question",
-      "name":"Can these guides be used offline?",
-      "acceptedAnswer":{"@type":"Answer","text":"Yes. This page includes embedded demonstration data and works without an internet connection. External resources require connectivity to access."}
-    }
-  ]
-}
-</script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الخصوصية الرقمية الدفاعي</title>
 <style>
-:root{
-  --bg:#f3f6fa;
-  --surface:#ffffff;
-  --surface2:#f7f9fc;
-  --text:#182538;
-  --muted:#728096;
-  --primary:#2563eb;
-  --primary-dark:#1d4ed8;
-  --border:#e4eaf2;
-  --green:#13865b;
-  --orange:#c47b20;
-  --red:#c34d4d;
-  --shadow:0 8px 30px rgba(20,40,70,.055);
-  --radius:15px;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:var(--primary);text-decoration:none}
-a:hover{text-decoration:underline}
-.container{width:min(1160px,92%);margin:auto}
-header{
-  background:#101c2b;
-  color:white;
-  padding:17px 0;
-}
-.header-inner{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-.brand{
-  font-size:25px;
-  font-weight:850;
-  letter-spacing:-1px;
-}
-.brand span{color:#68a1ff}
-.header-right{display:flex;align-items:center;gap:12px}
-.header-note{font-size:12px;color:#a9b8cb}
-.lang-btn{
-  border:1px solid #52647c;
-  background:#1d2c40;
-  color:white;
-  border-radius:9px;
-  padding:8px 14px;
-  font-weight:700;
-}
-.hero{
-  background:linear-gradient(125deg,#14263c,#203d62);
-  color:white;
-  padding:44px 0 39px;
-}
-.hero h1{
-  font-size:clamp(27px,4vw,43px);
-  line-height:1.2;
-  letter-spacing:-1.2px;
-  max-width:800px;
-  margin:0 0 15px;
-}
-.hero p{color:#c5d3e5;max-width:760px;margin:0;font-size:15px}
-.hero-label{
-  display:inline-block;
-  color:#a9cbff;
-  font-size:12px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:1.5px;
-  margin-bottom:12px;
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-top:-22px;
-  position:relative;
-  z-index:2;
-}
-.stat{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:17px;
-  box-shadow:var(--shadow);
-}
-.stat strong{display:block;font-size:25px;color:var(--primary)}
-.stat span{font-size:12px;color:var(--muted)}
-main{padding:28px 0 60px}
-.ad-slot{
-  border:1px dashed #b9c5d5;
-  border-radius:12px;
-  min-height:82px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  background:#edf1f6;
-  color:#8592a5;
-  margin-bottom:25px;
-  text-align:center;
-}
-.ad-slot strong{font-size:11px;letter-spacing:1.3px}
-.ad-slot span{font-size:12px}
-.section-heading{
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:12px;
-  margin:24px 0 16px;
-}
-.section-heading h2{font-size:21px;margin:0;letter-spacing:-.4px}
-.section-heading p{font-size:12px;color:var(--muted);margin:3px 0 0}
-.updated{font-size:12px;color:var(--muted)}
-.panel{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:20px;
-  box-shadow:var(--shadow);
-}
-.controls{
-  display:grid;
-  grid-template-columns:1fr 190px 170px auto;
-  gap:10px;
-  margin-bottom:18px;
-}
-.search-wrap{position:relative}
-.search-wrap span{
-  position:absolute;
-  left:13px;
-  top:10px;
-  color:var(--muted);
-}
-[dir="rtl"] .search-wrap span{left:auto;right:13px}
-input,select{
-  width:100%;
-  border:1px solid var(--border);
-  background:var(--surface2);
-  color:var(--text);
-  border-radius:9px;
-  padding:10px 12px;
-  outline:none;
-  min-width:0;
-}
-.search-wrap input{padding-left:37px}
-[dir="rtl"] .search-wrap input{padding-left:12px;padding-right:37px}
-input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.09)}
-.btn{
-  border:0;
-  border-radius:9px;
-  padding:10px 15px;
-  font-weight:700;
-  font-size:13px;
-}
-.btn-primary{background:var(--primary);color:white}
-.btn-primary:hover{background:var(--primary-dark)}
-.btn-light{background:#edf2f8;color:#43536b}
-.btn-danger{background:#fff0f0;color:var(--red)}
-.results-line{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:13px;
-}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:13px;
-}
-.guide{
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:17px;
-  background:white;
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  transition:.18s;
-}
-.guide:hover{border-color:#b6cbef;transform:translateY(-2px)}
-.guide-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-}
-.icon{
-  height:38px;
-  width:38px;
-  border-radius:10px;
-  background:#edf3ff;
-  display:grid;
-  place-items:center;
-  font-size:19px;
-  flex-shrink:0;
-}
-.tag{
-  background:#edf4ff;
-  color:#3768ad;
-  padding:4px 8px;
-  font-size:10px;
-  border-radius:30px;
-  font-weight:750;
-}
-.guide h3{font-size:15px;line-height:1.45;margin:13px 0 7px}
-.guide p{font-size:12px;color:var(--muted);margin:0 0 13px;flex:1}
-.guide-meta{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font-size:10px;
-  color:var(--muted);
-  padding-top:10px;
-  border-top:1px solid #eef1f5;
-  gap:8px;
-}
-.level{font-weight:750}
-.level-basic{color:var(--green)}
-.level-medium{color:var(--orange)}
-.level-advanced{color:var(--red)}
-.guide-actions{display:flex;gap:7px;margin-top:12px}
-.guide-actions button{flex:1;font-size:11px;padding:8px 5px}
-.save-btn{background:#edf3ff;color:#2757a3}
-.saved-btn{background:#e8f7ef;color:#13865b}
-.saved-panel{margin-top:25px}
-.saved-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:14px;
-}
-.saved-header h2{font-size:19px;margin:0}
-.saved-count{font-size:11px;color:var(--muted)}
-.saved-list{display:grid;gap:8px}
-.saved-item{
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:11px 13px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-.saved-item strong{font-size:13px}
-.saved-item small{display:block;color:var(--muted);font-size:10px}
-.remove-btn{
-  border:0;
-  background:#fff0f0;
-  color:var(--red);
-  border-radius:7px;
-  padding:6px 10px;
-  font-size:11px;
-}
-.empty{
-  text-align:center;
-  padding:25px 10px;
-  color:var(--muted);
-  font-size:13px;
-}
-.content-section{margin-top:38px}
-.content-section h2{font-size:22px;margin:0 0 14px}
-.content-section>p{font-size:14px;color:#5d6c80}
-.steps{display:grid;gap:11px;counter-reset:step}
-.step{
-  display:flex;
-  gap:13px;
-  align-items:flex-start;
-  background:white;
-  padding:15px;
-  border:1px solid var(--border);
-  border-radius:11px;
-}
-.step-number{
-  flex-shrink:0;
-  width:29px;height:29px;
-  background:#eaf1ff;color:var(--primary);
-  border-radius:9px;
-  display:grid;place-items:center;
-  font-weight:800;font-size:13px;
-}
-.step h3{font-size:14px;margin:0 0 3px}
-.step p{font-size:12px;color:var(--muted);margin:0}
-.example{
-  background:#fff;
-  border:1px solid var(--border);
-  border-left:4px solid var(--primary);
-  border-radius:12px;
-  padding:20px;
-}
-[dir="rtl"] .example{border-left:1px solid var(--border);border-right:4px solid var(--primary)}
-.example h3{margin:0 0 8px;font-size:16px}
-.example p{font-size:13px;color:#5d6c80}
-.example-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-top:15px;
-}
-.example-metric{
-  background:#f2f6fc;
-  border-radius:9px;
-  padding:12px;
-}
-.example-metric strong{display:block;color:var(--primary);font-size:21px}
-.example-metric span{font-size:11px;color:var(--muted)}
-.faq{display:grid;gap:9px}
-details{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:14px 16px;
-}
-summary{cursor:pointer;font-weight:700;font-size:13px}
-details p{font-size:12px;color:var(--muted);margin:10px 0 0}
-.related-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:11px;
-}
-.related{
-  padding:15px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:11px;
-}
-.related strong{font-size:13px;display:block;margin-bottom:5px}
-.related p{font-size:11px;color:var(--muted);margin:0 0 8px}
-.related a{font-size:11px;font-weight:750}
-.notice{
-  background:#fff8e9;
-  border:1px solid #f1dfb6;
-  color:#795b25;
-  border-radius:10px;
-  padding:13px 15px;
-  font-size:12px;
-  margin-top:18px;
-}
-footer{
-  background:#101c2b;
-  color:#aab9cb;
-  padding:25px 0;
-  font-size:11px;
-  text-align:center;
-}
-footer strong{color:white}
-.hidden{display:none!important}
-[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
-[dir="rtl"] .guide-meta{flex-direction:row}
-@media(max-width:850px){
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .controls{grid-template-columns:1fr 1fr}
-  .related-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:550px){
-  .container{width:93%}
-  .header-note{display:none}
-  .hero{padding:35px 0}
-  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
-  .stat{padding:12px}
-  .stat strong{font-size:22px}
-  .cards{grid-template-columns:1fr}
-  .controls{grid-template-columns:1fr 1fr}
-  .controls .search-wrap{grid-column:1/-1}
-  .controls button{grid-column:1/-1}
-  .section-heading{align-items:flex-start;flex-direction:column}
-  .example-grid{grid-template-columns:1fr}
-  .related-grid{grid-template-columns:1fr 1fr}
-  .panel{padding:13px}
-}
+  :root{
+    --ink:#251f21; --ink2:#585254; --hair:#eae9ea; --teal:#73a89a; --teal-ink:#3d6b60;
+    --red:#ed313e; --red-soft:#fdecee; --sand:#f4efec; --well:#faf8f7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#fff; color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;
+    font-size:15px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:18px 14px 64px}
+  header{padding:4px 0 2px}
+  .eyebrow{font-size:12px;color:var(--ink2);margin:0;letter-spacing:.06em}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 8px;letter-spacing:-.01em}
+  h2{font-size:18px;line-height:1.4;margin:0 0 2px}
+  h3{font-size:15px;margin:20px 0 8px}
+  p{margin:0 0 10px}
+  .lede{color:var(--ink2);font-size:14px;margin:0 0 8px}
+  .meta{font-size:12px;color:var(--ink2);margin:0}
+  .callout{
+    background:var(--well); border:1px solid var(--hair); border-radius:12px;
+    padding:12px 14px; margin:14px 0; font-size:13.5px; color:var(--ink2);
+  }
+  .callout strong{color:var(--ink)}
+  section{border:1px solid var(--hair);border-radius:14px;padding:14px;margin:14px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .sec-num{font-size:12px;color:var(--ink2);white-space:nowrap}
+  .row{
+    border-top:1px solid var(--hair); padding:10px 0;
+    display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between;
+  }
+  .row:first-of-type{border-top:0}
+  .row-main{display:flex;align-items:center;gap:10px;flex:1 1 190px;min-width:0}
+  .row-label{font-size:14px}
+  .inp{
+    font:inherit; font-size:15px; color:var(--ink); background:#fff;
+    border:1px solid #d9d6d7; border-radius:8px; padding:9px 10px; min-height:44px;
+    min-width:0; max-width:100%;
+  }
+  .inp:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .inp[type=date]{width:158px}
+  .inp[type=number]{width:110px}
+  .inp-sm{width:96px}
+  .field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+  .field > label{font-size:13px;color:var(--ink2)}
+  .inline{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0}
+  .chip{
+    display:inline-block; font-size:12px; line-height:1.5; padding:3px 9px; border-radius:999px;
+    border:1px solid var(--hair); color:var(--ink2); background:#fff; white-space:nowrap;
+  }
+  .chip-ok{border-color:#cfe3dd;background:#f1f7f5;color:var(--teal-ink)}
+  .chip-bad{border-color:#f6c9ce;background:var(--red-soft);color:#a5202a}
+  .chip-idle{color:var(--ink2)}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--hair);cursor:pointer}
+  .check:first-of-type{border-top:0}
+  .check input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--teal);flex:0 0 auto}
+  .check-label{display:block;font-size:14px}
+  .check-hint{display:block;font-size:12.5px;color:var(--ink2)}
+  .bar{height:8px;border-radius:999px;background:var(--sand);overflow:hidden;margin:6px 0 8px}
+  .bar > span{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .18s ease}
+  .progress-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2)}
+  .progress-line b{color:var(--ink);font-weight:600}
+  ul.tips{margin:6px 0 0;padding-inline-start:20px;color:var(--ink2);font-size:13.5px}
+  ul.tips li{margin:4px 0}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  button{
+    font:inherit;font-size:14px;min-height:44px;padding:10px 16px;border-radius:10px;
+    border:1px solid #d9d6d7;background:#fff;color:var(--ink);cursor:pointer
+  }
+  button:hover{border-color:var(--ink2)}
+  button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  textarea.out{
+    width:100%;font:inherit;font-size:13px;line-height:1.7;border:1px solid var(--hair);
+    border-radius:10px;padding:10px;background:var(--well);color:var(--ink);resize:vertical;min-height:120px
+  }
+  .note{font-size:12px;color:var(--ink2);margin:6px 0 0}
+  footer{border-top:1px solid var(--hair);margin-top:22px;padding-top:14px;font-size:12px;color:var(--ink2)}
+  .hide{display:none !important}
+  @media (max-width:420px){
+    h1{font-size:21px}
+    .inp[type=date]{width:100%}
+    .row{align-items:stretch}
+    .row .inp{flex:1 1 100%}
+  }
+  @media print{
+    body{font-size:12px}
+    section{break-inside:avoid;border-color:#ccc}
+    .no-print{display:none !important}
+  }
 </style>
 </head>
-
 <body>
+<div class="wrap">
 
-<header>
-  <div class="container header-inner">
-    <div class="brand">Adawat<span>.</span></div>
-    <div class="header-right">
-      <span class="header-note" data-i18n="headerNote">Free browser tools and practical guides</span>
-      <button class="lang-btn" id="languageToggle" type="button">العربية</button>
-    </div>
-  </div>
-</header>
+  <header>
+    <p class="eyebrow">دليل عملي قابل للتعديل</p>
+    <h1>دليل الخصوصية الرقمية الدفاعي</h1>
+    <p class="lede">تحديثات الأجهزة، النسخ الاحتياطي، وأمان الحساب. كل الحسابات والاختيارات بتتم جوه المتصفح على جهازك، بدون إنترنت وبدون إرسال أي بيانات.</p>
+    <p class="meta">آخر مراجعة للمحتوى: ١١ ديسمبر ٢٠٢٦ · يعمل بدون إنترنت · ملف واحد</p>
+  </header>
 
-<section class="hero">
-  <div class="container">
-    <span class="hero-label" data-i18n="heroLabel">DIGITAL SAFETY RESOURCE CENTER</span>
-    <h1 data-i18n="heroTitle">Digital Survival & Privacy Security Guides</h1>
-    <p data-i18n="heroDescription">Practical, accessible guidance for protecting your devices, personal information, communications, and digital identity in uncertain environments.</p>
+  <div class="callout">
+    <p style="margin:0"><strong>نطاق الدليل:</strong> دفاعي فقط، بيغطي التحديثات والنسخ الاحتياطي وحماية الحساب. مفيش فيه أي خطوة لاستغلال ثغرة، أو تجاوز حماية، أو إخفاء نشاط أو هوية، ومفيش أي أداة بتفتح حساب مش بتاعك.</p>
   </div>
-</section>
 
-<div class="container">
-  <div class="stats">
-    <div class="stat">
-      <strong id="totalGuides">16</strong>
-      <span data-i18n="statGuides">Security guides</span>
+  <section aria-labelledby="prog-h">
+    <div class="sec-head">
+      <h2 id="prog-h">الخطة كاملة</h2>
+      <span class="sec-num" data-progress-count>٠ من ١٧</span>
     </div>
-    <div class="stat">
-      <strong id="categoryCount">6</strong>
-      <span data-i18n="statCategories">Categories</span>
+    <div class="bar"><span data-progress-bar></span></div>
+    <div class="progress-line"><span>بنود مكتملة</span><b data-progress-pct>٠٪</b></div>
+    <p class="note">البنود بتتعدّ مكتملة لما تسجّل تاريخ حديث للتحديث، وتكمّل خطة النسخ الاحتياطي والجدولة واختبار الاستعادة، وتعلّم على بنود أمان الحساب.</p>
+  </section>
+
+  <section aria-labelledby="upd-h">
+    <div class="sec-head">
+      <h2 id="upd-h">١) التحديثات</h2>
+      <span class="sec-num">٦ بنود</span>
     </div>
-    <div class="stat">
-      <strong id="savedCountTop">0</strong>
-      <span data-i18n="statSaved">Saved guides</span>
+    <p class="lede">سجّل تاريخ آخر تحديث لكل جهاز أو برنامج، والدليل هيقولك المتأخر.</p>
+
+    <div class="inline">
+      <label for="upd-max" style="font-size:13px;color:var(--ink2)">أقصى مدة من غير تحديث (يوم)</label>
+      <input class="inp inp-sm" type="number" id="upd-max" min="1" max="365" step="1" value="30" data-upd-max inputmode="numeric">
     </div>
-    <div class="stat">
-      <strong>100%</strong>
-      <span data-i18n="statOffline">Offline demo ready</span>
+
+    <div class="row" data-upd="os-phone">
+      <div class="row-main"><label class="row-label" for="upd-os-phone">نظام تشغيل الموبايل</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-os-phone" data-upd-input>
     </div>
-  </div>
+    <div class="row" data-upd="os-pc">
+      <div class="row-main"><label class="row-label" for="upd-os-pc">نظام تشغيل الكمبيوتر</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-os-pc" data-upd-input>
+    </div>
+    <div class="row" data-upd="browser">
+      <div class="row-main"><label class="row-label" for="upd-browser">المتصفح</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-browser" data-upd-input>
+    </div>
+    <div class="row" data-upd="office">
+      <div class="row-main"><label class="row-label" for="upd-office">برامج المكتب وقراءة الملفات</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-office" data-upd-input>
+    </div>
+    <div class="row" data-upd="apps">
+      <div class="row-main"><label class="row-label" for="upd-apps">تطبيقات العمل الأساسية</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-apps" data-upd-input>
+    </div>
+    <div class="row" data-upd="network">
+      <div class="row-main"><label class="row-label" for="upd-network">الراوتر وأجهزة الشبكة</label><span class="chip chip-idle" data-upd-chip>مسجّلش</span></div>
+      <input class="inp" type="date" id="upd-network" data-upd-input>
+    </div>
+
+    <ul class="tips">
+      <li>فعّل التحديث التلقائي في نظام التشغيل والمتصفح، وخلي التحديث الأمني ياخد أولوية على أي شغل تاني.</li>
+      <li>راجع التحديثات مرة كل أسبوع، والتحديثات الحرجة فورًا.</li>
+      <li>الجهاز أو البرنامج اللي مابقاش بياخد تحديثات أمان بيتغيّر أو بيتشال من الشغل.</li>
+      <li>نزّل التحديث من داخل الجهاز أو من الموقع الرسمي للمنتج، مش من رابط في رسالة.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bak-h">
+    <div class="sec-head">
+      <h2 id="bak-h">٢) النسخ الاحتياطي</h2>
+      <span class="sec-num">٣ بنود</span>
+    </div>
+    <p class="lede">النسخة اللي ما اتجربتش استعادتها مش نسخة مؤكدة.</p>
+
+    <h3>خطة <span dir="ltr">3-2-1</span></h3>
+    <div class="inline">
+      <label for="bak-copies" style="font-size:13px;color:var(--ink2)">عدد النسخ</label>
+      <input class="inp inp-sm" type="number" id="bak-copies" min="0" max="20" step="1" value="1" data-bak-copies inputmode="numeric">
+      <label for="bak-media" style="font-size:13px;color:var(--ink2)">عدد أنواع الوسائط</label>
+      <input class="inp inp-sm" type="number" id="bak-media" min="0" max="10" step="1" value="1" data-bak-media inputmode="numeric">
+      <label class="check" style="border:0;padding:0;gap:8px">
+        <input type="checkbox" data-bak-offsite>
+        <span class="check-label">فيه نسخة خارج مكان الجهاز</span>
+      </label>
+    </div>
+    <p><span class="chip chip-idle" data-bak321-chip>مسجّلش</span> <span class="note" data-bak321-note style="display:inline"></span></p>
+
+    <h3>جدول النسخ</h3>
+    <div class="inline">
+      <label for="bak-last" style="font-size:13px;color:var(--ink2)">آخر نسخة احتياطية</label>
+      <input class="inp" type="date" id="bak-last" data-bak-last>
+      <label for="bak-every" style="font-size:13px;color:var(--ink2)">كل (يوم)</label>
+      <input class="inp inp-sm" type="number" id="bak-every" min="1" max="365" step="1" value="7" data-bak-every inputmode="numeric">
+    </div>
+    <p><span class="chip chip-idle" data-bak-sched-chip>مسجّلش</span> <span class="note" data-bak-sched-note style="display:inline"></span></p>
+
+    <h3>اختبار الاستعادة</h3>
+    <div class="inline">
+      <label for="bak-restore" style="font-size:13px;color:var(--ink2)">آخر اختبار استعادة</label>
+      <input class="inp" type="date" id="bak-restore" data-bak-restore>
+      <label for="bak-restore-every" style="font-size:13px;color:var(--ink2)">كل (يوم)</label>
+      <input class="inp inp-sm" type="number" id="bak-restore-every" min="1" max="730" step="1" value="90" data-bak-restore-every inputmode="numeric">
+    </div>
+    <p><span class="chip chip-idle" data-bak-test-chip>مسجّلش</span> <span class="note" data-bak-test-note style="display:inline"></span></p>
+
+    <ul class="tips">
+      <li>اختار ملف واحد مهم وجرّب استعادته فعليًا، مش مجرد إنك تشوف إن النسخة موجودة.</li>
+      <li>حدّد إيه اللي بيتنسخ (مستندات، صور، بيانات برامج) وإيه اللي مستبعد، وراجع القايمة كل شهر.</li>
+      <li>لو النسخة على حساب سحابي، فعّل المصادقة الثنائية عليه وخلي أكواد الاستعادة برّه الجهاز.</li>
+      <li>سجّل تاريخ اختبار الاستعادة هنا، وكرره على الأقل كل ٣ شهور.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sec-h">
+    <div class="sec-head">
+      <h2 id="sec-h">٣) أمان الحساب</h2>
+      <span class="sec-num">٨ بنود</span>
+    </div>
+    <p class="lede">الهدف إن حد ما يقدرش يدخل الحساب حتى لو عرف كلمة السر.</p>
+
+    <label class="check"><input type="checkbox" data-check="pm">
+      <span><span class="check-label">مدير كلمات مرور مستخدم، وكلمة سر مختلفة لكل حساب</span>
+      <span class="check-hint">مفتاح واحد قوي بيفتح الخزنة، ومش بيتكتب في رسالة ولا ملف.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="mfa-mail">
+      <span><span class="check-label">مصادقة ثنائية على البريد الإلكتروني</span>
+      <span class="check-hint">البريد هو مفتاح استرداد باقي الحسابات، فبيتأمّن الأول.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="mfa-money">
+      <span><span class="check-label">مصادقة ثنائية على الحسابات المالية وحسابات الدفع</span>
+      <span class="check-hint">الحساب اللي فيه فلوس أو بيانات دفع ليه أقوى خطوة تحقق متاحة.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="codes">
+      <span><span class="check-label">أكواد الاستعادة محفوظة أو مطبوعة برّه الجهاز</span>
+      <span class="check-hint">لو التليفون ضاع، الأكواد هي طريق الرجوع للحساب.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="devices">
+      <span><span class="check-label">مراجعة الأجهزة والجلسات النشطة، وخروج أي جهاز مش معروف</span>
+      <span class="check-hint">راجعها كل شهر، وبعد أي تغيير في فريق العمل.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="apps">
+      <span><span class="check-label">مراجعة التطبيقات والأذونات المرتبطة بالحساب</span>
+      <span class="check-hint">أي تطبيق مش مستخدم بيتشال، وأي إذن زيادة بيتراجع.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="recovery">
+      <span><span class="check-label">بريد ورقم استرداد محدّثين</span>
+      <span class="check-hint">رقم قديم أو بريد مقفول بيقفل طريق الاسترداد وقت المشكلة.</span></span></label>
+    <label class="check"><input type="checkbox" data-check="alerts">
+      <span><span class="check-label">تنبيهات تسجيل الدخول والتغييرات الحساسة مفعّلة</span>
+      <span class="check-hint">التنبيه بيوصلك وقت المحاولة، مش بعد ما يحصل الضرر.</span></span></label>
+
+    <h3>كلمات السر — إرشاد سريع</h3>
+    <ul class="tips">
+      <li>كلمة سر مختلفة لكل حساب، ومفتاح واحد طويل لمدير كلمات المرور.</li>
+      <li>مفتاح المدير يفضل خاص بيك: مش بيتشارك مع حد، ومش بيتكتب في رسالة ولا ملف مكشوف.</li>
+      <li>لو محتاج وصول بديل، استخدم خاصية الاسترداد أو الوصول في حالات الطوارئ الرسمية في مدير كلمات المرور، لو موجودة.</li>
+      <li>الأداة دي مش بتطلب منك تكتب كلمة سر ولا كود استعادة في أي خانة، ومفيش فيها خانة من النوع ده.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="out-h" class="no-print">
+    <div class="sec-head"><h2 id="out-h">ملخص للطباعة أو للمشاركة داخليًا</h2></div>
+    <div class="actions">
+      <button type="button" class="primary" data-act-summary>تجهيز الملخص</button>
+      <button type="button" data-act-copy>نسخ الملخص</button>
+      <button type="button" data-act-print>طباعة</button>
+      <button type="button" data-act-reset>تصفير البيانات</button>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="out">الملخص بيتجمّع من البنود اللي علّمتها فوق</label>
+      <textarea class="out" id="out" readonly data-out></textarea>
+    </div>
+    <p class="note" data-save-note>الحفظ المحلي جاهز.</p>
+  </section>
+
+  <footer>
+    كل الاختيارات والتواريخ بتتحفظ في متصفحك على الجهاز ده بس (تخزين محلي). مفيش سيرفر، ولا مكتبات خارجية، ولا إرسال لأي بيانات. لو مسحت بيانات المتصفح، البيانات دي بتروح، والملف بيفضل شغال من غيرها.
+  </footer>
 </div>
 
-<main class="container">
-
-  <div class="ad-slot" aria-label="Advertisement placeholder">
-    <strong data-i18n="adLabel">ADVERTISEMENT</strong>
-    <span data-i18n="adText">Advertisement placement reserved</span>
-  </div>
-
-  <section id="tool">
-    <div class="section-heading">
-      <div>
-        <h2 data-i18n="directoryTitle">Digital Security Guide Directory</h2>
-        <p data-i18n="directorySubtitle">Search, explore, and save practical security resources.</p>
-      </div>
-      <span class="updated"><span data-i18n="updatedLabel">Last updated:</span> <time datetime="2026-12-11">December 11, 2026</time></span>
-    </div>
-
-    <div class="panel">
-      <div class="controls">
-        <div class="search-wrap">
-          <span>⌕</span>
-          <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search guides, topics, or keywords..." aria-label="Search guides">
-        </div>
-
-        <select id="categoryFilter" aria-label="Filter category">
-          <option value="all" data-i18n="allCategories">All categories</option>
-          <option value="device" data-i18n="catDevice">Device security</option>
-          <option value="privacy" data-i18n="catPrivacy">Privacy and identity</option>
-          <option value="communication" data-i18n="catCommunication">Secure communication</option>
-          <option value="offline" data-i18n="catOffline">Offline connectivity</option>
-          <option value="data" data-i18n="catData">Data protection</option>
-          <option value="response" data-i18n="catResponse">Incident response</option>
-        </select>
-
-        <select id="sortFilter" aria-label="Sort guides">
-          <option value="default" data-i18n="sortDefault">Recommended order</option>
-          <option value="name" data-i18n="sortName">Name A–Z</option>
-          <option value="level" data-i18n="sortLevel">Difficulty</option>
-          <option value="category" data-i18n="sortCategory">Category</option>
-        </select>
-
-        <button class="btn btn-light" id="clearFilters" type="button" data-i18n="clearFilters">Clear filters</button>
-      </div>
-
-      <div class="results-line">
-        <span id="resultCount">16 guides found</span>
-        <span data-i18n="demoNotice">Embedded demonstration data · No live security feed</span>
-      </div>
-
-      <div class="cards" id="guideGrid"></div>
-
-      <div class="empty hidden" id="noResults" data-i18n="noResults">
-        No guides match your search. Try another keyword or category.
-      </div>
-    </div>
-
-    <div class="panel saved-panel">
-      <div class="saved-header">
-        <div>
-          <h2 data-i18n="savedTitle">Your Saved Guides</h2>
-          <span class="saved-count" id="savedSubtitle">0 saved items</span>
-        </div>
-        <button class="btn btn-danger" id="clearSaved" type="button" data-i18n="clearSaved">Clear saved list</button>
-      </div>
-      <div id="savedList" class="saved-list"></div>
-      <div class="empty hidden" id="emptySaved" data-i18n="emptySaved">You have not saved any guides yet.</div>
-    </div>
-  </section>
-
-  <div class="notice">
-    <strong data-i18n="safetyNoticeTitle">Important security notice:</strong>
-    <span data-i18n="safetyNotice">These resources are educational demonstrations, not real-time threat intelligence. Security needs differ by location and threat model. Verify information through trusted, current sources before making critical decisions. No tool can guarantee complete safety or anonymity.</span>
-  </div>
-
-  <section class="content-section" id="how-to">
-    <h2 data-i18n="howTitle">How to use</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">1</div>
-        <div>
-          <h3 data-i18n="step1Title">Identify your security priorities</h3>
-          <p data-i18n="step1Text">Determine whether you need device protection, secure communication, data encryption, or offline access.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-number">2</div>
-        <div>
-          <h3 data-i18n="step2Title">Search the guide directory</h3>
-          <p data-i18n="step2Text">Enter a keyword or select a category to find relevant guides. Sort the results to make browsing easier.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-number">3</div>
-        <div>
-          <h3 data-i18n="step3Title">Review difficulty and recommendations</h3>
-          <p data-i18n="step3Text">Check the difficulty level and read each guide's summary before deciding whether it fits your situation.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-number">4</div>
-        <div>
-          <h3 data-i18n="step4Title">Save useful resources</h3>
-          <p data-i18n="step4Text">Save important guides to your personal list. Your selections are stored locally in your browser.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-number">5</div>
-        <div>
-          <h3 data-i18n="step5Title">Review and update your plan</h3>
-          <p data-i18n="step5Text">Revisit your saved list regularly and check official security advisories for changes and new vulnerabilities.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="example">
-    <h2 data-i18n="exampleTitle">Real example</h2>
-    <div class="example">
-      <h3 data-i18n="exampleHeading">Preparing a journalist's phone for a three-day assignment</h3>
-      <p data-i18n="exampleIntro">Consider a journalist who needs to reduce unnecessary exposure while traveling for a three-day assignment. The following is an illustrative preparation checklist, not a guarantee of protection.</p>
-      <div class="example-grid">
-        <div class="example-metric">
-          <strong>12</strong>
-          <span data-i18n="metricApps">Applications reviewed</span>
-        </div>
-        <div class="example-metric">
-          <strong>2</strong>
-          <span data-i18n="metricBackups">Encrypted backup copies</span>
-        </div>
-        <div class="example-metric">
-          <strong>3</strong>
-          <span data-i18n="metricDays">Days of preparation</span>
-        </div>
-      </div>
-      <p data-i18n="exampleDetails">The journalist reviews 12 installed applications and removes 4 unnecessary ones, checks operating system updates, enables a strong device passcode, verifies full-device encryption, and prepares 2 encrypted backup copies stored separately. Important contacts and recovery procedures are reviewed before departure. Sensitive information is minimized rather than carried unnecessarily.</p>
-      <p><strong data-i18n="exampleResultLabel">Expected outcome:</strong> <span data-i18n="exampleResult">A more organized security setup, fewer unnecessary applications, and a tested recovery plan. Actual risk reduction depends on the device, software, and circumstances.</span></p>
-    </div>
-  </section>
-
-  <section class="content-section" id="faq">
-    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
-    <div class="faq">
-      <details>
-        <summary data-i18n="faqQ1">What is digital operational security?</summary>
-        <p data-i18n="faqA1">Digital operational security is the practice of protecting devices, accounts, communications, and personal information against unauthorized access and exposure.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ2">Can I protect my phone without an internet connection?</summary>
-        <p data-i18n="faqA2">Yes. You can use a strong screen lock, device encryption, offline backups, secure local file storage, and regularly review device permissions without an internet connection.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ3">What is end-to-end encryption?</summary>
-        <p data-i18n="faqA3">End-to-end encryption protects communication so that only the intended participants can read its contents, rather than intermediate service providers.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ4">Does a VPN guarantee complete privacy?</summary>
-        <p data-i18n="faqA4">No. A VPN can protect traffic between your device and its VPN server, but it cannot guarantee anonymity, prevent phishing, or protect a compromised device.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ5">Can these guides be used offline?</summary>
-        <p data-i18n="faqA5">Yes. This page includes embedded demonstration data and works without an internet connection. External resources require connectivity to access.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="content-section" id="related">
-    <h2 data-i18n="relatedTitle">Related tools</h2>
-    <div class="related-grid">
-      <div class="related">
-        <strong data-i18n="related1Title">Digital Risk Assessment</strong>
-        <p data-i18n="related1Text">Explore a structured approach to evaluating digital exposure and security risks.</p>
-        <a href="travel-risk.html" data-i18n="openTool">Explore tool →</a>
-      </div>
-      <div class="related">
-        <strong data-i18n="related2Title">Free Software Alternatives</strong>
-        <p data-i18n="related2Text">Discover open-source alternatives to commonly used paid software.</p>
-        <a href="free-alternatives.html" data-i18n="openTool">Explore tool →</a>
-      </div>
-      <div class="related">
-        <strong data-i18n="related3Title">Device Repair Guides</strong>
-        <p data-i18n="related3Text">Find practical ways to maintain devices and extend their useful life.</p>
-        <a href="repair-guides.html" data-i18n="openTool">Explore tool →</a>
-      </div>
-      <div class="related">
-        <strong data-i18n="related4Title">Travel Safety Assessment</strong>
-        <p data-i18n="related4Text">Review travel-related risks and prepare before important journeys.</p>
-        <a href="travel-risk.html" data-i18n="openTool">Explore tool →</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <strong>Adawat</strong>
-    <p data-i18n="footerText">Free practical tools and educational resources. Use security guidance responsibly and verify critical information.</p>
-    <span>© 2026 Adawat. <span data-i18n="footerRights">All rights reserved.</span></span>
-  </div>
-</footer>
-
 <script>
-"use strict";
+(function(){
+  "use strict";
+  var KEY = "instinct.privacy.v1";
+  var DEFAULTS = {
+    upd:{}, updMax:30,
+    copies:1, media:1, offsite:false,
+    lastBackup:"", everyDays:7,
+    lastRestore:"", restoreEvery:90,
+    checks:{}
+  };
+  var UPD_IDS = ["os-phone","os-pc","browser","office","apps","network"];
+  var CHECK_IDS = ["pm","mfa-mail","mfa-money","codes","devices","apps","recovery","alerts"];
+  var TOTAL_ITEMS = UPD_IDS.length + 3 + CHECK_IDS.length;
 
-/* Embedded demonstration data. No external services are required. */
+  var $ = function(sel, root){ return (root||document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
 
-const guides = [
-  {
-    id:1,category:"device",level:"basic",icon:"🔒",
-    title:"Strong Phone Lock and Screen Security",
-    arTitle:"قفل الهاتف القوي وأمان الشاشة",
-    description:"Learn how to configure strong passcodes, automatic locking, biometric options, and lock-screen notification privacy.",
-    arDescription:"تعرف على إعداد رموز مرور قوية والقفل التلقائي والخيارات البيومترية وخصوصية الإشعارات على شاشة القفل.",
-    tags:"phone smartphone passcode screen lock",
-    arTags:"هاتف رمز مرور شاشة قفل",
-    minutes:8
-  },
-  {
-    id:2,category:"device",level:"medium",icon:"📱",
-    title:"Mobile Operating System Security",
-    arTitle:"أمان نظام تشغيل الهاتف",
-    description:"Understand security updates, application permissions, system settings, and the importance of installing verified updates.",
-    arDescription:"تعرف على تحديثات الأمان وأذونات التطبيقات وإعدادات النظام وأهمية تثبيت التحديثات الموثوقة.",
-    tags:"android ios updates permissions software",
-    arTags:"تحديثات أذونات نظام تشغيل برامج",
-    minutes:12
-  },
-  {
-    id:3,category:"device",level:"basic",icon:"🛡️",
-    title:"Application Permission Audit",
-    arTitle:"مراجعة أذونات التطبيقات",
-    description:"Review access to location, camera, microphone, contacts, files, and other sensitive device resources.",
-    arDescription:"راجع صلاحيات الوصول إلى الموقع والكاميرا والميكروفون وجهات الاتصال والملفات والموارد الحساسة الأخرى.",
-    tags:"permissions privacy apps location microphone camera",
-    arTags:"أذونات خصوصية تطبيقات موقع كاميرا ميكروفون",
-    minutes:10
-  },
-  {
-    id:4,category:"privacy",level:"basic",icon:"👤",
-    title:"Personal Digital Footprint Audit",
-    arTitle:"مراجعة البصمة الرقمية الشخصية",
-    description:"Identify publicly exposed personal information and learn how to reduce unnecessary information sharing.",
-    arDescription:"حدد المعلومات الشخصية المكشوفة للعامة وتعلم كيفية تقليل مشاركة البيانات غير الضرورية.",
-    tags:"identity personal information exposure privacy",
-    arTags:"هوية معلومات شخصية خصوصية بيانات",
-    minutes:15
-  },
-  {
-    id:5,category:"privacy",level:"medium",icon:"🔑",
-    title:"Password Manager Security",
-    arTitle:"أمان مديري كلمات المرور",
-    description:"Understand password vaults, unique passwords, recovery methods, and multi-factor authentication.",
-    arDescription:"تعرف على خزائن كلمات المرور وكلمات المرور الفريدة وطرق الاستعادة والمصادقة متعددة العوامل.",
-    tags:"password manager vault authentication recovery",
-    arTags:"كلمات مرور مدير مصادقة استعادة",
-    minutes:12
-  },
-  {
-    id:6,category:"privacy",level:"medium",icon:"🕵️",
-    title:"Browser Privacy and Tracking Protection",
-    arTitle:"خصوصية المتصفح والحماية من التتبع",
-    description:"Review tracking protection, browser permissions, cookies, private browsing limitations, and safe configuration.",
-    arDescription:"راجع الحماية من التتبع وأذونات المتصفح وملفات الارتباط وحدود التصفح الخاص والإعدادات الآمنة.",
-    tags:"browser cookies tracking private browsing web",
-    arTags:"متصفح ملفات ارتباط تتبع تصفح",
-    minutes:14
-  },
-  {
-    id:7,category:"communication",level:"medium",icon:"💬",
-    title:"Understanding End-to-End Encryption",
-    arTitle:"فهم التشفير من طرف إلى طرف",
-    description:"Learn how encrypted messaging works, what it protects, and why identity verification still matters.",
-    arDescription:"تعرف على طريقة عمل الرسائل المشفرة وما الذي تحميه ولماذا يظل التحقق من الهوية ضرورياً.",
-    tags:"messaging encryption communications verification",
-    arTags:"مراسلة تشفير اتصالات تحقق",
-    minutes:11
-  },
-  {
-    id:8,category:"communication",level:"basic",icon:"📞",
-    title:"Secure Voice and Video Calling",
-    arTitle:"المكالمات الصوتية والمرئية الآمنة",
-    description:"Understand encrypted calls, device permissions, meeting privacy, and safe communication habits.",
-    arDescription:"تعرف على المكالمات المشفرة وأذونات الأجهزة وخصوصية الاجتماعات وعادات الاتصال الآمن.",
-    tags:"voice video calls meetings encryption",
-    arTags:"صوت فيديو مكالمات اجتماعات تشفير",
-    minutes:9
-  },
-  {
-    id:9,category:"communication",level:"advanced",icon:"✉️",
-    title:"Email Security and Phishing Awareness",
-    arTitle:"أمان البريد الإلكتروني والتوعية بالتصيد",
-    description:"Recognize suspicious attachments, misleading links, account takeover attempts, and common phishing patterns.",
-    arDescription:"تعرف على المرفقات المشبوهة والروابط المضللة ومحاولات الاستيلاء على الحساب وأنماط التصيد الشائعة.",
-    tags:"email phishing attachments links scams security",
-    arTags:"بريد إلكتروني تصيد مرفقات روابط احتيال",
-    minutes:16
-  },
-  {
-    id:10,category:"offline",level:"medium",icon:"📡",
-    title:"Offline Communication Planning",
-    arTitle:"التخطيط للاتصال دون إنترنت",
-    description:"Prepare emergency contact lists, agreed check-in procedures, and alternative communication arrangements.",
-    arDescription:"جهز قوائم الاتصال في الطوارئ وإجراءات الاطمئنان المتفق عليها ووسائل الاتصال البديلة.",
-    tags:"offline communication emergency contacts internet",
-    arTags:"اتصال دون إنترنت طوارئ جهات اتصال",
-    minutes:13
-  },
-  {
-    id:11,category:"offline",level:"advanced",icon:"🌐",
-    title:"Satellite Connectivity Fundamentals",
-    arTitle:"أساسيات الاتصال عبر الأقمار الصناعية",
-    description:"Understand satellite internet requirements, coverage limitations, equipment considerations, and emergency planning.",
-    arDescription:"تعرف على متطلبات الإنترنت عبر الأقمار الصناعية وحدود التغطية واعتبارات المعدات والتخطيط للطوارئ.",
-    tags:"satellite internet connectivity coverage equipment",
-    arTags:"أقمار صناعية إنترنت اتصال تغطية معدات",
-    minutes:18
-  },
-  {
-    id:12,category:"offline",level:"medium",icon:"🔗",
-    title:"Local Network Communication Basics",
-    arTitle:"أساسيات الاتصال عبر الشبكات المحلية",
-    description:"Understand local network concepts, device discovery risks, and safe configuration of trusted local connections.",
-    arDescription:"تعرف على مفاهيم الشبكات المحلية ومخاطر اكتشاف الأجهزة وإعداد الاتصالات المحلية الموثوقة بأمان.",
-    tags:"local network wifi lan offline connection",
-    arTags:"شبكة محلية واي فاي اتصال دون إنترنت",
-    minutes:15
-  },
-  {
-    id:13,category:"data",level:"medium",icon:"🔐",
-    title:"File and Storage Encryption",
-    arTitle:"تشفير الملفات ووحدات التخزين",
-    description:"Explore full-disk encryption, encrypted archives, recovery keys, and safe storage of sensitive documents.",
-    arDescription:"استكشف تشفير الأقراص بالكامل والأرشيفات المشفرة ومفاتيح الاستعادة والتخزين الآمن للمستندات الحساسة.",
-    tags:"file encryption disk storage documents recovery",
-    arTags:"ملفات تشفير أقراص تخزين مستندات استعادة",
-    minutes:14
-  },
-  {
-    id:14,category:"data",level:"basic",icon:"💾",
-    title:"Encrypted Backup and Recovery Planning",
-    arTitle:"النسخ الاحتياطي المشفر وخطة الاستعادة",
-    description:"Create a practical backup strategy with separate storage, encryption, and regular recovery testing.",
-    arDescription:"أنشئ استراتيجية نسخ احتياطي عملية باستخدام تخزين منفصل وتشفير واختبارات استعادة منتظمة.",
-    tags:"backup recovery encrypted storage copies",
-    arTags:"نسخ احتياطي استعادة تخزين تشفير",
-    minutes:12
-  },
-  {
-    id:15,category:"response",level:"advanced",icon:"🚨",
-    title:"Lost or Stolen Device Response",
-    arTitle:"التعامل مع فقدان الهاتف أو سرقته",
-    description:"Prepare recovery procedures, account protection steps, device tracking considerations, and incident documentation.",
-    arDescription:"جهز إجراءات الاستعادة وخطوات حماية الحسابات واعتبارات العثور على الجهاز وتوثيق الحوادث.",
-    tags:"lost stolen device incident recovery emergency",
-    arTags:"فقدان سرقة جهاز حادث استعادة طوارئ",
-    minutes:17
-  },
-  {
-    id:16,category:"response",level:"medium",icon:"⚠️",
-    title:"Security Incident Preparation Checklist",
-    arTitle:"قائمة الاستعداد للحوادث الأمنية",
-    description:"Organize emergency contacts, account recovery details, important documentation, and a practical response plan.",
-    arDescription:"نظم جهات الاتصال في الطوارئ وبيانات استعادة الحسابات والمستندات المهمة وخطة استجابة عملية.",
-    tags:"incident response checklist emergency preparation",
-    arTags:"استجابة حوادث قائمة طوارئ استعداد",
-    minutes:10
+  function num(v, fallback){
+    var n = parseFloat(v);
+    return isFinite(n) ? n : fallback;
   }
-];
+  function todayMidnight(){
+    var d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function parseDate(str){
+    if(!str) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if(!m) return null;
+    var d = new Date(+m[1], +m[2]-1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDays(d, n){
+    var c = new Date(d.getTime());
+    c.setDate(c.getDate() + n);
+    return c;
+  }
+  function daysBetween(a, b){
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function fmtDate(d){
+    if(!d) return "—";
+    return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+  }
+  function ar(n){
+    return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
 
-const translations = {
-  en:{
-    headerNote:"Free browser tools and practical guides",
-    heroLabel:"DIGITAL SAFETY RESOURCE CENTER",
-    heroTitle:"Digital Survival & Privacy Security Guides",
-    heroDescription:"Practical, accessible guidance for protecting your devices, personal information, communications, and digital identity in uncertain environments.",
-    statGuides:"Security guides",
-    statCategories:"Categories",
-    statSaved:"Saved guides",
-    statOffline:"Offline demo ready",
-    adLabel:"ADVERTISEMENT",
-    adText:"Advertisement placement reserved",
-    directoryTitle:"Digital Security Guide Directory",
-    directorySubtitle:"Search, explore, and save practical security resources.",
-    updatedLabel:"Last updated:",
-    searchPlaceholder:"Search guides, topics, or keywords...",
-    allCategories:"All categories",
-    catDevice:"Device security",
-    catPrivacy:"Privacy and identity",
-    catCommunication:"Secure communication",
-    catOffline:"Offline connectivity",
-    catData:"Data protection",
-    catResponse:"Incident response",
-    sortDefault:"Recommended order",
-    sortName:"Name A–Z",
-    sortLevel:"Difficulty",
-    sortCategory:"Category",
-    clearFilters:"Clear filters",
-    demoNotice:"Embedded demonstration data · No live security feed",
-    noResults:"No guides match your search. Try another keyword or category.",
-    savedTitle:"Your Saved Guides",
-    clearSaved:"Clear saved list",
-    emptySaved:"You have not saved any guides yet.",
-    safetyNoticeTitle:"Important security notice:",
-    safetyNotice:"These resources are educational demonstrations, not real-time threat intelligence. Security needs differ by location and threat model. Verify information through trusted, current sources before making critical decisions. No tool can guarantee complete safety or anonymity.",
-    howTitle:"How to use",
-    step1Title:"Identify your security priorities",
-    step1Text:"Determine whether you need device protection, secure communication, data encryption, or offline access.",
-    step2Title:"Search the guide directory",
-    step2Text:"Enter a keyword or select a category to find relevant guides. Sort the results to make browsing easier.",
-    step3Title:"Review difficulty and recommendations",
-    step3Text:"Check the difficulty level and read each guide's summary before deciding whether it fits your situation.",
-    step4Title:"Save useful resources",
-    step4Text:"Save important guides to your personal list. Your selections are stored locally in your browser.",
-    step5Title:"Review and update your plan",
-    step5Text:"Revisit your saved list regularly and check official security advisories for changes and new vulnerabilities.",
-    exampleTitle:"Real example",
-    exampleHeading:"Preparing a journalist's phone for a three-day assignment",
-    exampleIntro:"Consider a journalist who needs to reduce unnecessary exposure while traveling for a three-day assignment. The following is an illustrative preparation checklist, not a guarantee of protection.",
-    metricApps:"Applications reviewed",
-    metricBackups:"Encrypted backup copies",
-    metricDays:"Days of preparation",
-    exampleDetails:"The journalist reviews 12 installed applications and removes 4 unnecessary ones, checks operating system updates, enables a strong device passcode, verifies full-device encryption, and prepares 2 encrypted backup copies stored separately. Important contacts and recovery procedures are reviewed before departure. Sensitive information is minimized rather than carried unnecessarily.",
-    exampleResultLabel:"Expected outcome:",
-    exampleResult:"A more organized security setup, fewer unnecessary applications, and a tested recovery plan. Actual risk reduction depends on the device, software, and circumstances.",
-    faqTitle:"Frequently Asked Questions",
-    faqQ1:"What is digital operational security?",
-    faqA1:"Digital operational security is the practice of protecting devices, accounts, communications, and personal information against unauthorized access and exposure.",
-    faqQ2:"Can I protect my phone without an internet connection?",
-    faqA2:"Yes. You can use a strong screen lock, device encryption, offline backups, secure local file storage, and regularly review device permissions without an internet connection.",
-    faqQ3:"What is end-to-end encryption?",
-    faqA3:"End-to-end encryption protects communication so that only the intended participants can read its contents, rather than intermediate service providers.",
-    faqQ4:"Does a VPN guarantee complete privacy?",
-    faqA4:"No. A VPN can protect traffic between your device and its VPN server, but it cannot guarantee anonymity, prevent phishing, or protect a compromised device.",
-    faqQ5:"Can these guides be used offline?",
-    faqA5:"Yes. This page includes embedded demonstration data and works without an internet connection. External resources require connectivity to access.",
-    relatedTitle:"Related tools",
-    related1Title:"Digital Risk Assessment",
-    related1Text:"Explore a structured approach to evaluating digital exposure and security risks.",
-    related2Title:"Free Software Alternatives",
-    related2Text:"Discover open-source alternatives to commonly used paid software.",
-    related3Title:"Device Repair Guides",
-    related3Text:"Find practical ways to maintain devices and extend their useful life.",
-    related4Title:"Travel Safety Assessment",
-    related4Text:"Review travel-related risks and prepare before important journeys.",
-    openTool:"Explore tool →",
-    footerText:"Free practical tools and educational resources. Use security guidance responsibly and verify critical information.",
-    footerRights:"All rights reserved.",
-    results:"guides found",
-    savedItems:"saved items",
-    save:"Save guide",
-    saved:"Saved",
-    remove:"Remove",
-    minutes:"min read",
-    levelBasic:"Beginner",
-    levelMedium:"Intermediate",
-    levelAdvanced:"Advanced",
-    categoryNames:{
-      device:"Device security",
-      privacy:"Privacy and identity",
-      communication:"Secure communication",
-      offline:"Offline connectivity",
-      data:"Data protection",
-      response:"Incident response"
-    },
-    levelNames:{
-      basic:"Beginner",
-      medium:"Intermediate",
-      advanced:"Advanced"
-    }
-  },
-  ar:{
-    headerNote:"أدوات مجانية وأدلة عملية عبر المتصفح",
-    heroLabel:"مركز موارد السلامة الرقمية",
-    heroTitle:"أدلة التحوط الرقمي وحماية الخصوصية",
-    heroDescription:"إرشادات عملية وميسرة لحماية أجهزتك ومعلوماتك الشخصية واتصالاتك وهويتك الرقمية في البيئات غير المستقرة.",
-    statGuides:"أدلة أمنية",
-    statCategories:"تصنيفات",
-    statSaved:"أدلة محفوظة",
-    statOffline:"يعمل دون إنترنت",
-    adLabel:"مساحة إعلانية",
-    adText:"مساحة مخصصة لعرض الإعلانات",
-    directoryTitle:"دليل الأمن الرقمي",
-    directorySubtitle:"ابحث عن موارد الحماية العملية واستكشفها واحفظ ما تحتاج إليه.",
-    updatedLabel:"آخر تحديث:",
-    searchPlaceholder:"ابحث عن دليل أو موضوع أو كلمة مفتاحية...",
-    allCategories:"كل التصنيفات",
-    catDevice:"أمان الأجهزة",
-    catPrivacy:"الخصوصية والهوية",
-    catCommunication:"الاتصالات الآمنة",
-    catOffline:"الاتصال دون إنترنت",
-    catData:"حماية البيانات",
-    catResponse:"الاستجابة للحوادث",
-    sortDefault:"الترتيب المقترح",
-    sortName:"الاسم أبجدياً",
-    sortLevel:"مستوى الصعوبة",
-    sortCategory:"التصنيف",
-    clearFilters:"مسح عوامل التصفية",
-    demoNotice:"بيانات تجريبية مدمجة · لا يوجد تحديث أمني مباشر",
-    noResults:"لا توجد أدلة تطابق بحثك. جرب كلمة مفتاحية أو تصنيفاً آخر.",
-    savedTitle:"الأدلة المحفوظة",
-    clearSaved:"مسح القائمة المحفوظة",
-    emptySaved:"لم تقم بحفظ أي أدلة حتى الآن.",
-    safetyNoticeTitle:"تنبيه أمني مهم:",
-    safetyNotice:"هذه الموارد أمثلة تعليمية وليست معلومات استخباراتية أمنية لحظية. تختلف احتياجات الحماية باختلاف الموقع وطبيعة التهديد. تحقق من المعلومات عبر مصادر موثوقة وحديثة قبل اتخاذ قرارات مهمة. لا توجد أداة تضمن الأمان الكامل أو إخفاء الهوية.",
-    howTitle:"كيفية الاستخدام",
-    step1Title:"حدد أولوياتك الأمنية",
-    step1Text:"حدد ما إذا كنت تحتاج إلى حماية الجهاز أو تأمين الاتصالات أو تشفير البيانات أو الوصول دون إنترنت.",
-    step2Title:"ابحث في دليل الإرشادات",
-    step2Text:"أدخل كلمة مفتاحية أو اختر تصنيفاً للوصول إلى الأدلة المناسبة. يمكنك ترتيب النتائج لتسهيل التصفح.",
-    step3Title:"راجع مستوى الصعوبة والتوصيات",
-    step3Text:"تحقق من مستوى الصعوبة واقرأ ملخص كل دليل قبل تحديد مدى ملاءمته لظروفك.",
-    step4Title:"احفظ الموارد المفيدة",
-    step4Text:"احفظ الأدلة المهمة في قائمتك الشخصية. يتم تخزين اختياراتك محلياً في متصفحك.",
-    step5Title:"راجع خطتك وحدثها",
-    step5Text:"راجع قائمتك المحفوظة بانتظام وتابع التنبيهات الأمنية الرسمية لمعرفة التحديثات والثغرات الجديدة.",
-    exampleTitle:"مثال عملي",
-    exampleHeading:"تجهيز هاتف صحفي لمهمة تستغرق ثلاثة أيام",
-    exampleIntro:"لنفترض أن صحفياً يريد تقليل تعرض معلوماته للمخاطر أثناء السفر في مهمة تستغرق ثلاثة أيام. المثال التالي قائمة تحضير توضيحية وليس ضماناً للحماية.",
-    metricApps:"تطبيقات تمت مراجعتها",
-    metricBackups:"نسخ احتياطية مشفرة",
-    metricDays:"أيام التحضير",
-    exampleDetails:"يراجع الصحفي 12 تطبيقاً مثبتاً ويحذف 4 تطبيقات غير ضرورية، ويتحقق من تحديثات نظام التشغيل، ويفعل رمز مرور قوياً للجهاز، ويتأكد من تشفير الجهاز بالكامل، ويجهز نسختين احتياطيتين مشفرتين في مكانين منفصلين. كما يراجع جهات الاتصال المهمة وإجراءات استعادة الحسابات قبل المغادرة. ويقلل كمية المعلومات الحساسة التي يحملها دون حاجة.",
-    exampleResultLabel:"النتيجة المتوقعة:",
-    exampleResult:"إعداد أمني أكثر تنظيماً، وعدد أقل من التطبيقات غير الضرورية، وخطة استعادة تم اختبارها. يعتمد الانخفاض الفعلي في المخاطر على الجهاز والبرامج والظروف المحيطة.",
-    faqTitle:"الأسئلة الشائعة",
-    faqQ1:"ما المقصود بالأمن التشغيلي الرقمي؟",
-    faqA1:"الأمن التشغيلي الرقمي هو ممارسة حماية الأجهزة والحسابات والاتصالات والمعلومات الشخصية من الوصول غير المصرح به أو التعرض للكشف.",
-    faqQ2:"هل يمكنني حماية هاتفي دون اتصال بالإنترنت؟",
-    faqA2:"نعم. يمكنك استخدام قفل شاشة قوي وتشفير الجهاز والنسخ الاحتياطي دون اتصال وتخزين الملفات محلياً بشكل آمن ومراجعة أذونات التطبيقات بانتظام دون الحاجة إلى الإنترنت.",
-    faqQ3:"ما المقصود بالتشفير من طرف إلى طرف؟",
-    faqA3:"التشفير من طرف إلى طرف يحمي الاتصالات بحيث لا يستطيع قراءة محتواها إلا المشاركون المقصودون، بدلاً من الجهات الوسيطة التي تقدم الخدمة.",
-    faqQ4:"هل تضمن الشبكة الخاصة الافتراضية الخصوصية الكاملة؟",
-    faqA4:"لا. يمكن للشبكة الخاصة الافتراضية حماية حركة البيانات بين جهازك وخادمها، لكنها لا تضمن إخفاء الهوية ولا تمنع التصيد الاحتيالي ولا تحمي الجهاز المخترق.",
-    faqQ5:"هل يمكن استخدام هذه الأدلة دون إنترنت؟",
-    faqA5:"نعم. تتضمن هذه الصفحة بيانات تجريبية مدمجة وتعمل دون اتصال بالإنترنت. أما الموارد الخارجية فتحتاج إلى اتصال للوصول إليها.",
-    relatedTitle:"أدوات ذات صلة",
-    related1Title:"تقييم المخاطر الرقمية",
-    related1Text:"استكشف طريقة منظمة لتقييم التعرض الرقمي والمخاطر الأمنية.",
-    related2Title:"بدائل البرامج المجانية",
-    related2Text:"اكتشف بدائل مفتوحة المصدر للبرامج المدفوعة الشائعة.",
-    related3Title:"أدلة إصلاح الأجهزة",
-    related3Text:"تعرف على طرق عملية لصيانة الأجهزة وإطالة عمرها.",
-    related4Title:"تقييم سلامة السفر",
-    related4Text:"راجع مخاطر السفر واستعد قبل الرحلات المهمة.",
-    openTool:"استكشف الأداة ←",
-    footerText:"أدوات عملية مجانية وموارد تعليمية. استخدم الإرشادات الأمنية بمسؤولية وتحقق من المعلومات المهمة.",
-    footerRights:"جميع الحقوق محفوظة.",
-    results:"دليل متاح",
-    savedItems:"عنصر محفوظ",
-    save:"احفظ الدليل",
-    saved:"تم الحفظ",
-    remove:"إزالة",
-    minutes:"دقيقة للقراءة",
-    levelBasic:"مبتدئ",
-    levelMedium:"متوسط",
-    levelAdvanced:"متقدم",
-    categoryNames:{
-      device:"أمان الأجهزة",
-      privacy:"الخصوصية والهوية",
-      communication:"الاتصالات الآمنة",
-      offline:"الاتصال دون إنترنت",
-      data:"حماية البيانات",
-      response:"الاستجابة للحوادث"
-    },
-    levelNames:{
-      basic:"مبتدئ",
-      medium:"متوسط",
-      advanced:"متقدم"
+  var S = load();
+
+  function load(){
+    try{
+      var raw = window.localStorage.getItem(KEY);
+      if(!raw) return clone(DEFAULTS);
+      var p = JSON.parse(raw) || {};
+      var s = clone(DEFAULTS);
+      for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) s[k] = p[k]; }
+      if(!s.upd || typeof s.upd !== "object") s.upd = {};
+      if(!s.checks || typeof s.checks !== "object") s.checks = {};
+      return s;
+    }catch(e){
+      return clone(DEFAULTS);
     }
   }
-};
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
 
-let currentLanguage="en";
-let savedIds=loadSaved();
-
-function loadSaved(){
-  try{
-    const data=JSON.parse(localStorage.getItem("adawat_idea25_saved")||"[]");
-    return Array.isArray(data)?data.filter(id=>guides.some(g=>g.id===id)):[];
-  }catch(error){
-    return [];
-  }
-}
-
-function persistSaved(){
-  try{
-    localStorage.setItem("adawat_idea25_saved",JSON.stringify(savedIds));
-  }catch(error){
-    console.warn("Local storage is unavailable.");
-  }
-}
-
-function t(key){
-  return translations[currentLanguage][key] || translations.en[key] || key;
-}
-
-function getTitle(guide){
-  return currentLanguage==="ar"?guide.arTitle:guide.title;
-}
-
-function getDescription(guide){
-  return currentLanguage==="ar"?guide.arDescription:guide.description;
-}
-
-function applyTranslations(){
-  document.documentElement.lang=currentLanguage;
-  document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
-
-  document.querySelectorAll("[data-i18n]").forEach(element=>{
-    const key=element.dataset.i18n;
-    if(t(key)!==key) element.textContent=t(key);
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(element=>{
-    element.placeholder=t(element.dataset.i18nPlaceholder);
-  });
-
-  document.getElementById("languageToggle").textContent=
-    currentLanguage==="en"?"العربية":"English";
-
-  renderGuides();
-  renderSaved();
-}
-
-function categoryName(category){
-  return translations[currentLanguage].categoryNames[category];
-}
-
-function levelName(level){
-  return translations[currentLanguage].levelNames[level];
-}
-
-function renderGuides(){
-  const query=document.getElementById("searchInput").value.trim().toLowerCase();
-  const category=document.getElementById("categoryFilter").value;
-  const sort=document.getElementById("sortFilter").value;
-
-  let filtered=guides.filter(guide=>{
-    const searchText=[
-      guide.title,guide.description,guide.tags,
-      guide.arTitle,guide.arDescription,guide.arTags,
-      categoryName(guide.category)
-    ].join(" ").toLowerCase();
-
-    return (category==="all"||guide.category===category)&&
-      (!query||searchText.includes(query));
-  });
-
-  if(sort==="name"){
-    filtered.sort((a,b)=>getTitle(a).localeCompare(getTitle(b),currentLanguage));
-  }else if(sort==="level"){
-    const order={basic:1,medium:2,advanced:3};
-    filtered.sort((a,b)=>order[a.level]-order[b.level]);
-  }else if(sort==="category"){
-    filtered.sort((a,b)=>a.category.localeCompare(b.category));
+  function save(){
+    try{
+      window.localStorage.setItem(KEY, JSON.stringify(S));
+      var note = $("[data-save-note]");
+      if(note) note.textContent = "الحفظ المحلي جاهز: الاختيارات هتفضل موجودة لما تفتح الملف تاني على نفس الجهاز.";
+    }catch(e){
+      var n2 = $("[data-save-note]");
+      if(n2) n2.textContent = "المتصفح ده مش بيسمح بالحفظ المحلي، فالبيانات هتفضل ظاهرة بس في الجلسة الحالية.";
+    }
   }
 
-  const grid=document.getElementById("guideGrid");
-  grid.innerHTML="";
+  /* ---------- التحديثات ---------- */
+  function renderUpdates(){
+    var maxDays = num(S.updMax, 30);
+    if(!(maxDays >= 1)) maxDays = 30;
+    var now = todayMidnight();
+    var okCount = 0;
+    $$("[data-upd]").forEach(function(row){
+      var id = row.getAttribute("data-upd");
+      var input = $("[data-upd-input]", row);
+      var chip = $("[data-upd-chip]", row);
+      var val = S.upd[id] || "";
+      if(input.value !== val) input.value = val;
+      var d = parseDate(val);
+      chip.className = "chip chip-idle";
+      if(!d){
+        chip.textContent = "مسجّلش";
+      }else{
+        var age = daysBetween(d, now);
+        if(age < 0){
+          chip.className = "chip chip-idle";
+          chip.textContent = "تاريخ في المستقبل";
+        }else if(age > maxDays){
+          chip.className = "chip chip-bad";
+          chip.textContent = "متأخر " + ar(age - maxDays) + " يوم";
+        }else{
+          chip.className = "chip chip-ok";
+          chip.textContent = "تمام (آخر تحديث " + ar(age) + " يوم)";
+          okCount++;
+        }
+      }
+    });
+    return okCount;
+  }
 
-  filtered.forEach(guide=>{
-    const isSaved=savedIds.includes(guide.id);
-    const article=document.createElement("article");
-    article.className="guide";
+  /* ---------- النسخ الاحتياطي ---------- */
+  function renderBackup(){
+    var ok = 0;
+    var copies = Math.max(0, Math.floor(num(S.copies, 0)));
+    var media = Math.max(0, Math.floor(num(S.media, 0)));
+    var offsite = !!S.offsite;
+    var missing = [];
+    if(copies < 3) missing.push("محتاج " + ar(3 - copies) + " نسخة كمان (الهدف ٣)");
+    if(media < 2) missing.push("محتاج نوع وسيط تاني (الهدف ٢)");
+    if(!offsite) missing.push("نسخة خارج مكان الجهاز");
+    var chip321 = $("[data-bak321-chip]");
+    var note321 = $("[data-bak321-note]");
+    if(missing.length === 0){
+      chip321.className = "chip chip-ok";
+      chip321.textContent = "مطابق لخطة \u20663-2-1\u2069";
+      note321.textContent = "٣ نسخ على وسيطين، وواحدة منهم برّه المكان.";
+      ok++;
+    }else{
+      chip321.className = "chip chip-bad";
+      chip321.textContent = "ناقص";
+      note321.textContent = missing.join(" · ");
+    }
 
-    const top=document.createElement("div");
-    top.className="guide-top";
+    var now = todayMidnight();
+    var last = parseDate(S.lastBackup);
+    var every = Math.max(1, Math.floor(num(S.everyDays, 7)));
+    var chipS = $("[data-bak-sched-chip]");
+    var noteS = $("[data-bak-sched-note]");
+    if(!last){
+      chipS.className = "chip chip-idle";
+      chipS.textContent = "مسجّلش";
+      noteS.textContent = "سجّل تاريخ آخر نسخة عشان الجدول يتحسب.";
+    }else{
+      var due = addDays(last, every);
+      var diff = daysBetween(now, due); /* موجب = لسه، سالب = متأخرة */
+      if(diff < 0){
+        chipS.className = "chip chip-bad";
+        chipS.textContent = "متأخرة " + ar(-diff) + " يوم";
+        noteS.textContent = "النسخة كانت مستحقة في " + fmtDate(due) + ".";
+      }else{
+        chipS.className = "chip chip-ok";
+        chipS.textContent = "النسخة الجاية " + fmtDate(due);
+        noteS.textContent = diff === 0 ? "النسخة مستحقة النهارده." : "باقي " + ar(diff) + " يوم على الميعاد.";
+        ok++;
+      }
+    }
 
-    const icon=document.createElement("div");
-    icon.className="icon";
-    icon.textContent=guide.icon;
+    var lastR = parseDate(S.lastRestore);
+    var everyR = Math.max(1, Math.floor(num(S.restoreEvery, 90)));
+    var chipT = $("[data-bak-test-chip]");
+    var noteT = $("[data-bak-test-note]");
+    if(!lastR){
+      chipT.className = "chip chip-idle";
+      chipT.textContent = "مسجّلش";
+      noteT.textContent = "اختبار الاستعادة هو اللي بيأكد إن النسخة تنفع.";
+    }else{
+      var dueR = addDays(lastR, everyR);
+      var diffR = daysBetween(now, dueR);
+      if(diffR < 0){
+        chipT.className = "chip chip-bad";
+        chipT.textContent = "اختبار متأخر " + ar(-diffR) + " يوم";
+        noteT.textContent = "آخر اختبار " + fmtDate(lastR) + "، والميعاد كان " + fmtDate(dueR) + ".";
+      }else{
+        chipT.className = "chip chip-ok";
+        chipT.textContent = "اختبار ساري";
+        noteT.textContent = "آخر اختبار " + fmtDate(lastR) + "، والاختبار الجاي " + fmtDate(dueR) + ".";
+        ok++;
+      }
+    }
+    return ok;
+  }
 
-    const tag=document.createElement("span");
-    tag.className="tag";
-    tag.textContent=categoryName(guide.category);
+  /* ---------- أمان الحساب ---------- */
+  function renderChecks(){
+    var ok = 0;
+    $$("[data-check]").forEach(function(box){
+      var id = box.getAttribute("data-check");
+      box.checked = !!S.checks[id];
+      if(box.checked) ok++;
+    });
+    return ok;
+  }
 
-    top.append(icon,tag);
+  function renderProgress(){
+    var updOk = renderUpdates();
+    var bakOk = renderBackup();
+    var chkOk = renderChecks();
+    var done = updOk + bakOk + chkOk;
+    var pct = Math.round(done / TOTAL_ITEMS * 100);
+    $("[data-progress-bar]").style.width = pct + "%";
+    $("[data-progress-pct]").textContent = pct + "٪";
+    $("[data-progress-count]").textContent = ar(done) + " من " + ar(TOTAL_ITEMS);
+  }
 
-    const title=document.createElement("h3");
-    title.textContent=getTitle(guide);
+  function buildSummary(){
+    var now = todayMidnight();
+    var lines = [];
+    lines.push("ملخص دليل الخصوصية الرقمية — " + fmtDate(now));
+    lines.push("");
+    lines.push("التحديثات:");
+    $$("[data-upd]").forEach(function(row){
+      var id = row.getAttribute("data-upd");
+      var label = $(".row-label", row).textContent.trim();
+      var d = parseDate(S.upd[id]);
+      var chip = $("[data-upd-chip]", row).textContent.trim();
+      lines.push("- " + label + ": " + (d ? fmtDate(d) : "مفيش تاريخ") + " — " + chip);
+    });
+    lines.push("");
+    lines.push("النسخ الاحتياطي:");
+    lines.push("- خطة النسخ: " + $("[data-bak321-chip]").textContent.trim() + " — " + $("[data-bak321-note]").textContent.trim());
+    lines.push("- الجدول: " + $("[data-bak-sched-chip]").textContent.trim() + " — " + $("[data-bak-sched-note]").textContent.trim());
+    lines.push("- اختبار الاستعادة: " + $("[data-bak-test-chip]").textContent.trim() + " — " + $("[data-bak-test-note]").textContent.trim());
+    lines.push("");
+    lines.push("أمان الحساب:");
+    $$("[data-check]").forEach(function(box){
+      var label = $(".check-label", box.closest(".check")).textContent.trim();
+      lines.push((box.checked ? "[x] " : "[ ] ") + label);
+    });
+    lines.push("");
+    var done = renderCountOnly();
+    lines.push("الإجمالي: " + ar(done) + " من " + ar(TOTAL_ITEMS) + " بند مكتمل.");
+    lines.push("ملاحظة: الدليل دفاعي فقط، ومفيش فيه خطوات لاستغلال ثغرات أو تجاوز حماية أو إخفاء نشاط.");
+    return lines.join("\n");
+  }
+  function renderCountOnly(){
+    var ok = 0;
+    $$("[data-upd-chip]").forEach(function(c){ if(c.className.indexOf("chip-ok") > -1) ok++; });
+    if($("[data-bak321-chip]").className.indexOf("chip-ok") > -1) ok++;
+    if($("[data-bak-sched-chip]").className.indexOf("chip-ok") > -1) ok++;
+    if($("[data-bak-test-chip]").className.indexOf("chip-ok") > -1) ok++;
+    $$("[data-check]").forEach(function(b){ if(b.checked) ok++; });
+    return ok;
+  }
 
-    const description=document.createElement("p");
-    description.textContent=getDescription(guide);
-
-    const meta=document.createElement("div");
-    meta.className="guide-meta";
-
-    const level=document.createElement("span");
-    level.className="level level-"+guide.level;
-    level.textContent=levelName(guide.level);
-
-    const time=document.createElement("span");
-    time.textContent=guide.minutes+" "+t("minutes");
-
-    meta.append(level,time);
-
-    const actions=document.createElement("div");
-    actions.className="guide-actions";
-
-    const saveButton=document.createElement("button");
-    saveButton.type="button";
-    saveButton.className="btn "+(isSaved?"saved-btn":"save-btn");
-    saveButton.textContent=isSaved?t("saved"):"＋ "+t("save");
-    saveButton.disabled=isSaved;
-    saveButton.addEventListener("click",()=>saveGuide(guide.id));
-
-    actions.append(saveButton);
-
-    article.append(top,title,description,meta,actions);
-    grid.appendChild(article);
+  /* ---------- ربط الأحداث ---------- */
+  $$("[data-upd-input]").forEach(function(input){
+    input.addEventListener("change", function(){
+      var row = input.closest("[data-upd]");
+      S.upd[row.getAttribute("data-upd")] = input.value || "";
+      save(); renderProgress();
+    });
+  });
+  var updMax = $("[data-upd-max]");
+  updMax.value = num(S.updMax, 30);
+  updMax.addEventListener("input", function(){
+    S.updMax = num(updMax.value, 30);
+    save(); renderProgress();
   });
 
-  document.getElementById("noResults").classList.toggle("hidden",filtered.length!==0);
-  document.getElementById("resultCount").textContent=filtered.length+" "+t("results");
-}
+  var cCopies = $("[data-bak-copies]"), cMedia = $("[data-bak-media]"), cOff = $("[data-bak-offsite]");
+  var cLast = $("[data-bak-last]"), cEvery = $("[data-bak-every]");
+  var cRestore = $("[data-bak-restore]"), cRestoreEvery = $("[data-bak-restore-every]");
+  cCopies.value = num(S.copies, 1); cMedia.value = num(S.media, 1); cOff.checked = !!S.offsite;
+  cLast.value = S.lastBackup || ""; cEvery.value = num(S.everyDays, 7);
+  cRestore.value = S.lastRestore || ""; cRestoreEvery.value = num(S.restoreEvery, 90);
 
-function saveGuide(id){
-  if(!savedIds.includes(id)){
-    savedIds.push(id);
-    persistSaved();
-    renderGuides();
-    renderSaved();
-  }
-}
+  cCopies.addEventListener("input", function(){ S.copies = num(cCopies.value, 0); save(); renderProgress(); });
+  cMedia.addEventListener("input", function(){ S.media = num(cMedia.value, 0); save(); renderProgress(); });
+  cOff.addEventListener("change", function(){ S.offsite = cOff.checked; save(); renderProgress(); });
+  cLast.addEventListener("change", function(){ S.lastBackup = cLast.value || ""; save(); renderProgress(); });
+  cEvery.addEventListener("input", function(){ S.everyDays = num(cEvery.value, 7); save(); renderProgress(); });
+  cRestore.addEventListener("change", function(){ S.lastRestore = cRestore.value || ""; save(); renderProgress(); });
+  cRestoreEvery.addEventListener("input", function(){ S.restoreEvery = num(cRestoreEvery.value, 90); save(); renderProgress(); });
 
-function removeSaved(id){
-  savedIds=savedIds.filter(item=>item!==id);
-  persistSaved();
-  renderGuides();
-  renderSaved();
-}
-
-function renderSaved(){
-  const list=document.getElementById("savedList");
-  list.innerHTML="";
-
-  savedIds.forEach(id=>{
-    const guide=guides.find(item=>item.id===id);
-    if(!guide)return;
-
-    const item=document.createElement("div");
-    item.className="saved-item";
-
-    const information=document.createElement("div");
-    const title=document.createElement("strong");
-    title.textContent=getTitle(guide);
-
-    const subtitle=document.createElement("small");
-    subtitle.textContent=categoryName(guide.category)+" · "+levelName(guide.level);
-
-    information.append(title,subtitle);
-
-    const remove=document.createElement("button");
-    remove.type="button";
-    remove.className="remove-btn";
-    remove.textContent=t("remove");
-    remove.addEventListener("click",()=>removeSaved(id));
-
-    item.append(information,remove);
-    list.appendChild(item);
+  $$("[data-check]").forEach(function(box){
+    box.addEventListener("change", function(){
+      S.checks[box.getAttribute("data-check")] = box.checked;
+      save(); renderProgress();
+    });
   });
 
-  document.getElementById("emptySaved").classList.toggle("hidden",savedIds.length!==0);
-  document.getElementById("savedCountTop").textContent=savedIds.length;
-  document.getElementById("savedSubtitle").textContent=savedIds.length+" "+t("savedItems");
-}
+  $("[data-act-summary]").addEventListener("click", function(){
+    $("[data-out]").value = buildSummary();
+  });
+  $("[data-act-copy]").addEventListener("click", function(){
+    var out = $("[data-out]");
+    if(!out.value) out.value = buildSummary();
+    out.focus(); out.select();
+    var done = false;
+    try{ done = document.execCommand("copy"); }catch(e){ done = false; }
+    if(!done && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out.value).catch(function(){});
+    }
+    var note = $("[data-save-note]");
+    if(note) note.textContent = "الملخص اتجهّز في الصندوق؛ لو النسخ اتمنع من المتصفح، حدّد النص وانسخه يدويًا.";
+  });
+  $("[data-act-print]").addEventListener("click", function(){
+    var out = $("[data-out]");
+    if(!out.value) out.value = buildSummary();
+    window.print();
+  });
+  $("[data-act-reset]").addEventListener("click", function(){
+    if(!window.confirm("هتمسح كل التواريخ والاختيارات من المتصفح. نكمّل؟")) return;
+    S = clone(DEFAULTS);
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    updMax.value = 30;
+    cCopies.value = 1; cMedia.value = 1; cOff.checked = false;
+    cLast.value = ""; cEvery.value = 7; cRestore.value = ""; cRestoreEvery.value = 90;
+    $("[data-out]").value = "";
+    renderProgress();
+  });
 
-document.getElementById("languageToggle").addEventListener("click",()=>{
-  currentLanguage=currentLanguage==="en"?"ar":"en";
-  applyTranslations();
-});
+  renderProgress();
 
-document.getElementById("searchInput").addEventListener("input",renderGuides);
-document.getElementById("categoryFilter").addEventListener("change",renderGuides);
-document.getElementById("sortFilter").addEventListener("change",renderGuides);
-
-document.getElementById("clearFilters").addEventListener("click",()=>{
-  document.getElementById("searchInput").value="";
-  document.getElementById("categoryFilter").value="all";
-  document.getElementById("sortFilter").value="default";
-  renderGuides();
-});
-
-document.getElementById("clearSaved").addEventListener("click",()=>{
-  if(savedIds.length===0)return;
-
-  const message=currentLanguage==="ar"
-    ?"هل تريد حذف جميع الأدلة المحفوظة؟"
-    :"Remove all saved guides?";
-
-  if(confirm(message)){
-    savedIds=[];
-    persistSaved();
-    renderGuides();
-    renderSaved();
-  }
-});
-
-document.getElementById("totalGuides").textContent=guides.length;
-document.getElementById("categoryCount").textContent=
-  new Set(guides.map(guide=>guide.category)).size;
-
-applyTranslations();
+  /* خطاف للاختبار الآلي فقط */
+  window.__privacyGuide = {
+    state: function(){ return clone(S); },
+    total: TOTAL_ITEMS,
+    completed: renderCountOnly,
+    summary: buildSummary
+  };
+})();
 </script>
-
 </body>
 </html>

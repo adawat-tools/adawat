@@ -1,136 +1,386 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flight delays: which rules apply, and the documents to keep — Adawat</title>
-<meta name="description" content="A reading map for flight delay rules: four questions that decide which regime applies, where each official text lives, what documents to keep, and where the official complaint goes. Sources read 11 December 2026.">
-<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/flight-rights.html">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
-<link rel="stylesheet" href="../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this page say whether I am owed compensation?","acceptedAnswer":{"@type":"Answer","text":"No. It is a reading map: it shows which official text applies to your flight and where that text lives. It does not assess your case, estimate an amount or write a claim."}},{"@type":"Question","name":"Which rule applies to my flight?","acceptedAnswer":{"@type":"Answer","text":"It depends on where you actually departed, whether the flight was domestic or international, who the operating carrier was, and whether you had one booking or two. The scope article of each regime answers it."}},{"@type":"Question","name":"Why does the operating carrier matter?","acceptedAnswer":{"@type":"Answer","text":"Several regimes state the operating carrier condition explicitly. That is the airline flying the aircraft, not the agent or site that sold you the ticket."}},{"@type":"Question","name":"What documents should I keep?","acceptedAnswer":{"@type":"Answer","text":"Four things: proof of the booking, proof of the times actually flown, proof of the reason given, and proof of the costs you had to carry. Keep them in one folder with dates in the filenames."}},{"@type":"Question","name":"Where do I complain officially?","acceptedAnswer":{"@type":"Answer","text":"To the national enforcement body for the country where the incident happened. Each regime section names where that list is published."}}]}</script>
+<title>تأخر الرحلات: أي نظام يُقرأ، وما تحتفظ به من مستندات</title>
+<style>
+  :root{
+    --ink:#16181a; --muted:#5a6068; --line:#d9d6cf; --bg:#fbfaf6; --card:#ffffff;
+    --accent:#0b5f4a; --warn:#7a4a00; --warnbg:#fff5e3; --warnline:#e3b168;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.9;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:22px 18px 64px}
+  header.doc{
+    background:var(--card); border:1px solid var(--line);
+    border-inline-start:7px solid var(--accent);
+    border-radius:10px; padding:18px 18px 14px; margin-bottom:22px;
+  }
+  header.doc h1{font-size:1.42rem; line-height:1.55; margin:0 0 10px}
+  .kicker{color:var(--accent); font-weight:700; font-size:.86rem; letter-spacing:.02em; margin:0 0 6px}
+  .headgrid{display:grid; gap:10px; grid-template-columns:1fr; margin-top:12px}
+  @media(min-width:700px){ .headgrid{grid-template-columns:1fr 1fr} }
+  .headbox{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fcfcfa}
+  .headbox h2{font-size:.9rem; margin:0 0 4px; color:var(--muted); font-weight:700}
+  .headbox p{margin:0; font-size:.95rem}
+  .datebar{margin-top:12px; font-size:.9rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:10px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:22px}
+  nav.toc h2{font-size:1rem;margin:0 0 8px}
+  nav.toc ol{margin:0;padding-inline-start:22px}
+  nav.toc li{margin:2px 0}
+  nav.toc a{color:var(--accent);text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section{margin:0 0 26px}
+  h2.sec{font-size:1.18rem; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line)}
+  h3{font-size:1.02rem; margin:18px 0 6px}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px; padding-inline-start:24px}
+  li{margin:4px 0}
+  a{color:#0a5b8a; word-break:break-word; overflow-wrap:anywhere}
+  .note{background:var(--warnbg); border:1px solid var(--warnline); border-radius:10px; padding:12px 14px; margin:0 0 18px}
+  .note strong{color:var(--warn)}
+  .plain{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px}
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; background:var(--card)}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:.9rem}
+  th,td{text-align:start; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line)}
+  th{background:#f2f0e9; font-size:.85rem; white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .u{font-size:.82rem; line-height:1.55; color:#0a4f7a}
+  .u span{display:block; color:var(--muted); font-size:.78rem; margin-top:2px}
+  ul.check{list-style:none; padding-inline-start:0}
+  ul.check li{position:relative; padding-inline-start:30px; margin:7px 0}
+  ul.check li::before{content:"\2610"; position:absolute; inset-inline-start:0; top:0; color:var(--accent); font-size:1.1rem}
+  .unk{background:#f6f4ee;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .unk h3{margin-top:0}
+  footer{margin-top:34px; padding-top:14px; border-top:2px solid var(--line); color:var(--muted); font-size:.86rem}
+  .tag{display:inline-block; font-size:.76rem; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); background:#f7f6f1}
+
+  @media (max-width:620px){
+    .tblwrap{border:0; background:transparent; overflow:visible; border-radius:0}
+    table{min-width:0; display:block; width:100%}
+    thead{display:none}
+    tbody{display:block}
+    tr{display:block; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin:0 0 10px}
+    td{display:block; border:0; padding:3px 0; font-size:.92rem}
+    td::before{content:attr(data-l); display:block; font-size:.74rem; color:var(--muted); font-weight:700}
+    td.u{font-size:.86rem}
+  }
+  @media print{
+    body{background:#fff; font-size:11.5pt; line-height:1.6}
+    .wrap{max-width:none; padding:0}
+    nav.toc{display:none}
+    a{color:#000; text-decoration:none}
+    .tblwrap{overflow:visible; border:0}
+    table{min-width:0; font-size:8.5pt}
+    th{background:#eee}
+    section{break-inside:avoid}
+  }
+</style>
 </head>
-<body data-title-ar="تأخر الرحلات: أي نظام يُقرأ وما تحتفظ به — صندوق الأدوات" data-title-en="Flight delays: which rules apply — Adawat">
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
-<main class="wrap">
-  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
-  <h1 data-ar="تأخر الرحلات: أي نظام يُقرأ، وما تحتفظ به من مستندات" data-en="Flight delays: which rules apply, and the documents to keep">Flight delays: which rules apply, and the documents to keep</h1>
-  <p class="lead" data-ar="خريطة قراءة: قواعد تأخر الرحلات بتختلف بحسب بلد الإقلاع والوجهة والناقل المشغّل. هنا موضع كل نظام الرسمي اللي بتقرأ فيه، وقائمة مستندات تحتفظ بها، ومسار الشكوى الرسمي. ده مش تقييم لحالتك ولا مطالبة." data-en="A reading map. Delay rules differ by country of departure, destination and operating carrier. Here is where each official text lives, a list of documents to keep, and where the official complaint goes. This is not an assessment of your case and not a claim.">A reading map to the official texts, not a claim.</p>
-  <div class="note" data-ar="تواريخ قراءة المصادر: ١١ ديسمبر ٢٠٢٦. كل لينك هنا اتفتح في التاريخ ده وممكن يتغير بعده. النص الرسمي هو المرجع." data-en="Sources read on 11 December 2026. Every link here was opened on that date and may change after it. The official text is the reference.">Sources read 11 December 2026.</div>
+<body>
+<div class="wrap">
 
-  <h2 data-ar="ما هذا المستند وما ليس هو" data-en="What this is and is not">What this is and is not</h2>
-  <p data-ar="هو خريطة قراءة: بيوضح إن القواعد بتختلف بالبلد والناقل، وبيقولك فين تقرا كل نظام. مش تقييم لحالتك، ولا قرار إنك مستحق، ولا تقدير مبلغ، ولا صياغة مطالبة، ولا نصيحة قانونية. ومش بيبعت حاجة عنك ولا بتابع حاجة." data-en="It is a reading map: it shows that the rules vary by country and carrier and tells you where to read each regime. It is not an assessment of your case, not a decision that you are owed anything, not an estimate of any amount, not a drafted claim and not legal advice. It sends nothing about you and follows nothing up.">Not an assessment, not a claim, not legal advice.</p>
+<header class="doc">
+  <p class="kicker">دليل قراءة وتحقق: ليس تقييمًا لحالة ولا مطالبة</p>
+  <h1>تأخر الرحلات: ما الذي يحدد أي نظام يُقرأ، وما المستندات التي تحتفظ بها، وأين النصوص الرسمية</h1>
+  <div class="headgrid">
+    <div class="headbox">
+      <h2>ما هذا المستند</h2>
+      <p>خريطة قراءة. يوضح أن قواعد تأخر الرحلات تختلف بحسب دولة الإقلاع والوجهة والناقل المشغّل، ويعطي لكل نظام موضعه الرسمي الذي يُقرأ فيه، مع قائمة مستندات يحتفظ بها المسافر، ومسار الشكوى الرسمي.</p>
+    </div>
+    <div class="headbox">
+      <h2>ما ليس هذا المستند</h2>
+      <p>ليس تقييمًا لحالتك، ولا قرارًا بأنك مستحق أو غير مستحق، ولا تقديرًا لأي مبلغ، ولا صياغة مطالبة أو شكوى، ولا نصيحة قانونية. لا يرسل شيئًا عنك ولا يتابع شيئًا.</p>
+    </div>
+  </div>
+  <p class="datebar">تواريخ قراءة المصادر: <strong>11 ديسمبر 2026</strong>. كل رابط هنا فُتح في هذا التاريخ، وقد يتغير بعده. القاعدة: النص الرسمي هو المرجع، وهذا المستند دليل وصول إليه فقط.</p>
+</header>
 
-  <h2 data-ar="أربعة أسئلة تحدد أي نظام يُقرأ" data-en="Four questions that decide which regime applies">Four questions that decide which regime applies</h2>
-  <p data-ar="اللوائح مش بتتطبق على «رحلة متأخرة» بشكل عام، لكن على رحلات بشروط. الأسئلة دي هي المدخل، والإجابة بتيجي من مستنداتك ومن مادة النطاق في كل نظام." data-en="Regulations do not apply to 'a delayed flight' in general, but to flights that meet conditions. These four questions are the entry point; the answer comes from your documents and from the scope article of each regime.">Regulations apply to flights with conditions, not to delays in general.</p>
-  <div class="panel" style="overflow-x:auto"><table>
-    <thead><tr><th data-ar="السؤال" data-en="Question">Question</th><th data-ar="ليه مهم" data-en="Why it matters">Why it matters</th><th data-ar="فين تقرا الإجابة" data-en="Where to read the answer">Where to read it</th></tr></thead>
-    <tbody>
-      <tr><td data-ar="من أي مطار أقلعت فعلاً؟" data-en="Which airport did you actually depart from?">Which airport did you depart from?</td><td data-ar="معظم الأنظمة بتحدد نطاقها بمكان الإقلاع أو بمكان الوصول مع جنسية الناقل." data-en="Most regimes set their scope by the place of departure, or by the place of arrival together with the carrier's nationality.">Scope is often set by departure point.</td><td data-ar="مادة النطاق في النظام المعني." data-en="The scope article of each regime.">The scope article.</td></tr>
-      <tr><td data-ar="الوجهة جوه البلد ولا في بلد تاني؟" data-en="Is the destination domestic or international?">Domestic or international?</td><td data-ar="بعض الأنظمة بتفرّق بين الداخلية والدولية، وبعضها للدولية بس." data-en="Some regimes distinguish domestic from international flights; some cover international only.">Coverage differs.</td><td data-ar="مادة النطاق." data-en="The scope article.">The scope article.</td></tr>
-      <tr><td data-ar="مين الناقل المشغّل (مش اللي باع التذكرة)؟" data-en="Who was the operating carrier (not who sold the ticket)?">Who operated the flight?</td><td data-ar="شرط «الناقل المشغّل» مكتوب صريح في نطاق أكتر من نظام، وهو غير وكيل البيع ولا شركة الحجز." data-en="The operating-carrier condition appears explicitly in more than one regime, and it is neither the sales agent nor the booking site.">Explicit condition in several regimes.</td><td data-ar="تأكيد الحجز يذكر المشغّل، ثم مادة النطاق." data-en="The booking confirmation names the operator; then the scope article.">Booking confirmation, then scope.</td></tr>
-      <tr><td data-ar="حجز واحد ولا حجزين منفصلين؟" data-en="One booking or two separate ones?">One booking or two?</td><td data-ar="معنى «الوجهة النهائية» و«الرحلة المتصلة» بيتغير بحسب كده." data-en="The meaning of 'final destination' and 'connecting flight' changes accordingly.">Changes the meaning of destination.</td><td data-ar="التعريفات ومادة النطاق." data-en="The definitions and the scope article.">Definitions and scope.</td></tr>
-    </tbody></table></div>
-
-  <h2 data-ar="الأنظمة: موضع كل نظام ونطاقه" data-en="The regimes: where each lives and what sets its scope">The regimes</h2>
-  <p data-ar="أربعة أنظمة رسمية وخلفها اتفاقية دولية. لكل نظام: ما هو، وما يحدد نطاقه، وفين تقراه، وفين تُقدَّم الشكوى." data-en="Four official regimes plus an international convention. For each: what it is, what sets its scope, where to read it, and where the complaint goes.">Four regimes plus one convention.</p>
-
-  <div class="panel"><h3 style="margin-top:0" data-ar="٢.١ الاتحاد الأوروبي — اللائحة (EC) 261/2004" data-en="2.1 European Union — Regulation (EC) 261/2004">2.1 EU — Regulation (EC) 261/2004</h3>
-    <p data-ar="لائحة أوروبية عن رفض الصعود والإلغاء والتأخر الطويل، فيها نصوص عن المساعدة والرعاية والتعويض." data-en="A European regulation on denied boarding, cancellation and long delay, with provisions on assistance, care and compensation.">On denied boarding, cancellation and long delay.</p>
-    <p><b data-ar="انتبه للتاريخ" data-en="Check the date">Check the date</b>: <span data-ar="النسخة الموحّدة على EUR-Lex مؤرخة ٢٣ أكتوبر ٢٠٢٧ لأنها بتضم تعديلاً صادر ١٦ سبتمبر ٢٠٢٦ (اللائحة (EU) 2026/2202) بيبدأ تطبيقه في التاريخ ده. يعني النسخة دي بتوصف وضع ٢٠٢٧ مش النافذ النهاردة. اقرأ تاريخ أي نسخة تفتحها." data-en="The consolidated version on EUR-Lex is dated 23 October 2027 because it includes an amendment issued on 16 September 2026 (Regulation (EU) 2026/2202) that applies from that date. That version describes 2027, not what is in force today. Read the date on any version you open.">The consolidated EUR-Lex version is dated 23 Oct 2027 (amendment of 16 Sep 2026 applies then), so it is not today's position.</span></p>
-    <p><b data-ar="النطاق" data-en="Scope">Scope</b>: <span data-ar="المادة ٣ — تتكلم عن مطار الإقلاع، وعن رحلات قادمة من دولة ثالثة، وعن صفة الناقل. اقراها بنصها." data-en="Article 3: the airport of departure, flights arriving from a third country, and the carrier's status. Read it as written.">Article 3.</span></p>
-    <p><b data-ar="فين تُقرأ" data-en="Where to read">Where</b>: <a href="https://eur-lex.europa.eu/eli/reg/2004/261/oj">EUR-Lex — Regulation (EC) 261/2004</a> <span data-ar="(OJ L 46، ١٧ فبراير ٢٠٠٤)" data-en="(OJ L 46, 17 February 2004)">(OJ L 46, 17.2.2004)</span></p>
-    <p><b data-ar="الشكوى" data-en="Complaint">Complaint</b>: <span data-ar="المفوضية بتقول تواصل مع الجهة في البلد اللي وقعت فيه الحادثة — جهات الإنفاذ الوطنية (NEB)." data-en="The Commission says to contact the body in the country where the incident happened: the national enforcement bodies (NEB).">The national enforcement body (NEB) of the country where it happened.</span> <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air/national-enforcement-bodies_en">NEB list</a></p></div>
-
-  <div class="panel"><h3 style="margin-top:0" data-ar="٢.٢ مصر — ECAR الجزء ٦٠١ «حماية المسافرين»" data-en="2.2 Egypt — ECAR Part 601, Passenger Protection">2.2 Egypt — ECAR Part 601</h3>
-    <p data-ar="لائحة جوه تشريعات الطيران المدني المصري، بتبني قواعد المساعدة والتعويض عند رفض الصعود والإلغاء والتأخر الطويل وتخفيض الدرجة، ومستندة لقانون الطيران المدني ٢٨ لسنة ١٩٨١ وتعديلاته. البند 601-1 بينص إنها «دون المساس بالاتفاقيات الدولية» اللي مصر طرف فيها." data-en="A regulation within Egyptian civil aviation legislation, setting rules on assistance and compensation for denied boarding, cancellation, long delay and downgrading, based on Civil Aviation Law 28 of 1981 and its amendments. Paragraph 601-1 states it applies without prejudice to the international conventions Egypt is party to.">Rules on assistance and compensation, without prejudice to international conventions.</p>
-    <p><b data-ar="النطاق" data-en="Scope">Scope</b>: <span data-ar="البند 601-3: رحلات دولية من مطارات جوه مصر، ورحلات قادمة لمصر على ناقل مصري، بشرط حجز مؤكد وحضور في الوقت. اقرأه بنصه." data-en="Paragraph 601-3: international flights from airports inside Egypt, and flights arriving in Egypt on an Egyptian carrier, requiring a confirmed booking and timely attendance. Read it as written.">Paragraph 601-3.</span></p>
-    <p><b data-ar="فين تُقرأ" data-en="Where to read">Where</b>: <a href="https://www.civilaviation.gov.eg/">ECAA — legislation index</a> <span data-ar="(الجزء ٦٠١، الإصدار ٦ مراجعة ٢، ١ يوليو ٢٠١٩)" data-en="(Part 601, Issue 6 revision 2, 1 July 2019)">(Part 601, issue 6 rev 2, 1 July 2019)</span></p>
-    <p><b data-ar="الشكوى" data-en="Complaint">Complaint</b>: <span data-ar="البند 601-16 بيسمّي الهيئة المصرية العامة للطيران المدني جهة الإنفاذ، وبيجيز الشكوى لها أو لأي جهة مختصة تحددها مصر. البوابة الحكومية الموحدة للشكاوى قناة عامة رسمية كمان." data-en="Paragraph 601-16 names the Egyptian Civil Aviation Authority as the enforcing body and allows a complaint to it or to any other competent body Egypt designates. The unified government complaints portal is also an official general channel.">ECAA (para 601-16), plus the government complaints portal.</span> <a href="https://shakwa.eg/">shakwa.eg</a></p></div>
-
-  <div class="panel"><h3 style="margin-top:0" data-ar="٢.٣ المملكة المتحدة — نفس اللائحة بالصيغة البريطانية" data-en="2.3 United Kingdom — the same regulation, as retained UK law">2.3 UK — retained version</h3>
-    <p data-ar="لائحة 261/2004 محفوظة جوه التشريع البريطاني ومحدَّثة بما أُدخل عليها بعد خروج بريطانيا من الاتحاد." data-en="Regulation 261/2004 as retained in UK law, updated with the changes made after the UK left the EU.">Retained and updated.</p>
-    <p><b data-ar="النطاق" data-en="Scope">Scope</b>: <span data-ar="مادة النطاق في النص المحفوظ زي ما هو معروض على موقع التشريع — اقراها هناك لا في الملخصات." data-en="The scope article in the retained text as shown on the legislation site. Read it there, not in summaries.">The retained scope article.</span></p>
-    <p><b data-ar="فين تُقرأ" data-en="Where to read">Where</b>: <a href="https://www.legislation.gov.uk/eur/2004/261/contents">legislation.gov.uk — Regulation (EC) No 261/2004</a></p>
-    <p><b data-ar="الشكوى" data-en="Complaint">Complaint</b>: <span data-ar="هيئة الطيران المدني البريطانية (CAA) بتشرح التسلسل: الشركة الأول، ثم جهة تسوية بديلة (ADR) لو الشركة متعاقدة معاها، أو فريق الشكاوى PACT، أو إجراء قانوني. PACT مش بيفرض قرار على الشركة، لكن جهات ADR المعتمدة بتقدر." data-en="The UK Civil Aviation Authority explains the order: the airline first, then an approved alternative dispute resolution body if the airline is signed up, or the CAA's PACT team, or legal action. PACT does not impose a decision on the airline; approved ADR bodies can.">Airline first, then ADR, PACT, or legal action.</span> <a href="https://www.caa.co.uk/passengers/resolving-travel-problems/how-to-complain/">CAA — how to complain</a></p></div>
-
-  <div class="panel"><h3 style="margin-top:0" data-ar="٢.٤ الولايات المتحدة — قواعد وزارة النقل (DOT)" data-en="2.4 United States — DOT rules">2.4 United States — DOT rules</h3>
-    <p data-ar="في النصوص اللي اتقرأت مفيش قاعدة عامة لتعويض مالي عن تأخر الرحلة. الموجود قواعد الاسترداد (14 CFR الجزء 260) وقواعد الإفصاح والخدمة، ودي حاجات مختلفة عن التعويض." data-en="In the texts read, there is no general rule for cash compensation for a flight delay. What exists is the refund rules (14 CFR Part 260) and the disclosure and service rules, which are different from compensation.">No general cash-compensation rule in the texts read; refund rules instead.</p>
-    <p><b data-ar="فين تُقرأ" data-en="Where to read">Where</b>: <a href="https://www.transportation.gov/airconsumer">DOT — Office of Aviation Consumer Protection</a> · <a href="https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260">14 CFR Part 260</a></p>
-    <p><b data-ar="الشكوى" data-en="Complaint">Complaint</b>: <a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">DOT — file a consumer complaint</a></p></div>
-
-  <div class="panel"><h3 style="margin-top:0" data-ar="٢.٥ اتفاقية مونتريال ١٩٩٩" data-en="2.5 Montreal Convention 1999">2.5 Montreal Convention 1999</h3>
-    <p data-ar="اتفاقية دولية عن النقل الجوي، وفيها نص عن التأخر جانب مسؤولية الناقل عن الأضرار. النص الرسمي منشور على موقع منظمة الطيران المدني الدولي (ICAO)، وسريانها على رحلتك بيعتمد على دولة الطرفين." data-en="An international convention on air carriage with a provision on delay alongside carrier liability for damage. The official text is published by ICAO, and whether it covers your flight depends on the states involved.">Delay liability sits alongside the carriage rules; coverage depends on the states involved.</p>
-    <p><a href="https://www.icao.int/secretariat/legal/Pages/Status_of_Conventions.aspx">ICAO — status of conventions</a></p></div>
-
-  <h2 data-ar="عناصر تتكرر في نصوص اللوائح" data-en="Elements that recur across the texts">Elements that recur</h2>
-  <ul>
-    <li data-ar="تعريف «التأخر الطويل» مختلف من نظام لنظام — اقرأ الرقم في نص النظام المعني." data-en="The definition of a long delay differs by regime. Read the number in the text that applies to you.">Long-delay thresholds differ.</li>
-    <li data-ar="«ظروف استثنائية» بتظهر كاستثناء من التعويض في أكتر من نظام، وحدودها في النص نفسه." data-en="Extraordinary circumstances appear as an exception to compensation in more than one regime; the limits are in the text itself.">Extraordinary circumstances vary.</li>
-    <li data-ar="واجب الرعاية (مشروبات، اتصال، إقامة) منفصل عن التعويض النقدي." data-en="The care duty (refreshments, communication, accommodation) is separate from cash compensation.">Care duty is separate from compensation.</li>
-    <li data-ar="حدود المسؤولية عن الأضرار في اتفاقية مونتريال منشورة ومحدَّثة بقرارات المنظمة، راجعها في مصدرها." data-en="Liability limits for damage under the Montreal Convention are published and revised by the organisation; check them at the source.">Liability limits are revised at source.</li>
-  </ul>
-
-  <h2 data-ar="قائمة المستندات" data-en="Documents to keep">Documents to keep</h2>
-  <div class="panel"><table>
-    <thead><tr><th data-ar="النوع" data-en="Kind">Kind</th><th data-ar="اللي يثبته" data-en="What it proves">What it proves</th></tr></thead>
-    <tbody>
-      <tr><td data-ar="أ. الحجز" data-en="A. The booking">A. The booking</td><td data-ar="تأكيد الحجز، رقم التذكرة، اسم الناقل المشغّل، والمسار كامل في حجز واحد أو أكتر." data-en="The confirmation, ticket number, operating carrier name, and the full routing in one booking or several.">Confirmation, ticket number, operating carrier, routing.</td></tr>
-      <tr><td data-ar="ب. التوقيت" data-en="B. The timing">B. The timing</td><td data-ar="المواعيد المجدولة والفعلية: بطاقة الصعود، لوحة المطار، إشعار الشركة، وأي تسجيل شاشة." data-en="Scheduled and actual times: boarding pass, airport board, the airline's notice, and any screen recording.">Scheduled vs actual times.</td></tr>
-      <tr><td data-ar="ج. السبب" data-en="C. The reason">C. The reason</td><td data-ar="السبب اللي قالته الشركة كتابةً (إيميل، رسالة، إشعار في التطبيق) — مش كلام الشاب عند البوابة." data-en="The reason the airline gave in writing (email, message, in-app notice), not what was said at the gate.">The airline's written reason.</td></tr>
-      <tr><td data-ar="د. التكاليف" data-en="D. The costs">D. The costs</td><td data-ar="إيصالات المشتريات اللي اتحملتها بسبب التأخر: فواتير، إقامة، مواصلات، أكل." data-en="Receipts for what the delay cost you: bills, accommodation, transport, food.">Receipts for what you paid.</td></tr>
-      <tr><td data-ar="هـ. المسار الرسمي" data-en="E. The official route">E. The official route</td><td data-ar="نسخة من شكواك للشركة وتاريخها، والرد لو جه، وأي رقم مرجعي." data-en="A copy of your complaint to the airline with its date, any reply, and any reference number.">Your complaint and any reply.</td></tr>
-      <tr><td data-ar="و. ملاحظات على الحفظ" data-en="F. Keeping them">F. Keeping them</td><td data-ar="احفظ كل حاجة في فولدر واحد وبأسماء فيها التاريخ، والصور بجودة مقروءة، والاحتفاظ بالمدة اللي النظام المعني بيطلبها." data-en="Keep everything in one folder with dates in the filenames, photos legible, and keep them for as long as the applicable regime requires.">One folder, dated filenames.</td></tr>
-    </tbody></table></div>
-
-  <h2 data-ar="مسار الشكوى الرسمي" data-en="The official complaint route">The official complaint route</h2>
+<nav class="toc" aria-label="المحتويات">
+  <h2>المحتويات</h2>
   <ol>
-    <li data-ar="الشكوى للشركة كتابةً أولاً، مع المستندات، وطلب رد مكتوب." data-en="Complain to the airline in writing first, with the documents, and ask for a written reply.">Airline first, in writing.</li>
-    <li data-ar="لو مفيش رد مُرضي: جهة الإنفاذ الوطنية في بلد الحادثة (الاتحاد الأوروبي)، أو CAA/ADR (بريطانيا)، أو الهيئة المصرية للطيران المدني (مصر)، أو DOT (أمريكا)." data-en="If the reply is not satisfactory: the national enforcement body where the incident happened (EU), CAA or an ADR body (UK), the Egyptian Civil Aviation Authority (Egypt), or DOT (US).">Then the national enforcement body.</li>
-    <li data-ar="احتفظ برقم مرجعي لكل خطوة، وراجع مدة التقادم في النظام المعني قبل ما تفوت." data-en="Keep a reference number for every step, and check the time limit in the applicable regime before it passes.">Keep reference numbers; watch time limits.</li>
+    <li><a href="#q">أربعة أسئلة تحدد أي نظام يُقرأ</a></li>
+    <li><a href="#regimes">الأنظمة: موضع كل نظام ونطاقه</a></li>
+    <li><a href="#read">عناصر تتكرر في نصوص اللوائح، وموضع كل عنصر</a></li>
+    <li><a href="#checklist">قائمة المستندات</a></li>
+    <li><a href="#route">مسار الشكوى الرسمي</a></li>
+    <li><a href="#sources">المصادر الرسمية وتواريخ القراءة</a></li>
+    <li><a href="#unknown">ما لم أتحقق منه</a></li>
   </ol>
+</nav>
 
-  <h2 data-ar="ما لم أتحقق منه" data-en="What I did not verify">What I did not verify</h2>
+<section id="q">
+  <h2 class="sec">1. أربعة أسئلة تحدد أي نظام يُقرأ</h2>
+  <p>اللوائح لا تُطبَّق على «رحلة متأخرة» بشكل عام، بل تُطبَّق على رحلات بشروط. هذه الأسئلة الأربعة هي المدخل، والجواب عنها يأتي من مستنداتك ومن نص مادة النطاق في كل نظام. المستند لا يجيب عنها عنك.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>السؤال</th><th>لماذا يهم</th><th>أين تقرأ الجواب</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="السؤال">من أي مطار أقلعت الرحلة فعليًا؟</td>
+          <td data-l="لماذا يهم">معظم الأنظمة تُحدد نطاقها بمكان الإقلاع أو بمكان الوصول مع جنسية الناقل.</td>
+          <td data-l="أين تقرأ الجواب">مادة النطاق في كل نظام (البند 2 أدناه).</td>
+        </tr>
+        <tr>
+          <td data-l="السؤال">هل الوجهة داخل البلد نفسه أم في بلد آخر؟</td>
+          <td data-l="لماذا يهم">بعض الأنظمة تفرّق بين الرحلة الداخلية والدولية، وبعضها يخص الرحلات الدولية فقط.</td>
+          <td data-l="أين تقرأ الجواب">مادة النطاق في النظام المعني.</td>
+        </tr>
+        <tr>
+          <td data-l="السؤال">من هو الناقل <em>المشغّل</em> للرحلة (لا الجهة التي بِعت لك التذكرة)؟</td>
+          <td data-l="لماذا يهم">شرط «الناقل المشغّل» وارد صراحة في نطاق أكثر من نظام، وهو غير وكيل البيع ولا شركة الحجز.</td>
+          <td data-l="أين تقرأ الجواب">تأكيد الحجز وتفاصيل الرحلة يذكران المشغّل؛ ثم مادة النطاق.</td>
+        </tr>
+        <tr>
+          <td data-l="السؤال">هل كانت رحلة واحدة بحجز واحد أم رحلتين منفصلتين؟</td>
+          <td data-l="لماذا يهم">معنى «الوجهة النهائية» و«الرحلة المتصلة» يتغير بحسب ذلك، وبعض النصوص تتكلم عن الوصول لا الإقلاع.</td>
+          <td data-l="أين تقرأ الجواب">نص التعريفات ومادة النطاق في النظام المعني.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="regimes">
+  <h2 class="sec">2. الأنظمة: موضع كل نظام ونطاقه</h2>
+  <p>أربعة أنظمة رسمية وخلفها اتفاقية دولية. لكل نظام: ما هو، وما الذي يحدد نطاقه بحسب نصه، وأين تقرأه، وأين تُقدَّم الشكوى الرسمية.</p>
+
+  <h3>2.1 الاتحاد الأوروبي: اللائحة (EC) رقم 261/2004</h3>
+  <div class="note" role="note"><strong>انتبه للتاريخ قبل ما تقرأ:</strong> النسخة الموحّدة على EUR-Lex مؤرخة 23 أكتوبر 2027، لأنها تشمل تعديلًا صادرًا في 16 سبتمبر 2026 يبدأ تطبيقه في 23 أكتوبر 2027. لو بتقرأ النهاردة، النسخة دي بتوريك وضعًا لسه مش نافذ. راجع التاريخ المكتوب على أي نسخة تفتحها.</div>
   <ul>
-    <li data-ar="مفيش صفحة شكاوى ركاب مخصصة اتأكدت منها على موقع الهيئة المصرية؛ البوابة الحكومية الموحدة اتذكرت كقناة عامة." data-en="I did not confirm a dedicated passenger-complaint page on the Egyptian authority's site; the unified government portal is cited as a general channel.">No confirmed dedicated ECAA complaints page.</li>
-    <li data-ar="النسخة الموحّدة للائحة الأوروبية على EUR-Lex بتاريخ ٢٠٢٧ مش نافذة النهارده — متقراهاش كوضع حالي." data-en="The consolidated EU text dated 2027 is not in force today; do not read it as the current position.">The 2027 consolidated EU text is not current.</li>
-    <li data-ar="مفيش تقييم لأي حالة بعينها، ومفيش تقدير مبالغ." data-en="No assessment of any individual case and no estimate of amounts.">No case assessment, no amounts.</li>
+    <li><strong>ما هي:</strong> لائحة أوروبية بشأن رفض الصعود وإلغاء الرحلات والتأخر الطويل، وتشمل نصوصًا عن المساعدة والرعاية والتعويض. النسخة الموحّدة المنشورة اليوم على EUR-Lex مؤرخة 23 أكتوبر 2027، لأنها تضم تعديلًا صادرًا في 16 سبتمبر 2026 (اللائحة (EU) 2026/2202) ويبدأ تطبيقه في ذلك التاريخ. يعني النسخة دي بتوصف الوضع من 2027، مش النافذ النهاردة. اقرأ دايماً تاريخ النسخة اللي فتحتها، وأي نص فيها بعد تاريخ اليوم لسه مش نافذ.</li>
+    <li><strong>ما يحدد نطاقها:</strong> المادة 3 من اللائحة (النطاق). اقرأها بنصها؛ فهي تتكلم عن مطار الإقلاع وعن الرحلات القادمة من دولة ثالثة وعن صفة الناقل.</li>
+    <li><strong>أين تُقرأ:</strong> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02004R0261-20271023">النسخة الموحّدة على EUR-Lex</a>، والنص الأصلي في الجريدة الرسمية: <a href="https://eur-lex.europa.eu/eli/reg/2004/261/oj/eng">EUR-Lex ELI</a> (OJ L 46، 17.2.2004).</li>
+    <li><strong>أين تُقدَّم الشكوى:</strong> صفحة المفوضية تقول إن من يرى أن حقوقه لم تُحترم «يتواصل مع الجهة في البلد الذي وقعت فيه الحادثة»، وهذه الجهات تُسمى جهات الإنفاذ الوطنية (NEB). القائمة الرسمية: <a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/national-enforcement-bodies-neb_en">صفحة المفوضية</a>، والجدول المحدَّث في <a href="https://transport.ec.europa.eu/document/download/d7b5dd33-4083-4faa-8132-b6dc8b3a1c07_en?filename=2004_261_national_enforcement_bodies.pdf">ملف جهات الإنفاذ (تحديث 13 أكتوبر 2026)</a>.</li>
   </ul>
 
-  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
-  <details><summary data-ar="الصفحة دي بتقول إن ليا تعويض؟" data-en="Does this page say whether I am owed compensation?">Am I owed compensation?</summary><p data-ar="لأ. دي خريطة قراءة بتوريك أي نص رسمي ينطبق وفين تقراه. مفيش تقييم ولا تقدير مبلغ ولا صياغة مطالبة." data-en="No. It is a reading map showing which official text applies and where to read it. No assessment, no amount, no drafted claim.">No, it is a reading map.</p></details>
-  <details><summary data-ar="أنهي نظام ينطبق على رحلتي؟" data-en="Which rule applies to my flight?">Which rule applies?</summary><p data-ar="بيعتمد على مكان الإقلاع الفعلي، وهل الرحلة داخلية ولا دولية، ومين الناقل المشغّل، وهل الحجز واحد ولا حجزين." data-en="It depends on where you actually departed, whether the flight was domestic or international, who the operating carrier was, and whether it was one booking or two.">Departure point, domestic or international, operator, bookings.</p></details>
-  <details><summary data-ar="ليه الناقل المشغّل مهم؟" data-en="Why does the operating carrier matter?">Why the operator?</summary><p data-ar="لأن شرط الناقل المشغّل مكتوب صريح في نطاق أكتر من نظام، وهو الطيران اللي بيشغّل الطيارة مش الوكيل اللي باع." data-en="Because the operating-carrier condition is explicit in more than one regime, and it is the airline flying the aircraft, not the agent who sold the ticket.">It is written into several scopes.</p></details>
-  <details><summary data-ar="أحفظ إيه؟" data-en="What should I keep?">What to keep?</summary><p data-ar="أربع حاجات: إثبات الحجز، إثبات التوقيت الفعلي، إثبات السبب كتابةً، وإثبات التكاليف اللي اتحملتها." data-en="Four things: proof of booking, proof of the actual times, the reason in writing, and proof of the costs you carried.">Booking, times, written reason, receipts.</p></details>
-  <details><summary data-ar="أشتكي فين رسميًا؟" data-en="Where do I complain officially?">Where to complain?</summary><p data-ar="للشركة الأول كتابةً، وبعدين لجهة الإنفاذ الوطنية في بلد الحادثة — كل قسم فوق بيسمّي الجهة ولينكها." data-en="To the airline in writing first, then to the national enforcement body in the country where it happened. Each section above names the body and links it.">Airline first, then the national enforcement body.</p></details>
-
-  <h2 data-ar="المصادر وتواريخ القراءة" data-en="Sources and reading dates">Sources and reading dates</h2>
-  <ul class="small">
-    <li><a href="https://eur-lex.europa.eu/eli/reg/2004/261/oj">EUR-Lex — Regulation (EC) No 261/2004</a></li>
-    <li><a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/air/national-enforcement-bodies_en">European Commission — national enforcement bodies</a></li>
-    <li><a href="https://www.civilaviation.gov.eg/">ECAA — legislation (Part 601)</a> · <a href="https://shakwa.eg/">shakwa.eg</a></li>
-    <li><a href="https://www.legislation.gov.uk/eur/2004/261/contents">legislation.gov.uk — retained Regulation 261/2004</a></li>
-    <li><a href="https://www.caa.co.uk/passengers/resolving-travel-problems/how-to-complain/">CAA — how to complain</a></li>
-    <li><a href="https://www.transportation.gov/airconsumer">DOT — aviation consumer protection</a> · <a href="https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260">14 CFR Part 260</a></li>
-    <li><a href="https://www.icao.int/secretariat/legal/Pages/Status_of_Conventions.aspx">ICAO — status of conventions</a></li>
+  <h3>2.2 مصر: ECAR الجزء 601 «حماية المسافرين»</h3>
+  <ul>
+    <li><strong>ما هو:</strong> لائحة صادرة ضمن تشريعات الطيران المدني المصري (الجزء 601)، تبني قواعد المساعدة والتعويض عند رفض الصعود والإلغاء والتأخر الطويل وتخفيض الدرجة، وتستند إلى قانون الطيران المدني المصري رقم 28 لسنة 1981 وتعديلاته. البند 601-1 ينص صراحة على أنها «دون المساس بالاتفاقيات الدولية» التي انضمت إليها مصر.</li>
+    <li><strong>ما يحدد نطاقها:</strong> البند 601-3 (التطبيق). نصه يتكلم عن رحلات دولية من مطارات داخل مصر، وعن رحلات قادمة إلى مصر على ناقل مصري، ويشترط حجزًا مؤكدًا وحضورًا في الوقت المحدد. اقرأ البند بنصه ولا تختصره.</li>
+    <li><strong>أين تُقرأ:</strong> فهرس التشريعات الرسمي للهيئة: <a href="https://civilaviation.gov.eg/ECAA/Legisation">صفحة التشريعات، الهيئة المصرية العامة للطيران المدني</a> (الجزء 601، الإصدار 6 مراجعة 2، بتاريخ 1 يوليو 2019)، وملف اللائحة نفسه: <a href="https://www.civilaviation.gov.eg/ECAA_GenDownloadRes?fileName=Passengers+Protection_%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1+6+%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9+2&amp;id=4e132ce4-dd2a-4851-b50f-d733f2052522%5C20210527_143240_13.pdf&amp;name=Ecaa_Legisation">ملف Part 601، Passengers Protection</a>.</li>
+    <li><strong>أين تُقدَّم الشكوى:</strong> البند 601-16 يسمّى الهيئة المصرية العامة للطيران المدني (ECAA) جهة إنفاذ هذه اللائحة، ويجيز للراكب أن يقدم شكوى إليها أو إلى أي جهة مختصة أخرى تحددها مصر. ولم أتحقق من صفحة شكاوى ركاب مخصصة على موقع الهيئة (انظر البند 7). وتبقى البوابة الحكومية الموحدة للشكاوى قناة رسمية عامة: <a href="https://www.shakwa.eg/">shakwa.eg</a>.</li>
   </ul>
 
-  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
-  <p><a href="temporary-stay-comparison.html" data-ar="مقارنة الإقامة المؤقتة" data-en="Temporary stay comparison">Temporary stay comparison</a> · <a href="immigration-directory.html" data-ar="دليل الهجرة" data-en="Immigration directory">Immigration directory</a> · <a href="fact-check.html" data-ar="التحقق من المعلومات" data-en="Fact check">Fact check</a></p>
+  <h3>2.3 المملكة المتحدة: نفس اللائحة بصيغتها البريطانية</h3>
+  <ul>
+    <li><strong>ما هي:</strong> لائحة 261/2004 محفوظة داخل التشريع البريطاني ومُحدَّثة بما أُدخل عليها بعد خروج المملكة المتحدة من الاتحاد، كما يوضح موقع التشريع الرسمي.</li>
+    <li><strong>ما يحدد نطاقها:</strong> مادة النطاق في النص المحفوظ كما هو معروض على موقع التشريع؛ اقرأها هناك لا في ملخصات.</li>
+    <li><strong>أين تُقرأ:</strong> <a href="https://www.legislation.gov.uk/eur/2004/261/contents">legislation.gov.uk، Regulation (EC) No 261/2004 (المحتويات)</a>.</li>
+    <li><strong>أين تُقدَّم الشكوى:</strong> صفحة هيئة الطيران المدني البريطانية (CAA) تشرح التسلسل: الشكوى إلى الشركة أولًا، ثم جهة تسوية بديلة للمنازعات (ADR) إن كانت الشركة متعاقدة معها، أو فريق الشكاوى في CAA (PACT)، أو إجراء قانوني مباشر. وتنص الصفحة على أن PACT لا يفرض قرارًا على الشركة، بينما جهات ADR المعتمدة تستطيع. <a href="https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/how-to-make-a-complaint/">صفحة CAA: كيف تقدم شكوى</a>.</li>
+  </ul>
 
-  <div class="note" data-ar="دليل قراءة وتحقق: مش تقييم لحالة، ولا مطالبة، ولا نصيحة قانونية. النص الرسمي هو المرجع." data-en="A reading and verification guide: not an assessment of a case, not a claim, not legal advice. The official text is the reference.">Not legal advice; the official text is the reference.</div>
-</main>
-<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
-<script>
-(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
-function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
-Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
-var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
-Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
-try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
-window.ADW={lang:lang,apply:apply};
-document.addEventListener('DOMContentLoaded',function(){apply(lang());
-Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
-</script>
+  <h3>2.4 الولايات المتحدة: قواعد وزارة النقل (DOT)</h3>
+  <ul>
+    <li><strong>ما هو:</strong> لا يوجد في النصوص التي قرأتها قاعدة عامة لتعويض مالي عن تأخر الرحلة. الموجود: قواعد الاسترداد (14 CFR الجزء 260) وقواعد تأخر الطائرة على الأرض (14 CFR 259.4) التي تحدد التزامات الناقل في المطارات الأمريكية.</li>
+    <li><strong>ما يحدد نطاقها:</strong> نص كل جزء؛ فقواعد تأخر الطائرة على الأرض تنطبق بحسب صفحة DOT على التأخرات التي تقع في مطارات الولايات المتحدة وعلى «الناقلات المشمولة» المعرَّفة في النص.</li>
+    <li><strong>أين تُقرأ:</strong> <a href="https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260">14 CFR Part 260</a>، <a href="https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-259/section-259.4">14 CFR 259.4</a>، وشرح DOT: <a href="https://www.transportation.gov/individuals/aviation-consumer-protection/tarmac-delays">تأخر الطائرة على الأرض</a>.</li>
+    <li><strong>أين تُقدَّم الشكوى:</strong> <a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">صفحة DOT لتقديم شكوى للمستهلك</a>، وهي تطلب أولًا إعطاء الشركة فرصة للحل.</li>
+  </ul>
+
+  <h3>2.5 اتفاقية مونتريال 1999</h3>
+  <ul>
+    <li><strong>ما هي:</strong> اتفاقية دولية لتوحيد قواعد النقل الجوي. تهم هنا لأنها الخلفية الدولية التي تشير إليها اللوائح الوطنية صراحة (البند 601-1 في اللائحة المصرية مثلًا).</li>
+    <li><strong>ما يحدد نطاقها:</strong> نصوص الاتفاقية نفسها، ولا يقررها هذا المستند.</li>
+    <li><strong>أين تُقرأ:</strong> قائمة الأطراف الرسمية لدى منظمة الطيران المدني الدولي: <a href="https://www.icao.int/sites/default/files/secretariat/legal/List%20of%20Parties/Mtl99_EN.pdf">ICAO، قائمة أطراف اتفاقية مونتريال 1999</a>. القائمة تُظهر مصر ضمن الأطراف (تاريخا 24/2/2005 و25/4/2005 في العمودين).</li>
+  </ul>
+</section>
+
+<section id="read">
+  <h2 class="sec">3. عناصر تتكرر في نصوص اللوائح، وموضع كل عنصر</h2>
+  <p>هذه ليست معايير أحكم بها على حالتك، بل عناصر ستقابلها في النصوص، ولكل عنصر موضعه الذي يُقرأ فيه.</p>
+  <ul>
+    <li><strong>مدة التأخر ومن أي لحظة تُقاس:</strong> اللائحة الأوروبية الموحّدة تفرّق في المادة 6 بين التأخر عند الإقلاع والتأخر عند الوصول، وتذكر الوصول بتأخر يزيد على ثلاث ساعات في سياق حق التعويض بموجب المادة 7. واللائحة المصرية تعالج التأخر الطويل في البند 601-6. اقرأ صياغة كل نص كما هي.</li>
+    <li><strong>سبب التأخر كما أبلغته الشركة:</strong> النصوص تشترط في مواضع كثيرة أن يكون السبب خارج سيطرة الناقل فعليًا، وتضع قوائم أمثلة. اللائحة المصرية تعرض قائمة غير حصرية في الملحق 601-17 (وتذكر أيضًا حالات لا تُعد ظرفًا استثنائيًا). اللائحة الأوروبية تعالج ذلك في مادة الإلغاء/الاستثناءات. اقرأ القائمة بنفسك؛ فهي منصوصة لا متروكة للتقدير العام.</li>
+    <li><strong>الرحلة المتصلة والوجهة النهائية:</strong> تعريف «الوجهة النهائية» في اللائحة الأوروبية يتكلم عن آخر رحلة في الرحلة، وهذا يجعل موضع قياس التأخر موضع قراءة لا افتراض.</li>
+    <li><strong>الباقات السياحية:</strong> النسخة الموحّدة للائحة الأوروبية تتضمن نصًا عن الرحلات المبيعة ضمن عقد باقة، بشروط مذكورة فيه.</li>
+    <li><strong>ما يُطلب من الراكب:</strong> حجز مؤكد، وحضور في الوقت المحدد (البند 601-3 يذكر 45 دقيقة قبل الوقت المعلن إن لم يُحدد وقت)، ووثائق سفر سارية، والتزام بتعليمات الناقل والفحوص. هذه شروط نطاق، لا شكليات.</li>
+  </ul>
+  <div class="note">
+    <p><strong>تنبيه على الأرقام:</strong> النسخة المنشورة من اللائحة المصرية تعرض مبالغ التعويض في البند 601-7 بين أقواس مربعة. القيمة النافذة اليوم لم أتحقق منها، ولهذا لا يذكر هذا المستند أي رقم ولا أي تقدير. اقرأ النص الرسمي الساري قبل أي استخدام.</p>
+  </div>
+</section>
+
+<section id="checklist">
+  <h2 class="sec">4. قائمة المستندات</h2>
+  <p>تُجمع في مجلد واحد (ورقي أو رقمي) بالترتيب الزمني. القاعدة: الأصل يبقى معك، والنسخة هي التي تُرسل.</p>
+
+  <h3>أ. ما يثبت الحجز</h3>
+  <ul class="check">
+    <li>تأكيد الحجز ورقم الحجز (PNR) كما وصل عند الشراء.</li>
+    <li>التذكرة أو إيصال الدفع، ويظهر فيهما اسم الناقل المشغّل لا البائع فقط.</li>
+    <li>بطاقة الصعود لكل قطعة من الرحلة، أو صورتها.</li>
+    <li>إيصال الأمتعة المسجلة إن وُجد.</li>
+  </ul>
+
+  <h3>ب. ما يثبت التوقيت</h3>
+  <ul class="check">
+    <li>الجدول الأصلي للرحلة كما ظهر عند الحجز (لقطة شاشة بتاريخ).</li>
+    <li>إشعار الشركة بالتأخير أو تغيير الجدول (رسالة نصية أو بريد) بتاريخه وساعته.</li>
+    <li>لقطة شاشة لشاشة المطار عند الإقلاع والوصول إن أمكن.</li>
+    <li>وقت الوصول الفعلي، من الشركة أو من مطار الوصول.</li>
+  </ul>
+
+  <h3>ج. ما يثبت السبب</h3>
+  <ul class="check">
+    <li>أي بيان مكتوب من الشركة عن سبب التأخر (بريد، رسالة، إعلان مكتوب في المطار).</li>
+    <li>ملاحظة بتاريخ وساعة لكل ما قيل شفهيًا ومَن قاله، دون إضافة تفسير.</li>
+  </ul>
+
+  <h3>د. ما يثبت التكاليف التي تحملتها</h3>
+  <ul class="check">
+    <li>فواتير الوجبات والمشروبات والإقامة والانتقال بين المطار والفندق.</li>
+    <li>تكلفة أي ترتيب سفر بديل، مع إثبات الدفع.</li>
+    <li>أي إيصال آخر دفعته بسبب التأخر.</li>
+  </ul>
+
+  <h3>هـ. ما يثبت أنك سلكت المسار الرسمي</h3>
+  <ul class="check">
+    <li>نسخة من شكواك إلى الشركة، وتاريخ الإرسال، ورقم الشكوى إن أُعطي لك.</li>
+    <li>رد الشركة كما وصل، أو إثبات عدم الرد بتاريخه.</li>
+    <li>أي مراسلة لاحقة مع الجهة الرسمية ورقمها المرجعي.</li>
+  </ul>
+
+  <h3>و. ملاحظات على الحفظ</h3>
+  <ul>
+    <li>لا تحذف الرسائل والبريد؛ صدّر نسخة PDF من المحادثات المهمة.</li>
+    <li>لا ترسل أصول المستندات إلى أي جهة؛ أرسل نسخًا واضحة.</li>
+    <li>لا تُخفِ شيئًا يخص التوقيت أو سبب التأخر؛ النص الرسمي هو ما يُقرأ في النهاية.</li>
+  </ul>
+</section>
+
+<section id="route">
+  <h2 class="sec">5. مسار الشكوى الرسمي</h2>
+  <p>هذا وصف للمسار كما تنص عليه الجهات نفسها، وليس صياغة مطالبة. المستند لا يكتب شكوى ولا يرسلها.</p>
+  <ol>
+    <li><strong>الشركة أولًا.</strong> صفحة CAA تبدأ بذلك، وصفحة DOT تطلب إعطاء الشركة فرصة للحل قبل مخاطبتها. احتفظ بتاريخ الإرسال ورقمه.</li>
+    <li><strong>ثم الجهة الرسمية بحسب النظام الذي ينطبق:</strong> جهة الإنفاذ الوطنية في البلد الذي وقعت فيه الحادثة (الاتحاد الأوروبي)؛ ECAA في مصر بحسب البند 601-16، أو بوابة الشكاوى الحكومية الموحدة؛ جهة ADR أو PACT في المملكة المتحدة؛ DOT في الولايات المتحدة.</li>
+    <li><strong>احتفظ بما أرسلته.</strong> الجهة ستطلب نسخة من مراسلتك مع الشركة وردها.</li>
+  </ol>
+  <p class="tag">لا يوجد في هذا المستند نص جاهز للإرسال، ولا تقدير مبلغ، ولا قرار بأحقية.</p>
+</section>
+
+<section id="sources">
+  <h2 class="sec">6. المصادر الرسمية وتواريخ القراءة</h2>
+  <p>كلها جهات تنظيمية أو حكومية أو نصوص تشريعية. لم يُستخدم أي مدونة أو وكالة أو منتدى أو خبر. تاريخ القراءة للجميع: 11 ديسمبر 2026.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>المصدر</th><th>النطاق</th><th>الرابط</th><th>ما يثبته</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-l="المصدر">EUR-Lex: النسخة الموحّدة للائحة 261/2004</td>
+          <td data-l="النطاق">الاتحاد الأوروبي / المنطقة الاقتصادية الأوروبية</td>
+          <td class="u" data-l="الرابط"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02004R0261-20271023">https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02004R0261-20271023</a></td>
+          <td data-l="ما يثبته">نص اللائحة مع تعديلاتها: النطاق (المادة 3)، التأخر (المادة 6)، التعويض (المادة 7)، الشكاوى. <strong>تنبيه:</strong> النسخة الموحّدة على هذا الرابط مؤرخة 23 أكتوبر 2027، أي إنها تشمل تعديلًا لسه مش نافذ في 11 ديسمبر 2026.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">EUR-Lex: النص الأصلي</td>
+          <td data-l="النطاق">الاتحاد الأوروبي</td>
+          <td class="u" data-l="الرابط"><a href="https://eur-lex.europa.eu/eli/reg/2004/261/oj/eng">https://eur-lex.europa.eu/eli/reg/2004/261/oj/eng</a></td>
+          <td data-l="ما يثبته">النشر الأصلي في الجريدة الرسمية OJ L 46، 17.2.2004.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">المفوضية الأوروبية: جهات الإنفاذ الوطنية</td>
+          <td data-l="النطاق">الاتحاد الأوروبي</td>
+          <td class="u" data-l="الرابط"><a href="https://transport.ec.europa.eu/transport-themes/passenger-rights/national-enforcement-bodies-neb_en">https://transport.ec.europa.eu/transport-themes/passenger-rights/national-enforcement-bodies-neb_en</a></td>
+          <td data-l="ما يثبته">أن الشكوى تُقدَّم إلى جهة البلد الذي وقعت فيه الحادثة، وأن الجهات تُسمى NEB.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">المفوضية الأوروبية: جدول جهات الإنفاذ (PDF)</td>
+          <td data-l="النطاق">الاتحاد الأوروبي</td>
+          <td class="u" data-l="الرابط"><a href="https://transport.ec.europa.eu/document/download/d7b5dd33-4083-4faa-8132-b6dc8b3a1c07_en?filename=2004_261_national_enforcement_bodies.pdf">https://transport.ec.europa.eu/document/download/d7b5dd33-4083-4faa-8132-b6dc8b3a1c07_en?filename=2004_261_national_enforcement_bodies.pdf</a><span>تحديث 13 أكتوبر 2026</span></td>
+          <td data-l="ما يثبته">قائمة الجهة وبياناتها لكل دولة عضو، مع تنبيه أن دقة البيانات مسؤولية الدولة.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">legislation.gov.uk: 261/2004</td>
+          <td data-l="النطاق">المملكة المتحدة</td>
+          <td class="u" data-l="الرابط"><a href="https://www.legislation.gov.uk/eur/2004/261/contents">https://www.legislation.gov.uk/eur/2004/261/contents</a></td>
+          <td data-l="ما يثبته">النص المحفوظ والمُحدَّث بالتعديلات البريطانية، وفهرس المواد.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">هيئة الطيران المدني البريطانية (CAA)</td>
+          <td data-l="النطاق">المملكة المتحدة</td>
+          <td class="u" data-l="الرابط"><a href="https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/how-to-make-a-complaint/">https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/how-to-make-a-complaint/</a></td>
+          <td data-l="ما يثبته">تسلسل الشكوى: الشركة، ثم ADR، ثم PACT/CAA، أو إجراء قانوني.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">eCFR: 14 CFR Part 260</td>
+          <td data-l="النطاق">الولايات المتحدة</td>
+          <td class="u" data-l="الرابط"><a href="https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260">https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260</a></td>
+          <td data-l="ما يثبته">قواعد استرداد قيمة التذكرة والرسوم الإضافية.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">eCFR: 14 CFR 259.4</td>
+          <td data-l="النطاق">الولايات المتحدة</td>
+          <td class="u" data-l="الرابط"><a href="https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-259/section-259.4">https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-259/section-259.4</a></td>
+          <td data-l="ما يثبته">خطة الطوارئ لتأخر الطائرة على الأرض والالتزامات المرتبطة بها.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">وزارة النقل الأمريكية (DOT)</td>
+          <td data-l="النطاق">الولايات المتحدة</td>
+          <td class="u" data-l="الرابط"><a href="https://www.transportation.gov/individuals/aviation-consumer-protection/tarmac-delays">https://www.transportation.gov/individuals/aviation-consumer-protection/tarmac-delays</a></td>
+          <td data-l="ما يثبته">نطاق قاعدة تأخر الطائرة على الأرض (مطارات الولايات المتحدة، الناقلات المشمولة).</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">وزارة النقل الأمريكية: تقديم شكوى</td>
+          <td data-l="النطاق">الولايات المتحدة</td>
+          <td class="u" data-l="الرابط"><a href="https://www.transportation.gov/airconsumer/file-consumer-complaint">https://www.transportation.gov/airconsumer/file-consumer-complaint</a></td>
+          <td data-l="ما يثبته">قناة الشكوى الرسمية وطلب مخاطبة الشركة أولًا.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">الهيئة المصرية العامة للطيران المدني: فهرس التشريعات</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://civilaviation.gov.eg/ECAA/Legisation">https://civilaviation.gov.eg/ECAA/Legisation</a></td>
+          <td data-l="ما يثبته">وجود الجزء 601 «Passengers Protection» بإصداره وتاريخه، وأرقام الأجزاء الأخرى.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">الهيئة المصرية العامة للطيران المدني: ملف Part 601</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://www.civilaviation.gov.eg/ECAA_GenDownloadRes?fileName=Passengers+Protection_%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1+6+%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9+2&amp;id=4e132ce4-dd2a-4851-b50f-d733f2052522%5C20210527_143240_13.pdf&amp;name=Ecaa_Legisation">https://www.civilaviation.gov.eg/ECAA_GenDownloadRes?fileName=Passengers+Protection_%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1+6+%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9+2&amp;id=4e132ce4-dd2a-4851-b50f-d733f2052522%5C20210527_143240_13.pdf&amp;name=Ecaa_Legisation</a></td>
+          <td data-l="ما يثبته">نص اللائحة: 601-3 التطبيق، 601-6 التأخر، 601-7 التعويض، 601-16 جهة الإنفاذ، 601-17 الظروف الاستثنائية.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">ICAO: أطراف اتفاقية مونتريال 1999</td>
+          <td data-l="النطاق">دولي</td>
+          <td class="u" data-l="الرابط"><a href="https://www.icao.int/sites/default/files/secretariat/legal/List%20of%20Parties/Mtl99_EN.pdf">https://www.icao.int/sites/default/files/secretariat/legal/List%20of%20Parties/Mtl99_EN.pdf</a></td>
+          <td data-l="ما يثبته">أن مصر طرف في الاتفاقية، بتواريخ مذكورة في القائمة.</td>
+        </tr>
+        <tr>
+          <td data-l="المصدر">بوابة الشكاوى الحكومية الموحدة</td>
+          <td data-l="النطاق">مصر</td>
+          <td class="u" data-l="الرابط"><a href="https://www.shakwa.eg/">https://www.shakwa.eg/</a></td>
+          <td data-l="ما يثبته">قناة رسمية لتلقي الشكاوى وتوجيهها، أُنشئت بقرار رئيس الجمهورية 314 لسنة 2017 كما تنص البوابة.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="unknown">
+  <h2 class="sec">7. ما لم أتحقق منه</h2>
+  <div class="unk">
+    <h3>نقاط مفتوحة أُعلنها بدل أن أملأها</h3>
+    <ul>
+      <li><strong>صفحة شكاوى ركاب مخصصة لدى ECAA:</strong> صفحة «الشكوى» التي فتحتها على موقع وزارة الطيران المدني كانت تخص وحدة تكافؤ الفرص، وليست قناة شكاوى ركاب. البند 601-16 يسمّي الهيئة جهة الإنفاذ، لكن القناة العملية لم أتحقق منها. <span class="tag">غير محدد</span></li>
+      <li><strong>قيمة التعويض النافذة في البند 601-7:</strong> الأرقام تظهر بين أقواس مربعة في الملف المنشور. لم أتحقق من النص الساري اليوم، ولا يذكر المستند أي رقم. <span class="tag">غير محدد</span></li>
+      <li><strong>هل صدر تعديل على ECAR 601 بعد الإصدار 6 مراجعة 2 (1 يوليو 2019):</strong> الفهرس الرسمي يعرض هذا الإصدار؛ لم أتحقق من غيره. <span class="tag">غير محدد</span></li>
+      <li><strong>آثار التعديلات الأخيرة على لائحة 261/2004 في حالات فردية:</strong> مسألة تفسير وتطبيق، ولا يحسمها هذا المستند. <span class="tag">خارج نطاق المستند</span></li>
+      <li><strong>الأنظمة الوطنية لدول أخرى غير المذكورة:</strong> لم تُقرأ ولم تُغطَّ. المستند يغطي ما قرأته فقط. <span class="tag">غير مغطى</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>هذا المستند دليل قراءة وتحقق، أُعدّ بتاريخ 11 ديسمبر 2026، ومصادره الرسمية مذكورة بروابطها وتواريخ قراءتها. لا يقرر أهلية، ولا يقدر مبلغًا، ولا يصوغ مطالبة، ولا يقدم نصيحة قانونية. عند التعارض بين أي سطر هنا والنص الرسمي، فالنص الرسمي هو المرجع.</p>
+</footer>
+
+</div>
 </body>
 </html>

@@ -1,1491 +1,399 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Corporate Distress Tracker | Adawat</title>
-  <meta name="description" content="Explore corporate bankruptcy filings, layoffs, restructuring announcements and financial distress signals. Search, filter and save company risk records with this free offline tool.">
-  <!-- Replace the placeholder domain with the real domain before publishing. -->
-  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/company-distress.html">
-  <meta property="og:title" content="Corporate Distress Tracker | Adawat">
-  <meta property="og:description" content="A free corporate distress research tool to explore bankruptcy filings, layoffs, restructuring and company risk signals.">
-  <meta property="og:type" content="website">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Corporate Distress Tracker",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Any",
-    "description": "A free offline research tool for exploring corporate bankruptcy, layoffs and financial distress signals.",
-    "offers": {
-      "@type": "Offer",
-      "price": 0,
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What does corporate distress mean?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Corporate distress describes financial or operational difficulties that may threaten a company's ability to meet obligations, maintain operations or continue trading."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does a bankruptcy filing always mean a company will close?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Some bankruptcy procedures allow companies to restructure, negotiate with creditors and continue operating."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is the risk level calculated?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The demonstration uses the reported event category and severity as an illustrative risk classification. It is not a credit rating or verified financial assessment."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does this tool provide live financial data?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. It includes embedded demonstration records and works offline. Live information requires connecting verified official filings and news feeds."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use the information to make investment decisions?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The information is for preliminary research only. Verify official filings and consult qualified financial professionals before making investment or commercial decisions."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg: #f3f6fa;
-      --surface: #ffffff;
-      --surface2: #f7f9fc;
-      --text: #172338;
-      --muted: #718096;
-      --border: #e4eaf1;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --navy: #101827;
-      --red: #dc4444;
-      --orange: #d97706;
-      --yellow: #b88a18;
-      --green: #16845b;
-      --shadow: 0 5px 24px rgba(21, 38, 63, .055);
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.55;
-      font-size: 14px;
-    }
-
-    button, input, select { font: inherit; }
-
-    button { cursor: pointer; }
-
-    a { color: var(--primary); text-decoration: none; }
-
-    a:hover { text-decoration: underline; }
-
-    .container {
-      width: min(1160px, calc(100% - 36px));
-      margin: auto;
-    }
-
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 16px 0;
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -.5px;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #2563eb;
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header-label {
-      font-size: 12px;
-      color: #b9c6d9;
-    }
-
-    .language-btn {
-      border: 1px solid #40516b;
-      color: white;
-      background: #202d42;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-
-    .language-btn:hover { background: #34445d; }
-
-    main { padding: 30px 0 60px; }
-
-    .intro { margin-bottom: 23px; }
-
-    .eyebrow {
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 1.3px;
-      font-size: 10px;
-      font-weight: 800;
-      margin-bottom: 7px;
-    }
-
-    h1 {
-      font-size: clamp(25px, 4vw, 35px);
-      line-height: 1.2;
-      margin: 0 0 10px;
-      letter-spacing: -.8px;
-    }
-
-    .intro p {
-      color: var(--muted);
-      max-width: 740px;
-      margin: 0;
-      font-size: 14px;
-    }
-
-    .ad-slot {
-      min-height: 85px;
-      background: #fff;
-      border: 1px dashed #cbd5e1;
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #94a3b8;
-      margin: 23px 0;
-      padding: 14px;
-      font-size: 11px;
-      letter-spacing: .5px;
-    }
-
-    .ad-slot strong {
-      display: block;
-      color: #64748b;
-      font-size: 12px;
-      margin-bottom: 3px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-      margin-bottom: 20px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 17px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 7px;
-    }
-
-    .stat-number {
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -.7px;
-    }
-
-    .stat-note {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 4px;
-    }
-
-    .stat-card.danger .stat-number { color: var(--red); }
-    .stat-card.warning .stat-number { color: var(--orange); }
-    .stat-card.safe .stat-number { color: var(--green); }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-
-    .panel-heading {
-      padding: 19px 21px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .panel-heading h2 {
-      font-size: 16px;
-      margin: 0;
-    }
-
-    .panel-body { padding: 19px 21px; }
-
-    .source-note {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: minmax(200px, 1.8fr) repeat(3, minmax(130px, 1fr));
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .field {
-      width: 100%;
-      min-width: 0;
-      padding: 11px 12px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      color: var(--text);
-      outline: none;
-    }
-
-    .field:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37,99,235,.09);
-    }
-
-    .search-wrap { position: relative; }
-
-    .search-wrap input { padding-inline-start: 36px; }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 10px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    [dir="rtl"] .search-icon {
-      left: auto;
-      right: 12px;
-    }
-
-    .filter-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 13px;
-      flex-wrap: wrap;
-    }
-
-    .results-count { color: var(--muted); font-size: 12px; }
-
-    .action-btn {
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .action-btn:hover { background: var(--surface2); }
-
-    .action-btn.primary {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    .action-btn.primary:hover { background: var(--primary-dark); }
-
-    .table-wrap { overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 790px;
-    }
-
-    th {
-      color: var(--muted);
-      text-transform: uppercase;
-      font-size: 10px;
-      letter-spacing: .6px;
-      text-align: left;
-      padding: 12px 10px;
-      background: var(--surface2);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 14px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-      font-size: 12px;
-    }
-
-    [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
-
-    tbody tr:last-child td { border-bottom: 0; }
-
-    tbody tr:hover { background: #fafcff; }
-
-    .company-name {
-      font-weight: 800;
-      color: var(--text);
-      font-size: 13px;
-    }
-
-    .company-symbol {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 3px;
-    }
-
-    .risk {
-      display: inline-block;
-      padding: 5px 9px;
-      border-radius: 30px;
-      font-size: 10px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .risk.high { color: #b91c1c; background: #fee2e2; }
-    .risk.medium { color: #a16207; background: #fef3c7; }
-    .risk.low { color: #047857; background: #d1fae5; }
-
-    .event-tag {
-      display: inline-block;
-      padding: 4px 7px;
-      background: #eef2f7;
-      border-radius: 5px;
-      font-size: 10px;
-      color: #475569;
-    }
-
-    .save-btn {
-      border: 1px solid var(--border);
-      background: white;
-      padding: 6px 9px;
-      border-radius: 7px;
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .save-btn.saved {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 35px 15px;
-    }
-
-    .saved-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .saved-card:last-child { border-bottom: 0; }
-
-    .saved-company { font-weight: 800; font-size: 13px; }
-    .saved-details { color: var(--muted); font-size: 11px; margin-top: 3px; }
-
-    .remove-btn {
-      border: 0;
-      background: #fff1f2;
-      color: #be123c;
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .last-updated {
-      color: var(--muted);
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      background: var(--green);
-      border-radius: 50%;
-    }
-
-    .disclaimer {
-      background: #fff9e9;
-      border: 1px solid #f3e4b8;
-      color: #795c19;
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-size: 12px;
-      margin-top: 17px;
-    }
-
-    .content-section {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-top: 21px;
-      box-shadow: var(--shadow);
-    }
-
-    .content-section h2 {
-      font-size: 19px;
-      margin: 0 0 17px;
-    }
-
-    .content-section h3 {
-      font-size: 14px;
-      margin: 18px 0 6px;
-    }
-
-    .content-section p, .content-section li {
-      color: #5e6b7e;
-      font-size: 13px;
-    }
-
-    .steps { padding-left: 20px; margin: 0; }
-    [dir="rtl"] .steps { padding-left: 0; padding-right: 20px; }
-
-    .steps li { padding: 0 0 10px 5px; }
-
-    .example-box {
-      background: #f5f8ff;
-      border: 1px solid #dbe7ff;
-      padding: 17px;
-      border-radius: 10px;
-    }
-
-    .example-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .example-metric {
-      background: white;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #e1e9f6;
-    }
-
-    .example-metric strong {
-      display: block;
-      font-size: 20px;
-      margin-top: 5px;
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-    }
-
-    .faq-item:last-child { border: 0; padding-bottom: 0; }
-    .faq-item:first-of-type { padding-top: 0; }
-
-    .faq-item h3 { margin: 0 0 6px; }
-    .faq-item p { margin: 0; }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .related-item {
-      border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 10px;
-      transition: .15s;
-    }
-
-    .related-item:hover {
-      border-color: #b6cbf7;
-      background: #fafcff;
-    }
-
-    .related-item a {
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .related-item p {
-      margin: 5px 0 0;
-      font-size: 11px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 22px 0;
-      color: var(--muted);
-      font-size: 11px;
-      text-align: center;
-      margin-top: 35px;
-    }
-
-    [dir="rtl"] { font-family: Arial, Tahoma, sans-serif; }
-
-    [dir="rtl"] .steps li { padding: 0 5px 10px 0; }
-
-    [dir="rtl"] .header-inner,
-    [dir="rtl"] .header-right { direction: rtl; }
-
-    @media(max-width: 800px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .toolbar { grid-template-columns: repeat(2, 1fr); }
-      .toolbar .search-wrap { grid-column: 1 / -1; }
-    }
-
-    @media(max-width: 520px) {
-      .container { width: calc(100% - 24px); }
-      main { padding-top: 22px; }
-      .header-label { display: none; }
-      .brand { font-size: 18px; }
-      .stats { gap: 9px; }
-      .stat-card { padding: 12px; }
-      .stat-number { font-size: 23px; }
-      .toolbar { grid-template-columns: 1fr; }
-      .toolbar .search-wrap { grid-column: auto; }
-      .panel-heading, .panel-body { padding: 15px; }
-      .content-section { padding: 17px; }
-      .example-grid { grid-template-columns: 1fr; }
-      .related-grid { grid-template-columns: 1fr; }
-      .header-inner { gap: 8px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرصد إعلانات تعثر الشركات — لقطة من سجلات رسمية</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6f4ee;color:#1a1915;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:1140px;margin:0 auto;padding:26px 18px 60px}
+.hero{background:linear-gradient(155deg,#123c2f 0%,#0b241c 100%);color:#f5f2e7;border-radius:18px;padding:26px 24px 24px}
+.kicker{font-size:13px;color:#b8cdc0;letter-spacing:.01em}
+h1{font-size:29px;margin:6px 0 8px;line-height:1.4;font-weight:800}
+.lede{margin:0 0 16px;color:#dfe7dd;max-width:74ch;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip--warn{background:#f2c469;color:#3a2900;border-color:#f2c469;font-weight:800}
+.panel{background:#fff;border:1px solid #e3ddce;border-radius:16px;padding:20px 22px;margin-top:18px}
+.panel--note{background:#fffaf0;border-color:#ecd9ae}
+.panel--warn{background:#fff5f1;border-color:#efcfc2}
+h2{font-size:19px;margin:0 0 10px;font-weight:800}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-inline-start:22px}
+li{margin:0 0 6px}
+.muted{color:#6d685e;font-size:14px}
+.small{font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid #ddd6c5;border-radius:10px;overflow:hidden;background:#fbf9f3}
+.seg button{border:0;background:transparent;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:#4a463d}
+.seg button+button{border-inline-start:1px solid #e6e0d0}
+.seg button.on{background:#123c2f;color:#fff;font-weight:700}
+.tablewrap{overflow:auto;max-height:none;border:1px solid #ece6d7;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px;border-bottom:1px solid #f0ebdd;text-align:start;vertical-align:middle}
+thead th{background:#faf7ee;font-weight:800;color:#3c3a32;position:sticky;top:0;z-index:2;white-space:nowrap}
+tbody tr:hover{background:#fcfaf3}
+tbody tr.sel{background:#eef5f0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.up{color:#a5330a;font-weight:700}
+.down{color:#0b6b46;font-weight:700}
+.flat{color:#6d685e}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;background:#eef2ec;color:#2c5545;border:1px solid #d9e4dc}
+.tag--us{background:#eef1f8;color:#2b3f6b;border-color:#d6dcee}
+a{color:#0f5f45}
+a:hover{color:#0a4230}
+.chart{margin-top:14px;border:1px solid #ece6d7;border-radius:12px;padding:12px;background:#fdfcf8;min-height:60px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap{font-size:13px;color:#6d685e;margin-top:6px}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;margin:6px 0 14px}
+label{display:block;font-size:13px;color:#4c483f;margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:8px 10px;border:1px solid #d9d2c1;border-radius:9px;font:inherit;font-size:14.5px;background:#fff;color:#1a1915}
+input:focus,select:focus{outline:2px solid #9dc4b2;outline-offset:1px}
+button.btn{font:inherit;font-size:14.5px;padding:9px 16px;border-radius:9px;border:1px solid #123c2f;background:#123c2f;color:#fff;cursor:pointer;font-weight:700}
+button.btn:hover{background:#0d2b22}
+button.ghost{background:#fff;color:#123c2f;border:1px solid #bccfc4;font-weight:600}
+button.ghost:hover{background:#f3f7f4}
+button.del{background:#fff;border:1px solid #e2cdc4;color:#8a3a1c;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.empty{color:#6d685e;font-size:14px;padding:14px 4px}
+footer{margin-top:22px;color:#5d594f;font-size:13.5px}
+footer h2{font-size:16px;color:#2f2d27}
+.srcs{list-style:none;padding:0;margin:0}
+.srcs li{padding:10px 0;border-bottom:1px dashed #e6e0d0}
+.srcs li:last-child{border:0}
+.srcs b{display:block;font-size:14.5px;color:#26241f}
+.srcs span{font-size:13px;color:#6d685e}
+.attr{background:#f3f7f4;border:1px solid #d7e5dc;border-radius:10px;padding:10px 12px;font-size:13px;color:#2c4a3d;margin-top:10px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 0}
+.kv div{background:#faf7ee;border:1px solid #ece5d4;border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:13px;color:#6d685e;font-weight:600}
+.kv span{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+#selftest{display:none}
+@media print{.hero{background:#fff;color:#000}.seg,.actions,button{display:none}body{background:#fff}}
+@media (max-width:700px){.col-spark,.col-act,.col-src,.col-link{display:none}th,td{padding:8px 6px;font-size:13.5px}h1{font-size:23px}.wrap{padding:14px 12px 40px}.panel{padding:16px}.lede{font-size:14.5px}}
+</style>
 </head>
-
 <body>
-<header>
-  <div class="container header-inner">
-    <div class="brand">
-      <div class="brand-mark">A</div>
-      <span>Adawat</span>
-    </div>
-    <div class="header-right">
-      <span class="header-label" data-i18n="headerLabel">Free business research tools</span>
-      <button class="language-btn" id="languageToggle" type="button" aria-label="Switch language">العربية</button>
-    </div>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">أداة مستقلة · ملف واحد · تشتغل من غير إنترنت ومن غير أي مكتبة خارجية</div>
+  <h1>مرصد إعلانات تعثر الشركات</h1>
+  <p class="lede">إعلانات إعسار شركات من سجلين رسميين، منقولة بتاريخها ومصدرها، ومعاها سجل متابعة محلي تكتب فيه اللي بتلاحظه بنفسك.</p>
+  <div class="chips">
+    <span class="chip chip--warn">بيانات ثابتة، مش مراقبة حية</span>
+    <span class="chip">بريطانيا: The Gazette — إعلانات <span class="ltr">2026-12-10</span></span>
+    <span class="chip">أمريكا: SEC EDGAR 8-K بند 1.03 — <span class="ltr">2026-09-01 → 2026-12-11</span></span>
+    <span class="chip">بدون درجات ائتمان وبدون توصيات</span>
   </div>
 </header>
 
-<main class="container">
+<section class="panel panel--warn">
+  <h2>اقرأ ده الأول</h2>
+  <ul>
+    <li><strong>كل صف معناه:</strong> واقعة اتسجلت رسميًا واتنشرت في التاريخ المكتوب جنبها. ده <strong>مش دليل على الوضع الحالي للشركة</strong>؛ الشركة ممكن تكون قفلت الملف، أو اتفقت مع الدائنين، أو الوضع اتغيّر بعد التاريخ ده.</li>
+    <li><strong>اللي مش في الصفحة:</strong> مفيش درجات ائتمان، ولا تصنيف مخاطر، ولا توصية بالتعامل أو عدم التعامل، ولا استنتاج إن شركة «متعثرة دلوقتي». مفيش توقعات.</li>
+    <li><strong>البيانات ثابتة:</strong> الصفحة مابتتصلش بالإنترنت ومابتتحدّثش لوحدها. الأرقام دي لقطة وقت القراءة المكتوب فوق، والروابط بتودّي على الإعلان الأصلي لو عايز تتأكد من الحالة الحالية.</li>
+    <li><strong>إعلانات الأفراد مستبعدة:</strong> رخصة السجل البريطاني (OGL) ما تغطيش إعادة استخدام البيانات الشخصية، فالصفحة فيها إعلانات الشركات بس.</li>
+  </ul>
+</section>
 
-  <section class="intro">
-    <div class="eyebrow" data-i18n="eyebrow">Business intelligence / Risk research</div>
-    <h1 data-i18n="pageTitle">Corporate Distress Tracker</h1>
-    <p data-i18n="pageDescription">Explore companies facing bankruptcy, financial restructuring, major layoffs and operational difficulties. Search the demonstration database, identify potential warning signals and save companies for further research.</p>
-  </section>
+<section class="panel">
+  <div class="kv" id="stats"></div>
+</section>
 
-  <div class="ad-slot" aria-label="Advertisement placement">
-    <div>
-      <strong data-i18n="adLabel">ADVERTISEMENT</strong>
-      <span data-i18n="adText">Advertisement space reserved for relevant business and financial advertising.</span>
+<section class="panel">
+  <div class="toolbar">
+    <h2 style="margin:0">الإعلانات</h2>
+    <div class="seg" id="seg">
+      <button data-j="all" class="on">الكل</button>
+      <button data-j="uk">بريطانيا</button>
+      <button data-j="us">أمريكا</button>
     </div>
   </div>
-
-  <section class="stats" aria-label="Database statistics">
-    <div class="stat-card">
-      <div class="stat-label" data-i18n="totalCompanies">Tracked companies</div>
-      <div class="stat-number" id="totalStat">16</div>
-      <div class="stat-note" data-i18n="totalNote">Records in demonstration database</div>
+  <form class="grid" id="filters" autocomplete="off" style="grid-template-columns:2fr 1fr">
+    <div>
+      <label for="q">بحث باسم الشركة</label>
+      <input id="q" type="search" placeholder="مثال: LOGISTICS">
     </div>
-    <div class="stat-card danger">
-      <div class="stat-label" data-i18n="highRisk">High risk</div>
-      <div class="stat-number" id="highStat">0</div>
-      <div class="stat-note" data-i18n="highNote">Severe reported distress events</div>
+    <div>
+      <label for="ty">نوع الإعلان (بريطانيا)</label>
+      <select id="ty"></select>
     </div>
-    <div class="stat-card warning">
-      <div class="stat-label" data-i18n="mediumRisk">Medium risk</div>
-      <div class="stat-number" id="mediumStat">0</div>
-      <div class="stat-note" data-i18n="mediumNote">Significant warning signals</div>
-    </div>
-    <div class="stat-card safe">
-      <div class="stat-label" data-i18n="savedCount">Saved companies</div>
-      <div class="stat-number" id="savedStat">0</div>
-      <div class="stat-note" data-i18n="savedNote">Your personal watchlist</div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-heading">
-      <h2 data-i18n="databaseTitle">Company distress database</h2>
-      <div class="last-updated">
-        <span class="dot"></span>
-        <span data-i18n="updatedLabel">Last updated:</span>
-        <span id="lastUpdated">Dec 11, 2026</span>
-      </div>
-    </div>
-
-    <div class="panel-body">
-      <div class="toolbar">
-        <div class="search-wrap">
-          <span class="search-icon">⌕</span>
-          <input id="searchInput" class="field" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search company, country or event...">
-        </div>
-        <select id="riskFilter" class="field" aria-label="Filter by risk">
-          <option value="all" data-i18n="allRisks">All risk levels</option>
-          <option value="High" data-i18n="highOnly">High risk</option>
-          <option value="Medium" data-i18n="mediumOnly">Medium risk</option>
-          <option value="Low" data-i18n="lowOnly">Low risk</option>
-        </select>
-        <select id="eventFilter" class="field" aria-label="Filter by event">
-          <option value="all" data-i18n="allEvents">All event types</option>
-          <option value="Bankruptcy" data-i18n="bankruptcy">Bankruptcy</option>
-          <option value="Restructuring" data-i18n="restructuring">Restructuring</option>
-          <option value="Layoffs" data-i18n="layoffs">Layoffs</option>
-          <option value="Liquidation" data-i18n="liquidation">Liquidation</option>
-          <option value="Store Closures" data-i18n="closures">Store closures</option>
-        </select>
-        <select id="sortFilter" class="field" aria-label="Sort records">
-          <option value="risk" data-i18n="sortRisk">Sort: highest risk</option>
-          <option value="date" data-i18n="sortDate">Sort: newest event</option>
-          <option value="name" data-i18n="sortName">Sort: company name</option>
-        </select>
-      </div>
-
-      <div class="filter-meta">
-        <span class="results-count" id="resultsCount">16 records found</span>
-        <button class="action-btn" id="clearFilters" data-i18n="clearFilters">Clear filters</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="companyColumn">Company</th>
-              <th data-i18n="countryColumn">Country</th>
-              <th data-i18n="eventColumn">Reported event</th>
-              <th data-i18n="dateColumn">Event date</th>
-              <th data-i18n="riskColumn">Risk level</th>
-              <th data-i18n="sourceColumn">Reference</th>
-              <th data-i18n="actionColumn">Action</th>
-            </tr>
-          </thead>
-          <tbody id="companyTable"></tbody>
-        </table>
-      </div>
-
-      <div class="disclaimer" data-i18n="dataDisclaimer">
-        Demonstration database: records are illustrative examples based on publicly reported corporate events. This is not a live feed, a verified credit database or an investment recommendation.
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-heading">
-      <h2 data-i18n="watchlistTitle">My saved companies</h2>
-      <button class="action-btn" id="clearSaved" data-i18n="clearSaved">Clear list</button>
-    </div>
-    <div class="panel-body">
-      <div id="savedList"></div>
-    </div>
-  </section>
-
-  <section class="content-section" id="how-to">
-    <h2 data-i18n="howTitle">1. How to use</h2>
-    <ol class="steps">
-      <li data-i18n="step1">Browse the company database to review reported financial distress events.</li>
-      <li data-i18n="step2">Enter a company name, country or event in the search field to find relevant records instantly.</li>
-      <li data-i18n="step3">Use the risk and event filters to narrow the results, then choose your preferred sorting method.</li>
-      <li data-i18n="step4">Review the reported event, date and reference information before drawing conclusions.</li>
-      <li data-i18n="step5">Select Save to add a company to your personal watchlist. Your selection remains stored in your browser.</li>
-      <li data-i18n="step6">Remove individual records or clear your saved list whenever you want.</li>
-    </ol>
-  </section>
-
-  <section class="content-section" id="real-example">
-    <h2 data-i18n="exampleTitle">2. Real example</h2>
-    <div class="example-box">
-      <p data-i18n="exampleIntro">Consider a hypothetical retail supplier that reports a major restructuring after losing several large contracts.</p>
-      <div class="example-grid">
-        <div class="example-metric">
-          <span data-i18n="exampleRevenue">Annual revenue</span>
-          <strong>$120M</strong>
-        </div>
-        <div class="example-metric">
-          <span data-i18n="exampleDebt">Outstanding debt</span>
-          <strong>$85M</strong>
-        </div>
-        <div class="example-metric">
-          <span data-i18n="exampleLayoffs">Employees affected</span>
-          <strong>1,200</strong>
-        </div>
-      </div>
-      <p data-i18n="exampleCalculation">Assume annual revenue falls by 25%. New annual revenue becomes $90 million. Debt remains $85 million, so the debt-to-revenue ratio rises from approximately 70.8% to 94.4%.</p>
-      <p><strong data-i18n="exampleResult">Illustrative interpretation:</strong> <span data-i18n="exampleConclusion">The combination of declining revenue, significant debt and large layoffs suggests increased commercial risk. A supplier should investigate payment terms and obtain updated financial information before extending additional credit.</span></p>
-    </div>
-  </section>
-
-  <section class="content-section" id="faq">
-    <h2 data-i18n="faqTitle">3. Frequently asked questions</h2>
-
-    <div class="faq-item">
-      <h3 data-i18n="faqQ1">What does corporate distress mean?</h3>
-      <p data-i18n="faqA1">Corporate distress describes financial or operational difficulties that may threaten a company's ability to meet obligations, maintain operations or continue trading.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3 data-i18n="faqQ2">Does a bankruptcy filing always mean a company will close?</h3>
-      <p data-i18n="faqA2">No. Some bankruptcy procedures allow companies to restructure, negotiate with creditors and continue operating.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3 data-i18n="faqQ3">How is the risk level calculated?</h3>
-      <p data-i18n="faqA3">The demonstration uses the reported event category and severity as an illustrative risk classification. It is not a credit rating or verified financial assessment.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3 data-i18n="faqQ4">Does this tool provide live financial data?</h3>
-      <p data-i18n="faqA4">No. It includes embedded demonstration records and works offline. Live information requires connecting verified official filings and news feeds.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3 data-i18n="faqQ5">Can I use the information to make investment decisions?</h3>
-      <p data-i18n="faqA5">The information is for preliminary research only. Verify official filings and consult qualified financial professionals before making investment or commercial decisions.</p>
-    </div>
-  </section>
-
-  <section class="content-section" id="related">
-    <h2 data-i18n="relatedTitle">4. Related tools</h2>
-    <div class="related-grid">
-      <div class="related-item">
-        <a href="debt-payoff.html" data-i18n="related1Title">Debt Repayment Planner</a>
-        <p data-i18n="related1Desc">Explore repayment strategies and organize outstanding debt.</p>
-      </div>
-      <div class="related-item">
-        <a href="rent-monitor.html" data-i18n="related2Title">Real Estate Risk Index</a>
-        <p data-i18n="related2Desc">Compare property markets, rental conditions and location risks.</p>
-      </div>
-      <div class="related-item">
-        <a href="agri-prices.html" data-i18n="related3Title">Agricultural Market Monitor</a>
-        <p data-i18n="related3Desc">Explore agricultural commodity and fertilizer price trends.</p>
-      </div>
-      <div class="related-item">
-        <a href="energy-calculator.html" data-i18n="related4Title">Energy and Fuel Calculator</a>
-        <p data-i18n="related4Desc">Understand energy costs and calculate potential savings.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span data-i18n="footerText">Adawat — Free browser tools for research and everyday decisions.</span>
-  </footer>
-</main>
-
-<script>
-(function () {
-  "use strict";
-
-  const companies = [
-    {
-      id: 1,
-      name: "WeWork",
-      symbol: "Private / US",
-      country: "United States",
-      event: "Bankruptcy",
-      date: "2023-11-06",
-      risk: "High",
-      source: "Court filing",
-      description: "Filed for Chapter 11 bankruptcy protection."
-    },
-    {
-      id: 2,
-      name: "Yellow Corporation",
-      symbol: "YELL / US",
-      country: "United States",
-      event: "Bankruptcy",
-      date: "2023-08-06",
-      risk: "High",
-      source: "Court filing",
-      description: "Filed for bankruptcy after ceasing operations."
-    },
-    {
-      id: 3,
-      name: "Bed Bath & Beyond",
-      symbol: "Former BBBY / US",
-      country: "United States",
-      event: "Bankruptcy",
-      date: "2023-04-23",
-      risk: "High",
-      source: "Court filing",
-      description: "Filed for Chapter 11 bankruptcy protection."
-    },
-    {
-      id: 4,
-      name: "Rite Aid",
-      symbol: "RAD / US",
-      country: "United States",
-      event: "Bankruptcy",
-      date: "2023-10-15",
-      risk: "High",
-      source: "Court filing",
-      description: "Entered Chapter 11 proceedings."
-    },
-    {
-      id: 5,
-      name: "Spirit Airlines",
-      symbol: "SAVE / US",
-      country: "United States",
-      event: "Bankruptcy",
-      date: "2024-11-18",
-      risk: "High",
-      source: "Company filing",
-      description: "Filed for Chapter 11 bankruptcy protection."
-    },
-    {
-      id: 6,
-      name: "Lordstown Motors",
-      symbol: "RIDE / US",
-      country: "United States",
-      event: "Bankruptcy",
-      date: "2023-06-27",
-      risk: "High",
-      source: "Court filing",
-      description: "Filed for Chapter 11 bankruptcy protection."
-    },
-    {
-      id: 7,
-      name: "Saks Global",
-      symbol: "Private / US",
-      country: "United States",
-      event: "Bankruptcy",
-      date: "2026-01-14",
-      risk: "High",
-      source: "Company filing",
-      description: "Reported bankruptcy proceedings in the demonstration record."
-    },
-    {
-      id: 8,
-      name: "Canoo",
-      symbol: "GOEV / US",
-      country: "United States",
-      event: "Liquidation",
-      date: "2025-01-17",
-      risk: "High",
-      source: "Court filing",
-      description: "Entered bankruptcy proceedings and pursued asset liquidation."
-    },
-    {
-      id: 9,
-      name: "Atos",
-      symbol: "ATO / FR",
-      country: "France",
-      event: "Restructuring",
-      date: "2024-07-24",
-      risk: "High",
-      source: "Company filing",
-      description: "Completed a major financial restructuring process."
-    },
-    {
-      id: 10,
-      name: "Thames Water",
-      symbol: "Private / UK",
-      country: "United Kingdom",
-      event: "Restructuring",
-      date: "2024-04-30",
-      risk: "High",
-      source: "Regulatory reports",
-      description: "Faced substantial financial and refinancing pressures."
-    },
-    {
-      id: 11,
-      name: "Boeing",
-      symbol: "BA / US",
-      country: "United States",
-      event: "Layoffs",
-      date: "2024-10-11",
-      risk: "Medium",
-      source: "Company announcement",
-      description: "Announced a major workforce reduction."
-    },
-    {
-      id: 12,
-      name: "Intel",
-      symbol: "INTC / US",
-      country: "United States",
-      event: "Layoffs",
-      date: "2024-08-01",
-      risk: "Medium",
-      source: "Company announcement",
-      description: "Announced significant workforce reductions."
-    },
-    {
-      id: 13,
-      name: "Volkswagen",
-      symbol: "VOW3 / DE",
-      country: "Germany",
-      event: "Restructuring",
-      date: "2024-12-20",
-      risk: "Medium",
-      source: "Company announcement",
-      description: "Announced a long-term restructuring agreement."
-    },
-    {
-      id: 14,
-      name: "Carrefour",
-      symbol: "CA / FR",
-      country: "France",
-      event: "Store Closures",
-      date: "2024-11-05",
-      risk: "Medium",
-      source: "Company announcement",
-      description: "Reported changes to store operations and locations."
-    },
-    {
-      id: 15,
-      name: "Paramount Global",
-      symbol: "PARA / US",
-      country: "United States",
-      event: "Restructuring",
-      date: "2024-08-08",
-      risk: "Medium",
-      source: "Company announcement",
-      description: "Announced a substantial restructuring program."
-    },
-    {
-      id: 16,
-      name: "The Body Shop",
-      symbol: "Private / UK",
-      country: "United Kingdom",
-      event: "Restructuring",
-      date: "2024-02-13",
-      risk: "High",
-      source: "Insolvency reports",
-      description: "Entered administration in the United Kingdom."
-    }
-  ];
-
-  const translations = {
-    en: {
-      headerLabel: "Free business research tools",
-      eyebrow: "Business intelligence / Risk research",
-      pageTitle: "Corporate Distress Tracker",
-      pageDescription: "Explore companies facing bankruptcy, financial restructuring, major layoffs and operational difficulties. Search the demonstration database, identify potential warning signals and save companies for further research.",
-      adLabel: "ADVERTISEMENT",
-      adText: "Advertisement space reserved for relevant business and financial advertising.",
-      totalCompanies: "Tracked companies",
-      totalNote: "Records in demonstration database",
-      highRisk: "High risk",
-      highNote: "Severe reported distress events",
-      mediumRisk: "Medium risk",
-      mediumNote: "Significant warning signals",
-      savedCount: "Saved companies",
-      savedNote: "Your personal watchlist",
-      databaseTitle: "Company distress database",
-      updatedLabel: "Last updated:",
-      searchPlaceholder: "Search company, country or event...",
-      allRisks: "All risk levels",
-      highOnly: "High risk",
-      mediumOnly: "Medium risk",
-      lowOnly: "Low risk",
-      allEvents: "All event types",
-      bankruptcy: "Bankruptcy",
-      restructuring: "Restructuring",
-      layoffs: "Layoffs",
-      liquidation: "Liquidation",
-      closures: "Store closures",
-      sortRisk: "Sort: highest risk",
-      sortDate: "Sort: newest event",
-      sortName: "Sort: company name",
-      clearFilters: "Clear filters",
-      companyColumn: "Company",
-      countryColumn: "Country",
-      eventColumn: "Reported event",
-      dateColumn: "Event date",
-      riskColumn: "Risk level",
-      sourceColumn: "Reference",
-      actionColumn: "Action",
-      dataDisclaimer: "Demonstration database: records are illustrative examples based on publicly reported corporate events. This is not a live feed, a verified credit database or an investment recommendation.",
-      watchlistTitle: "My saved companies",
-      clearSaved: "Clear list",
-      howTitle: "1. How to use",
-      step1: "Browse the company database to review reported financial distress events.",
-      step2: "Enter a company name, country or event in the search field to find relevant records instantly.",
-      step3: "Use the risk and event filters to narrow the results, then choose your preferred sorting method.",
-      step4: "Review the reported event, date and reference information before drawing conclusions.",
-      step5: "Select Save to add a company to your personal watchlist. Your selection remains stored in your browser.",
-      step6: "Remove individual records or clear your saved list whenever you want.",
-      exampleTitle: "2. Real example",
-      exampleIntro: "Consider a hypothetical retail supplier that reports a major restructuring after losing several large contracts.",
-      exampleRevenue: "Annual revenue",
-      exampleDebt: "Outstanding debt",
-      exampleLayoffs: "Employees affected",
-      exampleCalculation: "Assume annual revenue falls by 25%. New annual revenue becomes $90 million. Debt remains $85 million, so the debt-to-revenue ratio rises from approximately 70.8% to 94.4%.",
-      exampleResult: "Illustrative interpretation:",
-      exampleConclusion: "The combination of declining revenue, significant debt and large layoffs suggests increased commercial risk. A supplier should investigate payment terms and obtain updated financial information before extending additional credit.",
-      faqTitle: "3. Frequently asked questions",
-      faqQ1: "What does corporate distress mean?",
-      faqA1: "Corporate distress describes financial or operational difficulties that may threaten a company's ability to meet obligations, maintain operations or continue trading.",
-      faqQ2: "Does a bankruptcy filing always mean a company will close?",
-      faqA2: "No. Some bankruptcy procedures allow companies to restructure, negotiate with creditors and continue operating.",
-      faqQ3: "How is the risk level calculated?",
-      faqA3: "The demonstration uses the reported event category and severity as an illustrative risk classification. It is not a credit rating or verified financial assessment.",
-      faqQ4: "Does this tool provide live financial data?",
-      faqA4: "No. It includes embedded demonstration records and works offline. Live information requires connecting verified official filings and news feeds.",
-      faqQ5: "Can I use the information to make investment decisions?",
-      faqA5: "The information is for preliminary research only. Verify official filings and consult qualified financial professionals before making investment or commercial decisions.",
-      relatedTitle: "4. Related tools",
-      related1Title: "Debt Repayment Planner",
-      related1Desc: "Explore repayment strategies and organize outstanding debt.",
-      related2Title: "Real Estate Risk Index",
-      related2Desc: "Compare property markets, rental conditions and location risks.",
-      related3Title: "Agricultural Market Monitor",
-      related3Desc: "Explore agricultural commodity and fertilizer price trends.",
-      related4Title: "Energy and Fuel Calculator",
-      related4Desc: "Understand energy costs and calculate potential savings.",
-      footerText: "Adawat — Free browser tools for research and everyday decisions.",
-      save: "Save",
-      saved: "Saved",
-      remove: "Remove",
-      noResults: "No matching companies found. Try changing your search or filters.",
-      noSaved: "You have not saved any companies yet.",
-      recordsFound: "records found",
-      riskHigh: "High",
-      riskMedium: "Medium",
-      riskLow: "Low",
-      confirmClear: "Remove all saved companies from your watchlist?",
-      clearDone: "Filters cleared",
-      reference: "Illustrative reference",
-      lastUpdatedText: "Demo records · Offline",
-      eventBankruptcy: "Bankruptcy",
-      eventRestructuring: "Restructuring",
-      eventLayoffs: "Layoffs",
-      eventLiquidation: "Liquidation",
-      eventStoreClosures: "Store closures"
-    },
-
-    ar: {
-      headerLabel: "أدوات مجانية للبحث التجاري",
-      eyebrow: "معلومات الأعمال / أبحاث المخاطر",
-      pageTitle: "مرصد تعثر الشركات الكبرى",
-      pageDescription: "استكشف الشركات التي تواجه الإفلاس أو إعادة الهيكلة المالية أو تسريح أعداد كبيرة من الموظفين أو صعوبات تشغيلية. ابحث في قاعدة البيانات التجريبية، واكتشف مؤشرات التحذير المحتملة، واحفظ الشركات لمزيد من البحث.",
-      adLabel: "مساحة إعلانية",
-      adText: "مساحة مخصصة للإعلانات ذات الصلة بالأعمال والخدمات المالية.",
-      totalCompanies: "الشركات المرصودة",
-      totalNote: "سجلات في قاعدة البيانات التجريبية",
-      highRisk: "مخاطر مرتفعة",
-      highNote: "أحداث تعثر شديدة وفق التقارير",
-      mediumRisk: "مخاطر متوسطة",
-      mediumNote: "مؤشرات تحذيرية مهمة",
-      savedCount: "الشركات المحفوظة",
-      savedNote: "قائمة المتابعة الشخصية",
-      databaseTitle: "قاعدة بيانات تعثر الشركات",
-      updatedLabel: "آخر تحديث:",
-      searchPlaceholder: "ابحث باسم الشركة أو الدولة أو الحدث...",
-      allRisks: "كل مستويات المخاطر",
-      highOnly: "مخاطر مرتفعة",
-      mediumOnly: "مخاطر متوسطة",
-      lowOnly: "مخاطر منخفضة",
-      allEvents: "كل أنواع الأحداث",
-      bankruptcy: "إفلاس",
-      restructuring: "إعادة هيكلة",
-      layoffs: "تسريح موظفين",
-      liquidation: "تصفية",
-      closures: "إغلاق متاجر",
-      sortRisk: "الترتيب: الأعلى خطورة",
-      sortDate: "الترتيب: أحدث الأحداث",
-      sortName: "الترتيب: اسم الشركة",
-      clearFilters: "مسح عوامل التصفية",
-      companyColumn: "الشركة",
-      countryColumn: "الدولة",
-      eventColumn: "الحدث المعلن",
-      dateColumn: "تاريخ الحدث",
-      riskColumn: "مستوى المخاطر",
-      sourceColumn: "المرجع",
-      actionColumn: "الإجراء",
-      dataDisclaimer: "قاعدة بيانات تجريبية: السجلات أمثلة توضيحية مستندة إلى أحداث شركات منشورة علناً. هذه ليست خدمة بيانات مباشرة أو قاعدة ائتمانية موثقة أو توصية استثمارية.",
-      watchlistTitle: "الشركات المحفوظة",
-      clearSaved: "مسح القائمة",
-      howTitle: "١. كيفية الاستخدام",
-      step1: "تصفح قاعدة بيانات الشركات لمراجعة أحداث التعثر المالي المعلنة.",
-      step2: "اكتب اسم الشركة أو الدولة أو الحدث في خانة البحث للوصول الفوري إلى السجلات ذات الصلة.",
-      step3: "استخدم مرشحات المخاطر والأحداث لتضييق النتائج، ثم اختر طريقة الترتيب المناسبة.",
-      step4: "راجع الحدث المعلن وتاريخه ومعلومات المرجع قبل استخلاص أي استنتاجات.",
-      step5: "اضغط على حفظ لإضافة الشركة إلى قائمة المتابعة الشخصية. سيظل اختيارك محفوظاً في متصفحك.",
-      step6: "احذف أي سجل بشكل منفصل أو امسح قائمة الشركات المحفوظة بالكامل في أي وقت.",
-      exampleTitle: "٢. مثال عملي",
-      exampleIntro: "لنفترض وجود مورد تجزئة افتراضي أعلن عن إعادة هيكلة كبيرة بعد خسارة عدة عقود رئيسية.",
-      exampleRevenue: "الإيرادات السنوية",
-      exampleDebt: "الديون القائمة",
-      exampleLayoffs: "الموظفون المتأثرون",
-      exampleCalculation: "لنفترض انخفاض الإيرادات السنوية بنسبة ٢٥٪. ستصبح الإيرادات الجديدة ٩٠ مليون دولار. ومع بقاء الديون عند ٨٥ مليون دولار، ترتفع نسبة الدين إلى الإيرادات من نحو ٧٠٫٨٪ إلى ٩٤٫٤٪.",
-      exampleResult: "التفسير التوضيحي:",
-      exampleConclusion: "إن اجتماع انخفاض الإيرادات مع ارتفاع الديون وتسريح أعداد كبيرة من الموظفين يشير إلى زيادة المخاطر التجارية. ينبغي للمورد مراجعة شروط الدفع والحصول على معلومات مالية حديثة قبل تقديم ائتمان إضافي.",
-      faqTitle: "٣. الأسئلة الشائعة",
-      faqQ1: "ما المقصود بتعثر الشركات؟",
-      faqA1: "يشير تعثر الشركات إلى صعوبات مالية أو تشغيلية قد تهدد قدرة الشركة على الوفاء بالتزاماتها أو مواصلة عملياتها أو الاستمرار في النشاط التجاري.",
-      faqQ2: "هل يعني إعلان الإفلاس دائماً إغلاق الشركة؟",
-      faqA2: "لا. تسمح بعض إجراءات الإفلاس للشركات بإعادة الهيكلة والتفاوض مع الدائنين ومواصلة العمل.",
-      faqQ3: "كيف يتم تحديد مستوى المخاطر؟",
-      faqA3: "يستخدم النموذج التجريبي نوع الحدث المعلن وشدته لتحديد مستوى توضيحي للمخاطر. ولا يمثل ذلك تصنيفاً ائتمانياً أو تقييماً مالياً موثقاً.",
-      faqQ4: "هل توفر هذه الأداة بيانات مالية مباشرة؟",
-      faqA4: "لا. تحتوي الأداة على سجلات تجريبية مدمجة وتعمل دون اتصال بالإنترنت. يتطلب توفير المعلومات المباشرة ربطها بإعلانات رسمية وخلاصات أخبار موثوقة.",
-      faqQ5: "هل يمكن استخدام المعلومات لاتخاذ قرارات استثمارية؟",
-      faqA5: "المعلومات مخصصة للبحث الأولي فقط. تحقق من الإعلانات الرسمية واستشر متخصصين ماليين مؤهلين قبل اتخاذ قرارات استثمارية أو تجارية.",
-      relatedTitle: "٤. أدوات ذات صلة",
-      related1Title: "مخطط سداد الديون",
-      related1Desc: "استكشف استراتيجيات السداد ونظم التزاماتك المالية.",
-      related2Title: "مؤشر مخاطر العقارات",
-      related2Desc: "قارن أسواق العقارات وظروف الإيجار ومخاطر المواقع.",
-      related3Title: "مرصد الأسواق الزراعية",
-      related3Desc: "استكشف اتجاهات أسعار السلع الزراعية والأسمدة.",
-      related4Title: "حاسبة الطاقة والوقود",
-      related4Desc: "افهم تكاليف الطاقة واحسب فرص التوفير المحتملة.",
-      footerText: "أدوات — أدوات مجانية تعمل عبر المتصفح للبحث واتخاذ القرارات اليومية.",
-      save: "حفظ",
-      saved: "محفوظ",
-      remove: "إزالة",
-      noResults: "لم يتم العثور على شركات مطابقة. جرّب تغيير البحث أو عوامل التصفية.",
-      noSaved: "لم تقم بحفظ أي شركات حتى الآن.",
-      recordsFound: "سجلات موجودة",
-      riskHigh: "مرتفع",
-      riskMedium: "متوسط",
-      riskLow: "منخفض",
-      confirmClear: "هل تريد إزالة جميع الشركات المحفوظة من قائمة المتابعة؟",
-      clearDone: "تم مسح عوامل التصفية",
-      reference: "مرجع توضيحي",
-      lastUpdatedText: "سجلات تجريبية · دون اتصال",
-      eventBankruptcy: "إفلاس",
-      eventRestructuring: "إعادة هيكلة",
-      eventLayoffs: "تسريح موظفين",
-      eventLiquidation: "تصفية",
-      eventStoreClosures: "إغلاق متاجر"
-    }
-  };
-
-  let language = "en";
-  let savedIds = [];
-
-  const STORAGE_KEY = "adawat_corporate_distress_saved_v1";
-
-  const $ = id => document.getElementById(id);
-
-  function loadSaved() {
-    try {
-      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      savedIds = Array.isArray(data)
-        ? data.filter(id => companies.some(c => c.id === id))
-        : [];
-    } catch (error) {
-      savedIds = [];
-    }
-  }
-
-  function persistSaved() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds));
-    } catch (error) {
-      // The tool remains usable when browser storage is unavailable.
-    }
-  }
-
-  function t(key) {
-    return translations[language][key] || key;
-  }
-
-  function eventKey(event) {
-    const map = {
-      "Bankruptcy": "eventBankruptcy",
-      "Restructuring": "eventRestructuring",
-      "Layoffs": "eventLayoffs",
-      "Liquidation": "eventLiquidation",
-      "Store Closures": "eventStoreClosures"
-    };
-    return map[event] || event;
-  }
-
-  function riskKey(risk) {
-    return risk === "High" ? "riskHigh" :
-      risk === "Medium" ? "riskMedium" : "riskLow";
-  }
-
-  function formatDate(date) {
-    const d = new Date(date + "T12:00:00");
-    return d.toLocaleDateString(language === "ar" ? "ar-EG" : "en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric"
-    });
-  }
-
-  function applyLanguage() {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const key = el.getAttribute("data-i18n");
-      if (translations[language][key] !== undefined) {
-        el.textContent = translations[language][key];
-      }
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-      const key = el.getAttribute("data-i18n-placeholder");
-      el.placeholder = t(key);
-    });
-
-    $("languageToggle").textContent = language === "en" ? "العربية" : "English";
-    $("lastUpdated").textContent = new Date().toLocaleDateString(
-      language === "ar" ? "ar-EG" : "en-US",
-      { year: "numeric", month: "short", day: "numeric" }
-    );
-
-    renderTable();
-    renderSaved();
-    updateStats();
-  }
-
-  function updateStats() {
-    $("totalStat").textContent = companies.length;
-    $("highStat").textContent = companies.filter(c => c.risk === "High").length;
-    $("mediumStat").textContent = companies.filter(c => c.risk === "Medium").length;
-    $("savedStat").textContent = savedIds.length;
-  }
-
-  function getFilteredCompanies() {
-    const query = $("searchInput").value.trim().toLowerCase();
-    const risk = $("riskFilter").value;
-    const event = $("eventFilter").value;
-    const sort = $("sortFilter").value;
-
-    let results = companies.filter(company => {
-      const searchable = [
-        company.name,
-        company.symbol,
-        company.country,
-        company.event,
-        company.source,
-        company.description
-      ].join(" ").toLowerCase();
-
-      const matchesSearch = !query || searchable.includes(query);
-      const matchesRisk = risk === "all" || company.risk === risk;
-      const matchesEvent = event === "all" || company.event === event;
-
-      return matchesSearch && matchesRisk && matchesEvent;
-    });
-
-    if (sort === "risk") {
-      const order = { High: 0, Medium: 1, Low: 2 };
-      results.sort((a, b) => order[a.risk] - order[b.risk] || b.date.localeCompare(a.date));
-    } else if (sort === "date") {
-      results.sort((a, b) => b.date.localeCompare(a.date));
-    } else {
-      results.sort((a, b) => a.name.localeCompare(b.name));
-    }
-
-    return results;
-  }
-
-  function renderTable() {
-    const results = getFilteredCompanies();
-    const tbody = $("companyTable");
-
-    $("resultsCount").textContent = results.length + " " + t("recordsFound");
-
-    if (!results.length) {
-      tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">' +
-        t("noResults") + '</div></td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = results.map(company => {
-      const isSaved = savedIds.includes(company.id);
-      const riskClass = company.risk.toLowerCase();
-
-      return `
+  </form>
+  <div class="tablewrap" style="max-height:560px">
+    <table id="tbl">
+      <thead>
         <tr>
-          <td>
-            <div class="company-name">${escapeHTML(company.name)}</div>
-            <div class="company-symbol">${escapeHTML(company.symbol)}</div>
-          </td>
-          <td>${escapeHTML(company.country)}</td>
-          <td><span class="event-tag">${escapeHTML(t(eventKey(company.event)))}</span></td>
-          <td>${formatDate(company.date)}</td>
-          <td><span class="risk ${riskClass}">${escapeHTML(t(riskKey(company.risk)))}</span></td>
-          <td>${escapeHTML(company.source)}</td>
-          <td>
-            <button class="save-btn ${isSaved ? "saved" : ""}"
-              data-save="${company.id}"
-              type="button">
-              ${isSaved ? "✓ " + escapeHTML(t("saved")) : "+ " + escapeHTML(t("save"))}
-            </button>
-          </td>
-        </tr>`;
-    }).join("");
+          <th>الشركة</th>
+          <th>نوع الإعلان</th>
+          <th class="num">تاريخ النشر</th>
+          <th class="col-src">السجل</th>
+          <th class="col-link">الإعلان الأصلي</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="count"></p>
+</section>
+
+<section class="panel">
+  <h2>سجل المتابعة المحلي</h2>
+  <p class="muted">اكتب هنا ملاحظاتك إنت: شركة شوفتها، إيه اللي لاحظته، وتاريخ الملاحظة. السجل بيتخزّن في المتصفح على جهازك بس، ومفيش حاجة بتتبعت لحد.</p>
+  <form class="grid" id="logform" autocomplete="off">
+    <div>
+      <label for="f-name">الشركة</label>
+      <input id="f-name" type="text" placeholder="اسم الشركة" required>
+    </div>
+    <div>
+      <label for="f-note">الملاحظة</label>
+      <input id="f-note" type="text" placeholder="مثال: طلبت تأكيد من المورد">
+    </div>
+    <div>
+      <label for="f-date">تاريخ الملاحظة</label>
+      <input id="f-date" type="date" required>
+    </div>
+    <div>
+      <button class="btn" type="submit">أضف للمتابعة</button>
+    </div>
+  </form>
+  <div class="tablewrap">
+    <table id="logtbl">
+      <thead>
+        <tr>
+          <th>الشركة</th>
+          <th>الملاحظة</th>
+          <th class="num">التاريخ</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="logbody"></tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="csv" type="button">تنزيل السجل CSV</button>
+    <button class="btn ghost" id="clear" type="button">مسح السجل</button>
+  </div>
+  <p class="muted small" id="logcount"></p>
+</section>
+
+<footer>
+  <section class="panel">
+    <h2>المصادر وشروط إعادة الاستخدام</h2>
+    <ul class="srcs">
+      <li>
+        <b>The Gazette — Insolvency Notices (السجل الرسمي البريطاني، تصدره TSO تحت إشراف The National Archives)</b>
+        <span>المصدر: <a href="https://www.thegazette.co.uk/insolvency/notice" target="_blank" rel="noopener">thegazette.co.uk/insolvency/notice</a> · بيانات مسحوبة من موجز البيانات الرسمي (Atom) بتاريخ 2026-12-11، وكل الإعلانات المدرجة منشورة 2026-12-10.</span>
+        <span>الترخيص: حقوق التاج (Crown Copyright) متاحة تحت <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a> — إعادة الاستخدام التجاري مسموحة مع الإسناد، والبيانات الشخصية مستثناة (<a href="https://www.thegazette.co.uk/data" target="_blank" rel="noopener">thegazette.co.uk/data</a>).</span>
+      </li>
+      <li>
+        <b>U.S. SEC — EDGAR full-text search، نموذج 8-K البند 1.03 (Bankruptcy or Receivership)</b>
+        <span>المصدر: <a href="https://efts.sec.gov/LATEST/search-index?q=&amp;forms=8-K&amp;items=1.03" target="_blank" rel="noopener">efts.sec.gov (EDGAR full-text search)</a> · نافذة البحث 2026-09-01 → 2026-12-11، واتقرأت 2026-12-11.</span>
+        <span>الاستخدام: SEC بتقول في أسئلتها الشائعة إن «كل المحتوى اللي أنشأته الحكومة على sec.gov ومحتوى الإيداعات العامة في EDGAR متاح للوصول وإعادة الاستخدام» (<a href="https://www.sec.gov/os/webmaster-faq" target="_blank" rel="noopener">sec.gov/os/webmaster-faq</a>).</span>
+      </li>
+      <li>
+        <b>مصادر مصرية — روابط فقط، بدون نسخ بيانات</b>
+        <span>البورصة المصرية: <a href="https://www.egx.com.eg/en/HomePage.aspx" target="_blank" rel="noopener">egx.com.eg</a> · الهيئة العامة للرقابة المالية: <a href="https://fra.gov.eg" target="_blank" rel="noopener">fra.gov.eg</a> · الهيئة العامة للاستثمار: <a href="https://www.gafi.gov.eg" target="_blank" rel="noopener">gafi.gov.eg</a>.</span>
+        <span>مفيش سجل مصري عام اتأكدنا إن شروط إعادة استخدامه بتسمح بالنقل، فمفيش أي بيانات مصرية منقولة هنا. الروابط للفحص المباشر بس.</span>
+      </li>
+    </ul>
+    <div class="attr">
+      الإسناد المطلوب عند مشاركة الصفحة أو البيانات: «Contains public sector information licensed under the Open Government Licence v3.0» للجزء البريطاني، وذكر SEC EDGAR للجزء الأمريكي. الصفحة بتعرض بيانات وصفية للإعلانات (اسم الشركة، نوع الإعلان، التاريخ، الرابط) مش نص الإعلان الكامل.
+    </div>
+    <p class="muted small" style="margin-top:10px">آخر فحص للروابط والشروط: 2026-12-11.</p>
+  </section>
+</footer>
+
+</div>
+<script>
+var DATA = {"uk": [{"id": "5272174", "company": "SLOANE LOGISTICS LIMITED", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272174", "type_ar": "إخطار للدائنين"}, {"id": "5272173", "company": "SLOANE LOGISTICS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272173", "type_ar": "تعيين مصفّين"}, {"id": "5272172", "company": "SLOANE LOGISTICS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272172", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272102", "company": "DRS FOOD LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272102", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272101", "company": "DRS FOOD LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272101", "type_ar": "تعيين مصفّين"}, {"id": "5272095", "company": "ITSCOPE LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272095", "type_ar": "تعيين مصفّين"}, {"id": "5272094", "company": "ITSCOPE LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272094", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272088", "company": "DATAGLOW IT LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272088", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272087", "company": "DATAGLOW IT LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272087", "type_ar": "تعيين مصفّين"}, {"id": "5272086", "company": "REACT PROPERTY MAINTENANCE LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272086", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272085", "company": "REACT PROPERTY MAINTENANCE LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272085", "type_ar": "تعيين مصفّين"}, {"id": "5272083", "company": "SUPER STRUCTURES ASSOCIATES LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272083", "type_ar": "اجتماع دائنين"}, {"id": "5272082", "company": "PC`S MADE SIMPLE LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272082", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272081", "company": "PC`S MADE SIMPLE LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272081", "type_ar": "تعيين مصفّين"}, {"id": "5272067", "company": "IGNITE PLUMBING SERVICES LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272067", "type_ar": "اجتماع دائنين"}, {"id": "5272066", "company": "LIFELONG SECURITY AND CLEANING SERVICES LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272066", "type_ar": "تعيين مصفّين"}, {"id": "5272065", "company": "LIFELONG SECURITY AND CLEANING SERVICES LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272065", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272056", "company": "BEAR FRIEND PRODUCTIONS LTD", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272056", "type_ar": "إخطار للدائنين"}, {"id": "5272055", "company": "BEAR FRIEND PRODUCTIONS LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272055", "type_ar": "تعيين مصفّين"}, {"id": "5272054", "company": "BEAR FRIEND PRODUCTIONS LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272054", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271997", "company": "OAKHEART BURY LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271997", "type_ar": "تعيين مصفّين"}, {"id": "5271996", "company": "OAKHEART BURY LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271996", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271991", "company": "BLUEFIX ENERGY SOLUTIONS LTD", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271991", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271986", "company": "BLUEFIX ENERGY SOLUTIONS LTD", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271986", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271960", "company": "HYDROVERN LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271960", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271959", "company": "HYDROVERN LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271959", "type_ar": "تعيين مصفّين"}, {"id": "5271958", "company": "HYDROVERN LIMITED", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271958", "type_ar": "إخطار للدائنين"}, {"id": "5271712", "company": "VELITAS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271712", "type_ar": "تعيين مصفّين"}, {"id": "5271711", "company": "VELITAS LIMITED", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271711", "type_ar": "إخطار للدائنين"}, {"id": "5271710", "company": "VELITAS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271710", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271652", "company": "FOLLEN (RIBCHESTER) LTD", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271652", "type_ar": "إخطار للدائنين"}, {"id": "5271651", "company": "FOLLEN (RIBCHESTER) LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271651", "type_ar": "تعيين مصفّين"}, {"id": "5271650", "company": "FOLLEN (RIBCHESTER) LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271650", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271641", "company": "DIRECT TRAVELLER LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271641", "type_ar": "اجتماع دائنين"}, {"id": "5271633", "company": "MELISSA OFFER PRIVATE STAFF LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271633", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271632", "company": "MELISSA OFFER PRIVATE STAFF LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271632", "type_ar": "تعيين مصفّين"}, {"id": "5271616", "company": "JIGSAWEARLSDON LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271616", "type_ar": "تعيين مصفّين"}, {"id": "5271615", "company": "JIGSAWEARLSDON LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271615", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271608", "company": "IKANMEDIA LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271608", "type_ar": "تعيين مصفّين"}, {"id": "5271607", "company": "IKANMEDIA LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271607", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271602", "company": "BLACKHALL FARM HOLDINGS LIMITED", "type_en": "Appointment of Administrators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271602", "type_ar": "تعيين مدير إدارة (administration)"}, {"id": "5271566", "company": "SOL PERMANENT COSMETICS LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271566", "type_ar": "اجتماع دائنين"}, {"id": "5271550", "company": "BARRY`S CASH & CARRY LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271550", "type_ar": "تعيين مصفّين"}, {"id": "5271549", "company": "BARRY`S CASH & CARRY LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271549", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271538", "company": "AJ MOBILITY & TRAINING SERVICES LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271538", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271537", "company": "AJ MOBILITY & TRAINING SERVICES LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271537", "type_ar": "تعيين مصفّين"}, {"id": "5271520", "company": "SLEEP CONCEPT LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271520", "type_ar": "تعيين مصفّين"}, {"id": "5271519", "company": "SLEEP CONCEPT LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271519", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271507", "company": "DC NINETEEN LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271507", "type_ar": "تعيين مصفّين"}, {"id": "5271506", "company": "DC NINETEEN LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271506", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271477", "company": "TM WOOD DESIGN LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271477", "type_ar": "اجتماع دائنين"}, {"id": "5271427", "company": "SOLVERA RISK SOLUTIONS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271427", "type_ar": "تعيين مصفّين"}, {"id": "5271426", "company": "SOLVERA RISK SOLUTIONS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271426", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271402", "company": "BOXFIELD SOLUTIONS LIMITED", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271402", "type_ar": "إخطار للدائنين"}, {"id": "5271388", "company": "BOXFIELD SOLUTIONS LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271388", "type_ar": "تعيين مصفّين"}, {"id": "5271378", "company": "BOXFIELD SOLUTIONS LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271378", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271367", "company": "FREE TO LEARN LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271367", "type_ar": "تعيين مصفّين"}, {"id": "5271322", "company": "CIAI HOLDINGS LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271322", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271321", "company": "CIAI HOLDINGS LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271321", "type_ar": "تعيين مصفّين"}, {"id": "5271305", "company": "KYLAS FRESH CAFE LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271305", "type_ar": "اجتماع دائنين"}, {"id": "5271297", "company": "MERMAID MIDCO 2 LIMITED and other companies", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271297", "type_ar": "تعيين مصفّين"}, {"id": "5271296", "company": "MERMAID MIDCO 2 LIMITED and other companies", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271296", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271273", "company": "SOLVERA HOLDINGS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271273", "type_ar": "تعيين مصفّين"}, {"id": "5271272", "company": "SOLVERA HOLDINGS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271272", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272167", "company": "GRADE A TILING LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272167", "type_ar": "تعيين مصفّين"}, {"id": "5272166", "company": "SUNSET & MATCH LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272166", "type_ar": "تعيين مصفّين"}, {"id": "5272165", "company": "MITOS GLOBAL LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272165", "type_ar": "تعيين مصفّين"}, {"id": "5272164", "company": "THE VALE NETHERTON LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272164", "type_ar": "تعيين مصفّين"}, {"id": "5272163", "company": "PATTEN ENGINEERING SERVICES LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272163", "type_ar": "تعيين مصفّين"}, {"id": "5272162", "company": "EFFICIENT LIVING SOLUTIONS UK LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272162", "type_ar": "تعيين مصفّين"}, {"id": "5272161", "company": "BOOTH ATLANTIC LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272161", "type_ar": "تعيين مصفّين"}, {"id": "5272147", "company": "SUNSET & MATCH LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272147", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272146", "company": "MITOS GLOBAL LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272146", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272145", "company": "GRADE A TILING LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272145", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272144", "company": "PATTEN ENGINEERING SERVICES LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272144", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272143", "company": "THE VALE NETHERTON LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272143", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272142", "company": "EFFICIENT LIVING SOLUTIONS UK LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272142", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272141", "company": "BOOTH ATLANTIC LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272141", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5270077", "company": "XRF DIGITAL LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5270077", "type_ar": "أمر تصفية قضائي"}, {"id": "5270041", "company": "ELMWALK DEVELOPMENTS LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5270041", "type_ar": "أمر تصفية قضائي"}, {"id": "5269866", "company": "AMAR EXPRESS LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269866", "type_ar": "أمر تصفية قضائي"}, {"id": "5269860", "company": "ARK PROJECT PARTNERS LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269860", "type_ar": "أمر تصفية قضائي"}, {"id": "5271713", "company": "LANDMARK APARTMENTS 8 LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271713", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271699", "company": "MCAP SERVICES LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271699", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271698", "company": "L & K CONTRACTORS LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271698", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271697", "company": "ION CATERING SERVICES LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271697", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271696", "company": "HENDRICK SURFACE WORKS LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271696", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271649", "company": "AHCS CAERLEON LIMITED", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271649", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271648", "company": "CB DABS LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271648", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271647", "company": "MM MOTORS (UK) LIMITED", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271647", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271646", "company": "PICK & MIX RETAIL LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271646", "type_ar": "التماس لتصفية الشركة"}, {"id": "5269769", "company": "FINSGATE CONTRACTING LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269769", "type_ar": "أمر تصفية قضائي"}, {"id": "5271667", "company": "JEWELS CAFE LIMITED", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271667", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271666", "company": "SUMMIT UTILITIES LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271666", "type_ar": "التماس لتصفية الشركة"}, {"id": "5269734", "company": "HERMAN CLAUDE LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269734", "type_ar": "أمر تصفية قضائي"}, {"id": "5269726", "company": "MOUNTAIN INVESTMENTS LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269726", "type_ar": "أمر تصفية قضائي"}, {"id": "5269714", "company": "CYGNATURE HOMES LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269714", "type_ar": "أمر تصفية قضائي"}, {"id": "5271622", "company": "BLUEBELLTAME LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271622", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271609", "company": "SOLENT EXECUTIVE SEARCH LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271609", "type_ar": "تعيين مصفّين"}, {"id": "5271604", "company": "SOLENT EXECUTIVE SEARCH LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271604", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5269677", "company": "TIS ASSOCIATES LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269677", "type_ar": "اجتماع دائنين"}, {"id": "5126380", "company": "ABREY CONSTRUCTION LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5126380", "type_ar": "أمر تصفية قضائي"}, {"id": "5271584", "company": "ACARSON TRADING LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271584", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271439", "company": "BENEDICT QUINN LIMITED", "type_en": "Notice of Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271439", "type_ar": "إشعار توزيعات"}, {"id": "5271438", "company": "LANGNESS H1 LTD", "type_en": "Overseas Territories and Dependencies", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271438", "type_ar": "إعلان بأقاليم ما وراء البحار"}, {"id": "5271437", "company": "THE MESS ROOMS SKIPTON LTD", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271437", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271436", "company": "LANGNESS H1 LTD", "type_en": "Overseas Territories and Dependencies", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271436", "type_ar": "إعلان بأقاليم ما وراء البحار"}, {"id": "5271435", "company": "SARUNIA FOOD & DRINK LIMITED", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271435", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271434", "company": "ADVANCED SEATING TECHNOLOGY LIMITED", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271434", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271375", "company": "ENABLING ME LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271375", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271364", "company": "ENABLING ME LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271364", "type_ar": "تعيين مصفّين"}, {"id": "5269660", "company": "A&V BUILDING SOLUTION LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269660", "type_ar": "أمر تصفية قضائي"}, {"id": "5271561", "company": "BLAT LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271561", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271556", "company": "BLAT LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271556", "type_ar": "تعيين مصفّين"}, {"id": "5271553", "company": "BREAK FREE CONSULTING LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271553", "type_ar": "تعيين مصفّين"}, {"id": "5271552", "company": "BREAK FREE CONSULTING LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271552", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5269615", "company": "ACORN BEAUTY LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269615", "type_ar": "أمر تصفية قضائي"}, {"id": "5269612", "company": "THE ORCHARD COFFEE AND CO LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269612", "type_ar": "أمر تصفية قضائي"}, {"id": "5271540", "company": "PROLOGUE BOOKS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271540", "type_ar": "تعيين مصفّين"}, {"id": "5271539", "company": "PROLOGUE BOOKS LIMITED", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271539", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5269609", "company": "CANIS (UK) LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269609", "type_ar": "أمر تصفية قضائي"}, {"id": "5271528", "company": "COZY ENERGY LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271528", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271523", "company": "COZY ENERGY LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271523", "type_ar": "تعيين مصفّين"}, {"id": "5271509", "company": "TWINCLIFF SCAFFOLDING LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271509", "type_ar": "تعيين مصفّين"}, {"id": "5271504", "company": "TWINCLIFF SCAFFOLDING LIMITED", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271504", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271500", "company": "DELI AT 80 LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271500", "type_ar": "تعيين مصفّين"}, {"id": "5271496", "company": "DELI AT 80 LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271496", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271487", "company": "PEXABO LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271487", "type_ar": "تعيين مصفّين"}, {"id": "5271486", "company": "PEXABO LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271486", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271452", "company": "AURORA RISING LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271452", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271411", "company": "WINDOWCRAFT LIMITED", "type_en": "Notice of Intended Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271411", "type_ar": "إشعار بتوزيعات مقترحة"}, {"id": "5271405", "company": "HLWKH 554 LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271405", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271404", "company": "S & N MOTORS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271404", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271370", "company": "GALLAWAY CONSTRUCTION LIMITED", "type_en": "Dismissal of Winding Up Petition", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271370", "type_ar": "رفض التماس التصفية"}, {"id": "5269451", "company": "PRESTIGE ENTERPRISES SOUTH LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269451", "type_ar": "أمر تصفية قضائي"}, {"id": "5269447", "company": "JK TOP SOLUTIONS LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269447", "type_ar": "أمر تصفية قضائي"}, {"id": "5269440", "company": "VOMOO LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269440", "type_ar": "أمر تصفية قضائي"}, {"id": "5269439", "company": "MDC - ICF LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269439", "type_ar": "أمر تصفية قضائي"}, {"id": "5271258", "company": "MBA HEATING PLUMBING AND MAINTENANCE LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271258", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271257", "company": "FOX TRADING GROUP LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271257", "type_ar": "تعيين مصفّين"}, {"id": "5271256", "company": "FOX TRADING GROUP LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271256", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271255", "company": "RAMAN POWER TECHNOLOGIES LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271255", "type_ar": "تعيين مصفّين"}, {"id": "5271254", "company": "RAMAN POWER TECHNOLOGIES LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271254", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271253", "company": "MBA HEATING PLUMBING AND MAINTENANCE LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271253", "type_ar": "تعيين مصفّين"}, {"id": "5271252", "company": "PROGRESS N RESULTS LIMITED", "type_en": "Notice of Intended Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271252", "type_ar": "إشعار بتوزيعات مقترحة"}, {"id": "5271251", "company": "BMCE MOTORS LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271251", "type_ar": "اجتماع دائنين"}, {"id": "5271250", "company": "HILTFALCON LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271250", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271249", "company": "HILTFALCON LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271249", "type_ar": "تعيين مصفّين"}, {"id": "5271248", "company": "ST GREGORY'S HOMECARE LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271248", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271247", "company": "ST GREGORY'S HOMECARE LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271247", "type_ar": "تعيين مصفّين"}, {"id": "5271246", "company": "ALLENBY'S OF ANWICK LIMITED", "type_en": "Notice of Intended Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271246", "type_ar": "إشعار بتوزيعات مقترحة"}, {"id": "5271244", "company": "J S TIPPER HIRE LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271244", "type_ar": "تعيين مصفّين"}, {"id": "5271243", "company": "JT WINDOWS DOORS & REFURBISHMENT LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271243", "type_ar": "تعيين مصفّين"}, {"id": "5271245", "company": "J S TIPPER HIRE LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271245", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271242", "company": "JT WINDOWS DOORS & REFURBISHMENT LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271242", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271241", "company": "WILKES MANAGEMENT SERVICES LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271241", "type_ar": "اجتماع دائنين"}, {"id": "5271240", "company": "PURPLE CHILLI LTD", "type_en": "Appointment of Administrators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271240", "type_ar": "تعيين مدير إدارة (administration)"}, {"id": "5271239", "company": "LA SPOT LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271239", "type_ar": "تعيين مصفّين"}, {"id": "5271238", "company": "LA SPOT LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271238", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271237", "company": "VERATY CARE SOLUTIONS LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271237", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271236", "company": "VERATY CARE SOLUTIONS LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271236", "type_ar": "تعيين مصفّين"}, {"id": "5271235", "company": "SEASONS SCAFFOLDING LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271235", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271234", "company": "SEASONS SCAFFOLDING LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271234", "type_ar": "تعيين مصفّين"}, {"id": "5271233", "company": "BLOSSOM AND GRN LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271233", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271232", "company": "BLOSSOM AND GRN LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271232", "type_ar": "تعيين مصفّين"}, {"id": "5271231", "company": "TORTUGA 7 LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271231", "type_ar": "اجتماع دائنين"}, {"id": "5271230", "company": "R G WALKER BUILDERS LIMITED", "type_en": "Notice of Intended Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271230", "type_ar": "إشعار بتوزيعات مقترحة"}, {"id": "5271229", "company": "MY CITYPAD LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271229", "type_ar": "اجتماع دائنين"}, {"id": "5271228", "company": "R HAWKINS ELECTRICAL LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271228", "type_ar": "اجتماع دائنين"}, {"id": "5271227", "company": "STEBLES PROPERTY LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271227", "type_ar": "اجتماع دائنين"}], "us": [{"company": "LiveWire Group, Inc.", "cik": "0001898795", "filed": "2026-12-10", "form": "8-K", "items": ["1.01", "1.03", "2.04", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000141/", "doc": "lvwr-20261209.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Dermata Therapeutics, Inc.", "cik": "0001853816", "filed": "2026-12-08", "form": "8-K", "items": ["1.03", "5.02"], "url": "https://www.sec.gov/Archives/edgar/data/1853816/000149315226055796/", "doc": "form8-k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Innventure, Inc.", "cik": "0002001557", "filed": "2026-12-03", "form": "8-K", "items": ["1.03", "2.04", "7.01", "8.01"], "url": "https://www.sec.gov/Archives/edgar/data/2001557/000200155726000209/", "doc": "innv-20261202.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "AMERICAS CARMART INC", "cik": "0000799850", "filed": "2026-11-25", "form": "8-K", "items": ["1.03", "3.01", "5.02", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184326007728/", "doc": "f8ka_112426.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "AMERICAS CARMART INC", "cik": "0000799850", "filed": "2026-11-24", "form": "8-K", "items": ["1.01", "1.03", "2.04", "5.02", "7.01", "8.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184326007671/", "doc": "f8k_112426.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "ESS Tech, Inc.", "cik": "0001819438", "filed": "2026-11-13", "form": "8-K", "items": ["1.03", "2.04", "5.02", "8.01"], "url": "https://www.sec.gov/Archives/edgar/data/1819438/000181943826000091/", "doc": "wk-20261113.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "MERCER INTERNATIONAL INC.", "cik": "0001333274", "filed": "2026-11-10", "form": "8-K", "items": ["1.01", "1.03", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1333274/000119312526454094/", "doc": "d112556d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Childrens Place, Inc.", "cik": "0001041859", "filed": "2026-11-09", "form": "8-K", "items": ["1.01", "1.03", "2.04", "5.02", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1041859/000110465926124175/", "doc": "tm2629319d1_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Karyopharm Therapeutics Inc.", "cik": "0001503802", "filed": "2026-11-03", "form": "8-K", "items": ["1.01", "1.03", "2.03", "2.04", "7.01", "8.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1503802/000119312526444164/", "doc": "d141618d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Getty Images Holdings, Inc.", "cik": "0001898496", "filed": "2026-10-26", "form": "8-K", "items": ["1.01", "1.03", "2.03", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1898496/000121390026112265/", "doc": "ea0309581-8k_getty.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Leslie's, Inc.", "cik": "0001821806", "filed": "2026-10-22", "form": "8-K", "items": ["1.03", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1821806/000119312526428048/", "doc": "lesl-20261020.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Getty Images Holdings, Inc.", "cik": "0001898496", "filed": "2026-10-21", "form": "8-K", "items": ["1.03", "2.04", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1898496/000121390026111193/", "doc": "ea0309225-8k_getty.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "CUMULUS MEDIA INC", "cik": "0001058623", "filed": "2026-10-16", "form": "8-K", "items": ["1.01", "1.02", "1.03", "2.03", "3.02", "3.03", "5.01", "5.02", "5.03", "7.01", "8.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1058623/000110465926116470/", "doc": "tm2625433d5_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Greenlane Holdings, Inc.", "cik": "0001743745", "filed": "2026-10-15", "form": "8-K", "items": ["1.03", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226047256/", "doc": "form8-k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Greenlane Holdings, Inc.", "cik": "0001743745", "filed": "2026-10-07", "form": "8-K", "items": ["1.03", "2.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226046030/", "doc": "form8-k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Leslie's, Inc.", "cik": "0001821806", "filed": "2026-10-05", "form": "8-K", "items": ["1.01", "1.03", "2.03", "3.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1821806/000119312526414287/", "doc": "d190635d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Leslie's, Inc.", "cik": "0001821806", "filed": "2026-09-30", "form": "8-K", "items": ["1.01", "1.03", "2.04", "2.05", "2.06", "3.01", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1821806/000119312526408874/", "doc": "d175109d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Petros Pharmaceuticals, Inc.", "cik": "0001815903", "filed": "2026-09-30", "form": "8-K", "items": ["1.03", "2.04", "5.02"], "url": "https://www.sec.gov/Archives/edgar/data/1815903/000110465926112399/", "doc": "tm2626722d1_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "SANGAMO THERAPEUTICS, INC", "cik": "0001001233", "filed": "2026-09-21", "form": "8-K", "items": ["1.03", "2.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1001233/000119312526396644/", "doc": "d178611d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Cambium Networks Corp", "cik": "0001738177", "filed": "2026-09-14", "form": "8-K", "items": ["1.03", "2.05", "5.02", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526389901/", "doc": "cmbmf-20260911.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Synergy CHC Corp.", "cik": "0001562733", "filed": "2026-09-08", "form": "8-K", "items": ["1.03", "5.02"], "url": "https://www.sec.gov/Archives/edgar/data/1562733/000121390026097802/", "doc": "ea0304695-8k_synergy.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "SANGAMO THERAPEUTICS, INC", "cik": "0001001233", "filed": "2026-09-08", "form": "8-K", "items": ["1.03", "2.01", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1001233/000110465926105905/", "doc": "tm2624942d1_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "TWINLAB CONSOLIDATED HOLDINGS, INC.", "cik": "0001590695", "filed": "2026-09-02", "form": "8-K", "items": ["1.01", "1.03", "2.01", "2.04", "2.06", "7.01", "8.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1590695/000175392626001687/", "doc": "g085921_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}], "uk_window": "2026-12-10", "us_from": "2026-09-01", "us_to": "2026-12-11", "fetched": "2026-12-11"};
+
+var store=(function(){try{var k='__probe__';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage;}catch(e){var m={};return {getItem:function(k){return m[k]===undefined?null:m[k];},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];}};}})();
+function fmt(n,d){if(n===null||n===undefined||isNaN(n))return '—';var dd=(d===undefined)?(Math.abs(n)<10?3:2):d;return Number(n).toFixed(dd);}
+function pct(a,b){if(a===null||b===null||a===undefined||b===undefined||isNaN(a)||isNaN(b)||b===0)return null;return (a-b)/b*100;}
+function pctTxt(x){if(x===null)return '<span class="flat">—</span>';var cls=x>0?'up':(x<0?'down':'flat');var s=(x>0?'+':'')+x.toFixed(2)+'%';return '<span class="'+cls+' ltr">'+s+'</span>';}
+function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function download(name,text){var blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8;'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function csvCell(v){var s=String(v===null||v===undefined?'':v);if(/[",\n;]/.test(s))return '"'+s.replace(/"/g,'""')+'"';return s;}
+
+var curJ='all', curType='all';
+
+function allRows(){
+  var rows=[];
+  DATA.uk.forEach(function(n){rows.push({company:n.company,type_ar:n.type_ar,type_en:n.type_en,date:n.published,reg:'uk',url:n.url});});
+  DATA.us.forEach(function(n){rows.push({company:n.company,type_ar:n.type_ar,type_en:n.type_en,date:n.filed,reg:'us',url:n.url});});
+  rows.sort(function(a,b){return a.date===b.date?0:(a.date<b.date?1:-1);});
+  return rows;
+}
+function renderStats(){
+  var uk=DATA.uk.length, us=DATA.us.length;
+  var companies={};
+  allRows().forEach(function(r){companies[r.company.toUpperCase()]=1;});
+  document.getElementById('stats').innerHTML=
+    '<div><b>إعلانات بريطانيا</b><span>'+uk+'</span></div>'+
+    '<div><b>إعلانات أمريكا</b><span>'+us+'</span></div>'+
+    '<div><b>شركات مختلفة</b><span>'+Object.keys(companies).length+'</span></div>'+
+    '<div><b>آخر تاريخ إعلان</b><span>'+allRows()[0].date+'</span></div>';
+  return {uk:uk,us:us,companies:Object.keys(companies).length};
+}
+function filtered(){
+  var q=(document.getElementById('q').value||'').trim().toUpperCase();
+  return allRows().filter(function(r){
+    if(curJ!=='all'&&r.reg!==curJ)return false;
+    if(curType!=='all'&&r.type_en!==curType)return false;
+    if(q&&r.company.toUpperCase().indexOf(q)===-1)return false;
+    return true;
+  });
+}
+function renderTable(){
+  var rows=filtered();
+  var tb=document.getElementById('tbody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="5" class="empty">مفيش نتايج بالفلتر ده.</td></tr>';}
+  else{
+    tb.innerHTML=rows.map(function(r){
+      var tag=r.reg==='uk'?'<span class="tag">The Gazette</span>':'<span class="tag tag--us">SEC EDGAR</span>';
+      return '<tr><td><a href="'+esc(r.url)+'" target="_blank" rel="noopener"><b>'+esc(r.company)+'</b></a></td>'+
+        '<td>'+esc(r.type_ar)+'<div class="muted small">'+esc(r.type_en)+'</div></td>'+
+        '<td class="num"><span class="ltr">'+esc(r.date)+'</span></td>'+
+        '<td class="col-src">'+tag+'</td>'+
+        '<td class="col-link"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">فتح الإعلان</a></td></tr>';
+    }).join('');
   }
+  document.getElementById('count').textContent='المعروض: '+rows.length+' من '+allRows().length+' إعلان.';
+  return rows.length;
+}
+function typeOptions(){
+  var seen={},out=[];
+  DATA.uk.forEach(function(n){if(!seen[n.type_en]){seen[n.type_en]=1;out.push([n.type_en,n.type_ar]);}});
+  out.sort(function(a,b){return a[1]<b[1]?-1:1;});
+  return out;
+}
 
-  function renderSaved() {
-    const container = $("savedList");
-    const records = companies.filter(c => savedIds.includes(c.id));
-
-    if (!records.length) {
-      container.innerHTML = '<div class="empty-state">' + escapeHTML(t("noSaved")) + '</div>';
-      return;
-    }
-
-    container.innerHTML = records.map(company => `
-      <div class="saved-card">
-        <div>
-          <div class="saved-company">${escapeHTML(company.name)}</div>
-          <div class="saved-details">
-            ${escapeHTML(company.country)} ·
-            ${escapeHTML(t(eventKey(company.event)))} ·
-            ${formatDate(company.date)}
-          </div>
-        </div>
-        <button class="remove-btn" data-remove="${company.id}" type="button">
-          ${escapeHTML(t("remove"))}
-        </button>
-      </div>
-    `).join("");
+/* ---------- local log ---------- */
+var LOGKEY='mia_distress_watch_v1';
+function loadLog(){try{return JSON.parse(store.getItem(LOGKEY)||'[]');}catch(e){return [];}}
+function saveLog(rows){store.setItem(LOGKEY,JSON.stringify(rows));}
+function renderLog(){
+  var rows=loadLog().slice().sort(function(a,b){return a.date===b.date?a.id-b.id:(a.date<b.date?1:-1);});
+  var tb=document.getElementById('logbody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="4" class="empty">السجل فاضي.</td></tr>';}
+  else{
+    tb.innerHTML=rows.map(function(r){
+      return '<tr><td>'+esc(r.name)+'</td><td>'+esc(r.note||'—')+'</td><td class="num"><span class="ltr">'+esc(r.date)+'</span></td>'+
+        '<td><button class="del" type="button" data-del="'+r.id+'">حذف</button></td></tr>';
+    }).join('');
+    Array.prototype.forEach.call(tb.querySelectorAll('button[data-del]'),function(b){
+      b.addEventListener('click',function(){
+        var id=Number(b.getAttribute('data-del'));
+        saveLog(loadLog().filter(function(r){return r.id!==id;}));renderLog();
+      });
+    });
   }
+  document.getElementById('logcount').textContent='عدد المتابعات: '+rows.length;
+  return rows.length;
+}
+function addEntry(name,note,date){
+  var rows=loadLog();
+  var id=rows.reduce(function(m,r){return Math.max(m,r.id||0);},0)+1;
+  rows.push({id:id,name:name,note:note,date:date,added:new Date().toISOString()});
+  saveLog(rows);renderLog();return id;
+}
+function logCsv(){
+  var rows=loadLog().slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  var out=['الشركة,الملاحظة,التاريخ'];
+  rows.forEach(function(r){out.push([r.name,r.note||'',r.date].map(csvCell).join(','));});
+  return out.join('\n');
+}
 
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
-
-  function toggleSave(id) {
-    if (savedIds.includes(id)) {
-      savedIds = savedIds.filter(savedId => savedId !== id);
-    } else {
-      savedIds.push(id);
-    }
-
-    persistSaved();
+/* ---------- wiring ---------- */
+(function(){
+  var ty=document.getElementById('ty');
+  var o0=document.createElement('option');o0.value='all';o0.textContent='كل الأنواع';ty.appendChild(o0);
+  typeOptions().forEach(function(p){
+    var o=document.createElement('option');o.value=p[0];o.textContent=p[1];ty.appendChild(o);
+  });
+  document.getElementById('seg').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-j]');if(!b)return;
+    curJ=b.getAttribute('data-j');
+    Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
     renderTable();
-    renderSaved();
-    updateStats();
-  }
-
-  $("companyTable").addEventListener("click", event => {
-    const button = event.target.closest("[data-save]");
-    if (!button) return;
-    toggleSave(Number(button.dataset.save));
   });
-
-  $("savedList").addEventListener("click", event => {
-    const button = event.target.closest("[data-remove]");
-    if (!button) return;
-    toggleSave(Number(button.dataset.remove));
+  ty.addEventListener('change',function(){curType=ty.value;renderTable();});
+  document.getElementById('q').addEventListener('input',function(){renderTable();});
+  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('logform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('f-name').value.trim();
+    var note=document.getElementById('f-note').value.trim();
+    var d=document.getElementById('f-date').value;
+    if(!n||!d)return;
+    addEntry(n,note,d);
+    this.reset();
+    document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
   });
-
-  ["searchInput", "riskFilter", "eventFilter", "sortFilter"].forEach(id => {
-    $(id).addEventListener(id === "searchInput" ? "input" : "change", renderTable);
+  document.getElementById('csv').addEventListener('click',function(){
+    if(!loadLog().length){alert('السجل فاضي.');return;}
+    download('watch-'+new Date().toISOString().slice(0,10)+'.csv',logCsv());
   });
-
-  $("clearFilters").addEventListener("click", () => {
-    $("searchInput").value = "";
-    $("riskFilter").value = "all";
-    $("eventFilter").value = "all";
-    $("sortFilter").value = "risk";
-    renderTable();
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!loadLog().length)return;
+    if(confirm('تمسح كل المتابعات المحلية؟')){saveLog([]);renderLog();}
   });
+  renderStats();renderTable();renderLog();
+})();
 
-  $("clearSaved").addEventListener("click", () => {
-    if (!savedIds.length) return;
-    if (!window.confirm(t("confirmClear"))) return;
-
-    savedIds = [];
-    persistSaved();
-    renderTable();
-    renderSaved();
-    updateStats();
-  });
-
-  $("languageToggle").addEventListener("click", () => {
-    language = language === "en" ? "ar" : "en";
-    applyLanguage();
-  });
-
-  loadSaved();
-  applyLanguage();
+/* ---------- self test ---------- */
+(function(){
+  if(!/[?&]selftest=1/.test(location.search))return;
+  var res=[];
+  function t(name,ok,info){res.push({name:name,ok:!!ok,info:info===undefined?'':String(info)});}
+  var st=renderStats();
+  t('uk notices 170', DATA.uk.length===170, DATA.uk.length);
+  t('us filings 23', DATA.us.length===23, DATA.us.length);
+  t('total rows 193', allRows().length===193, allRows().length);
+  t('uk dates all 2026-12-10', DATA.uk.every(function(n){return n.published==='2026-12-10';}));
+  t('uk urls gazette', DATA.uk.every(function(n){return n.url.indexOf('https://www.thegazette.co.uk/notice/')===0;}));
+  t('us urls sec archives', DATA.us.every(function(n){return n.url.indexOf('https://www.sec.gov/Archives/edgar/data/')===0;}));
+  var des=/\b(ltd|limited|plc|llp|l\.l\.p|cic|lp)\b/i;
+  t('no personal names in uk set', DATA.uk.every(function(n){return des.test(n.company);}));
+  t('uk notice ids unique', (function(){var s={};return DATA.uk.every(function(n){if(s[n.id])return false;s[n.id]=1;return true;})();}));
+  t('companies counted', st.companies>100, st.companies);
+  t('default rows 193', document.querySelectorAll('#tbody tr').length===193);
+  document.querySelector('#seg button[data-j="us"]').click();
+  t('us filter 23', document.querySelectorAll('#tbody tr').length===23, document.querySelectorAll('#tbody tr').length);
+  document.querySelector('#seg button[data-j="uk"]').click();
+  t('uk filter 170', document.querySelectorAll('#tbody tr').length===170, document.querySelectorAll('#tbody tr').length);
+  document.querySelector('#seg button[data-j="all"]').click();
+  var q=document.getElementById('q');q.value='LOGISTICS';q.dispatchEvent(new Event('input'));
+  var rows=document.querySelectorAll('#tbody tr');
+  t('search filters', rows.length>0&&rows.length<193, rows.length);
+  t('search matches', Array.prototype.every.call(rows,function(tr){return tr.textContent.toUpperCase().indexOf('LOGISTICS')>-1;}));
+  q.value='';q.dispatchEvent(new Event('input'));
+  var ty=document.getElementById('ty');ty.value='Appointment of Liquidators';ty.dispatchEvent(new Event('change'));
+  t('type filter 52', document.querySelectorAll('#tbody tr').length===52, document.querySelectorAll('#tbody tr').length);
+  ty.value='all';ty.dispatchEvent(new Event('change'));
+  saveLog([]);
+  addEntry('SLOANE LOGISTICS LIMITED','متابعة مورد','2026-12-11');
+  addEntry('DRS FOOD LTD','طلب تأكيد','2026-12-12');
+  t('log stored 2', loadLog().length===2, loadLog().length);
+  var csv=logCsv();
+  t('csv header+2', csv.split('\n').length===3, csv.split('\n').length);
+  t('dir rtl', document.documentElement.getAttribute('dir')==='rtl');
+  t('lang ar', document.documentElement.getAttribute('lang')==='ar');
+  t('no external resources', performance.getEntriesByType('resource').length===0, performance.getEntriesByType('resource').length);
+  t('disclaimer present', document.body.innerHTML.indexOf('مش دليل على الوضع الحالي')>-1);
+  t('no rating claim', document.body.innerHTML.indexOf('درجات ائتمان')>-1);
+  saveLog([]);renderLog();
+  var pass=res.filter(function(r){return r.ok;}).length;
+  document.title='SELFTEST '+pass+'/'+res.length;
+  var pre=document.createElement('pre');pre.id='selftest';
+  pre.textContent=res.map(function(r){return (r.ok?'PASS':'FAIL')+' | '+r.name+' | '+r.info;}).join('\n')+'\nTOTAL '+pass+'/'+res.length;
+  document.body.appendChild(pre);
 })();
 </script>
 </body>

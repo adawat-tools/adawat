@@ -1,226 +1,448 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claim checklist and source log: verify a story or an image — Adawat</title>
-<meta name="description" content="A 19-question checklist and a dated source log for checking a claim, a photo or a video before you share it. Nothing is judged for you, nothing leaves your device.">
-<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/fact-check.html">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
-<link rel="stylesheet" href="../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this tool tell me if a claim is true?","acceptedAnswer":{"@type":"Answer","text":"No. It gives you the questions in order and a place to write what you found and where. The judgement stays with you."}},{"@type":"Question","name":"What if I cannot verify something?","acceptedAnswer":{"@type":"Answer","text":"Leave the item as not checked. Unchecked is a valid, useful result: it tells the next reader exactly what is still unknown."}},{"@type":"Question","name":"Is my log uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It is kept in your browser's local storage so it survives a reload, and it leaves only when you export or copy it."}},{"@type":"Question","name":"Why record dates on every line?","acceptedAnswer":{"@type":"Answer","text":"What you cannot find today may appear tomorrow. A log without dates cannot be re-read or trusted later."}},{"@type":"Question","name":"Can I use it for a photo or a video?","acceptedAnswer":{"@type":"Answer","text":"Yes. The second group of questions covers reverse image search, the earliest appearance you found, and details inside the frame you can check independently."}}]}</script>
+<title>قائمة فحص وسجل مصادر للتحقق من خبر أو صورة</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1b1c1e;--muted:#5c6066;--line:#dcd8d0;--a:#2f4a6d;--a-soft:#e8edf4;--r:12px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:17px;line-height:1.75}
+.wrap{max-width:920px;margin:0 auto;padding:18px 14px 64px}
+h1{font-size:1.5rem;line-height:1.4;margin:.2em 0 .3em}
+h2{font-size:1.18rem;margin:0 0 .5em}
+h3{font-size:1.02rem;margin:1em 0 .4em;color:var(--a)}
+p{margin:.5em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.head{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin:14px 0}
+.lede{color:var(--muted);margin:0 0 10px}
+.meta{display:grid;gap:8px;margin-top:12px}
+.meta div{border-inline-start:3px solid var(--line);padding-inline-start:10px;font-size:.95rem}
+.meta b{display:block;font-size:.85rem;color:var(--muted);font-weight:600}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=text],input[type=url],input[type=date],select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid #c9c4ba;border-radius:10px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:3px solid #2f4a6d;outline-offset:2px}
+button{min-height:46px;padding:9px 14px;border-radius:10px;border:1px solid var(--a);background:var(--a);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:#fff;color:var(--a)}
+button.del{background:#fff;color:#8a1f1f;border-color:#c9b3b3;padding:6px 10px;min-height:40px;font-size:.9rem}
+button:hover{filter:brightness(.95)}
+.hint{font-weight:400;color:var(--muted);font-size:.85rem;display:block;margin-top:3px}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:none}
+.chk input[type=checkbox]{width:24px;height:24px;margin:2px 0 0;accent-color:#2f4a6d}
+.chk label.q{display:block;cursor:pointer;padding:3px 0}
+.chk .q{font-weight:600;font-size:.97rem;margin:0}
+.chk .n{font-weight:400;color:var(--muted);font-size:.8rem;display:block}
+.chk .found{margin-top:6px}
+.chk .found input{min-height:42px;font-size:.95rem}
+.chk.done .q{text-decoration:none;color:var(--ink)}
+.logitem{display:grid;gap:10px;grid-template-columns:1fr;padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fcfbf9}
+@media(min-width:760px){.logitem{grid-template-columns:1.2fr 1.2fr .8fr .8fr .9fr auto;align-items:end}}
+.logitem .f{min-width:0}
+.logitem .act{display:flex;align-items:flex-end;justify-content:flex-end}
+.tbox{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.tbox .k{font-size:.85rem;color:var(--muted);font-weight:600}
+.tbox .v{font-size:1.25rem;font-weight:700}
+.note{background:var(--a-soft);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.warnbox{background:#fbeade;border-radius:10px;padding:10px 12px;font-size:.93rem}
+.err{color:#8a1f1f;font-weight:600;font-size:.9rem;min-height:1.2em}
+.rowline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+ul.tight{margin:.3em 0;padding-inline-start:20px}
+ul.tight li{margin:.25em 0}
+footer{color:var(--muted);font-size:.86rem;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+@media print{body{background:#fff;font-size:11.5pt}.noprint{display:none!important}.card,.head{box-shadow:none;break-inside:avoid}button{display:none}.logitem{border:1px solid #bbb}}
+</style>
 </head>
-<body data-title-ar="قائمة فحص وسجل مصادر — صندوق الأدوات" data-title-en="Claim checklist and source log — Adawat">
-<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
-<main class="wrap">
-  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
-  <h1 data-ar="قائمة فحص وسجل مصادر: خبر أو صورة" data-en="Claim checklist and source log: a story or an image">Claim checklist and source log</h1>
-  <p class="lead" data-ar="أسئلة تمشي عليها بالترتيب، ومكان تسجّل فيه ما وجدته وأين وجدته. الأداة لا تبحث عنك ولا تحكم على شيء؛ قيمتها في ترتيب الأسئلة وفي السجل الذي يبقى بعد أن تنتهي." data-en="Questions to work through in order, with a place to write what you found and where. The tool does not search for you and does not judge anything; its value is the order of the questions and the record that survives after you finish.">Questions in order, plus a record of what you found and where.</p>
+<body>
+<div class="wrap">
+<div class="head">
+  <h1>قائمة فحص وسجل مصادر: خبر أو صورة</h1>
+  <p class="lede">أسئلة تمشي عليها بالترتيب، ومكان تسجّل فيه ما وجدته وأين وجدته. الأداة لا تبحث عنك ولا تحكم على شيء؛ قيمتها في ترتيب الأسئلة وفي السجل الذي يبقى بعد أن تنتهي.</p>
+  <div class="meta">
+    <div><b>ما هذه الأداة</b> قائمة أسئلة منظمة، وسجل لما تحققت منه: أين بحثت، ومتى، وماذا ظهر لك. تصلح لادعاء مكتوب أو صورة أو مقطع تصل إليك وتريد أن تعرف ما ينقصك قبل أن تنقله.</div>
+    <div><b>ما ليست</b> ليست كاشفة زيف ولا أداة كشف تلاعب بالصور، ولا تعطي درجة ثقة ولا نسبة صدق، ولا تصدر حكمًا بأن شيئًا صحيح أو كاذب. لا تفتح الإنترنت ولا تبحث بالصور ولا تقرأ بيانات الصورة. لا تعرف إن كانت الصورة معدّلة، ولا تحاول أن تعرف.</div>
+    <div><b>الأرقام المرجعية</b> لا يوجد في هذه الصفحة أي بيانات من جهة خارجية، ولا قائمة جهات موثوقة ولا قائمة مصادر ممنوعة، لأن مثل هذه القوائم تتغير وتحتاج مرجعًا مرخَّصًا محدَّثًا. تاريخ بناء الصفحة: 11 ديسمبر 2026.</div>
+  </div>
+</div>
 
-  <div class="panel">
-    <h2 data-ar="١. الادعاء كما وصل إليك" data-en="1. The claim as it reached you">1. The claim as it reached you</h2>
-    <div class="row">
-      <div class="field"><label for="claim" data-ar="نص الادعاء، بالحرف إن أمكن" data-en="The claim, word for word if you can">The claim, word for word if you can</label><input type="text" id="claim"></div>
-      <div class="field sm"><label for="who" data-ar="من نشره أول مرة" data-en="Who published it first">Who published it first</label><input type="text" id="who"></div>
+<div class="card">
+  <h2>١. الادعاء كما وصل إليك</h2>
+  <div class="grid2">
+    <div style="grid-column:1/-1">
+      <label for="claim">نص الادعاء، بالحرف إن أمكن</label>
+      <textarea id="claim" placeholder="اكتب ما قيل لك أو ما قرأته، دون تعديل ودون إضافة رأيك."></textarea>
     </div>
-    <div class="row">
-      <div class="field"><label for="where" data-ar="أين ظهر: رابط أو منصة" data-en="Where it appeared: link or platform">Where it appeared</label><input type="text" id="where"></div>
-      <div class="field sm"><label for="when" data-ar="التاريخ المذكور في الادعاء" data-en="Date the claim mentions">Date the claim mentions</label><input type="date" id="when"></div>
-      <div class="field sm"><label for="seen" data-ar="تاريخ وصوله إليك" data-en="Date it reached you">Date it reached you</label><input type="date" id="seen"></div>
+    <div>
+      <label for="who">من نشره أول مرة كما وصل إليك</label>
+      <input id="who" type="text" placeholder="اسم أو حساب أو «وصل إليّ بلا صاحب»" autocomplete="off">
+    </div>
+    <div>
+      <label for="where">أين ظهر: رابط أو اسم المنصة أو المكان</label>
+      <input id="where" type="text" placeholder="رابط، أو اسم مجموعة، أو «مقابلة شخصية»" autocomplete="off">
+    </div>
+    <div>
+      <label for="when">التاريخ الذي يقول الادعاء إنه حدث فيه</label>
+      <input id="when" type="text" placeholder="كما ذُكر، أو «غير مذكور»" autocomplete="off">
+    </div>
+    <div>
+      <label for="seen">تاريخ وصوله إليك</label>
+      <input id="seen" type="date">
     </div>
   </div>
+</div>
 
-  <div class="panel">
-    <h2 data-ar="٢. قائمة الفحص" data-en="2. The checklist">2. The checklist</h2>
-    <p class="mini" data-ar="لكل بند: مربع تأشير، وسطر تكتب فيه ما وجدته. اتركه فارغًا إن لم تتحقق منه بعد." data-en="For each item: a checkbox and a line for what you found. Leave it empty if you have not checked it yet.">A checkbox and a line per item.</p>
-    <div class="stat"><span class="b"><b id="progress">0 / 0</b> <span data-ar="بند متحقق منه" data-en="items checked">items checked</span></span></div>
-    <div id="checklist"></div>
+<div class="card">
+  <h2>٢. قائمة الفحص</h2>
+  <p class="hint" style="margin-top:-4px">لكل بند: مربع تأشير، وسطر تكتب فيه ما وجدته. اتركه فارغًا إن لم تتحقق منه بعد. لا شيء هنا إلزامي، والقائمة لا تُغلق عليك أي باب.</p>
+  <div id="checklist"></div>
+  <p class="err" id="errChk" role="status" aria-live="polite"></p>
+</div>
+
+<div class="card">
+  <h2>٣. سجل المصادر</h2>
+  <p class="hint" style="margin-top:-4px">سطر لكل شيء تحققت منه: صفحة فتحتها، ملف قرأته، شخص سألته، أداة بحث استخدمتها. سجّل ما ظهر لك، لا ما تتمناه.</p>
+  <div id="log"></div>
+  <div class="rowline" style="margin-top:12px">
+    <button type="button" id="addLog">إضافة سطر</button>
   </div>
+</div>
 
-  <div class="panel">
-    <h2 data-ar="٣. سجل المصادر" data-en="3. Source log">3. Source log</h2>
-    <p class="mini" data-ar="سطر لكل شيء تحققت منه: صفحة فتحتها، ملف قرأته، شخص سألته. سجّل ما ظهر لك، لا ما تتمناه." data-en="One line per thing you checked: a page you opened, a file you read, a person you asked. Record what you saw, not what you hoped.">One line per thing you checked.</p>
-    <div id="log"></div>
-    <div class="row" style="margin-top:10px"><button id="addLog" class="ghost small" data-ar="إضافة سطر" data-en="Add a line">Add a line</button></div>
-  </div>
-
-  <div class="panel">
-    <h2 data-ar="٤. خلاصتي" data-en="4. My conclusion">4. My conclusion</h2>
-    <p class="mini" data-ar="هذا الحقل لك وحدك. الأداة لا تكتب فيه ولا تستنتج شيئًا نيابة عنك." data-en="This field is yours. The tool does not write in it and does not conclude anything for you.">Yours alone.</p>
-    <textarea id="conclusion" style="min-height:100px"></textarea>
-  </div>
-
-  <div class="panel">
-    <div class="row">
-      <button id="btnPrint" data-ar="طباعة أو حفظ PDF" data-en="Print or save as PDF">Print or save as PDF</button>
-      <button id="btnTxt" class="ghost" data-ar="تنزيل السجل كنص" data-en="Download the log as text">Download the log as text</button>
-      <button id="btnCopy" class="ghost" data-ar="نسخ السجل" data-en="Copy the log">Copy the log</button>
-      <button id="btnClear" class="ghost" data-ar="مسح كل شيء" data-en="Clear everything">Clear everything</button>
+<div class="card">
+  <h2>٤. خلاصتي أنا</h2>
+  <p class="hint" style="margin-top:-4px">هذا الحقل لك وحدك. الأداة لا تكتب فيه ولا تستنتج شيئًا نيابة عنك، ولا تضيف إليه أي حكم.</p>
+  <label for="conclusion">ما وصلت إليه، وما بقي مجهولًا، وما ستفعله قبل أن تنقل الخبر</label>
+  <textarea id="conclusion" placeholder="مثال: وجدت الصورة منشورة قبل التاريخ المذكور، ولم أجد المصدر الأولي. لن أنقلها حتى أجد مصدرًا."></textarea>
+  <div class="rowline" style="margin-top:12px">
+    <div class="tbox" style="flex:1;min-width:240px">
+      <div class="k">تقدّم القائمة</div>
+      <div class="v" id="progress">0 / 0</div>
+      <span class="hint" style="margin:0">عدد البنود التي أشّرتها. هذا عدّ لخطوات أنجزتها، وليس درجة ثقة ولا حكمًا على الادعاء.</span>
     </div>
-    <p class="mini" id="status"></p>
+    <div class="tbox" style="flex:1;min-width:240px">
+      <div class="k">أسطر السجل</div>
+      <div class="v" id="logCount">0</div>
+      <span class="hint" style="margin:0">عدد ما سجّلته، بغض النظر عمّا وجدته.</span>
+    </div>
   </div>
+</div>
 
-  <h2 data-ar="طريقة الاستخدام" data-en="How to use it">How to use it</h2>
-  <ol>
-    <li data-ar="اكتب الادعاء بالحرف، ومن نشره، وأين ومتى وصل إليك." data-en="Write the claim word for word, who published it, and where and when it reached you.">Write the claim and its origin.</li>
-    <li data-ar="امشي على الأسئلة بالترتيب وعلّم اللي خلصته، واكتب ما وجدته في كل بند." data-en="Work through the questions in order, tick what you finished, and write what you found for each.">Work through the questions in order.</li>
-    <li data-ar="سجّل كل مصدر فتحته بتاريخه." data-en="Log every source you opened, with its date.">Log every source with a date.</li>
-    <li data-ar="اكتب خلاصتك، وصدّر السجل PDF أو نص." data-en="Write your conclusion, then export the log as PDF or text.">Write your conclusion and export.</li>
-  </ol>
+<div class="card noprint">
+  <div class="rowline">
+    <button type="button" id="btnPrint">طباعة أو حفظ PDF</button>
+    <button type="button" class="ghost" id="btnTxt">تنزيل السجل كنص</button>
+    <button type="button" class="ghost" id="btnCopy">نسخ السجل</button>
+    <button type="button" class="ghost" id="btnClear">مسح كل شيء</button>
+  </div>
+  <p class="err" id="errOut" role="status" aria-live="polite"></p>
+</div>
 
-  <h2 data-ar="مثال حقيقي" data-en="A worked example">A worked example</h2>
-  <p data-ar="خبر «انقطاع كهرباء كامل في مدينة» وصل من صورة في جروب. تسجّل: وصلتك ١٠ ديسمبر، بلا صاحب. تبحث بالصورة عكسيًا فتجد أقدم ظهور لها في ٢٠١٩ في بلد تاني، وتكتب ده في البند الخاص بأقدم ظهور، وتعلّمه «تحققت: وجدت شيئًا». الخلاصة تبقى: الصورة قديمة ومش من الحدث، والسجل نفسه يوضّح على أي أساس." data-en="A post said a whole city lost power, shared as a photo in a group. You log that it reached you on 10 December with no author, run a reverse image search, find the earliest copy from 2019 in another country, write that into the earliest-appearance item and tick it as found. The conclusion becomes: the photo predates the event, and the log shows exactly why.">A post claimed a city-wide power cut with a photo; a reverse image search put the earliest copy in 2019 in another country, and the log shows why.</p>
+<div class="card">
+  <h2>٥. كيف تُستخدم بإنصاف</h2>
+  <ul class="tight">
+    <li>الغرض من القائمة أن تعرف ما لم تتحقق منه بعد، لا أن تثبت أن الادعاء خطأ. البند الذي لم تتحقق منه يبقى «لم أتحقق»، ولا يصبح نتيجة.</li>
+    <li>«لم أجد شيئًا» نتيجة مسجَّلة، وليست فشلًا. اكتبها كما هي؛ إنها تفيد من يقرأ سجلك بعدك.</li>
+    <li>سجّل التاريخ مع كل سطر. ما لم تجده اليوم قد يظهر غدًا، والسجل بلا تاريخ يفقد معناه.</li>
+    <li>إن كان الادعاء يخص شخصًا أو جهة، فتذكّر أن السجل الذي تكتبه قد يُقرأ لاحقًا؛ اكتب ما تحققت منه، وليس ما تظنه.</li>
+    <li>لا تحتوي الصفحة على قوائم جهات موثوقة أو غير موثوقة. من يقرر من يوثق به هو أنت، وبناءً على ما تسجله هنا.</li>
+  </ul>
+</div>
 
-  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
-  <details><summary data-ar="الأداة بتقولي الخبر صح ولا غلط؟" data-en="Does it tell me if the claim is true?">Does it tell me if the claim is true?</summary><p data-ar="لأ. بتديك الأسئلة بالترتيب ومكان تكتب فيه اللي لقيته. الحكم ليك." data-en="No. It gives you the questions in order and a place to write what you found. The judgement stays with you.">No.</p></details>
-  <details><summary data-ar="ولو ما قدرتش أتحقق من حاجة؟" data-en="What if I cannot verify something?">What if I cannot verify something?</summary><p data-ar="سيبها «لم أتحقق». دي نتيجة مفيدة: بتقول للقارئ اللي بعدك إيه اللي لسه مجهول." data-en="Leave it as not checked. That is a useful result: it tells the next reader what is still unknown.">Leave it unchecked.</p></details>
-  <details><summary data-ar="السجل بيترفع على سيرفر؟" data-en="Is my log uploaded?">Is my log uploaded?</summary><p data-ar="لأ. بيتحفظ في ذاكرة المتصفح عندك، وبيطلع بس لما تصدّره أو تنسخه انت." data-en="No. It is kept in your browser storage and leaves only when you export or copy it.">No.</p></details>
-  <details><summary data-ar="ليه التاريخ مهم في كل سطر؟" data-en="Why dates on every line?">Why dates on every line?</summary><p data-ar="اللي مش لاقيه النهاردة ممكن يظهر بكرة. سجل بلا تاريخ مش ينفع يتراجع." data-en="What you cannot find today may appear tomorrow. A log without dates cannot be re-read or trusted.">Because findings change.</p></details>
-  <details><summary data-ar="ينفع لصورة أو فيديو؟" data-en="Can I use it for a photo or video?">Can I use it for a photo or video?</summary><p data-ar="أيوه. المجموعة التانية عن البحث العكسي وأقدم ظهور وتفاصيل جوه الصورة تتأكد منها لوحدها." data-en="Yes. The second group covers reverse search, earliest appearance, and details inside the frame you can check independently.">Yes.</p></details>
+<footer>
+  <p>ملف واحد يعمل بالنقر المزدوج عليه، بدون شبكة وبدون أي ملف أو مكتبة أو خط خارجي، ولا يفتح أي اتصال. لا تُرسل أي بيانات من هذا الجهاز إلى أي مكان.</p>
+  <p>تاريخ بناء الصفحة: 11 ديسمبر 2026. لا تحتوي الصفحة على أي بيانات من جهة خارجية، ولا تحمل أي حكم على أي خبر أو صورة.</p>
+</footer>
+</div>
 
-  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
-  <p><a href="crisis-watch.html" data-ar="مرصد الأزمات والإمداد" data-en="Prices and supply headlines">Prices and supply headlines</a> · <a href="news-brief.html" data-ar="ملخص صوتي ٦٠ ثانية" data-en="60-second audio brief">60-second audio brief</a> · <a href="news-audio.html" data-ar="خلاصة ٦٠ ثانية" data-en="60-second news digest">60-second news digest</a></p>
-
-  <div class="note" data-ar="الغرض من القائمة أن تعرف ما لم تتحقق منه بعد، لا أن تثبت أن الادعاء خطأ. البند الذي لم تتحقق منه يبقى «لم أتحقق»، ولا يصبح نتيجة." data-en="The point is to know what you have not checked yet, not to prove the claim false. An unchecked item stays unchecked and never becomes a result.">The point is to know what is still unchecked.</div>
-</main>
-<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
 <script>
-var CHECKS=[
-{g:["أ. عن الادعاء نفسه","A. About the claim"],items:[
-["هل يمكن كتابة الادعاء في جملة واحدة بلا «يقال» أو «ربما»؟","Can the claim be written in one sentence, without “it is said” or “perhaps”?"],
-["من أول من نشره؟ هل عرفت صاحبه؟","Who published it first, and do you know who they are?"],
-["هل هناك مصدر أولي يمكن فتحه: بيان، وثيقة، تقرير، قرار؟","Is there a primary source you can open: a statement, a document, a report, a decision?"],
-["هل وصلت إلى المصدر الأولي نفسه أم إلى نقل عنه؟","Did you reach the primary source itself, or a report about it?"],
-["هل النص كامل أم مقتطف من سياق أطول؟","Is the text complete, or an excerpt from a longer context?"],
-["هل التاريخ المذكور منطقي مع تاريخ النشر؟","Is the date in the claim consistent with when it was published?"]]},
-{g:["ب. عن الصورة أو المقطع","B. About the image or clip"],items:[
-["هل هذه الصورة كما ظهرت أول مرة أم لقطة شاشة؟","Is this the original image, or a screenshot of it?"],
-["هل بحثت عن الصورة بالبحث العكسي وسجّلت النتيجة؟","Did you reverse-search the image and record the result?"],
-["ما أقدم ظهور وجدته لها وبأي تاريخ؟","What is the earliest appearance you found, and its date?"],
-["هل السياق في أقدم ظهور مطابق للسياق الذي وصل إليك؟","Does the context at the earliest appearance match how it reached you?"],
-["هل ترى قصًا أو إطارًا أو ختمًا أو جزءًا مبتورًا؟","Do you see cropping, a frame, a watermark or a cut-off edge?"],
-["هل فيها تفاصيل يمكن التحقق منها باستقلال: لافتة، طقس، ظل، لغة؟","Are there details you can check independently: a sign, weather, shadow, language?"]]},
-{g:["ج. عن الناشر","C. About the publisher"],items:[
-["من يقف خلف الجهة التي نشرت؟ وهل لها صفحة تعريف؟","Who stands behind the publisher, and do they have an about page?"],
-["هل المادة منقولة عن جهة أخرى وهل ذكرت ذلك؟","Is the material taken from elsewhere, and does it say so?"],
-["هل تاريخ النشر ظاهر؟ وهل أُعيد نشر مادة قديمة كأنها جديدة؟","Is the publication date shown, and is old material being re-shared as new?"],
-["هل نشرت جهة مستقلة أخرى الشيء نفسه؟","Has an independent outlet published the same thing?"]]},
-{g:["د. عن الأرقام والاقتباسات","D. About numbers and quotes"],items:[
-["هل الأرقام موجودة في وثيقة يمكن فتحها؟","Do the numbers appear in a document you can open?"],
-["هل الاقتباس كامل وهل تعرف قائله وسياقه؟","Is the quote complete, and do you know who said it and when?"],
-["هل في المصدر نفسه ما يناقض الادعاء؟","Does the source itself contain anything that contradicts the claim?"]]}];
-var STATUS=[["لم أتحقق بعد","Not checked yet"],["تحققت: وجدت شيئًا","Checked: found something"],["تحققت: لم أجد شيئًا","Checked: found nothing"],["تعذّر الوصول","Could not reach"],["غير منطبق","Not applicable"]];
-var KEY='adawat.factcheck.v1',state={claim:{},checks:{},log:[],conclusion:''},uid=1;
-function EN(){return !window.ADW||window.ADW.lang()==='en';}
-function T(a){return EN()?a[1]:a[0];}
-function $(i){return document.getElementById(i);}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object'){state.claim=s.claim||{};state.checks=s.checks||{};state.log=s.log||[];state.conclusion=s.conclusion||'';}}catch(e){}}
-function total(){return CHECKS.reduce(function(a,g){return a+g.items.length;},0);}
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var KEY = "verify-log-1";
+var uid = 1;
+var CHECKS = [
+  {g:"أ. عن الادعاء نفسه", items:[
+    "هل يمكن كتابة الادعاء في جملة واحدة، بلا «يقال» أو «ربما»؟",
+    "من أول من نشره؟ هل عرفت صاحبه أم وصل إليك بلا صاحب؟",
+    "هل هناك مصدر أولي يمكن فتحه: بيان، وثيقة، تقرير، تسجيل، قرار؟",
+    "هل وصلت إلى المصدر الأولي نفسه، أم إلى نقل عنه؟",
+    "هل النص الذي تقرأه كامل، أم مقتطف من سياق أطول؟",
+    "هل التاريخ المذكور في الادعاء منطقي مع تاريخ نشره؟"
+  ]},
+  {g:"ب. عن الصورة أو المقطع", items:[
+    "هل هذه هي الصورة نفسها كما ظهرت أول مرة، أم لقطة شاشة أو إعادة تصوير؟",
+    "هل بحثت عن الصورة نفسها بالبحث العكسي، وسجّلت ما ظهر؟",
+    "ما أقدم ظهور وجدته لها، وبأي تاريخ؟",
+    "هل السياق في أقدم ظهور مطابق للسياق الذي وصلت به إليك؟",
+    "هل ترى قصًا أو إطارًا أو ختمًا أو جزءًا مبتورًا؟",
+    "هل في الصورة تفاصيل يمكن التحقق منها باستقلال: لافتة، لوحة، طقس، ظل، لغة؟"
+  ]},
+  {g:"ج. عن الناشر", items:[
+    "من يقف خلف الجهة التي نشرت؟ وهل لها صفحة تعريف؟",
+    "هل المادة منقولة عن جهة أخرى، وهل ذكرت ذلك؟",
+    "هل تاريخ النشر ظاهر؟ وهل أُعيد نشر مادة قديمة كأنها جديدة؟",
+    "هل نشرت جهة مستقلة أخرى الشيء نفسه؟"
+  ]},
+  {g:"د. عن الأرقام والاقتباسات", items:[
+    "هل الأرقام المذكورة موجودة في وثيقة يمكن فتحها؟",
+    "هل الاقتباس كامل، وهل تعرف قائله وسياقه؟",
+    "هل في المصدر نفسه ما يناقض الادعاء؟"
+  ]}
+];
+var STATUS = ["لم أتحقق بعد","تحققت: وجدت شيئًا","تحققت: لم أجد شيئًا","تعذّر الوصول","غير منطبق"];
+var state = {claim:{claim:"",who:"",where:"",when:"",seen:""}, checks:{}, log:[], conclusion:""};
+var TOTAL = CHECKS.reduce(function(a,g){ return a + g.items.length; }, 0);
+
+function say(id, m){ $(id).textContent = m || ""; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
 function buildChecklist(){
- var box=$('checklist');box.textContent='';var idx=0;
- CHECKS.forEach(function(grp){
-  var h=document.createElement('h3');h.textContent=T(grp.g);box.appendChild(h);
-  grp.items.forEach(function(q){
-   var id='c'+idx;var row=document.createElement('div');row.className='chk';row.style.margin='10px 0';
-   var cb=document.createElement('input');cb.type='checkbox';cb.id=id;cb.checked=!!(state.checks[id]&&state.checks[id].done);
-   var body=document.createElement('div');
-   var lab=document.createElement('label');lab.className='q';lab.setAttribute('for',id);lab.textContent=T(q);
-   var fw=document.createElement('div');fw.className='found';fw.style.marginTop='4px';
-   var fi=document.createElement('input');fi.type='text';fi.id=id+'f';
-   fi.placeholder=EN()?'What you found, or leave it empty':'ما وجدته، أو اتركه فارغًا';
-   fi.value=(state.checks[id]&&state.checks[id].found)||'';
-   fw.appendChild(fi);body.appendChild(lab);body.appendChild(fw);row.appendChild(cb);row.appendChild(body);
-   cb.addEventListener('change',function(){state.checks[id]=state.checks[id]||{};state.checks[id].done=cb.checked;save();progress();});
-   fi.addEventListener('input',function(){state.checks[id]=state.checks[id]||{};state.checks[id].found=fi.value;save();});
-   box.appendChild(row);idx++;});
- });
- progress();}
-function progress(){var n=0;Object.keys(state.checks).forEach(function(k){if(state.checks[k]&&state.checks[k].done)n++;});
- $('progress').textContent=n+' / '+total();}
+  var box = $("checklist"); box.textContent = "";
+  var idx = 0;
+  CHECKS.forEach(function(grp){
+    var h = document.createElement("h3"); h.textContent = grp.g; box.appendChild(h);
+    grp.items.forEach(function(q){
+      var id = "c" + idx;
+      var row = document.createElement("div"); row.className = "chk"; row.dataset.id = id;
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.id = id; cb.setAttribute("data-role","done");
+      cb.checked = !!(state.checks[id] && state.checks[id].done);
+      cb.setAttribute("aria-label", q);
+      var body = document.createElement("div");
+      var lab = document.createElement("label"); lab.className = "q"; lab.setAttribute("for", id);
+      lab.textContent = q;
+      var num = document.createElement("span"); num.className = "n"; num.textContent = "البند " + (idx + 1) + " من " + TOTAL;
+      var fw = document.createElement("div"); fw.className = "found";
+      var fi = document.createElement("input");
+      fi.type = "text"; fi.id = id + "f"; fi.setAttribute("data-role","found");
+      fi.placeholder = "ما وجدته، أو اتركه فارغًا";
+      fi.value = (state.checks[id] && state.checks[id].found) || "";
+      fi.setAttribute("aria-label", "ما وجدته في البند " + (idx + 1));
+      fw.appendChild(fi);
+      body.appendChild(lab); body.appendChild(num); body.appendChild(fw);
+      row.appendChild(cb); row.appendChild(body);
+      if(cb.checked) row.classList.add("done");
+      box.appendChild(row);
+      idx++;
+    });
+  });
+  updateProgress();
+}
+function updateProgress(){
+  var n = 0;
+  Object.keys(state.checks).forEach(function(k){ if(state.checks[k] && state.checks[k].done) n++; });
+  $("progress").textContent = n + " / " + TOTAL;
+  $("logCount").textContent = String(state.log.length);
+}
+
 function buildLog(){
- var box=$('log');box.textContent='';
- if(!state.log.length){var p=document.createElement('p');p.className='mini';p.textContent=EN()?'No sources logged yet.':'مفيش مصادر مسجلة لسه.';box.appendChild(p);return;}
- state.log.forEach(function(it){
-  var row=document.createElement('div');row.className='logitem';row.style.margin='8px 0';
-  var w=document.createElement('div');w.className='row';
-  var f1=document.createElement('div');f1.className='field';
-  var l1=document.createElement('label');l1.textContent=EN()?'What you checked':'إيه اللي فحصته';
-  var i1=document.createElement('input');i1.type='text';i1.value=it.what||'';i1.placeholder=EN()?'page, file, person':'صفحة، ملف، شخص';
-  i1.addEventListener('input',function(){it.what=i1.value;save();});
-  f1.appendChild(l1);f1.appendChild(i1);
-  var f2=document.createElement('div');f2.className='field';
-  var l2=document.createElement('label');l2.textContent=EN()?'What it showed':'ظهر منه إيه';
-  var i2=document.createElement('input');i2.type='text';i2.value=it.found||'';
-  i2.addEventListener('input',function(){it.found=i2.value;save();});
-  f2.appendChild(l2);f2.appendChild(i2);
-  var f3=document.createElement('div');f3.className='field sm';
-  var l3=document.createElement('label');l3.textContent=EN()?'Date':'التاريخ';
-  var i3=document.createElement('input');i3.type='date';i3.value=it.date||'';
-  i3.addEventListener('input',function(){it.date=i3.value;save();});
-  f3.appendChild(l3);f3.appendChild(i3);
-  w.appendChild(f1);w.appendChild(f2);w.appendChild(f3);row.appendChild(w);box.appendChild(row);});
+  var box = $("log"); box.textContent = "";
+  state.log.forEach(function(it){
+    var row = document.createElement("div"); row.className = "logitem"; row.dataset.id = it.id;
+    function field(lbl, inputEl){ var w = document.createElement("div"); w.className = "f";
+      var l = document.createElement("label"); l.setAttribute("for", inputEl.id); l.textContent = lbl;
+      w.appendChild(l); w.appendChild(inputEl); return w; }
+    var a = document.createElement("input"); a.type = "text"; a.id = "lw" + it.id;
+    a.value = it.what || ""; a.placeholder = "صفحة، ملف، شخص، أداة"; a.setAttribute("data-k","what"); a.autocomplete = "off";
+    var b = document.createElement("input"); b.type = "text"; b.id = "lh" + it.id;
+    b.value = it.where || ""; b.placeholder = "الرابط أو المكان"; b.setAttribute("data-k","where"); b.autocomplete = "off";
+    var c = document.createElement("input"); c.type = "date"; c.id = "ld" + it.id;
+    c.value = it.date || ""; c.setAttribute("data-k","date");
+    var d = document.createElement("input"); d.type = "text"; d.id = "lf" + it.id;
+    d.value = it.found || ""; d.placeholder = "ما ظهر لك"; d.setAttribute("data-k","found"); d.autocomplete = "off";
+    var e = document.createElement("select"); e.id = "ls" + it.id; e.setAttribute("data-k","status");
+    STATUS.forEach(function(s){ var o = document.createElement("option"); o.value = s; o.textContent = s; if(it.status === s) o.selected = true; e.appendChild(o); });
+    row.appendChild(field("ما الذي تحققت منه", a));
+    row.appendChild(field("أين", b));
+    row.appendChild(field("تاريخ التحقق", c));
+    row.appendChild(field("ما وجدته", d));
+    row.appendChild(field("الحالة", e));
+    var act = document.createElement("div"); act.className = "act";
+    var del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "حذف";
+    del.setAttribute("data-del", it.id); del.setAttribute("aria-label", "حذف سطر السجل رقم " + it.id);
+    act.appendChild(del); row.appendChild(act);
+    box.appendChild(row);
+  });
 }
-function exportText(){
- var L=[];
- L.push(EN()?'CLAIM CHECK LOG':'سجل فحص ادعاء');
- L.push('');
- L.push((EN()?'Claim: ':'الادعاء: ')+($('claim').value||'—'));
- L.push((EN()?'First publisher: ':'أول ناشر: ')+($('who').value||'—'));
- L.push((EN()?'Where: ':'أين: ')+($('where').value||'—'));
- L.push((EN()?'Date in claim: ':'تاريخ الادعاء: ')+($('when').value||'—'));
- L.push((EN()?'Reached me: ':'وصلني: ')+($('seen').value||'—'));
- L.push('');
- L.push(EN()?'CHECKLIST':'قائمة الفحص');
- var idx=0;
- CHECKS.forEach(function(grp){L.push(T(grp.g));grp.items.forEach(function(q){
-  var id='c'+idx;var st=state.checks[id]||{};
-  L.push('- '+T(q));
-  L.push('  '+(st.done?(EN()?'checked':'تم'):(EN()?'not checked':'لم يتحقق'))+(st.found?(EN()?' — found: ':' — وجدت: ')+st.found:''));
-  idx++;});});
- L.push('');
- L.push(EN()?'SOURCE LOG':'سجل المصادر');
- if(!state.log.length)L.push(EN()?'(none)':'(لا شيء)');
- state.log.forEach(function(it){L.push('- '+(it.date||'')+' | '+(it.what||'')+' | '+(it.found||''));});
- L.push('');
- L.push(EN()?'CONCLUSION':'الخلاصة');
- L.push($('conclusion').value||'—');
- return L.join('\n');
+
+function addLog(focus){
+  var it = {id: uid++, what:"", where:"", date:"", found:"", status: STATUS[0]};
+  state.log.push(it); buildLog(); updateProgress(); save();
+  if(focus){ var e = $("lw" + it.id); if(e) e.focus(); }
 }
-(function(){
- var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
- function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
- Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
- var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
- Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
- try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
- window.ADW={lang:lang,apply:apply};
- document.addEventListener('DOMContentLoaded',function(){apply(lang());
- Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});
+
+function collect(){
+  state.claim.claim = $("claim").value;
+  state.claim.who = $("who").value;
+  state.claim.where = $("where").value;
+  state.claim.when = $("when").value;
+  state.claim.seen = $("seen").value;
+  state.conclusion = $("conclusion").value;
+  save();
+}
+
+function asText(){
+  var L = [];
+  L.push("سجل تحقق");
+  var dd = new Date(), pp = function(n){ return (n < 10 ? "0" : "") + n; };
+  L.push("تاريخ التصدير: " + dd.getFullYear() + "-" + pp(dd.getMonth() + 1) + "-" + pp(dd.getDate()) + " " + pp(dd.getHours()) + ":" + pp(dd.getMinutes()) + " (بتوقيت هذا الجهاز)");
+  L.push("");
+  L.push("== الادعاء ==");
+  L.push("النص: " + ($("claim").value || "(فارغ)"));
+  L.push("أول من نشره كما وصل: " + ($("who").value || "(فارغ)"));
+  L.push("أين ظهر: " + ($("where").value || "(فارغ)"));
+  L.push("التاريخ المذكور في الادعاء: " + ($("when").value || "(فارغ)"));
+  L.push("تاريخ وصوله إليّ: " + ($("seen").value || "(فارغ)"));
+  L.push("");
+  L.push("== قائمة الفحص ==");
+  var idx = 0;
+  CHECKS.forEach(function(grp){
+    L.push("");
+    L.push("[" + grp.g + "]");
+    grp.items.forEach(function(q){
+      var id = "c" + idx;
+      var rec = state.checks[id] || {};
+      L.push((rec.done ? "[x] " : "[ ] ") + (idx + 1) + ". " + q);
+      if(rec.found) L.push("      ما وجدته: " + rec.found);
+      idx++;
+    });
+  });
+  L.push("");
+  L.push("== سجل المصادر ==");
+  if(!state.log.length) L.push("(لا أسطر)");
+  state.log.forEach(function(it, i){
+    L.push((i + 1) + ") ما تحققت منه: " + (it.what || "(فارغ)"));
+    L.push("   أين: " + (it.where || "(فارغ)"));
+    L.push("   تاريخ التحقق: " + (it.date || "(فارغ)"));
+    L.push("   ما وجدته: " + (it.found || "(فارغ)"));
+    L.push("   الحالة: " + (it.status || STATUS[0]));
+  });
+  L.push("");
+  L.push("== خلاصتي ==");
+  L.push($("conclusion").value || "(فارغة)");
+  L.push("");
+  L.push("عدد البنود المؤشَّرة: " + $("progress").textContent + " (عدد خطوات، وليس درجة ثقة)");
+  return L.join("\n");
+}
+
+function download(){
+  try{
+    var blob = new Blob(["\ufeff" + asText()], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "verification-log.txt";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    say("errOut","");
+  }catch(e){ say("errOut","تعذّر تنزيل الملف من هذا المتصفح. جرّب الطباعة أو النسخ."); }
+}
+function copyText(){
+  var t = asText();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    ta.remove();
+    say("errOut", ok ? "تم النسخ إلى الحافظة." : "تعذّر النسخ من هذا المتصفح. استخدم تنزيل النص أو الطباعة.");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ say("errOut","تم النسخ إلى الحافظة."); }, fallback);
+  } else { fallback(); }
+}
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(!d) return;
+    if(d.claim) state.claim = d.claim;
+    if(d.checks) state.checks = d.checks;
+    if(Array.isArray(d.log)) state.log = d.log.map(function(x){ return {id: uid++, what:String(x.what||""), where:String(x.where||""), date:String(x.date||""), found:String(x.found||""), status: STATUS.indexOf(x.status) >= 0 ? x.status : STATUS[0]}; });
+    if(typeof d.conclusion === "string") state.conclusion = d.conclusion;
+  }catch(e){}
+}
+
+function init(){
+  load();
+  $("claim").value = state.claim.claim || "";
+  $("who").value = state.claim.who || "";
+  $("where").value = state.claim.where || "";
+  $("when").value = state.claim.when || "";
+  $("seen").value = state.claim.seen || "";
+  $("conclusion").value = state.conclusion || "";
+  buildChecklist(); buildLog();
+  ["claim","who","where","when","seen","conclusion"].forEach(function(id){
+    $(id).addEventListener("input", collect);
+    $(id).addEventListener("change", collect);
+  });
+  $("checklist").addEventListener("change", function(ev){
+    var t = ev.target;
+    if(!t || t.getAttribute("data-role") !== "done") return;
+    var row = t.closest(".chk"); if(!row) return;
+    var id = row.dataset.id;
+    state.checks[id] = state.checks[id] || {done:false, found:""};
+    state.checks[id].done = t.checked;
+    row.classList.toggle("done", t.checked);
+    updateProgress(); save();
+  });
+  $("checklist").addEventListener("input", function(ev){
+    var t = ev.target;
+    if(!t || t.getAttribute("data-role") !== "found") return;
+    var row = t.closest(".chk"); if(!row) return;
+    var id = row.dataset.id;
+    state.checks[id] = state.checks[id] || {done:false, found:""};
+    state.checks[id].found = t.value;
+    save();
+  });
+  $("log").addEventListener("input", function(ev){
+    var t = ev.target; if(!t || !t.getAttribute("data-k")) return;
+    var row = t.closest(".logitem"); if(!row) return;
+    var id = Number(row.dataset.id);
+    var rec = state.log.filter(function(x){ return x.id === id; })[0]; if(!rec) return;
+    rec[t.getAttribute("data-k")] = t.value; save();
+  });
+  $("log").addEventListener("change", function(ev){
+    var t = ev.target; if(!t || !t.getAttribute("data-k")) return;
+    var row = t.closest(".logitem"); if(!row) return;
+    var id = Number(row.dataset.id);
+    var rec = state.log.filter(function(x){ return x.id === id; })[0]; if(!rec) return;
+    rec[t.getAttribute("data-k")] = t.value; save();
+  });
+  $("log").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-del]"); if(!b) return;
+    var id = Number(b.getAttribute("data-del"));
+    state.log = state.log.filter(function(x){ return x.id !== id; });
+    buildLog(); updateProgress(); save(); $("addLog").focus();
+  });
+  $("addLog").addEventListener("click", function(){ addLog(true); });
+  $("btnPrint").addEventListener("click", function(){ window.print(); });
+  $("btnTxt").addEventListener("click", download);
+  $("btnCopy").addEventListener("click", copyText);
+  var armed = false, tmr = null;
+  $("btnClear").addEventListener("click", function(){
+    var b = $("btnClear");
+    if(!armed){
+      armed = true; b.textContent = "اضغط مرة أخرى للمسح";
+      tmr = setTimeout(function(){ armed = false; b.textContent = "مسح كل شيء"; }, 4000);
+      return;
+    }
+    clearTimeout(tmr); armed = false; b.textContent = "مسح كل شيء";
+    state = {claim:{claim:"",who:"",where:"",when:"",seen:""}, checks:{}, log:[], conclusion:""};
+    ["claim","who","where","when","seen","conclusion"].forEach(function(id){ $(id).value = ""; });
+    buildChecklist(); buildLog(); say("errOut","تم المسح من هذه الصفحة."); $("claim").focus();
+  });
+  updateProgress();
+}
+if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
-(function(){
- ['claim','who','where','when','seen','conclusion'].forEach(function(id){
-  var el=document.getElementById(id);
-  el.addEventListener('input',function(){state.claim[id]=el.value;if(id==='conclusion')state.conclusion=el.value;save();});
- });
- document.getElementById('addLog').addEventListener('click',function(){state.log.push({id:uid++,what:'',found:'',date:new Date().toISOString().slice(0,10)});save();buildLog();});
- document.getElementById('btnPrint').addEventListener('click',function(){window.print();});
- document.getElementById('btnTxt').addEventListener('click',function(){
-  var blob=new Blob([exportText()],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='claim-log.txt';a.click();});
- document.getElementById('btnCopy').addEventListener('click',function(){
-  navigator.clipboard.writeText(exportText()).then(function(){$('status').textContent=EN()?'Copied.':'اتنسخ.';},function(){$('status').textContent=EN()?'Copy blocked by the browser.':'النسخ محتاج إذن من المتصفح.';});});
- document.getElementById('btnClear').addEventListener('click',function(){
-  if(!confirm(EN()?'Clear the whole log?':'تمسح السجل كله؟'))return;
-  state={claim:{},checks:{},log:[],conclusion:''};save();
-  ['claim','who','where','when','seen','conclusion'].forEach(function(id){document.getElementById(id).value='';});
-  buildChecklist();buildLog();$('status').textContent=EN()?'Cleared.':'اتمسح.';});
- document.addEventListener('langchange',function(){buildChecklist();buildLog();});
- load();
- ['claim','who','where','when','seen','conclusion'].forEach(function(id){if(state.claim[id])document.getElementById(id).value=state.claim[id];});
- if(state.conclusion)document.getElementById('conclusion').value=state.conclusion;
- buildChecklist();buildLog();
-})();
+
 </script>
 </body>
 </html>

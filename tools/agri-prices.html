@@ -1,1300 +1,437 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10291f">
-  <title>Agri-Crisis Monitor – Agricultural Commodity & Fertilizer Price Tracker | Adawat</title>
-  <meta name="description" content="Track agricultural commodity, grain, vegetable oil and fertilizer prices. Explore market trends, compare price movements and monitor agricultural supply risks with this free offline tool.">
-  <!-- Replace the placeholder domain with the real Adawat domain before publishing. -->
-  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/agri-prices.html">
-  <meta property="og:title" content="Agri-Crisis Monitor | Adawat">
-  <meta property="og:description" content="A free agricultural market monitor for grain, oilseed, fertilizer and crop price trends.">
-  <meta property="og:type" content="website">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Adawat",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "description": "A free offline agricultural commodity and fertilizer market monitoring tool.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What does this tool track?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It tracks illustrative prices for grains, vegetable oils, fertilizers and other agricultural commodities, along with percentage changes and supply risk indicators."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are the displayed prices live market prices?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. This offline version uses embedded demonstration data. It does not connect to live exchanges or external price feeds."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How are percentage changes calculated?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Percentage change is calculated by comparing the current illustrative price with the previous reference price."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I save commodities for later?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Select the save button on any commodity to add it to your locally stored watchlist. You can remove saved items individually."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use this tool to make investment or farming decisions?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The tool provides educational market monitoring only. Verify prices with official exchanges and suppliers before making financial, purchasing or agricultural decisions."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg: #f4f7f3;
-      --surface: #ffffff;
-      --surface2: #edf3ed;
-      --text: #192d23;
-      --muted: #718077;
-      --primary: #24734b;
-      --primary-dark: #175337;
-      --green-light: #e4f3e9;
-      --red: #c34d43;
-      --red-light: #fff0ed;
-      --amber: #aa771d;
-      --amber-light: #fff5df;
-      --border: #e2eae2;
-      --shadow: 0 8px 28px rgba(25,45,35,.055);
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
-
-    .container {
-      width: min(1180px, calc(100% - 36px));
-      margin: auto;
-    }
-
-    header {
-      background: #10291f;
-      color: white;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-    }
-
-    .header-inner {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .site-name {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -.8px;
-      color: white;
-      text-decoration: none;
-    }
-
-    .site-name span { color: #77d59a; }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header-note {
-      font-size: 12px;
-      color: #b9cbbf;
-    }
-
-    .language-btn {
-      border: 1px solid #496555;
-      color: white;
-      background: #1d3d2e;
-      border-radius: 9px;
-      padding: 8px 14px;
-      font-weight: 700;
-    }
-
-    .hero {
-      background: linear-gradient(125deg,#10291f,#20573a);
-      color: white;
-      padding: 46px 0 38px;
-    }
-
-    .eyebrow {
-      color: #9be2b0;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-    }
-
-    h1 {
-      font-size: clamp(29px,4vw,43px);
-      line-height: 1.2;
-      margin: 12px 0;
-      letter-spacing: -1.2px;
-    }
-
-    .hero p {
-      max-width: 690px;
-      color: #d1e2d7;
-      margin: 0;
-      font-size: 15px;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-top: 22px;
-      color: #c2d7c9;
-      font-size: 12px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 14px;
-      margin-top: -22px;
-      position: relative;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      min-width: 0;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .stat-value {
-      display: block;
-      font-size: 26px;
-      font-weight: 800;
-      margin-top: 4px;
-      letter-spacing: -.7px;
-    }
-
-    .stat-sub {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .content { padding: 30px 0 65px; }
-
-    .ad-slot {
-      border: 1px dashed #b8c9ba;
-      border-radius: 12px;
-      min-height: 90px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      gap: 3px;
-      background: #f0f4ef;
-      margin-bottom: 26px;
-      color: #89968b;
-      font-size: 11px;
-    }
-
-    .ad-slot strong {
-      font-size: 12px;
-      color: #68776b;
-      letter-spacing: .8px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 23px;
-      box-shadow: var(--shadow);
-      margin-bottom: 23px;
-    }
-
-    .panel-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 19px;
-    }
-
-    h2 {
-      font-size: 21px;
-      margin: 0;
-      letter-spacing: -.45px;
-    }
-
-    h3 {
-      font-size: 16px;
-      margin: 0 0 10px;
-    }
-
-    .subheading {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 4px;
-    }
-
-    .updated {
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--surface2);
-      border-radius: 8px;
-      padding: 7px 10px;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: minmax(180px,2fr) minmax(130px,1fr) minmax(130px,1fr);
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .field {
-      width: 100%;
-      min-width: 0;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: white;
-      color: var(--text);
-      outline: none;
-    }
-
-    .field:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(36,115,75,.09);
-    }
-
-    .search-wrap { position: relative; }
-    .search-wrap input { padding-inline-start: 36px; }
-    .search-symbol {
-      position: absolute;
-      left: 12px;
-      top: 9px;
-      color: var(--muted);
-    }
-
-    [dir="rtl"] .search-symbol { left: auto; right: 12px; }
-
-    .filter-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 14px 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .clear-btn {
-      border: 0;
-      background: transparent;
-      color: var(--red);
-      font-weight: 700;
-      padding: 5px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      width: 100%;
-    }
-
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      min-width: 750px;
-      font-size: 13px;
-      text-align: left;
-    }
-
-    [dir="rtl"] table { text-align: right; }
-
-    th {
-      background: #f5f8f5;
-      color: #718077;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .45px;
-      font-weight: 700;
-      padding: 13px 12px;
-      white-space: nowrap;
-    }
-
-    td {
-      border-bottom: 1px solid #edf1ed;
-      padding: 14px 12px;
-      white-space: nowrap;
-    }
-
-    tbody tr:hover { background: #fafcf9; }
-
-    .commodity {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .commodity-icon {
-      height: 36px;
-      width: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: #edf4ed;
-      font-size: 19px;
-      flex-shrink: 0;
-    }
-
-    .commodity-name { font-weight: 700; }
-    .commodity-type { color: var(--muted); font-size: 10px; }
-
-    .positive, .negative, .neutral {
-      display: inline-block;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 11px;
-    }
-
-    .positive { background: var(--red-light); color: var(--red); }
-    .negative { background: var(--green-light); color: var(--primary); }
-    .neutral { background: var(--surface2); color: var(--muted); }
-
-    .risk {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .risk::before {
-      content: "";
-      height: 7px;
-      width: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .risk-high { color: var(--red); }
-    .risk-medium { color: var(--amber); }
-    .risk-low { color: var(--primary); }
-
-    .save-btn {
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: white;
-      color: var(--primary);
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .save-btn.saved {
-      color: white;
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .empty {
-      text-align: center;
-      padding: 35px 15px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .saved-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
-      gap: 10px;
-    }
-
-    .saved-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fbfdfb;
-    }
-
-    .saved-item strong { display: block; font-size: 13px; }
-    .saved-item small { color: var(--muted); font-size: 11px; }
-
-    .remove-btn {
-      border: 0;
-      background: var(--red-light);
-      color: var(--red);
-      padding: 6px 9px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .disclaimer {
-      padding: 13px 15px;
-      border-radius: 10px;
-      background: var(--amber-light);
-      color: #76551e;
-      font-size: 12px;
-      margin-top: 17px;
-    }
-
-    .section {
-      margin-top: 34px;
-    }
-
-    .section-intro {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 7px 0 18px;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .step {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 17px;
-    }
-
-    .step-number {
-      display: inline-grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      background: var(--green-light);
-      color: var(--primary);
-      font-weight: 800;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-
-    .step p, .example-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 5px 0 0;
-    }
-
-    .example-card {
-      background: white;
-      border: 1px solid var(--border);
-      padding: 22px;
-      border-radius: 13px;
-      margin-top: 15px;
-    }
-
-    .example-numbers {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 12px;
-      margin: 18px 0;
-    }
-
-    .example-number {
-      background: #f4f8f4;
-      border-radius: 10px;
-      padding: 13px;
-    }
-
-    .example-number small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .example-number strong {
-      display: block;
-      font-size: 19px;
-      margin-top: 5px;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 17px;
-    }
-
-    details {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 15px 17px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-      list-style-position: inside;
-    }
-
-    details p {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 12px 0 0;
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .related-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 15px;
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color .2s,transform .2s;
-    }
-
-    .related-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    .related-card strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 6px;
-    }
-
-    .related-card span {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    footer {
-      background: #10291f;
-      color: #c2d5c8;
-      padding: 27px 0;
-      font-size: 12px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    @media(max-width:850px) {
-      .stats { grid-template-columns: repeat(2,1fr); }
-      .related-grid { grid-template-columns: repeat(2,1fr); }
-    }
-
-    @media(max-width:600px) {
-      .container { width: min(100% - 24px,1180px); }
-      .header-inner { min-height: 65px; }
-      .header-note { display: none; }
-      .hero { padding: 35px 0 34px; }
-      .toolbar { grid-template-columns: 1fr 1fr; }
-      .search-wrap { grid-column: 1/-1; }
-      .panel { padding: 15px; }
-      .steps { grid-template-columns: 1fr; }
-      .example-numbers { grid-template-columns: 1fr; }
-      .related-grid { grid-template-columns: 1fr 1fr; }
-      .stat-value { font-size: 22px; }
-    }
-
-    @media(max-width:360px) {
-      .stats { gap: 8px; }
-      .stat-card { padding: 12px; }
-      .related-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرصد أسعار الزراعة والأسمدة — لقطة بيانات مؤرخة</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6f4ee;color:#1a1915;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:1140px;margin:0 auto;padding:26px 18px 60px}
+.hero{background:linear-gradient(155deg,#123c2f 0%,#0b241c 100%);color:#f5f2e7;border-radius:18px;padding:26px 24px 24px}
+.kicker{font-size:13px;color:#b8cdc0;letter-spacing:.01em}
+h1{font-size:29px;margin:6px 0 8px;line-height:1.4;font-weight:800}
+.lede{margin:0 0 16px;color:#dfe7dd;max-width:74ch;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip--warn{background:#f2c469;color:#3a2900;border-color:#f2c469;font-weight:800}
+.panel{background:#fff;border:1px solid #e3ddce;border-radius:16px;padding:20px 22px;margin-top:18px}
+.panel--note{background:#fffaf0;border-color:#ecd9ae}
+.panel--warn{background:#fff5f1;border-color:#efcfc2}
+h2{font-size:19px;margin:0 0 10px;font-weight:800}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-inline-start:22px}
+li{margin:0 0 6px}
+.muted{color:#6d685e;font-size:14px}
+.small{font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid #ddd6c5;border-radius:10px;overflow:hidden;background:#fbf9f3}
+.seg button{border:0;background:transparent;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:#4a463d}
+.seg button+button{border-inline-start:1px solid #e6e0d0}
+.seg button.on{background:#123c2f;color:#fff;font-weight:700}
+.tablewrap{overflow:auto;max-height:none;border:1px solid #ece6d7;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px;border-bottom:1px solid #f0ebdd;text-align:start;vertical-align:middle}
+thead th{background:#faf7ee;font-weight:800;color:#3c3a32;position:sticky;top:0;z-index:2;white-space:nowrap}
+tbody tr:hover{background:#fcfaf3}
+tbody tr.sel{background:#eef5f0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.up{color:#a5330a;font-weight:700}
+.down{color:#0b6b46;font-weight:700}
+.flat{color:#6d685e}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;background:#eef2ec;color:#2c5545;border:1px solid #d9e4dc}
+.tag--us{background:#eef1f8;color:#2b3f6b;border-color:#d6dcee}
+a{color:#0f5f45}
+a:hover{color:#0a4230}
+.chart{margin-top:14px;border:1px solid #ece6d7;border-radius:12px;padding:12px;background:#fdfcf8;min-height:60px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap{font-size:13px;color:#6d685e;margin-top:6px}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;margin:6px 0 14px}
+label{display:block;font-size:13px;color:#4c483f;margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:8px 10px;border:1px solid #d9d2c1;border-radius:9px;font:inherit;font-size:14.5px;background:#fff;color:#1a1915}
+input:focus,select:focus{outline:2px solid #9dc4b2;outline-offset:1px}
+button.btn{font:inherit;font-size:14.5px;padding:9px 16px;border-radius:9px;border:1px solid #123c2f;background:#123c2f;color:#fff;cursor:pointer;font-weight:700}
+button.btn:hover{background:#0d2b22}
+button.ghost{background:#fff;color:#123c2f;border:1px solid #bccfc4;font-weight:600}
+button.ghost:hover{background:#f3f7f4}
+button.del{background:#fff;border:1px solid #e2cdc4;color:#8a3a1c;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.empty{color:#6d685e;font-size:14px;padding:14px 4px}
+footer{margin-top:22px;color:#5d594f;font-size:13.5px}
+footer h2{font-size:16px;color:#2f2d27}
+.srcs{list-style:none;padding:0;margin:0}
+.srcs li{padding:10px 0;border-bottom:1px dashed #e6e0d0}
+.srcs li:last-child{border:0}
+.srcs b{display:block;font-size:14.5px;color:#26241f}
+.srcs span{font-size:13px;color:#6d685e}
+.attr{background:#f3f7f4;border:1px solid #d7e5dc;border-radius:10px;padding:10px 12px;font-size:13px;color:#2c4a3d;margin-top:10px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 0}
+.kv div{background:#faf7ee;border:1px solid #ece5d4;border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:13px;color:#6d685e;font-weight:600}
+.kv span{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+#selftest{display:none}
+@media print{.hero{background:#fff;color:#000}.seg,.actions,button{display:none}body{background:#fff}}
+@media (max-width:700px){.col-spark,.col-act,.col-src,.col-link{display:none}th,td{padding:8px 6px;font-size:13.5px}h1{font-size:23px}.wrap{padding:14px 12px 40px}.panel{padding:16px}.lede{font-size:14.5px}}
+</style>
 </head>
-
 <body>
+<div class="wrap">
 
-<header>
-  <div class="container header-inner">
-    <a href="#" class="site-name" aria-label="Adawat">Adaw<span>at</span></a>
-    <div class="header-right">
-      <span class="header-note" data-i18n="headerNote">Free agricultural market tools</span>
-      <button class="language-btn" id="languageToggle" type="button">العربية</button>
-    </div>
+<header class="hero">
+  <div class="kicker">أداة مستقلة · ملف واحد · تشتغل من غير إنترنت ومن غير أي مكتبة خارجية</div>
+  <h1>مرصد أسعار الزراعة والأسمدة</h1>
+  <p class="lede">أسعار مرجعية شهرية لمحاصيل وأسمدة، منقولة من نشرة رسمية مؤرخة، ومعاها سجل محلي تسجّل فيه الأسعار اللي تشوفها بنفسك وتتابع تغيّرها.</p>
+  <div class="chips">
+    <span class="chip chip--warn">بيانات ثابتة، مش مراقبة حية</span>
+    <span class="chip">تحديث النشرة: <span class="ltr">2026-12-02</span></span>
+    <span class="chip">آخر شهر بيانات: <span class="ltr">2026-11</span></span>
+    <span class="chip">13 شهر (<span class="ltr">2025-11 → 2026-11</span>)</span>
+    <span class="chip">المصدر: World Bank Commodity Markets (Pink Sheet)</span>
   </div>
 </header>
 
-<section class="hero">
-  <div class="container">
-    <div class="eyebrow" data-i18n="eyebrow">AGRICULTURAL MARKET INTELLIGENCE</div>
-    <h1 data-i18n="heroTitle">Agricultural Commodity & Fertilizer Monitor</h1>
-    <p data-i18n="heroDescription">Monitor grain, oilseed, fertilizer and agricultural commodity prices in one place. Compare market movements, identify potential supply risks and build your own watchlist.</p>
-    <div class="hero-meta">
-      <span data-i18n="metaOne">Free to use</span>
-      <span data-i18n="metaTwo">No account required</span>
-      <span data-i18n="metaThree">Works offline</span>
-      <span data-i18n="metaFour">Local data storage</span>
-    </div>
-  </div>
+<section class="panel panel--note">
+  <h2>اقرأ ده الأول</h2>
+  <ul>
+    <li><strong>اللي في الصفحة:</strong> 10 سلاسل أسعار مرجعية عالمية شهرية (6 محاصيل و4 أسمدة)، 13 شهر لكل سلسلة، والتغيّر الشهري والسنوي محسوب في المتصفح من الأرقام المنشورة.</li>
+    <li><strong>اللي مش في الصفحة:</strong> مفيش توقع محصول، ولا توقع أسعار، ولا أي استنتاج عن الموسم الجاي. الصفحة مابتتصلش بالإنترنت ومابتتحدّثش لوحدها؛ الأرقام دي لقطة وقت تحديث النشرة المكتوب فوق.</li>
+    <li><strong>الوحدات:</strong> الأسعار بالدولار الأمريكي للطن المتري (أو للكيلو في السكر)، وهي أسعار مرجعية عالمية، مش أسعار تجزئة ولا أسعار باب المزرعة في مصر.</li>
+    <li><strong>مفيش أي رقم توقعات:</strong> آخر عمود في النشرة هو متوسط نوفمبر 2026 المنشور، مش توقع. تقرير توقعات السلع (Commodity Markets Outlook) مش مستخدم في الصفحة، ومفيش ولا رقم منه هنا.</li>
+    <li><strong>الأسعار المصرية:</strong> مصادرها الرسمية محفوظة الحقوق (تفاصيلها في آخر الصفحة)، فمفيش أرقام منقولة منها هنا. اللي عايز يسجّلها يسجّلها بنفسه في السجل المحلي.</li>
+  </ul>
 </section>
 
-<main class="container content">
-
-  <div class="stats" aria-label="Market statistics">
-    <div class="stat-card">
-      <div class="stat-label" data-i18n="statTracked">Tracked commodities</div>
-      <strong class="stat-value" id="totalItems">16</strong>
-      <div class="stat-sub" data-i18n="statTrackedSub">Across four market groups</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label" data-i18n="statRising">Prices rising</div>
-      <strong class="stat-value" id="risingItems">0</strong>
-      <div class="stat-sub" data-i18n="statRisingSub">Positive reference changes</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label" data-i18n="statRisk">High supply risk</div>
-      <strong class="stat-value" id="highRisk">0</strong>
-      <div class="stat-sub" data-i18n="statRiskSub">Illustrative risk classification</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label" data-i18n="statAverage">Average price change</div>
-      <strong class="stat-value" id="averageChange">0%</strong>
-      <div class="stat-sub" data-i18n="statAverageSub">Across tracked items</div>
+<section class="panel">
+  <div class="toolbar">
+    <h2 style="margin:0">الأسعار المرجعية</h2>
+    <div class="seg" id="seg">
+      <button data-g="all" class="on">الكل</button>
+      <button data-g="محاصيل">محاصيل</button>
+      <button data-g="أسمدة">أسمدة</button>
     </div>
   </div>
-
-  <div class="ad-slot" aria-label="Advertisement placeholder">
-    <strong data-i18n="adLabel">ADVERTISEMENT</strong>
-    <span data-i18n="adDescription">Ad placement – reserved display area</span>
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>البند</th>
+          <th>الوحدة</th>
+          <th class="num"><span class="ltr">2026-11</span></th>
+          <th class="num">التغيّر الشهري</th>
+          <th class="num">التغيّر السنوي</th>
+          <th class="col-spark">آخر 13 شهر</th>
+          <th class="col-act"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
   </div>
+  <p class="muted small" style="margin-top:10px">الأحمر = السعر زاد، الأخضر = السعر قل، مقارنة بالفترة السابقة. اضغط على الصف لعرض السلسلة كاملة.</p>
+  <div class="chart" id="chart"><div class="empty">اضغط على أي بند لعرض سلسلته الشهرية كاملة.</div></div>
+</section>
 
-  <section class="panel" aria-labelledby="monitorTitle">
-    <div class="panel-heading">
-      <div>
-        <h2 id="monitorTitle" data-i18n="monitorTitle">Market monitor</h2>
-        <div class="subheading" data-i18n="monitorSubtitle">Search, filter and compare agricultural commodity indicators.</div>
-      </div>
-      <div class="updated"><span data-i18n="updatedLabel">Last updated:</span> <span id="lastUpdated">11 Dec 2026</span></div>
+<section class="panel">
+  <h2>سجل الأسعار المحلية</h2>
+  <p class="muted">سجّل أي سعر تشوفه بنفسك (من نشرة، أو سوق، أو عرض مورد). السجل بيتخزّن في المتصفح على جهازك بس، مفيش حاجة بتتبعت لحد. التغيّر بيتحسب بين كل سجل والسجل اللي قبله لنفس البند.</p>
+  <form class="grid" id="logform" autocomplete="off">
+    <div>
+      <label for="f-item">البند</label>
+      <select id="f-item"></select>
     </div>
-
-    <div class="toolbar">
-      <div class="search-wrap">
-        <span class="search-symbol">⌕</span>
-        <input class="field" id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search commodities..." autocomplete="off">
-      </div>
-
-      <select class="field" id="categoryFilter" aria-label="Filter by category">
-        <option value="all" data-i18n="allCategories">All categories</option>
-        <option value="Grains" data-i18n="grains">Grains</option>
-        <option value="Oils" data-i18n="oils">Vegetable oils</option>
-        <option value="Fertilizers" data-i18n="fertilizers">Fertilizers</option>
-        <option value="Other" data-i18n="other">Other crops</option>
-      </select>
-
-      <select class="field" id="sortFilter" aria-label="Sort commodities">
-        <option value="name" data-i18n="sortName">Sort: Name</option>
-        <option value="priceHigh" data-i18n="sortHigh">Price: Highest first</option>
-        <option value="priceLow" data-i18n="sortLow">Price: Lowest first</option>
-        <option value="changeHigh" data-i18n="sortChange">Change: Highest first</option>
-        <option value="risk" data-i18n="sortRisk">Risk: Highest first</option>
-      </select>
+    <div>
+      <label for="f-price">السعر</label>
+      <input id="f-price" type="number" step="0.001" min="0" placeholder="مثال: 14500" required>
     </div>
-
-    <div class="filter-info">
-      <span><span data-i18n="showing">Showing</span> <strong id="resultCount">16</strong> <span data-i18n="commodities">commodities</span></span>
-      <button class="clear-btn" id="clearFilters" type="button" data-i18n="clearFilters">Clear filters</button>
+    <div>
+      <label for="f-unit">الوحدة</label>
+      <input id="f-unit" type="text" placeholder="مثال: جنيه/طن">
     </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-i18n="colCommodity">Commodity</th>
-            <th data-i18n="colCategory">Category</th>
-            <th data-i18n="colPrice">Reference price</th>
-            <th data-i18n="colUnit">Unit</th>
-            <th data-i18n="colChange">Change</th>
-            <th data-i18n="colRisk">Supply risk</th>
-            <th data-i18n="colAction">Action</th>
-          </tr>
-        </thead>
-        <tbody id="commodityTable"></tbody>
-      </table>
-      <div class="empty" id="emptyResults" hidden data-i18n="noResults">No matching commodities found.</div>
+    <div>
+      <label for="f-date">تاريخ السعر</label>
+      <input id="f-date" type="date" required>
     </div>
-
-    <div class="disclaimer" data-i18n="disclaimer">
-      Important: All prices and market indicators displayed in this offline demonstration are illustrative, not live exchange quotations. Verify current prices with official market sources before making decisions.
+    <div>
+      <label for="f-src">المصدر أو الملاحظة</label>
+      <input id="f-src" type="text" placeholder="مثال: نشرة وزارة الزراعة 2026-12-10">
     </div>
-  </section>
-
-  <section class="panel" aria-labelledby="watchlistTitle">
-    <div class="panel-heading">
-      <div>
-        <h2 id="watchlistTitle" data-i18n="watchlistTitle">Your saved watchlist</h2>
-        <div class="subheading" data-i18n="watchlistSubtitle">Your selected commodities are stored in this browser.</div>
-      </div>
-      <button class="clear-btn" id="clearSaved" type="button" data-i18n="clearSaved">Clear saved list</button>
+    <div>
+      <button class="btn" type="submit">أضف للسجل</button>
     </div>
-    <div id="savedList" class="saved-list"></div>
-    <div id="savedEmpty" class="empty" data-i18n="savedEmpty">No saved commodities yet. Use the save button in the market table to add items.</div>
-  </section>
-
-  <section class="section" id="howTo">
-    <h2 data-i18n="howTitle">How to use</h2>
-    <p class="section-intro" data-i18n="howIntro">Follow these simple steps to explore the agricultural market indicators.</p>
-    <div class="steps">
-      <article class="step">
-        <span class="step-number">1</span>
-        <h3 data-i18n="step1Title">Browse the commodities</h3>
-        <p data-i18n="step1Text">Review the available grains, vegetable oils, fertilizers and other agricultural products in the main table.</p>
-      </article>
-      <article class="step">
-        <span class="step-number">2</span>
-        <h3 data-i18n="step2Title">Search and filter</h3>
-        <p data-i18n="step2Text">Enter a commodity name or choose a category to narrow the list. Sort results by price, change or supply risk.</p>
-      </article>
-      <article class="step">
-        <span class="step-number">3</span>
-        <h3 data-i18n="step3Title">Review price movements</h3>
-        <p data-i18n="step3Text">Compare the reference price and percentage change. A positive change indicates an increase from the previous reference.</p>
-      </article>
-      <article class="step">
-        <span class="step-number">4</span>
-        <h3 data-i18n="step4Title">Save important items</h3>
-        <p data-i18n="step4Text">Press Save to add a commodity to your personal watchlist. Your choices remain available after reopening the browser.</p>
-      </article>
-      <article class="step">
-        <span class="step-number">5</span>
-        <h3 data-i18n="step5Title">Use the information carefully</h3>
-        <p data-i18n="step5Text">Treat the demonstration as a monitoring and learning aid. Confirm actual prices and supply information independently.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="realExample">
-    <h2 data-i18n="exampleTitle">Real example</h2>
-    <p class="section-intro" data-i18n="exampleIntro">A worked example showing how to interpret a change in the price of wheat.</p>
-
-    <div class="example-card">
-      <h3 data-i18n="exampleCommodity">Wheat – illustrative market calculation</h3>
-      <p data-i18n="exampleDescription">Suppose a wheat reference price moves from $250 to $265 per metric ton.</p>
-
-      <div class="example-numbers">
-        <div class="example-number">
-          <small data-i18n="previousPrice">Previous price</small>
-          <strong>$250</strong>
-        </div>
-        <div class="example-number">
-          <small data-i18n="currentPrice">Current price</small>
-          <strong>$265</strong>
-        </div>
-        <div class="example-number">
-          <small data-i18n="priceDifference">Price difference</small>
-          <strong style="color:#c34d43">+$15</strong>
-        </div>
-      </div>
-
-      <p data-i18n="exampleFormula">Percentage change = ((265 − 250) ÷ 250) × 100 = 6%.</p>
-      <p data-i18n="exampleConclusion">This means the illustrative wheat price increased by 6%. A buyer purchasing 20 metric tons would face an additional reference cost of $300, before transportation, taxes and other charges.</p>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
-    <div class="faq-list">
-      <details>
-        <summary data-i18n="faqQ1">What does this tool track?</summary>
-        <p data-i18n="faqA1">It tracks illustrative prices for grains, vegetable oils, fertilizers and other agricultural commodities, along with percentage changes and supply risk indicators.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ2">Are the displayed prices live market prices?</summary>
-        <p data-i18n="faqA2">No. This offline version uses embedded demonstration data. It does not connect to live exchanges or external price feeds.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ3">How are percentage changes calculated?</summary>
-        <p data-i18n="faqA3">Percentage change is calculated by comparing the current illustrative price with the previous reference price.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ4">Can I save commodities for later?</summary>
-        <p data-i18n="faqA4">Yes. Select the save button on any commodity to add it to your locally stored watchlist. You can remove saved items individually.</p>
-      </details>
-      <details>
-        <summary data-i18n="faqQ5">Can I use this tool to make investment or farming decisions?</summary>
-        <p data-i18n="faqA5">The tool provides educational market monitoring only. Verify prices with official exchanges and suppliers before making financial, purchasing or agricultural decisions.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="section" id="related">
-    <h2 data-i18n="relatedTitle">Related tools</h2>
-    <p class="section-intro" data-i18n="relatedIntro">Explore other free tools available on Adawat.</p>
-
-    <div class="related-grid">
-      <a class="related-card" href="gold-currency-monitor.html">
-        <strong data-i18n="related1Title">Migration & Visa Guides</strong>
-        <span data-i18n="related1Text">Explore migration routes, work visas and relocation information.</span>
-      </a>
-      <a class="related-card" href="shrinkflation-tracker.html">
-        <strong data-i18n="related2Title">Shrinkflation Tracker</strong>
-        <span data-i18n="related2Text">Compare product quantities and identify hidden price increases.</span>
-      </a>
-      <a class="related-card" href="rent-monitor.html">
-        <strong data-i18n="related3Title">Real Estate Index</strong>
-        <span data-i18n="related3Text">Explore property and rental market indicators.</span>
-      </a>
-      <a class="related-card" href="energy-calculator.html">
-        <strong data-i18n="related4Title">Energy & Fuel Monitor</strong>
-        <span data-i18n="related4Text">Explore energy costs and potential consumption savings.</span>
-      </a>
-    </div>
-  </section>
-
-</main>
+  </form>
+  <div class="tablewrap">
+    <table id="logtbl">
+      <thead>
+        <tr>
+          <th>البند</th>
+          <th class="num">السعر</th>
+          <th class="col-src">الوحدة</th>
+          <th class="num">التاريخ</th>
+          <th class="col-src">المصدر / الملاحظة</th>
+          <th class="num">التغيّر عن السجل السابق</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="logbody"></tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="csv" type="button">تنزيل السجل CSV</button>
+    <button class="btn ghost" id="clear" type="button">مسح السجل</button>
+  </div>
+  <p class="muted small" id="logcount"></p>
+</section>
 
 <footer>
-  <div class="container footer-inner">
-    <strong>Adawat</strong>
-    <span data-i18n="footerText">Free browser tools for informed everyday decisions.</span>
-    <span>© 2026 Adawat</span>
-  </div>
+  <section class="panel">
+    <h2>المصادر وشروط إعادة الاستخدام</h2>
+    <ul class="srcs">
+      <li>
+        <b>World Bank Commodity Markets — “Pink Sheet” (CMO-Historical-Data-Monthly.xlsx)</b>
+        <span>صفحة المصدر: <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">worldbank.org/en/research/commodity-markets</a> · الملف منشور بتاريخ 2026-12-02 · آخر شهر فيه 2026-11 · اتقرأ 2026-12-11.</span>
+        <span>الترخيص: CC BY 4.0 مع شروط البنك الدولي الإضافية (<a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" target="_blank" rel="noopener">Terms of Use for Datasets</a>). مسموح الاستخدام التجاري مع الإسناد.</span>
+      </li>
+      <li>
+        <b>نفس الإصدار بصيغة PDF — تحقّق مستقل من الأرقام</b>
+        <span><a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf" target="_blank" rel="noopener">CMO-Pink-Sheet-December-2026.pdf</a> (منشور 2026-12-02). قارنّا متوسط نوفمبر 2026 للسلاسل العشر في الـPDF مع الأرقام في الملف: مطابقة في العشرة.</span>
+        <span>ملاحظة على العلامات: ورقة الوصف في ملف الإكسل فيها سطر «* denotes forecast series»، والعلامة دي موجودة جانب معظم أوصاف السلاسل؛ وفي نسخة الـPDF نفس الإصدار العلامات المستخدمة هي a/ وb/ (ضمن مؤشر الطاقة/غير الطاقة) و** (إحالة لصفحة «التغييرات في الإصدارات الأخيرة»). الأرقام المنقولة هنا هي متوسطات شهرية منشورة، ومفيش فيها أي قيمة توقع أو تقدير للسلاسل العشر.</span>
+      </li>
+      <li>
+        <b>مصادر مصرية رسمية — روابط فقط، بدون نسخ أرقام</b>
+        <span>وزارة الزراعة، «الأسعار اليومية»: <a href="https://www.agri.gov.eg/databases/83" target="_blank" rel="noopener">agri.gov.eg/databases/83</a> · الصفحة مكتوب فيها «حقوق محفوظة لقطاع الشئون الاقتصادية» فمفيش أرقام منقولة منها.</span>
+        <span>الجهاز المركزي للتعبئة العامة والإحصاء، نشرة «أسعار المواد والمنتجات الغذائية والخدمات» (إصدار مارس 2026): <a href="https://www.capmas.gov.eg/publications/60" target="_blank" rel="noopener">capmas.gov.eg/publications/60</a> · شروط إعادة الاستخدام غير متحققة، فمفيش أرقام منقولة.</span>
+        <span>بوابة الأسعار المحلية والعالمية: agriprice.gov.eg/local-prices · «جميع الحقوق محفوظة»، فمفيش أرقام منقولة.</span>
+      </li>
+    </ul>
+    <div class="attr">
+      الإسناد المطلوب عند مشاركة الصفحة أو الأرقام: «Source: The World Bank, Commodity Markets (Pink Sheet), بيانات منشورة 2026-12-02، مستخدمة بموجب رخصة CC BY 4.0». الصفحة دي أداة عرض وليست نشرًا للأرقام الأصلية بكميات كبيرة؛ الأرقام المذكورة ١٠ سلاسل × ١٣ شهر، وكل سلسلة ليها رابط لمصدرها.
+    </div>
+    <p class="muted small" style="margin-top:10px">آخر فحص للروابط والشروط: 2026-12-11. لو حمّلت نسخة أحدث من النشرة، الأرقام لازم تتحدّث في الملف نفسه؛ الصفحة مش بتجيب بيانات من الإنترنت وقت الفتح.</p>
+  </section>
 </footer>
 
+</div>
 <script>
-(() => {
-  "use strict";
+var DATA = {"source": "World Bank Commodity Markets (Pink Sheet)", "updated": "2026-12-02", "file": "CMO-Historical-Data-Monthly.xlsx", "license": "CC BY 4.0", "last_month": "2026-11", "series": [{"key": "wheat_srw", "name_ar": "قمح أمريكي SRW", "group": "محاصيل", "series_en": "Wheat, US SRW", "unit": "($/mt)", "points": [["2025-11", 225.2], ["2025-12", 223.2], ["2026-01", 217.7], ["2026-02", 232.4], ["2026-03", 247.4], ["2026-04", 246.5], ["2026-05", 259.5], ["2026-06", 237.5], ["2026-07", 258.1], ["2026-08", 263.2], ["2026-09", 278.6], ["2026-10", 260.3], ["2026-11", 239.4]]}, {"key": "wheat_hrw", "name_ar": "قمح أمريكي HRW", "group": "محاصيل", "series_en": "Wheat, US HRW", "unit": "($/mt)", "points": [["2025-11", 245.9], ["2025-12", 242.8], ["2026-01", 249.9], ["2026-02", 257.6], ["2026-03", 276], ["2026-04", 282], ["2026-05", 303], ["2026-06", 286], ["2026-07", 310], ["2026-08", 330], ["2026-09", 347], ["2026-10", 317], ["2026-11", 281]]}, {"key": "maize", "name_ar": "ذرة صفراء", "group": "محاصيل", "series_en": "Maize", "unit": "($/mt)", "points": [["2025-11", 202], ["2025-12", 205.7], ["2026-01", 204.5], ["2026-02", 209.6], ["2026-03", 212.7], ["2026-04", 214], ["2026-05", 216.2], ["2026-06", 197.1], ["2026-07", 213.4], ["2026-08", 224], ["2026-09", 239.6], ["2026-10", 220.3], ["2026-11", 211.8]]}, {"key": "rice_thai5", "name_ar": "أرز تايلاندي 5%", "group": "محاصيل", "series_en": "Rice, Thai 5%", "unit": "($/mt)", "points": [["2025-11", 368], ["2025-12", 424], ["2026-01", 408], ["2026-02", 409], ["2026-03", 381], ["2026-04", 403], ["2026-05", 440], ["2026-06", 494], ["2026-07", 467], ["2026-08", 471], ["2026-09", 482], ["2026-10", 489], ["2026-11", 512]]}, {"key": "soybeans", "name_ar": "فول صويا", "group": "محاصيل", "series_en": "Soybeans", "unit": "($/mt)", "points": [["2025-11", 446], ["2025-12", 440], ["2026-01", 425], ["2026-02", 459], ["2026-03", 473], ["2026-04", 463], ["2026-05", 473], ["2026-06", 464], ["2026-07", 478], ["2026-08", 482], ["2026-09", 524], ["2026-10", 515], ["2026-11", 508]]}, {"key": "sugar_world", "name_ar": "سكر (السوق العالمي)", "group": "محاصيل", "series_en": "Sugar, world", "unit": "($/kg)", "points": [["2025-11", 0.32], ["2025-12", 0.32], ["2026-01", 0.32], ["2026-02", 0.31], ["2026-03", 0.33], ["2026-04", 0.32], ["2026-05", 0.34], ["2026-06", 0.32], ["2026-07", 0.34], ["2026-08", 0.38], ["2026-09", 0.41], ["2026-10", 0.43], ["2026-11", 0.39]]}, {"key": "phosphate_rock", "name_ar": "صخر فوسفات", "group": "أسمدة", "series_en": "Phosphate rock", "unit": "($/mt)", "points": [["2025-11", 152.5], ["2025-12", 152.5], ["2026-01", 152.5], ["2026-02", 152.5], ["2026-03", 152.5], ["2026-04", 152.5], ["2026-05", 152.5], ["2026-06", 156.9], ["2026-07", 170], ["2026-08", 170], ["2026-09", 170], ["2026-10", 170], ["2026-11", 130]]}, {"key": "dap", "name_ar": "سماد DAP", "group": "أسمدة", "series_en": "DAP", "unit": "($/mt)", "points": [["2025-11", 708.3], ["2025-12", 627.5], ["2026-01", 619.2], ["2026-02", 626.5], ["2026-03", 658.3], ["2026-04", 725.3], ["2026-05", 769.5], ["2026-06", 783.8], ["2026-07", 781.3], ["2026-08", 793.5], ["2026-09", 800.6], ["2026-10", 803.1], ["2026-11", 779.8]]}, {"key": "urea", "name_ar": "يوريا", "group": "أسمدة", "series_en": "Urea", "unit": "($/mt)", "points": [["2025-11", 409.3], ["2025-12", 392.5], ["2026-01", 415.4], ["2026-02", 472], ["2026-03", 725.6], ["2026-04", 856.9], ["2026-05", 770.5], ["2026-06", 453.1], ["2026-07", 400], ["2026-08", 390], ["2026-09", 407.5], ["2026-10", 420], ["2026-11", 414.4]]}, {"key": "kcl", "name_ar": "كلوريد بوتاسيوم (MOP)", "group": "أسمدة", "series_en": "Potassium chloride **", "unit": "($/mt)", "points": [["2025-11", 353.8], ["2025-12", 358.3], ["2026-01", 366], ["2026-02", 372.5], ["2026-03", 380.6], ["2026-04", 401.3], ["2026-05", 405], ["2026-06", 402.5], ["2026-07", 396.5], ["2026-08", 386.9], ["2026-09", 367.5], ["2026-10", 357.5], ["2026-11", 354.3]]}]};
 
-  const commodities = [
-    {id:1,name:"Wheat",ar:"القمح",icon:"🌾",category:"Grains",price:265,unit:"USD / metric ton",change:6.0,risk:"High"},
-    {id:2,name:"Corn",ar:"الذرة",icon:"🌽",category:"Grains",price:198,unit:"USD / metric ton",change:2.4,risk:"Medium"},
-    {id:3,name:"Rice",ar:"الأرز",icon:"🍚",category:"Grains",price:540,unit:"USD / metric ton",change:3.8,risk:"High"},
-    {id:4,name:"Soybeans",ar:"فول الصويا",icon:"🫘",category:"Grains",price:412,unit:"USD / metric ton",change:-1.6,risk:"Low"},
-    {id:5,name:"Barley",ar:"الشعير",icon:"🌾",category:"Grains",price:224,unit:"USD / metric ton",change:1.2,risk:"Medium"},
-    {id:6,name:"Sorghum",ar:"الذرة الرفيعة",icon:"🌿",category:"Grains",price:189,unit:"USD / metric ton",change:-0.8,risk:"Low"},
-    {id:7,name:"Palm Oil",ar:"زيت النخيل",icon:"🌴",category:"Oils",price:985,unit:"USD / metric ton",change:4.5,risk:"High"},
-    {id:8,name:"Soybean Oil",ar:"زيت الصويا",icon:"🫒",category:"Oils",price:1060,unit:"USD / metric ton",change:2.1,risk:"Medium"},
-    {id:9,name:"Sunflower Oil",ar:"زيت دوار الشمس",icon:"🌻",category:"Oils",price:1125,unit:"USD / metric ton",change:5.3,risk:"High"},
-    {id:10,name:"Canola Oil",ar:"زيت الكانولا",icon:"🌼",category:"Oils",price:1095,unit:"USD / metric ton",change:-0.5,risk:"Low"},
-    {id:11,name:"Urea",ar:"اليوريا",icon:"🧪",category:"Fertilizers",price:385,unit:"USD / metric ton",change:8.2,risk:"High"},
-    {id:12,name:"DAP Fertilizer",ar:"فوسفات ثنائي الأمونيوم",icon:"🧪",category:"Fertilizers",price:625,unit:"USD / metric ton",change:3.5,risk:"Medium"},
-    {id:13,name:"Potash",ar:"البوتاس",icon:"🧪",category:"Fertilizers",price:310,unit:"USD / metric ton",change:1.8,risk:"Medium"},
-    {id:14,name:"Ammonia",ar:"الأمونيا",icon:"⚗️",category:"Fertilizers",price:475,unit:"USD / metric ton",change:6.7,risk:"High"},
-    {id:15,name:"Coffee",ar:"القهوة",icon:"☕",category:"Other",price:4250,unit:"USD / metric ton",change:7.1,risk:"High"},
-    {id:16,name:"Raw Sugar",ar:"السكر الخام",icon:"🍬",category:"Other",price:495,unit:"USD / metric ton",change:-1.2,risk:"Low"}
-  ];
+var store=(function(){try{var k='__probe__';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage;}catch(e){var m={};return {getItem:function(k){return m[k]===undefined?null:m[k];},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];}};}})();
+function fmt(n,d){if(n===null||n===undefined||isNaN(n))return '—';var dd=(d===undefined)?(Math.abs(n)<10?3:2):d;return Number(n).toFixed(dd);}
+function pct(a,b){if(a===null||b===null||a===undefined||b===undefined||isNaN(a)||isNaN(b)||b===0)return null;return (a-b)/b*100;}
+function pctTxt(x){if(x===null)return '<span class="flat">—</span>';var cls=x>0?'up':(x<0?'down':'flat');var s=(x>0?'+':'')+x.toFixed(2)+'%';return '<span class="'+cls+' ltr">'+s+'</span>';}
+function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function download(name,text){var blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8;'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function csvCell(v){var s=String(v===null||v===undefined?'':v);if(/[",\n;]/.test(s))return '"'+s.replace(/"/g,'""')+'"';return s;}
 
-  const translations = {
-    en: {
-      headerNote:"Free agricultural market tools",
-      eyebrow:"AGRICULTURAL MARKET INTELLIGENCE",
-      heroTitle:"Agricultural Commodity & Fertilizer Monitor",
-      heroDescription:"Monitor grain, oilseed, fertilizer and agricultural commodity prices in one place. Compare market movements, identify potential supply risks and build your own watchlist.",
-      metaOne:"Free to use",metaTwo:"No account required",metaThree:"Works offline",metaFour:"Local data storage",
-      statTracked:"Tracked commodities",statTrackedSub:"Across four market groups",
-      statRising:"Prices rising",statRisingSub:"Positive reference changes",
-      statRisk:"High supply risk",statRiskSub:"Illustrative risk classification",
-      statAverage:"Average price change",statAverageSub:"Across tracked items",
-      adLabel:"ADVERTISEMENT",adDescription:"Ad placement – reserved display area",
-      monitorTitle:"Market monitor",monitorSubtitle:"Search, filter and compare agricultural commodity indicators.",
-      updatedLabel:"Last updated:",searchPlaceholder:"Search commodities...",
-      allCategories:"All categories",grains:"Grains",oils:"Vegetable oils",fertilizers:"Fertilizers",other:"Other crops",
-      sortName:"Sort: Name",sortHigh:"Price: Highest first",sortLow:"Price: Lowest first",sortChange:"Change: Highest first",sortRisk:"Risk: Highest first",
-      showing:"Showing",commodities:"commodities",clearFilters:"Clear filters",
-      colCommodity:"Commodity",colCategory:"Category",colPrice:"Reference price",colUnit:"Unit",colChange:"Change",colRisk:"Supply risk",colAction:"Action",
-      disclaimer:"Important: All prices and market indicators displayed in this offline demonstration are illustrative, not live exchange quotations. Verify current prices with official market sources before making decisions.",
-      watchlistTitle:"Your saved watchlist",watchlistSubtitle:"Your selected commodities are stored in this browser.",
-      clearSaved:"Clear saved list",savedEmpty:"No saved commodities yet. Use the save button in the market table to add items.",
-      howTitle:"How to use",howIntro:"Follow these simple steps to explore the agricultural market indicators.",
-      step1Title:"Browse the commodities",step1Text:"Review the available grains, vegetable oils, fertilizers and other agricultural products in the main table.",
-      step2Title:"Search and filter",step2Text:"Enter a commodity name or choose a category to narrow the list. Sort results by price, change or supply risk.",
-      step3Title:"Review price movements",step3Text:"Compare the reference price and percentage change. A positive change indicates an increase from the previous reference.",
-      step4Title:"Save important items",step4Text:"Press Save to add a commodity to your personal watchlist. Your choices remain available after reopening the browser.",
-      step5Title:"Use the information carefully",step5Text:"Treat the demonstration as a monitoring and learning aid. Confirm actual prices and supply information independently.",
-      exampleTitle:"Real example",exampleIntro:"A worked example showing how to interpret a change in the price of wheat.",
-      exampleCommodity:"Wheat – illustrative market calculation",
-      exampleDescription:"Suppose a wheat reference price moves from $250 to $265 per metric ton.",
-      previousPrice:"Previous price",currentPrice:"Current price",priceDifference:"Price difference",
-      exampleFormula:"Percentage change = ((265 − 250) ÷ 250) × 100 = 6%.",
-      exampleConclusion:"This means the illustrative wheat price increased by 6%. A buyer purchasing 20 metric tons would face an additional reference cost of $300, before transportation, taxes and other charges.",
-      faqTitle:"Frequently asked questions",
-      faqQ1:"What does this tool track?",faqA1:"It tracks illustrative prices for grains, vegetable oils, fertilizers and other agricultural commodities, along with percentage changes and supply risk indicators.",
-      faqQ2:"Are the displayed prices live market prices?",faqA2:"No. This offline version uses embedded demonstration data. It does not connect to live exchanges or external price feeds.",
-      faqQ3:"How are percentage changes calculated?",faqA3:"Percentage change is calculated by comparing the current illustrative price with the previous reference price.",
-      faqQ4:"Can I save commodities for later?",faqA4:"Yes. Select the save button on any commodity to add it to your locally stored watchlist. You can remove saved items individually.",
-      faqQ5:"Can I use this tool to make investment or farming decisions?",faqA5:"The tool provides educational market monitoring only. Verify prices with official exchanges and suppliers before making financial, purchasing or agricultural decisions.",
-      relatedTitle:"Related tools",relatedIntro:"Explore other free tools available on Adawat.",
-      related1Title:"Migration & Visa Guides",related1Text:"Explore migration routes, work visas and relocation information.",
-      related2Title:"Shrinkflation Tracker",related2Text:"Compare product quantities and identify hidden price increases.",
-      related3Title:"Real Estate Index",related3Text:"Explore property and rental market indicators.",
-      related4Title:"Energy & Fuel Monitor",related4Text:"Explore energy costs and potential consumption savings.",
-      footerText:"Free browser tools for informed everyday decisions.",
-      save:"Save",saved:"Saved",remove:"Remove",clearConfirm:"Remove all saved commodities?",riskHigh:"High",riskMedium:"Medium",riskLow:"Low",
-      noResults:"No matching commodities found.",emptySaved:"No saved commodities yet.",
-      categories:{Grains:"Grains",Oils:"Vegetable oils",Fertilizers:"Fertilizers",Other:"Other crops"},
-      units:"USD / metric ton"
-    },
-    ar: {
-      headerNote:"أدوات مجانية للأسواق الزراعية",
-      eyebrow:"معلومات وتحليلات الأسواق الزراعية",
-      heroTitle:"مرصد أسعار السلع الزراعية والأسمدة",
-      heroDescription:"تابع أسعار الحبوب والبذور الزيتية والأسمدة والسلع الزراعية في مكان واحد. قارن تحركات الأسواق، وتعرّف على مخاطر الإمدادات المحتملة، وأنشئ قائمة متابعة خاصة بك.",
-      metaOne:"مجاني الاستخدام",metaTwo:"لا يتطلب حساباً",metaThree:"يعمل دون إنترنت",metaFour:"حفظ البيانات محلياً",
-      statTracked:"السلع التي تتم متابعتها",statTrackedSub:"ضمن أربع مجموعات سوقية",
-      statRising:"الأسعار المرتفعة",statRisingSub:"تغيرات مرجعية إيجابية",
-      statRisk:"مخاطر إمداد مرتفعة",statRiskSub:"تصنيف توضيحي للمخاطر",
-      statAverage:"متوسط تغير الأسعار",statAverageSub:"لكل السلع المعروضة",
-      adLabel:"مساحة إعلانية",adDescription:"موضع مخصص لعرض الإعلانات",
-      monitorTitle:"مرصد الأسواق",monitorSubtitle:"ابحث وصنّف وقارن مؤشرات أسعار السلع الزراعية.",
-      updatedLabel:"آخر تحديث:",searchPlaceholder:"ابحث عن سلعة...",
-      allCategories:"جميع الفئات",grains:"الحبوب",oils:"الزيوت النباتية",fertilizers:"الأسمدة",other:"محاصيل أخرى",
-      sortName:"الترتيب: الاسم",sortHigh:"السعر: الأعلى أولاً",sortLow:"السعر: الأقل أولاً",sortChange:"التغير: الأعلى أولاً",sortRisk:"المخاطر: الأعلى أولاً",
-      showing:"عرض",commodities:"سلعة",clearFilters:"مسح الفلاتر",
-      colCommodity:"السلعة",colCategory:"الفئة",colPrice:"السعر المرجعي",colUnit:"الوحدة",colChange:"التغير",colRisk:"مخاطر الإمداد",colAction:"الإجراء",
-      disclaimer:"مهم: جميع الأسعار والمؤشرات المعروضة في هذه النسخة التجريبية التي تعمل دون إنترنت هي بيانات توضيحية وليست أسعاراً حقيقية لحظية من البورصات. تحقق من الأسعار الحالية عبر المصادر الرسمية قبل اتخاذ القرارات.",
-      watchlistTitle:"قائمة السلع المحفوظة",watchlistSubtitle:"يتم حفظ السلع التي تختارها داخل هذا المتصفح.",
-      clearSaved:"مسح القائمة المحفوظة",savedEmpty:"لم تحفظ أي سلعة بعد. استخدم زر الحفظ في جدول السوق لإضافة السلع.",
-      howTitle:"كيفية الاستخدام",howIntro:"اتبع الخطوات التالية لاستكشاف مؤشرات الأسواق الزراعية.",
-      step1Title:"استعرض السلع",step1Text:"راجع الحبوب والزيوت النباتية والأسمدة وغيرها من المنتجات الزراعية المتاحة في الجدول الرئيسي.",
-      step2Title:"ابحث واستخدم الفلاتر",step2Text:"أدخل اسم السلعة أو اختر فئة لتقليص النتائج. يمكنك ترتيب النتائج حسب السعر أو التغير أو مخاطر الإمداد.",
-      step3Title:"راجع تحركات الأسعار",step3Text:"قارن السعر المرجعي ونسبة التغير. يشير التغير الإيجابي إلى ارتفاع السعر مقارنة بالسعر المرجعي السابق.",
-      step4Title:"احفظ السلع المهمة",step4Text:"اضغط على زر الحفظ لإضافة السلعة إلى قائمة المتابعة الخاصة بك. ستظل اختياراتك محفوظة عند إعادة فتح المتصفح.",
-      step5Title:"استخدم المعلومات بحذر",step5Text:"تعامل مع هذه النسخة باعتبارها وسيلة للمتابعة والتعلم. تحقق بشكل مستقل من الأسعار الفعلية ومعلومات الإمدادات.",
-      exampleTitle:"مثال عملي",exampleIntro:"مثال تطبيقي يوضح كيفية تفسير التغير في سعر القمح.",
-      exampleCommodity:"القمح – حساب توضيحي للسوق",
-      exampleDescription:"لنفترض أن السعر المرجعي للقمح ارتفع من 250 دولاراً إلى 265 دولاراً للطن المتري.",
-      previousPrice:"السعر السابق",currentPrice:"السعر الحالي",priceDifference:"فرق السعر",
-      exampleFormula:"نسبة التغير = ((265 − 250) ÷ 250) × 100 = 6%.",
-      exampleConclusion:"هذا يعني أن السعر التوضيحي للقمح ارتفع بنسبة 6%. وسيواجه المشتري الذي يشتري 20 طناً مترياً تكلفة مرجعية إضافية قدرها 300 دولار، قبل احتساب النقل والضرائب والمصاريف الأخرى.",
-      faqTitle:"الأسئلة الشائعة",
-      faqQ1:"ما الذي تتابعه هذه الأداة؟",faqA1:"تتابع أسعاراً توضيحية للحبوب والزيوت النباتية والأسمدة والسلع الزراعية الأخرى، إلى جانب نسب التغير ومؤشرات مخاطر الإمداد.",
-      faqQ2:"هل الأسعار المعروضة هي أسعار السوق اللحظية؟",faqA2:"لا. تستخدم هذه النسخة التي تعمل دون إنترنت بيانات تجريبية مدمجة. ولا تتصل بالبورصات الحية أو بمصادر الأسعار الخارجية.",
-      faqQ3:"كيف يتم حساب نسبة التغير؟",faqA3:"يتم حساب نسبة التغير من خلال مقارنة السعر التوضيحي الحالي بالسعر المرجعي السابق.",
-      faqQ4:"هل يمكنني حفظ السلع لمراجعتها لاحقاً؟",faqA4:"نعم. اختر زر الحفظ بجوار أي سلعة لإضافتها إلى قائمة المتابعة المحفوظة محلياً. ويمكنك إزالة كل سلعة بشكل منفصل.",
-      faqQ5:"هل يمكنني استخدام الأداة لاتخاذ قرارات استثمارية أو زراعية؟",faqA5:"توفر الأداة متابعة تعليمية للأسواق فقط. تحقق من الأسعار لدى البورصات والموردين الرسميين قبل اتخاذ أي قرارات مالية أو شرائية أو زراعية.",
-      relatedTitle:"أدوات ذات صلة",relatedIntro:"اكتشف أدوات مجانية أخرى متاحة على أدوات.",
-      related1Title:"أدلة الهجرة والتأشيرات",related1Text:"استكشف مسارات الهجرة وتأشيرات العمل ومعلومات الانتقال.",
-      related2Title:"متتبع تقليص أحجام المنتجات",related2Text:"قارن كميات المنتجات واكتشف الزيادات الخفية في الأسعار.",
-      related3Title:"مؤشر العقارات",related3Text:"استكشف مؤشرات العقارات وأسواق الإيجار.",
-      related4Title:"مرصد الطاقة والوقود",related4Text:"تابع تكاليف الطاقة وفرص توفير الاستهلاك.",
-      footerText:"أدوات مجانية عبر المتصفح لاتخاذ قرارات يومية أكثر وعياً.",
-      save:"حفظ",saved:"محفوظ",remove:"إزالة",clearConfirm:"هل تريد إزالة جميع السلع المحفوظة؟",
-      riskHigh:"مرتفع",riskMedium:"متوسط",riskLow:"منخفض",
-      noResults:"لم يتم العثور على سلع مطابقة.",emptySaved:"لا توجد سلع محفوظة حتى الآن.",
-      categories:{Grains:"الحبوب",Oils:"الزيوت النباتية",Fertilizers:"الأسمدة",Other:"محاصيل أخرى"},
-      units:"دولار / طن متري"
-    }
-  };
+var curGroup='all';
+var selected=null;
 
-  let language = "en";
-  const storageKey = "adawat_agri_watchlist_v1";
-  const saved = new Set(loadSaved());
+function seriesRows(){return DATA.series;}
 
-  function loadSaved() {
-    try {
-      const data = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      return Array.isArray(data) ? data.filter(id => commodities.some(c => c.id === id)) : [];
-    } catch(e) {
-      return [];
-    }
-  }
+function spark(points){
+  var vals=points.map(function(p){return p[1];}).filter(function(v){return v!==null;});
+  if(vals.length<2)return '';
+  var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),w=120,h=26;
+  var step=w/(vals.length-1);
+  var d=vals.map(function(v,i){var y=max===min?h/2:h-(v-min)/(max-min)*(h-4)-2;return (i?'L':'M')+(i*step).toFixed(1)+' '+y.toFixed(1);}).join(' ');
+  var lastY=max===min?h/2:h-(vals[vals.length-1]-min)/(max-min)*(h-4)-2;
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#2c6b52" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+w+'" cy="'+lastY.toFixed(1)+'" r="2.6" fill="#123c2f"/></svg>';
+}
 
-  function persistSaved() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify([...saved]));
-    } catch(e) {
-      // The tool remains usable when local storage is unavailable.
-    }
-  }
-
-  function t(key) {
-    return translations[language][key] || key;
-  }
-
-  function displayName(item) {
-    return language === "ar" ? item.ar : item.name;
-  }
-
-  function categoryName(category) {
-    return translations[language].categories[category] || category;
-  }
-
-  function riskName(risk) {
-    return t("risk" + risk);
-  }
-
-  function setLanguage(next) {
-    language = next;
-    document.documentElement.lang = next;
-    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-    document.getElementById("languageToggle").textContent = next === "ar" ? "English" : "العربية";
-
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const key = el.dataset.i18n;
-      if (translations[next][key] !== undefined) {
-        el.textContent = translations[next][key];
-      }
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-      const key = el.dataset.i18nPlaceholder;
-      if (translations[next][key] !== undefined) {
-        el.placeholder = translations[next][key];
-      }
-    });
-
-    document.querySelectorAll("select option[data-i18n]").forEach(el => {
-      el.textContent = t(el.dataset.i18n);
-    });
-
-    render();
-  }
-
-  function updateStats() {
-    const rising = commodities.filter(c => c.change > 0).length;
-    const high = commodities.filter(c => c.risk === "High").length;
-    const average = commodities.reduce((sum,c) => sum + c.change,0) / commodities.length;
-
-    document.getElementById("totalItems").textContent = commodities.length;
-    document.getElementById("risingItems").textContent = rising;
-    document.getElementById("highRisk").textContent = high;
-    document.getElementById("averageChange").textContent = (average > 0 ? "+" : "") + average.toFixed(1) + "%";
-  }
-
-  function getFiltered() {
-    const query = document.getElementById("searchInput").value.trim().toLowerCase();
-    const category = document.getElementById("categoryFilter").value;
-    const sort = document.getElementById("sortFilter").value;
-
-    let results = commodities.filter(c => {
-      const matchesSearch = !query ||
-        c.name.toLowerCase().includes(query) ||
-        c.ar.includes(query) ||
-        c.category.toLowerCase().includes(query);
-
-      const matchesCategory = category === "all" || c.category === category;
-      return matchesSearch && matchesCategory;
-    });
-
-    if(sort === "priceHigh") results.sort((a,b) => b.price-a.price);
-    else if(sort === "priceLow") results.sort((a,b) => a.price-b.price);
-    else if(sort === "changeHigh") results.sort((a,b) => b.change-a.change);
-    else if(sort === "risk") {
-      const rank = {High:3,Medium:2,Low:1};
-      results.sort((a,b) => rank[b.risk]-rank[a.risk]);
-    } else {
-      results.sort((a,b) => displayName(a).localeCompare(displayName(b), language));
-    }
-
-    return results;
-  }
-
-  function renderTable() {
-    const body = document.getElementById("commodityTable");
-    const results = getFiltered();
-
-    body.innerHTML = "";
-    document.getElementById("resultCount").textContent = results.length;
-    document.getElementById("emptyResults").hidden = results.length !== 0;
-
-    results.forEach(item => {
-      const tr = document.createElement("tr");
-
-      const nameCell = document.createElement("td");
-      const nameWrap = document.createElement("div");
-      nameWrap.className = "commodity";
-
-      const icon = document.createElement("span");
-      icon.className = "commodity-icon";
-      icon.textContent = item.icon;
-
-      const nameText = document.createElement("div");
-      const name = document.createElement("div");
-      name.className = "commodity-name";
-      name.textContent = displayName(item);
-
-      const sub = document.createElement("div");
-      sub.className = "commodity-type";
-      sub.textContent = item.name;
-
-      nameText.append(name,sub);
-      nameWrap.append(icon,nameText);
-      nameCell.append(nameWrap);
-
-      const categoryCell = document.createElement("td");
-      categoryCell.textContent = categoryName(item.category);
-
-      const priceCell = document.createElement("td");
-      priceCell.textContent = "$" + item.price.toLocaleString("en-US");
-
-      const unitCell = document.createElement("td");
-      unitCell.textContent = language === "ar" ? t("units") : item.unit;
-
-      const changeCell = document.createElement("td");
-      const change = document.createElement("span");
-      change.className = item.change > 0 ? "positive" : item.change < 0 ? "negative" : "neutral";
-      change.textContent = (item.change > 0 ? "+" : "") + item.change.toFixed(1) + "%";
-      changeCell.append(change);
-
-      const riskCell = document.createElement("td");
-      const risk = document.createElement("span");
-      risk.className = "risk risk-" + item.risk.toLowerCase();
-      risk.textContent = riskName(item.risk);
-      riskCell.append(risk);
-
-      const actionCell = document.createElement("td");
-      const button = document.createElement("button");
-      button.className = "save-btn" + (saved.has(item.id) ? " saved" : "");
-      button.textContent = saved.has(item.id) ? t("saved") : t("save");
-      button.type = "button";
-      button.addEventListener("click", () => toggleSaved(item.id));
-      actionCell.append(button);
-
-      tr.append(nameCell,categoryCell,priceCell,unitCell,changeCell,riskCell,actionCell);
-      body.append(tr);
-    });
-  }
-
-  function renderSaved() {
-    const list = document.getElementById("savedList");
-    const empty = document.getElementById("savedEmpty");
-    list.innerHTML = "";
-
-    const items = commodities.filter(c => saved.has(c.id));
-    empty.hidden = items.length !== 0;
-    empty.textContent = t("savedEmpty");
-
-    items.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "saved-item";
-
-      const info = document.createElement("div");
-      const strong = document.createElement("strong");
-      strong.textContent = item.icon + " " + displayName(item);
-
-      const small = document.createElement("small");
-      small.textContent = "$" + item.price.toLocaleString("en-US") + " / MT";
-
-      info.append(strong,small);
-
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "remove-btn";
-      remove.textContent = t("remove");
-      remove.addEventListener("click", () => toggleSaved(item.id));
-
-      card.append(info,remove);
-      list.append(card);
-    });
-  }
-
-  function toggleSaved(id) {
-    if(saved.has(id)) saved.delete(id);
-    else saved.add(id);
-
-    persistSaved();
-    render();
-  }
-
-  function render() {
-    renderTable();
-    renderSaved();
-  }
-
-  document.getElementById("languageToggle").addEventListener("click", () => {
-    setLanguage(language === "en" ? "ar" : "en");
+function renderTable(){
+  var tb=document.getElementById('tbody');
+  var rows=seriesRows().filter(function(s){return curGroup==='all'||s.group===curGroup;});
+  var last=DATA.last_month, prev=null;
+  tb.innerHTML=rows.map(function(s){
+    var pts=s.points.filter(function(p){return p[1]!==null;});
+    var cur=pts[pts.length-1][1];
+    var mom=pct(cur,pts[pts.length-2]?pts[pts.length-2][1]:null);
+    var yoy=pct(cur,pts.length>=13?pts[0][1]:null);
+    return '<tr data-key="'+esc(s.key)+'">'+
+      '<td><b>'+esc(s.name_ar)+'</b><div class="muted small">'+esc(s.series_en)+'</div></td>'+
+      '<td class="muted small"><span class="ltr">'+esc(s.unit)+'</span></td>'+
+      '<td class="num"><b>'+fmt(cur)+'</b></td>'+
+      '<td class="num">'+pctTxt(mom)+'</td>'+
+      '<td class="num">'+pctTxt(yoy)+'</td>'+
+      '<td class="col-spark">'+spark(s.points)+'</td>'+
+      '<td class="col-act"><button class="del" type="button" data-show="'+esc(s.key)+'">السلسلة</button></td>'+
+    '</tr>';
+  }).join('');
+  Array.prototype.forEach.call(tb.querySelectorAll('tr'),function(tr){
+    tr.addEventListener('click',function(){showSeries(tr.getAttribute('data-key'));});
   });
+  return rows.length;
+}
 
-  document.getElementById("searchInput").addEventListener("input", renderTable);
-  document.getElementById("categoryFilter").addEventListener("change", renderTable);
-  document.getElementById("sortFilter").addEventListener("change", renderTable);
+function showSeries(key){
+  var s=DATA.series.filter(function(x){return x.key===key;})[0];
+  if(!s)return;
+  selected=key;
+  Array.prototype.forEach.call(document.querySelectorAll('#tbody tr'),function(tr){tr.classList.toggle('sel',tr.getAttribute('data-key')===key);});
+  var pts=s.points.filter(function(p){return p[1]!==null;});
+  var vals=pts.map(function(p){return p[1];});
+  var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);
+  var W=720,H=260,padL=58,padR=40,padT=18,padB=34;
+  var iw=W-padL-padR,ih=H-padT-padB;
+  var span=(max-min)||1;
+  function X(i){return padL+iw*(i/(pts.length-1));}
+  function Y(v){return padT+ih-(v-min)/span*ih;}
+  var line=pts.map(function(p,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1);}).join(' ');
+  var grid='';
+  for(var g=0;g<=4;g++){
+    var v=min+span*g/4,y=Y(v);
+    grid+='<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="#e8e2d3" stroke-width="1"/>'+
+          '<text x="'+(padL-8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#6d685e">'+fmt(v,0)+'</text>';
+  }
+  var labels='';
+  [0,Math.floor((pts.length-1)/2),pts.length-1].forEach(function(i){
+    labels+='<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#6d685e">'+esc(pts[i][0])+'</text>';
+  });
+  var dots=pts.map(function(p,i){return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="2.4" fill="#123c2f"/>';}).join('');
+  var hi=pts[vals.indexOf(max)],lo=pts[vals.indexOf(min)];
+  document.getElementById('chart').innerHTML=
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">'+
+      '<b>'+esc(s.name_ar)+' — <span class="ltr">'+esc(s.unit)+'</span></b>'+
+      '<span class="muted small">أعلى: '+fmt(max)+' (<span class="ltr">'+esc(hi[0])+'</span>) · أدنى: '+fmt(min)+' (<span class="ltr">'+esc(lo[0])+'</span>)</span>'+
+    '</div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="سلسلة '+esc(s.name_ar)+'">'+grid+
+      '<path d="'+line+'" fill="none" stroke="#2c6b52" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'+dots+labels+
+    '</svg>'+
+    '<div class="cap">من <span class="ltr">2025-11</span> إلى <span class="ltr">2026-11</span>. الاتجاه من الشمال (أقدم) لليمين (أحدث). الأرقام من نشرة البنك الدولي المنشورة <span class="ltr">2026-12-02</span>.</div>';
+}
 
-  document.getElementById("clearFilters").addEventListener("click", () => {
-    document.getElementById("searchInput").value = "";
-    document.getElementById("categoryFilter").value = "all";
-    document.getElementById("sortFilter").value = "name";
+/* ---------- local log ---------- */
+var LOGKEY='mia_agri_local_prices_v1';
+function loadLog(){try{return JSON.parse(store.getItem(LOGKEY)||'[]');}catch(e){return [];}}
+function saveLog(rows){store.setItem(LOGKEY,JSON.stringify(rows));}
+function sortLog(rows){return rows.slice().sort(function(a,b){return a.date===b.date?a.id-b.id:(a.date<b.date?-1:1);});}
+function logChange(rows,i){
+  var cur=rows[i];
+  for(var j=i-1;j>=0;j--){if(rows[j].item===cur.item){var p=pct(Number(cur.price),Number(rows[j].price));return p;}}
+  return null;
+}
+function renderLog(){
+  var rows=sortLog(loadLog());
+  var tb=document.getElementById('logbody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="7" class="empty">السجل فاضي. أضف أول سعر من الفورم فوق.</td></tr>';}
+  else{
+    tb.innerHTML=rows.map(function(r,i){
+      var ch=logChange(rows,i);
+      return '<tr><td>'+esc(r.item)+'</td><td class="num"><span class="ltr">'+fmt(Number(r.price),3)+'</span></td><td class="muted small col-src">'+esc(r.unit||'—')+'</td>'+
+        '<td class="num"><span class="ltr">'+esc(r.date)+'</span></td><td class="muted small col-src">'+esc(r.src||'—')+'</td>'+
+        '<td class="num">'+pctTxt(ch)+'</td>'+
+        '<td><button class="del" type="button" data-del="'+r.id+'">حذف</button></td></tr>';
+    }).join('');
+    Array.prototype.forEach.call(tb.querySelectorAll('button[data-del]'),function(b){
+      b.addEventListener('click',function(){
+        var id=Number(b.getAttribute('data-del'));
+        saveLog(loadLog().filter(function(r){return r.id!==id;}));
+        renderLog();
+      });
+    });
+  }
+  document.getElementById('logcount').textContent='عدد السجلات: '+rows.length;
+  return rows.length;
+}
+function addEntry(item,price,unit,date,src){
+  var rows=loadLog();
+  var id=rows.reduce(function(m,r){return Math.max(m,r.id||0);},0)+1;
+  rows.push({id:id,item:item,price:price,unit:unit,date:date,src:src,added:new Date().toISOString()});
+  saveLog(rows);renderLog();
+  return id;
+}
+function logCsv(){
+  var rows=sortLog(loadLog());
+  var out=['البند,السعر,الوحدة,التاريخ,المصدر'];
+  rows.forEach(function(r){out.push([r.item,r.price,r.unit||'',r.date,r.src||''].map(csvCell).join(','));});
+  return out.join('\n');
+}
+
+/* ---------- wiring ---------- */
+(function(){
+  var sel=document.getElementById('f-item');
+  DATA.series.forEach(function(s){
+    var o=document.createElement('option');o.value=s.name_ar;o.textContent=s.name_ar+' — '+s.unit.replace('$','USD ').replace('USD /','USD/');sel.appendChild(o);
+  });
+  var other=document.createElement('option');other.value='__other__';other.textContent='بند آخر (اكتب الاسم في الملاحظة)';sel.appendChild(other);
+
+  document.getElementById('seg').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-g]');if(!b)return;
+    curGroup=b.getAttribute('data-g');
+    Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
     renderTable();
   });
-
-  document.getElementById("clearSaved").addEventListener("click", () => {
-    if(!saved.size) return;
-    if(!window.confirm(t("clearConfirm"))) return;
-    saved.clear();
-    persistSaved();
-    render();
+  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('logform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var item=document.getElementById('f-item').value;
+    var price=parseFloat(document.getElementById('f-price').value);
+    var unit=document.getElementById('f-unit').value.trim();
+    var date=document.getElementById('f-date').value;
+    var src=document.getElementById('f-src').value.trim();
+    if(!item||isNaN(price)||!date)return;
+    if(item==='__other__'){item=src||'بند آخر';}
+    addEntry(item,price,unit,date,src);
+    this.reset();
+    document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
   });
+  document.getElementById('csv').addEventListener('click',function(){
+    if(!loadLog().length){alert('السجل فاضي.');return;}
+    download('local-prices-'+new Date().toISOString().slice(0,10)+'.csv',logCsv());
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!loadLog().length)return;
+    if(confirm('تمسح كل السجلات المحلية؟')){saveLog([]);renderLog();}
+  });
+  renderTable();renderLog();
+})();
 
-  updateStats();
-  render();
-
-  document.getElementById("lastUpdated").textContent = new Intl.DateTimeFormat(
-    language === "ar" ? "ar-EG" : "en-GB",
-    {day:"2-digit",month:"short",year:"numeric"}
-  ).format(new Date(2026,11,11));
+/* ---------- self test (only with ?selftest=1) ---------- */
+(function(){
+  if(!/[?&]selftest=1/.test(location.search))return;
+  var res=[];
+  function t(name,ok,info){res.push({name:name,ok:!!ok,info:info===undefined?'':String(info)});}
+  t('10 series', DATA.series.length===10, DATA.series.length);
+  t('13 points each', DATA.series.every(function(s){return s.points.length===13;}), DATA.series.map(function(s){return s.points.length;}).join(','));
+  t('no nulls', DATA.series.every(function(s){return s.points.every(function(p){return p[1]!==null;});}));
+  t('last month 2026-11', DATA.series.every(function(s){return s.points[12][0]==='2026-11';}));
+  t('pct wheat srw mom', Math.abs(pct(239.4,260.3)+8.0284)<0.01, pct(239.4,260.3).toFixed(4));
+  t('pct div by zero null', pct(5,0)===null);
+  t('table rows 10', document.querySelectorAll('#tbody tr').length===10);
+  document.querySelector('#seg button[data-g="أسمدة"]').click();
+  t('filter fertiliser 4', document.querySelectorAll('#tbody tr').length===4, document.querySelectorAll('#tbody tr').length);
+  document.querySelector('#seg button[data-g="محاصيل"]').click();
+  t('filter crops 6', document.querySelectorAll('#tbody tr').length===6, document.querySelectorAll('#tbody tr').length);
+  document.querySelector('#seg button[data-g="all"]').click();
+  showSeries('dap');
+  t('chart svg drawn', !!document.querySelector('#chart svg path'));
+  t('chart has 13 dots', document.querySelectorAll('#chart svg circle').length===13, document.querySelectorAll('#chart svg circle').length);
+  saveLog([]);
+  addEntry('قمح محلي',14500,'جنيه/طن','2026-12-01','نشرة تجريبية');
+  addEntry('قمح محلي',15200,'جنيه/طن','2026-12-08','نشرة تجريبية');
+  addEntry('يوريا',21000,'جنيه/طن','2026-12-08','سوق');
+  var rows=sortLog(loadLog());
+  t('log stored 3', rows.length===3, rows.length);
+  var ch=logChange(rows,1);
+  t('log change +4.83%', Math.abs(ch-4.8276)<0.01, ch&&ch.toFixed(4));
+  t('log change first null', logChange(rows,0)===null);
+  var csv=logCsv();
+  t('csv header+3 rows', csv.split('\n').length===4, csv.split('\n').length);
+  t('dir rtl', document.documentElement.getAttribute('dir')==='rtl');
+  t('lang ar', document.documentElement.getAttribute('lang')==='ar');
+  t('no external resources', performance.getEntriesByType('resource').length===0, performance.getEntriesByType('resource').length);
+  t('snapshot date in dom', document.body.innerHTML.indexOf('2026-12-02')>-1);
+  t('no live-monitor claim', document.body.innerHTML.indexOf('مراقبة حية')>-1 && document.querySelector('.chip--warn').textContent.indexOf('مش مراقبة حية')>-1);
+  t('no-forecast note present', document.body.innerHTML.indexOf('مفيش أي رقم توقعات')>-1);
+  t('pdf provenance link', document.querySelectorAll('a[href$="CMO-Pink-Sheet-December-2026.pdf"]').length===1);
+  saveLog([]);renderLog();
+  var pass=res.filter(function(r){return r.ok;}).length;
+  document.title='SELFTEST '+pass+'/'+res.length;
+  var pre=document.createElement('pre');pre.id='selftest';
+  pre.textContent=res.map(function(r){return (r.ok?'PASS':'FAIL')+' | '+r.name+' | '+r.info;}).join('\n')+'\nTOTAL '+pass+'/'+res.length;
+  document.body.appendChild(pre);
 })();
 </script>
-
 </body>
 </html>

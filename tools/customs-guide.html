@@ -1,618 +1,503 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102438">
-<title>Customs Restrictions &amp; Banned Items Tracker | Adawat</title>
-<meta name="description" content="Check customs rules, restricted goods, prohibited items, travel allowances and estimated import duties with this free offline customs guide.">
-<!-- Replace the placeholder domain with the real Adawat domain before publishing. -->
-<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/customs-guide.html">
-<meta property="og:title" content="Customs Restrictions &amp; Banned Items Tracker | Adawat">
-<meta property="og:description" content="Explore country customs restrictions, check travel items and estimate import duties with a free browser tool.">
-<meta property="og:type" content="website">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل القيود الجمركية للمسافر، حدود معلنة بتاريخ مراجعة</title>
 <style>
-:root {
-  --navy:#102438;
-  --navy2:#19364e;
-  --bg:#f3f6f9;
-  --surface:#fff;
-  --text:#203247;
-  --muted:#708096;
-  --border:#e2e8ef;
-  --teal:#168b83;
-  --teal-light:#e4f5f2;
-  --red:#c64d4d;
-  --red-light:#fff0ef;
-  --amber:#a66a12;
-  --amber-light:#fff5df;
-  --blue-light:#eaf2fb;
-  --radius:14px;
-  --shadow:0 5px 20px rgba(20,43,66,.055);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:var(--teal);text-decoration:none}
-a:hover{text-decoration:underline}
-header{background:var(--navy);color:white;padding:19px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-size:24px;font-weight:800;letter-spacing:.4px}
-.brand small{display:block;font-size:11px;color:#b6c8d8;font-weight:400;letter-spacing:1.5px}
-.header-right{display:flex;align-items:center;gap:14px}
-.header-note{font-size:12px;color:#c6d3df}
-.lang-btn{background:#29455c;border:1px solid #547087;color:white;padding:8px 16px;border-radius:8px;font-weight:bold}
-.container{max-width:1160px;margin:auto;padding:26px 20px 60px}
-.hero{margin-bottom:22px}
-.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-h1{font-size:clamp(26px,4vw,37px);line-height:1.2;color:var(--navy);margin:8px 0}
-.hero p{color:var(--muted);max-width:750px;margin:8px 0}
-.ad-slot{border:1px dashed #c5d0dc;border-radius:11px;min-height:76px;background:#edf1f5;display:flex;align-items:center;justify-content:center;gap:10px;color:#8391a2;font-size:12px;margin:20px 0}
-.ad-label{font-weight:bold;letter-spacing:1px;border:1px solid #cbd4de;padding:3px 7px;border-radius:4px;font-size:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
-.stat{background:var(--surface);padding:15px;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
-.stat strong{display:block;font-size:25px;color:var(--navy)}
-.stat span{font-size:12px;color:var(--muted)}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:21px;margin-bottom:18px;box-shadow:var(--shadow)}
-.panel h2{font-size:18px;color:var(--navy);margin:0 0 15px}
-.controls{display:grid;grid-template-columns:1.2fr 1fr 1.5fr 1fr;gap:12px}
-.field label{display:block;font-size:12px;font-weight:bold;color:var(--muted);margin-bottom:6px}
-.field input,.field select{width:100%;height:43px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:white;color:var(--text);outline:none}
-.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #168b8319}
-.country-info{margin-top:14px;padding:12px 14px;background:var(--blue-light);border-radius:9px;font-size:12px;color:#3c5873}
-.warning{padding:13px 15px;background:var(--amber-light);border:1px solid #f1dfb8;border-radius:10px;color:#815713;font-size:12px;margin:14px 0}
-.warning strong{display:block;margin-bottom:3px}
-.danger{background:var(--red-light);border-color:#f3d0ce;color:#9d3838}
-.success{background:var(--teal-light);border-color:#c8e8e1;color:#146e65}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
-.toolbar p{font-size:12px;color:var(--muted);margin:0}
-.toolbar select{padding:8px;border:1px solid var(--border);border-radius:7px;background:white}
-.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.item{border:1px solid var(--border);border-radius:11px;padding:15px;display:flex;flex-direction:column;gap:9px;min-width:0}
-.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.item h3{font-size:15px;margin:0;color:var(--navy)}
-.item p{font-size:12px;color:var(--muted);margin:0}
-.status{font-size:10px;font-weight:bold;padding:4px 8px;border-radius:20px;white-space:nowrap}
-.status.allowed{background:var(--teal-light);color:#14776d}
-.status.restricted{background:var(--amber-light);color:#93600d}
-.status.banned{background:var(--red-light);color:#b33d3d}
-.item-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
-.category{font-size:10px;color:var(--muted)}
-.save-btn,.primary-btn,.secondary-btn,.remove-btn{border:0;border-radius:7px;padding:8px 12px;font-size:11px;font-weight:bold}
-.save-btn{background:var(--blue-light);color:#315b81}
-.save-btn.saved{background:var(--teal-light);color:#16766e}
-.primary-btn{background:var(--teal);color:white;padding:11px 17px}
-.secondary-btn{background:#eaf0f5;color:#3b536b}
-.remove-btn{background:var(--red-light);color:var(--red)}
-.empty{text-align:center;color:var(--muted);padding:25px;font-size:13px;grid-column:1/-1}
-.saved-list{display:grid;gap:9px}
-.saved-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:8px}
-.saved-row strong{font-size:13px}
-.saved-row small{display:block;font-size:11px;color:var(--muted)}
-.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.calculator{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;align-items:end}
-.result{background:var(--teal-light);border:1px solid #c8e8e1;padding:15px;border-radius:10px;margin-top:15px}
-.result span{font-size:12px;color:#36746d}
-.result strong{display:block;font-size:25px;color:#116e63}
-.result small{font-size:11px;color:#46766f}
-.section{margin-top:30px}
-.section h2{color:var(--navy);font-size:21px;margin-bottom:12px}
-.steps{counter-reset:step;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.step{background:white;border:1px solid var(--border);border-radius:10px;padding:15px;display:flex;gap:12px}
-.step:before{counter-increment:step;content:counter(step);flex-shrink:0;background:var(--blue-light);color:#315b81;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;font-weight:bold}
-.step p{font-size:13px;color:var(--muted);margin:0}
-.example{background:white;border:1px solid var(--border);padding:18px;border-radius:12px}
-.example-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
-.example-box{background:var(--bg);padding:13px;border-radius:8px}
-.example-box span{font-size:11px;color:var(--muted)}
-.example-box strong{display:block;font-size:20px;color:var(--navy)}
-.faq-item{border-bottom:1px solid var(--border);padding:14px 0}
-.faq-item:last-child{border:0}
-.faq-item h3{font-size:14px;margin:0 0 6px;color:var(--navy)}
-.faq-item p{font-size:13px;color:var(--muted);margin:0}
-.related{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.related a{background:white;border:1px solid var(--border);padding:15px;border-radius:10px;display:block;color:var(--navy);font-size:13px;font-weight:bold}
-.related a span{display:block;font-size:11px;font-weight:normal;color:var(--muted);margin-top:5px}
-footer{background:var(--navy);color:#b6c8d8;padding:23px 5%;text-align:center;font-size:12px}
-footer strong{color:white}
-.disclaimer{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.7}
-[dir="rtl"]{text-align:right}
-[dir="rtl"] .item-top,[dir="rtl"] .item-bottom,[dir="rtl"] .saved-row{flex-direction:row}
-[dir="rtl"] .step{flex-direction:row}
-[dir="rtl"] .header-right{flex-direction:row}
-[dir="rtl"] .item-bottom{direction:rtl}
-[dir="rtl"] .toolbar{direction:rtl}
-[dir="rtl"] .ad-slot{direction:rtl}
-[dir="rtl"] .actions{direction:rtl}
-@media(max-width:800px){
-.controls{grid-template-columns:repeat(2,1fr)}
-.stats{grid-template-columns:repeat(2,1fr)}
-.related{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:560px){
-.container{padding:20px 13px 40px}
-header{padding:15px}
-.header-note{display:none}
-.item-grid,.steps{grid-template-columns:1fr}
-.calculator{grid-template-columns:1fr}
-.example-grid{grid-template-columns:1fr}
-.panel{padding:15px}
-.related{grid-template-columns:repeat(2,1fr)}
-.item-top{flex-wrap:wrap}
-}
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#16202b; --muted:#5d6b7a; --line:#e2e6ec;
+    --accent:#14536b; --accent-soft:#e8f0f3;
+    --ok:#0d7a4f; --ok-soft:#e6f4ec;
+    --bad:#a3242b; --bad-soft:#fbeaea;
+    --warn:#8a4d00; --warn-soft:#fdf1e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
+       line-height:1.7;font-size:16px}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+  header.top{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  h1{font-size:26px;margin:0 0 6px;line-height:1.35}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #cfe0e6}
+  .banner{margin-top:16px;background:var(--warn-soft);border:1px solid #f0dcc0;border-radius:12px;padding:14px 16px;font-size:14.5px}
+  .banner strong{color:var(--warn)}
+  nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  nav.jump a{font-size:14px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);
+             padding:6px 12px;border-radius:999px}
+  nav.jump a:hover{background:var(--accent-soft)}
+  section{margin-top:26px}
+  h2{font-size:20px;margin:0 0 4px}
+  .cap{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:820px){.grid.two{grid-template-columns:1fr 1fr}}
+  #compare .card table{min-width:560px}
+  .country h3{margin:0 0 2px;font-size:18px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .country .auth{font-size:13px;color:var(--muted);margin-bottom:12px}
+  dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px}
+  dt{color:var(--muted);white-space:nowrap}
+  dd{margin:0}
+  .src{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px dotted #9dbcc7}
+  .src:hover{border-bottom-style:solid}
+  .meta{font-size:12.5px;color:var(--muted);margin-top:6px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+        border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f3f6;font-weight:600;font-size:13px;color:#33414f}
+  tr:last-child td{border-bottom:none}
+  .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;display:inline-block;white-space:nowrap}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+  .toolbar > div{flex:1 1 220px}
+  label{display:block;font-size:14px;color:#33414f;margin-bottom:4px}
+  input,select{width:100%;padding:9px 11px;border:1px solid #ccd4dd;border-radius:9px;font:inherit;background:#fff}
+  input:focus,select:focus{outline:2px solid #9dc4d1;outline-offset:1px}
+  button{font:inherit;padding:10px 18px;border-radius:10px;border:1px solid var(--accent);
+         background:var(--accent);color:#fff;cursor:pointer}
+  button:hover{filter:brightness(1.05)}
+  .result{margin-top:14px;border-radius:12px;padding:14px 16px;font-size:15px}
+  .result.ok{background:var(--ok-soft);border:1px solid #bfe3cd;color:#0b5f3f}
+  .result.bad{background:var(--bad-soft);border:1px solid #efc9c9;color:#8a1f26}
+  .result.unknown{background:#eef1f4;border:1px solid #d8dee6;color:#3c4a58}
+  ul.tight{margin:8px 0 0;padding-inline-start:20px;font-size:14.5px}
+  ul.tight li{margin-bottom:5px}
+  .hide{display:none}
+  ul.inline{margin:0;padding-inline-start:16px;font-size:14px}
+  ul.inline li{margin-bottom:3px}
+  .tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:12px;background:#eef1f4;border:1px solid #dde3ea;border-radius:999px;padding:2px 9px;color:#43515f}
+  footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  @media(max-width:640px){
+    .wrap{padding:18px 14px 48px}
+    h1{font-size:21px}
+    dl{grid-template-columns:1fr;gap:2px}
+    dt{white-space:normal;font-size:13px}
+    dd{margin-bottom:8px}
+  }
+  @media print{body{background:#fff}.wrap{padding:0}nav.jump,.toolbar{display:none}.card,table{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">Adawat<small data-i18n="brandSub">FREE BROWSER TOOLS</small></div>
-  <div class="header-right">
-    <span class="header-note" data-i18n="headerNote">Travel prepared. Cross borders informed.</span>
-    <button class="lang-btn" id="langToggle" type="button">العربية</button>
+<div class="wrap">
+
+<header class="top">
+  <h1>دليل القيود الجمركية للمسافر</h1>
+  <p class="sub">حدود الإعفاء والممنوع والمقيد في سبع جهات، مأخوذة من مواقع حكومية رسمية، مع تاريخ الصفحة وتاريخ التحقق.</p>
+  <div class="badges">
+    <span class="badge">تحقق: <span class="num">2026-12-11</span></span>
+    <span class="badge">7 جهات جمركية</span>
+    <span class="badge">حساب داخل المتصفح</span>
   </div>
+  <div class="banner">
+    <strong>قبل أي شيء:</strong> هذه الحدود للاستعمال الشخصي فقط، وتصنيف سلعة بعينها قرار الجهة الجمركية وحدها.
+    الملف لا يؤكد أن سلعة معينة مسموحة، ولا يقدّم طرق تجاوز أو تخفّي أو التفاف على الرسوم، ولا نصيحة قانونية.
+  </div>
+  <nav class="jump">
+    <a href="#countries">الجهات</a>
+    <a href="#compare">مقارنة سريعة</a>
+    <a href="#check">فاحص الحد</a>
+    <a href="#prep">قائمة قبل السفر</a>
+    <a href="#cover">حدود التغطية</a>
+    <a href="#lic">الترخيص</a>
+  </nav>
 </header>
 
-<main class="container">
-  <section class="hero">
-    <div class="eyebrow" data-i18n="eyebrow">TRAVEL &amp; CUSTOMS REFERENCE</div>
-    <h1 data-i18n="title">Customs Restrictions &amp; Banned Items Tracker</h1>
-    <p data-i18n="intro">Check common customs allowances, restricted goods and prohibited items before travelling. Search by destination, review warnings and organize what you plan to carry.</p>
-  </section>
-
-  <div class="ad-slot" aria-label="Advertisement">
-    <span class="ad-label" data-i18n="adLabel">ADVERTISEMENT</span>
-    <span data-i18n="adText">Travel advertising space</span>
+<section id="countries">
+  <h2>١. الحدود بحسب الجهة</h2>
+  <p class="cap">كل بطاقة تعرض ما تنشره الجهة فعلاً. حين لا تذكر الصفحة المستخدمة بنداً (مثل حد الإفصاح النقدي)، يُكتب ذلك صراحةً ولا يُستنتج.</p>
+  <div class="toolbar">
+    <div>
+      <label for="q">بحث في النص</label>
+      <input id="q" type="search" placeholder="مثال: تبغ، نقود، أدوية، إفصاح">
+    </div>
+    <div>
+      <label for="cat">تصفية بالموضوع</label>
+      <select id="cat">
+        <option value="">كل المواضيع</option>
+        <option value="قيمة">حد الإعفاء القيمي</option>
+        <option value="تبغ">تبغ</option>
+        <option value="كحول">كحول</option>
+        <option value="نقود">نقود وإفصاح</option>
+        <option value="ممنوع">سلع ممنوعة</option>
+        <option value="مقيد">سلع مقيدة</option>
+        <option value="إلكترونيات">إلكترونيات</option>
+        <option value="أغذية">أغذية ونباتات وحيوانات</option>
+        <option value="أدوية">أدوية</option>
+      </select>
+    </div>
   </div>
+  <p class="meta" id="countLine"></p>
+  <div class="grid two" id="countryGrid"></div>
+</section>
 
-  <section class="stats" aria-label="Statistics">
-    <div class="stat"><strong id="statCountries">6</strong><span data-i18n="statCountries">Demo destinations</span></div>
-    <div class="stat"><strong id="statItems">18</strong><span data-i18n="statItems">Customs entries</span></div>
-    <div class="stat"><strong id="statRestricted">0</strong><span data-i18n="statRestricted">Restricted or banned</span></div>
-    <div class="stat"><strong id="statSaved">0</strong><span data-i18n="statSaved">Your saved items</span></div>
-  </section>
+<section id="compare">
+  <h2>٢. مقارنة سريعة</h2>
+  <p class="cap">القيم بعملة كل بلد كما وردت. لا تحويل تلقائياً؛ التحويل في الفاحص أدناه بسعر تُدخله أنت.</p>
+  <div class="card" style="padding:0;overflow:auto">
+    <table>
+      <thead><tr><th>الجهة</th><th>حد الإعفاء القيمي</th><th>عند التجاوز</th><th>إفصاح نقدي</th><th>تاريخ الصفحة</th></tr></thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </div>
+</section>
 
-  <section class="panel">
-    <h2 data-i18n="searchHeading">Find customs rules</h2>
-    <div class="controls">
-      <div class="field">
-        <label for="country" data-i18n="countryLabel">Destination country</label>
-        <select id="country">
-          <option value="all" data-i18n="allCountries">All demo countries</option>
-          <option value="EG">Egypt</option>
-          <option value="SA">Saudi Arabia</option>
-          <option value="AE">United Arab Emirates</option>
-          <option value="GB">United Kingdom</option>
-          <option value="US">United States</option>
-          <option value="TR">Turkey</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="statusFilter" data-i18n="statusLabel">Item status</label>
-        <select id="statusFilter">
-          <option value="all" data-i18n="allStatuses">All statuses</option>
-          <option value="allowed" data-i18n="allowed">Generally allowed</option>
-          <option value="restricted" data-i18n="restricted">Restricted</option>
-          <option value="banned" data-i18n="banned">Prohibited</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="searchInput" data-i18n="searchLabel">Search goods</label>
-        <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search gold, medicine, cash...">
-      </div>
-      <div class="field">
-        <label for="sortFilter" data-i18n="sortLabel">Sort results</label>
-        <select id="sortFilter">
-          <option value="name" data-i18n="sortName">Item name</option>
-          <option value="status" data-i18n="sortStatus">Restriction level</option>
-          <option value="country" data-i18n="sortCountry">Country</option>
-        </select>
-      </div>
-    </div>
-    <div class="country-info" id="countryInfo" data-i18n="countryInfo">Select a destination to see the sample customs information available for it.</div>
-    <div class="warning" id="generalWarning">
-      <strong data-i18n="importantWarning">Important travel warning</strong>
-      <span data-i18n="warningText">Rules can change without notice. This is an educational demonstration using illustrative data, not verified live government guidance. Confirm current rules with the destination's official customs authority before travelling.</span>
-    </div>
+<section id="check">
+  <h2>٣. مقارنة رقمية مع رقم منشور (حساب محلي)</h2>
+  <p class="cap">يضع رقمك مقابل الرقم المنشور للبند، ويعرض شروط الجهة نفسها. ليس قراراً جمركياً: لا يحدد قبول السلعة، ولا أي إعفاء ينطبق عليك، ولا يحسب رسوماً أو ضرائب.</p>
+  <div class="card">
     <div class="toolbar">
-      <p id="resultCount">18 entries</p>
-      <button class="secondary-btn" id="resetFilters" type="button" data-i18n="reset">Reset filters</button>
-    </div>
-    <div class="item-grid" id="itemsGrid" aria-live="polite"></div>
-    <p class="disclaimer" data-i18n="sourceDisclaimer">The embedded entries are illustrative examples. They do not establish current legal permissions, duty-free allowances or exemptions.</p>
-  </section>
-
-  <section class="panel">
-    <div class="toolbar">
-      <h2 data-i18n="savedHeading">My carrying list</h2>
-      <div class="actions">
-        <span id="savedCount" style="font-size:12px;color:var(--muted)">0 items</span>
-        <button class="remove-btn" id="clearSaved" type="button" data-i18n="clearAll">Clear all</button>
-      </div>
-    </div>
-    <div id="savedList" class="saved-list">
-      <div class="empty" data-i18n="emptySaved">You haven't saved any items yet. Add items from the customs results above.</div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2 data-i18n="calculatorHeading">Estimated import duty calculator</h2>
-    <p style="font-size:12px;color:var(--muted);margin-top:-8px" data-i18n="calculatorIntro">Estimate a simple duty amount using an entered item value and a hypothetical customs rate.</p>
-    <div class="calculator">
-      <div class="field">
-        <label for="itemValue" data-i18n="valueLabel">Declared item value</label>
-        <input type="number" id="itemValue" min="0" step="0.01" value="500" placeholder="500">
-      </div>
-      <div class="field">
-        <label for="dutyRate" data-i18n="rateLabel">Estimated duty rate (%)</label>
-        <input type="number" id="dutyRate" min="0" max="100" step="0.1" value="10" placeholder="10">
+      <div>
+        <label for="pick">الجهة</label>
+        <select id="pick"></select>
       </div>
       <div>
-        <button class="primary-btn" id="calculateDuty" type="button" style="width:100%" data-i18n="calculate">Calculate estimate</button>
+        <label for="val">قيمة البضاعة</label>
+        <input id="val" type="number" min="0" step="10" value="" placeholder="0">
+      </div>
+      <div>
+        <label for="rate">سعر الصرف للجنيه المصري (اختياري)</label>
+        <input id="rate" type="number" min="0" step="0.01" placeholder="١ وحدة = ؟ جنيه">
       </div>
     </div>
-    <div class="result" id="dutyResult" aria-live="polite">
-      <span data-i18n="estimatedDuty">Estimated duty</span>
-      <strong id="dutyAmount">50.00</strong>
-      <small id="dutyBreakdown">500.00 × 10% = 50.00</small>
-    </div>
-    <p class="disclaimer" data-i18n="calculatorDisclaimer">This is a mathematical estimate only. Actual customs charges may include VAT, excise tax, fees, exchange-rate adjustments and exemptions. Some goods may be prohibited regardless of their declared value.</p>
-  </section>
+    <div id="verdict" class="result unknown" aria-live="polite"></div>
+  </div>
+</section>
 
-  <section class="section">
-    <h2 data-i18n="howTitle">How to use</h2>
-    <div class="steps">
-      <div class="step"><p data-i18n="step1">Choose your destination country from the country selector.</p></div>
-      <div class="step"><p data-i18n="step2">Search for an item such as gold, foreign currency, medicine or electronics.</p></div>
-      <div class="step"><p data-i18n="step3">Filter by allowed, restricted or prohibited status and review the explanatory notes.</p></div>
-      <div class="step"><p data-i18n="step4">Save relevant items to your personal carrying list for quick reference.</p></div>
-      <div class="step"><p data-i18n="step5">Use the duty calculator to estimate a possible charge using your own rate.</p></div>
-      <div class="step"><p data-i18n="step6">Check the official government customs website before packing or crossing a border.</p></div>
+<section id="prep">
+  <h2>٤. قائمة قبل السفر</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:17px">افعلها قبل الحقيبة</h3>
+      <ul class="tight">
+        <li>احمل فواتير أو إثباتات سعر؛ قيمتها تحدد الحد والرسم، وفي السعودية وتركيا الإيصالات مطلوبة صراحةً.</li>
+        <li>راجع بند النقود: الإمارات تطلب إفصاحاً عند <span class="num">60,000</span> درهم أو ما يعادلها، والحدود في غيرها لم تُذكر في المصادر المستخدمة هنا.</li>
+        <li>الأدوية: بوصفة أو تقرير طبي بحسب البلد (مصر وتركيا تذكران ذلك صراحةً).</li>
+        <li>اللحوم والألبان: تركيا تمنع إحضارها كإرساليات شخصية.</li>
+        <li>الحيوانات: حدود وشهادات بيطرية (تركيا: قطتان/كلبان/طائران أو 10 أسماك).</li>
+        <li>السلع المحمية دولياً (مثل العاج): مصر تحظرها وفق اتفاقية CITES.</li>
+      </ul>
     </div>
-  </section>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:17px">لا تعتمد عليها</h3>
+      <ul class="tight">
+        <li>لا تفترض أن سلعة «شخصية» تلقائياً معفاة؛ الكمية والغرض يحددهما الموظف.</li>
+        <li>لا تجمع إعفاءك مع إعفاء مرافقك: المملكة المتحدة وألمانيا تمنعان الجمع صراحةً.</li>
+        <li>لا تفترض أن الرسوم على الزائد فقط: بريطانيا والولايات المتحدة وألمانيا تحسب على كامل القيمة عند التجاوز.</li>
+        <li>لا تفترض أن القاعدة واحدة في كل منفذ: قد تختلف بحسب المعبر وصفة المسافر.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <section class="section">
-    <h2 data-i18n="exampleTitle">Real example</h2>
-    <div class="example">
-      <p data-i18n="exampleIntro">Suppose a traveller declares a laptop valued at $800 and enters a hypothetical duty rate of 5%.</p>
-      <div class="example-grid">
-        <div class="example-box"><span data-i18n="exampleValue">Declared value</span><strong>$800</strong></div>
-        <div class="example-box"><span data-i18n="exampleRate">Illustrative rate</span><strong>5%</strong></div>
-        <div class="example-box"><span data-i18n="exampleDuty">Calculated duty</span><strong>$40</strong></div>
-      </div>
-      <p style="font-size:13px;color:var(--muted)" data-i18n="exampleFormula">Calculation: $800 × 0.05 = $40. This example does not represent an actual country's current laptop duty or personal baggage exemption.</p>
-    </div>
-  </section>
+<section id="cover">
+  <h2>٥. حدود التغطية</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><strong>مغطّى:</strong> حدود الإعفاء القيمي، التبغ، الكحول، الإفصاح النقدي (حيث تنشره الجهة)، والشروط التي تعلّق عليها الجهة كل رقم، لسبع جهات. أما قوائم الممنوع والمقيد فبالرابط الرسمي لكل جهة، دون نقلها.</li>
+      <li><strong>غير مغطّى:</strong> تصنيف سلعة بعينها أو رمزها الجمركي، ونسب الرسوم لكل بند، وقواعد الاستيراد التجاري، والاستيراد بالبريد أو الشحن السريع، وحدود الإفصاح النقدي حيث لم تذكرها الصفحة المستخدمة.</li>
+      <li><strong>فجوات معلنة:</strong> حدود التبغ والكحول في صفحة «الأمتعة» السعودية المستخدمة غير مذكورة؛ وحدود الإفصاح النقدي لم تُذكر في صفحات مصر وبريطانيا وألمانيا المستخدمة. هذه فجوات في المصدر، وليست إعفاءً.</li>
+      <li><strong>الولايات المتحدة:</strong> الأرقام المنشورة ($800 و$200) تخص المقيمين العائدين بأمتعة مصاحبة، وليست قاعدة عامة للزائر.</li>
+    </ul>
+  </div>
+</section>
 
-  <section class="section">
-    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
-    <div class="panel" style="padding:10px 20px">
-      <div class="faq-item">
-        <h3 data-i18n="q1">1. Are the customs rules updated in real time?</h3>
-        <p data-i18n="a1">No. This standalone offline version uses embedded demonstration data. It does not connect to government databases or monitor live regulatory changes.</p>
-      </div>
-      <div class="faq-item">
-        <h3 data-i18n="q2">2. Can I carry prescription medicine across borders?</h3>
-        <p data-i18n="a2">It depends on the destination, medicine ingredients, quantity and documentation. Check official rules and carry the original prescription and packaging where required.</p>
-      </div>
-      <div class="faq-item">
-        <h3 data-i18n="q3">3. Does the duty calculator show my exact customs bill?</h3>
-        <p data-i18n="a3">No. It calculates a simple percentage estimate. Actual charges depend on tariff classification, exemptions, taxes, valuation and local customs procedures.</p>
-      </div>
-      <div class="faq-item">
-        <h3 data-i18n="q4">4. Can I save my planned travel items?</h3>
-        <p data-i18n="a4">Yes. Select Add to my list on any item. Your choices are stored locally in your browser and remain available on the same device unless its site data is cleared.</p>
-      </div>
-      <div class="faq-item">
-        <h3 data-i18n="q5">5. Where should I confirm the official customs rules?</h3>
-        <p data-i18n="a5">Use the destination country's official customs authority, government travel guidance and relevant airport or border authority. Confirm rules shortly before departure.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 data-i18n="relatedTitle">Related tools</h2>
-    <div class="related">
-      <a href="gold-currency-monitor.html" data-i18n="related1">Travel and Visa Guides<span data-i18n="relatedDesc1">Explore travel documentation and entry requirements.</span></a>
-      <a href="immigration-directory.html" data-i18n="related2">Immigration Guides<span data-i18n="relatedDesc2">Explore legal relocation and visa pathways.</span></a>
-      <a href="energy-calculator.html" data-i18n="related3">Energy Price Tracker<span data-i18n="relatedDesc3">Explore changing energy and fuel costs.</span></a>
-      <a href="privacy-kit.html" data-i18n="related4">Digital Privacy Guides<span data-i18n="relatedDesc4">Review practical digital safety guidance.</span></a>
-    </div>
-  </section>
-</main>
+<section id="lic">
+  <h2>٦. الترخيص وإعادة الاستخدام</h2>
+  <p class="cap">حالة الترخيص كما وجدناها في الصفحة نفسها. حيث لا يوجد ترخيص مُتحقَّق، لم ننقل نصوصاً ولا قوائم: أخذنا الأرقام والتواريخ كوقائع، وصغناها بأسلوبنا، وأحلنا للرابط.</p>
+  <div class="card" style="padding:0;overflow:auto">
+    <table>
+      <thead><tr><th>المصدر</th><th>حالة الترخيص</th><th>ما استُخدم منه</th></tr></thead>
+      <tbody id="licBody"></tbody>
+    </table>
+  </div>
+  <p class="meta" style="margin-top:10px">المصدران الوحيدان بترخيص مُتحقَّق هنا هما صفحتا GOV.UK تحت Open Government Licence v3.0، ويُذكر ذلك مع كل رقم منقول منهما. الباقي حقوق محفوظة أو غير مُتحقَّقة، والتعامل معه بأرقام فقط.</p>
+</section>
 
 <footer>
-  <strong>Adawat</strong>
-  <p data-i18n="footerText">Free browser tools for everyday decisions.</p>
-  <span data-i18n="footerDisclaimer">Demonstration information only. Always consult official authorities for legal and customs requirements.</span>
+  نسخة مؤرخة <span class="num">2026-12-11</span>. ملف واحد مستقل، بلا مكتبات خارجية ولا خادم ولا مفاتيح.
+  الحدود تتغير؛ افتح رابط الجهة قبل الشحن أو السفر.
 </footer>
 
-<script>
-"use strict";
+</div>
 
-const countries = {
-  EG:{en:"Egypt",ar:"مصر",noticeEn:"Illustrative entries for Egypt. Verify declaration requirements and current allowances with the Egyptian Customs Authority.",noticeAr:"بيانات توضيحية لمصر. تحقق من متطلبات الإفصاح والحدود المسموح بها لدى مصلحة الجمارك المصرية."},
-  SA:{en:"Saudi Arabia",ar:"السعودية",noticeEn:"Illustrative entries for Saudi Arabia. Check current customs, ZATCA and relevant regulatory requirements.",noticeAr:"بيانات توضيحية للسعودية. تحقق من متطلبات الجمارك وهيئة الزكاة والضريبة والجمارك والجهات التنظيمية المختصة."},
-  AE:{en:"United Arab Emirates",ar:"الإمارات العربية المتحدة",noticeEn:"Illustrative entries for the UAE. Allowances and permits can vary by emirate and item.",noticeAr:"بيانات توضيحية للإمارات. قد تختلف الحدود المسموح بها والتصاريح حسب الإمارة ونوع السلعة."},
-  GB:{en:"United Kingdom",ar:"المملكة المتحدة",noticeEn:"Illustrative entries for the United Kingdom. Check current HMRC and border guidance.",noticeAr:"بيانات توضيحية للمملكة المتحدة. تحقق من الإرشادات الحالية لهيئة الضرائب والجمارك والحدود."},
-  US:{en:"United States",ar:"الولايات المتحدة",noticeEn:"Illustrative entries for the United States. Check CBP and relevant federal agency requirements.",noticeAr:"بيانات توضيحية للولايات المتحدة. تحقق من متطلبات الجمارك وحماية الحدود والجهات الفيدرالية المختصة."},
-  TR:{en:"Turkey",ar:"تركيا",noticeEn:"Illustrative entries for Turkey. Check current Turkish customs and airport rules.",noticeAr:"بيانات توضيحية لتركيا. تحقق من قواعد الجمارك والمطارات التركية الحالية."}
-};
+<script id="core">
+var VERIFIED = "2026-12-11";
 
-const entries = [
-{id:1,c:"EG",en:"Personal laptop",ar:"حاسوب محمول شخصي",cat:"Electronics",catAr:"إلكترونيات",s:"allowed",noteEn:"Personal-use devices may be subject to declaration and applicable allowances.",noteAr:"قد تخضع الأجهزة المخصصة للاستخدام الشخصي للإفصاح والحدود المسموح بها."},
-{id:2,c:"EG",en:"Gold jewellery",ar:"المجوهرات الذهبية",cat:"Precious metals",catAr:"معادن ثمينة",s:"restricted",noteEn:"Value, quantity, purpose and declaration requirements may apply.",noteAr:"قد تنطبق متطلبات تتعلق بالقيمة والكمية والغرض والإفصاح."},
-{id:3,c:"EG",en:"Foreign currency",ar:"العملات الأجنبية",cat:"Currency",catAr:"عملات",s:"restricted",noteEn:"Declaration thresholds and reporting rules may apply. Check current limits.",noteAr:"قد تنطبق حدود للإفصاح وقواعد للإبلاغ. تحقق من الحدود الحالية."},
-{id:4,c:"SA",en:"Prescription medicine",ar:"الأدوية الموصوفة طبياً",cat:"Medicine",catAr:"أدوية",s:"restricted",noteEn:"Some active ingredients require permits or medical documentation.",noteAr:"تتطلب بعض المواد الفعالة تصاريح أو مستندات طبية."},
-{id:5,c:"SA",en:"Electronic cigarettes",ar:"السجائر الإلكترونية",cat:"Personal goods",catAr:"مستلزمات شخصية",s:"restricted",noteEn:"Product type, quantity and applicable import regulations must be checked.",noteAr:"يجب التحقق من نوع المنتج والكمية ولوائح الاستيراد المعمول بها."},
-{id:6,c:"SA",en:"Narcotic substances",ar:"المواد المخدرة",cat:"Prohibited goods",catAr:"سلع محظورة",s:"banned",noteEn:"Illegal narcotics are prohibited. Certain controlled medicines have separate legal procedures.",noteAr:"المخدرات غير المشروعة محظورة. وتخضع بعض الأدوية الخاضعة للرقابة لإجراءات قانونية منفصلة."},
-{id:7,c:"AE",en:"Personal smartphone",ar:"هاتف ذكي شخصي",cat:"Electronics",catAr:"إلكترونيات",s:"allowed",noteEn:"Ordinary personal devices are generally carried subject to airline and security requirements.",noteAr:"يمكن عادة حمل الأجهزة الشخصية العادية مع الالتزام بمتطلبات شركة الطيران والأمن."},
-{id:8,c:"AE",en:"Large quantities of cash",ar:"مبالغ نقدية كبيرة",cat:"Currency",catAr:"عملات",s:"restricted",noteEn:"Declaration requirements apply above the relevant reporting threshold.",noteAr:"تسري متطلبات الإفصاح عند تجاوز حد الإبلاغ المعمول به."},
-{id:9,c:"AE",en:"Counterfeit goods",ar:"البضائع المقلدة",cat:"Commercial goods",catAr:"سلع تجارية",s:"banned",noteEn:"Counterfeit products can be detained or confiscated under applicable laws.",noteAr:"قد يتم احتجاز المنتجات المقلدة أو مصادرتها بموجب القوانين المعمول بها."},
-{id:10,c:"GB",en:"Personal clothing",ar:"الملابس الشخصية",cat:"Personal goods",catAr:"مستلزمات شخصية",s:"allowed",noteEn:"Personal belongings are generally permitted, subject to applicable declaration rules.",noteAr:"يُسمح عادة بالمقتنيات الشخصية مع مراعاة قواعد الإفصاح المعمول بها."},
-{id:11,c:"GB",en:"Meat and dairy products",ar:"منتجات اللحوم والألبان",cat:"Food",catAr:"أغذية",s:"restricted",noteEn:"Rules vary by origin, product and current animal-health restrictions.",noteAr:"تختلف القواعد حسب بلد المنشأ ونوع المنتج والقيود الصحية البيطرية الحالية."},
-{id:12,c:"GB",en:"Illegal firearms",ar:"الأسلحة النارية غير القانونية",cat:"Prohibited goods",catAr:"سلع محظورة",s:"banned",noteEn:"Possession and import are subject to strict legal controls and authorization.",noteAr:"تخضع الحيازة والاستيراد لضوابط قانونية صارمة وتصاريح خاصة."},
-{id:13,c:"US",en:"Personal camera",ar:"كاميرا شخصية",cat:"Electronics",catAr:"إلكترونيات",s:"allowed",noteEn:"Personal cameras are generally permitted subject to screening and airline rules.",noteAr:"يُسمح عادة بالكاميرات الشخصية مع مراعاة إجراءات التفتيش وقواعد الطيران."},
-{id:14,c:"US",en:"Fresh agricultural products",ar:"المنتجات الزراعية الطازجة",cat:"Food",catAr:"أغذية",s:"restricted",noteEn:"Agricultural items must be declared. Some products are prohibited based on origin.",noteAr:"يجب الإفصاح عن المنتجات الزراعية. وتُحظر بعض المنتجات حسب بلد المنشأ."},
-{id:15,c:"US",en:"Illegal controlled drugs",ar:"المخدرات الخاضعة للحظر القانوني",cat:"Prohibited goods",catAr:"سلع محظورة",s:"banned",noteEn:"Substances prohibited by federal law cannot be imported.",noteAr:"لا يجوز استيراد المواد المحظورة بموجب القانون الفيدرالي."},
-{id:16,c:"TR",en:"Personal tablet",ar:"جهاز لوحي شخصي",cat:"Electronics",catAr:"إلكترونيات",s:"allowed",noteEn:"Personal-use electronics may be carried subject to applicable passenger rules.",noteAr:"يمكن حمل الأجهزة الإلكترونية للاستخدام الشخصي وفق قواعد المسافرين المعمول بها."},
-{id:17,c:"TR",en:"Antique objects",ar:"القطع الأثرية القديمة",cat:"Cultural property",catAr:"ممتلكات ثقافية",s:"restricted",noteEn:"Cultural objects may require proof of ownership and export/import documentation.",noteAr:"قد تتطلب القطع الثقافية إثبات الملكية ومستندات التصدير والاستيراد."},
-{id:18,c:"TR",en:"Illegal narcotics",ar:"المخدرات غير المشروعة",cat:"Prohibited goods",catAr:"سلع محظورة",s:"banned",noteEn:"Illegal narcotic substances are prohibited and subject to severe penalties.",noteAr:"المواد المخدرة غير المشروعة محظورة وتخضع لعقوبات شديدة."}
+var COUNTRIES = [
+  {
+    id: "eg", name: "مصر", auth: "مصلحة الجمارك المصرية، قانون الجمارك 207 لسنة 2020 ولائحته (قرار وزير المالية 430 لسنة 2021)",
+    who: "القادمون للسياحة أو العبور، والمقيمون العائدون، بأمتعة مصاحبة.",
+    appliesWhen: "الرقم يخص الأشياء الجديدة الشخصية غير المعدة للاتجار. وللمشتريات من الأسواق الحرة داخل الدوائر الجمركية شروط مستقلة مذكورة في البطاقة.",
+    value: { amount: 15000, currency: "EGP", text: "15,000 جنيهاً مصرياً للأشياء الجديدة الشخصية، بشرط ألا تكون بقصد الاتجار." },
+    over: "excess", overText: "تنص الجهة على تحصيل الضريبة الجمركية وغيرها على ما يزيد عن حد الإعفاء.",
+    tobacco: "خرطوشة سجائر واحدة (200 سيجارة) أو 25 سيجاراً أو 200 جرام دخان.",
+    alcohol: "لتر واحد من المشروبات الروحية.",
+    cash: "الصفحة المستخدمة لا تذكر حداً للإفصاح النقدي.",
+    cashShort: null,
+    extra: "الأسواق الحرة: للسائح حتى 200 دولار خلال 48 ساعة من الوصول (بحد أقصى 3 لترات كحول وخرطوشتان)، وللمقيم العائد حتى 300 دولار (لتر وخرطوشتان). الإعفاء للسياح حتى 4 مرات في السنة وللمقيمين مرتين. الهواتف: حتى 5 أجهزة دون عرض على الجهات الرقابية، وتُسدد الرسوم إذا تجاوز إجمالي ما بحوزة الراكب حد الإعفاء.",
+    listNote: "الجهة تنشر قائمة ممنوعات وقائمة مقيدات، ولكل صنف مقيد جهة موافقة تحددها. لم ننقل القوائم هنا؛ افتح صفحة الركاب الرسمية لقراءتها كما هي.",
+    listLinks: [{ label: "صفحة الركاب: التعريفات والممنوع والمقيد", url: "https://customs.gov.eg/Legislations/TravelAndTourism?travelAndTourismId=1" }],
+    tags: ["قيمة", "تبغ", "كحول", "ممنوع", "مقيد", "إلكترونيات", "أغذية", "أدوية"],
+    source: { name: "مصلحة الجمارك المصرية، الركاب", url: "https://customs.gov.eg/Legislations/TravelAndTourism?travelAndTourismId=1", pageDate: "الصفحة لا تُظهر تاريخ تحديث" }
+  },
+  {
+    id: "ae", name: "الإمارات", auth: "الهيئة الاتحادية للهوية والجنسية والجمارك وأمن المنافذ (ICP) والمنصة الحكومية u.ae",
+    who: "المسافرون القادمون بأمتعة شخصية.",
+    appliesWhen: "يشترط أن تكون الكميات محدودة وغير تجارية، وألا يكون المسافر متكرر السفر بالبضائع أو من طاقم وسيلة النقل.",
+    value: { amount: 3000, currency: "AED", text: "3,000 درهم للهدايا والعطور والأمتعة الشخصية." },
+    over: "excess", overText: "تُفرض الرسوم على ما يزيد، وتُضاف ضريبة القيمة المضافة.",
+    tobacco: "200 سيجارة أو 50 سيجاراً أو 500 جرام من التبغ.",
+    alcohol: "4 لترات من المشروبات الكحولية، أو كرتونتا بيرة (24 علبة لكل كرتونة، بحد أقصى 355 مل للعلبة).",
+    cash: "إفصاح إلزامي عند 60,000 درهم أو ما يعادلها نقداً أو أدوات مالية أو معادن وأحجار كريمة، عبر ICP أو تطبيق «أفسح».",
+    cashShort: "60,000 درهم أو ما يعادلها",
+    extra: "أجهزة الاستخدام الشخصي معفاة (هاتف، حاسوب محمول، تلفاز واحد، كاميرا، آلات موسيقية محمولة، كرسي متحرك، أدوية للاستخدام الشخصي).",
+    listNote: "الجهة تنشر قائمة ممنوعات وقائمة مقيدات، ولكل صنف مقيد جهة اتحادية أو محلية تحددها. لم ننقل القوائم هنا؛ افتح صفحة التخليص الجمركي الرسمية.",
+    listLinks: [{ label: "u.ae: التخليص الجمركي والممنوع والمقيد", url: "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance" }],
+    tags: ["قيمة", "تبغ", "كحول", "نقود", "ممنوع", "مقيد", "إلكترونيات", "أغذية", "أدوية"],
+    source: { name: "u.ae: Customs clearance", url: "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance", pageDate: "27 أكتوبر 2026" }
+  },
+  {
+    id: "sa", name: "السعودية", auth: "هيئة الزكاة والضريبة والجمارك (ZATCA)، القانون الجمركي الموحد لدول الخليج المادة 103/ب",
+    who: "المسافرون حاملو الأمتعة الشخصية والهدايا.",
+    appliesWhen: "يشترط ألا تكون للأمتعة صفة تجارية، وإبراز الإيصالات، وألا يكون المسافر زائراً متكرراً، وألا تكون الأصناف ممنوعة أو مقيدة.",
+    value: { amount: 3000, currency: "SAR", text: "3,000 ريال للأمتعة الشخصية والهدايا." },
+    over: "excess", overText: "تُطبق الرسوم الجمركية وفق الجدول إذا لم تُستوفَ شروط الإعفاء.",
+    tobacco: "الصفحة المستخدمة لا تذكر حدوداً للتبغ.",
+    alcohol: "الصفحة المستخدمة لا تذكر حدوداً للمشروبات الكحولية.",
+    cash: "الصفحة المستخدمة لا تذكر حداً للإفصاح النقدي.",
+    cashShort: null,
+    extra: "إعفاء الأمتعة الشخصية والأجهزة المنزلية المستعملة: للمقيم بالخارج أو الأجنبي القادم لأول مرة للإقامة، مع إعادة الأصناف خلال ستة أشهر من الوصول، ولا يشمل السيارات.",
+    listNote: "الجهة تنشر قوائم الممنوع والمقيد على موقعها، ويشترط الإعفاء ألا يكون الصنف في تلك القوائم. لم ننقل القوائم هنا؛ افتح صفحة الأمتعة الرسمية.",
+    listLinks: [{ label: "ZATCA: لائحة الأمتعة", url: "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs-individual/Travel-pages/luggage.aspx" }],
+    tags: ["قيمة", "ممنوع", "مقيد"],
+    source: { name: "ZATCA: Regulations for Luggage", url: "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs-individual/Travel-pages/luggage.aspx", pageDate: "الصفحة لا تُظهر تاريخ تحديث" }
+  },
+  {
+    id: "uk", name: "المملكة المتحدة (إنجلترا واسكتلندا وويلز)", auth: "HM Revenue & Customs و Border Force، GOV.UK",
+    who: "القادمون من خارج المملكة المتحدة بأغراض شخصية أو كهدايا.",
+    appliesWhen: "يجب أن تحمل البضائع بنفسك وأن تستخدمها أو تقدمها هدية، ولا يمكن دمج إعفاء شخصين.",
+    value: { amount: 390, currency: "GBP", text: "390 جنيهاً إسترلينياً لبقية السلع (270 جنيهاً عند الوصول بطائرة أو قارب خاص)." },
+    over: "full", overText: "تنص الجهة على دفع الضرائب والرسوم على كامل قيمة الفئة المتجاوزة، لا على الزائد فقط.",
+    tobacco: "200 سيجارة أو 100 سيجاريلو أو 50 سيجاراً أو 250 جرام تبغ أو 200 عود تبغ مسخّن، من فئة واحدة.",
+    alcohol: "42 لتر بيرة أو سيدر، 18 لتر نبيذ، 4 لتر مشروبات روحية فوق 22 في المئة، و9 لتر حتى 22 في المئة.",
+    cash: "الصفحة المستخدمة لا تذكر حداً للإفصاح النقدي.",
+    cashShort: null,
+    extra: "50 مل من سوائل الفيب. لا إعفاء للكحول أو التبغ أو الفيب لمن هم دون 17 سنة.",
+    listNote: "الجهة تنشر صفحات مستقلة للبضائع الممنوعة والمقيدة وشروط إدخال الأغذية والنباتات والحيوانات. لم ننقل القوائم هنا؛ افتح دليل GOV.UK الرسمي.",
+    listLinks: [{ label: "GOV.UK: إدخال البضائع للاستعمال الشخصي", url: "https://www.gov.uk/bringing-goods-into-uk-personal-use" }],
+    tags: ["قيمة", "تبغ", "كحول", "ممنوع", "مقيد", "أغذية"],
+    source: { name: "GOV.UK: Bringing goods into the UK for personal use", url: "https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain", pageDate: "محتوى مفتوح بموجب Open Government Licence v3.0" }
+  },
+  {
+    id: "us", name: "الولايات المتحدة", auth: "U.S. Customs and Border Protection (CBP)",
+    who: "المقيمون الأمريكيون العائدون بأمتعة مصاحبة.",
+    appliesWhen: "الأرقام المنشورة في الصفحة المستخدمة تخص المقيم العائد؛ للزائر قواعد مختلفة على صفحة CBP المخصصة للزوار.",
+    value: { amount: 800, currency: "USD", text: "800 دولار للمقيم العائد من أي مكان غير الجزر الأمريكية، بأمتعة مصاحبة." },
+    over: "full", overText: "تنص الجهة على أن القيمة الكاملة تصبح خاضعة للرسم إذا تجاوزت الحد؛ لا يُخصم الحد.",
+    tobacco: "50 سيجارة و10 سيجار في إطار إعفاء 200 دولار فقط؛ الصفحة المستخدمة لا تنشر حداً مستقلاً للتبغ.",
+    alcohol: "لتران من المشروبات الكحولية ضمن إعفاء 800 دولار، أحدهما من منشأ دول الحوض الكاريبي.",
+    cash: "الصفحة المستخدمة لا تذكر حداً للإفصاح النقدي.",
+    cashShort: null,
+    extra: "200 دولار إذا كانت الغيبة أقل من 48 ساعة أو كانت الرحلة إحدى رحلات متعددة في 30 يوماً. 1,600 دولار عند العودة من الجزر الأمريكية (حتى 5 لترات كحول بشروط).",
+    listNote: "الجهة تنشر قواعد منفصلة للممنوع والمقيد والمنتجات الزراعية والأغذية. لم ننقل القوائم هنا؛ افتح صفحة «اعرف قبل أن تسافر» الرسمية.",
+    listLinks: [{ label: "CBP: Know Before You Visit", url: "https://www.cbp.gov/travel/international-visitors/know-before-you-visit" }],
+    tags: ["قيمة", "كحول", "ممنوع", "مقيد", "أغذية"],
+    source: { name: "CBP: Types of Exemptions", url: "https://www.cbp.gov/travel/international-visitors/kbyg/types-exemptions", pageDate: "آخر تعديل 6 مارس 2024" }
+  },
+  {
+    id: "de", name: "ألمانيا (قواعد الاتحاد الأوروبي)", auth: "Zoll (الجمارك الألمانية)، Reisefreimengen",
+    who: "القادمون إلى ألمانيا من خارج الاتحاد الأوروبي بأغراض شخصية أو كهدايا.",
+    appliesWhen: "يشترط حمل البضائع معك في نفس وسيلة النقل، وأن تكون للاستهلاك الشخصي أو هدية، ولا تُجمع حدود عدة مسافرين، وتُستخدم مرة واحدة في الرحلة.",
+    value: { amount: 430, currency: "EUR", text: "430 يورو جواً أو بحراً، و300 يورو براً، و175 يورو لمن هم دون 15 سنة." },
+    over: "full", overText: "تنص الجهة على استحقاق الرسوم على القيمة الكاملة للسلعة غير القابلة للتجزئة عند التجاوز، ومثالها الرسمي يوضح ذلك.",
+    tobacco: "200 سيجارة أو 100 سيجاريلو أو 50 سيجاراً أو 250 جرام تبغ، لمن هم في السابعة عشرة أو أكثر.",
+    alcohol: "لتر فوق 22 في المئة أو لتران حتى 22 في المئة، مع 4 لترات نبيذ غير فوار و16 لتر بيرة.",
+    cash: "الصفحة المستخدمة لا تذكر حداً للإفصاح النقدي.",
+    cashShort: null,
+    extra: "الأدوية بمقدار الحاجة الشخصية. البضائع المشحونة مسبقاً أو بالبريد لا تُعد محمولة معك.",
+    listNote: "الجهة تنشر صفحات للممنوعات والمقيدات (منها حماية الأنواع والمنتجات الحيوانية والنباتية). لم ننقل القوائم هنا؛ افتح صفحة Reisefreimengen الرسمية.",
+    listLinks: [{ label: "Zoll: Reisefreimengen", url: "https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Zoll-und-Steuern/Reisefreimengen/reisefreimengen_node.html" }],
+    tags: ["قيمة", "تبغ", "كحول", "ممنوع", "مقيد", "أغذية"],
+    source: { name: "Zoll online: Reisefreimengen", url: "https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Zoll-und-Steuern/Reisefreimengen/reisefreimengen_node.html", pageDate: "الصفحة لا تُظهر تاريخ تحديث" }
+  },
+  {
+    id: "tr", name: "تركيا", auth: "T.C. Ticaret Bakanlığı، قانون الجمارك 4458 والقرار 2009/15481 والملحق 9",
+    who: "المسافرون القادمون بأمتعة مصاحبة غير تجارية.",
+    appliesWhen: "إعفاء الهدايا لا يشمل المسافرين العابرين (ترانزيت)، والإعفاء من المعابر البرية محدود بعشر مرات شهرياً.",
+    value: { amount: 430, currency: "EUR", text: "430 يورو للهدايا والأغراض الشخصية، و150 يورو لمن هم دون 15 سنة." },
+    over: "flat", overText: "ضريبة موحدة للأصناف حتى 1,500 يورو: 30 في المئة من دول الاتحاد الأوروبي، و60 في المئة من غيرها، وتُضاف 20 في المئة لأصناف قائمة الضريبة الخاصة، بعد خصم مقدار الإعفاء.",
+    tobacco: "600 سيجارة أو 100 سيجاريلو أو 50 سيجاراً أو 250 جرام تبغ مقطع أو 250 جرام تبغ بايب، لمن هم في الثامنة عشرة أو أكثر.",
+    alcohol: "لتر فوق 22 في المئة أو لتران حتى 22 في المئة.",
+    cash: "الصفحة المستخدمة لا تذكر حداً للإفصاح النقدي.",
+    cashShort: null,
+    extra: "مستحضرات تجميل حتى 600 مل مع 5 أصناف عناية ومكياج؛ أغذية 1 كجم لكل من الشاي والقهوة والشوكولاتة. الهاتف المحمول: رسم إذن استخدام 54,258 ليرة تركية لعام 2026، وهاتف واحد لكل 3 سنوات تقويمية.",
+    listNote: "الجهة تنشر قواعد للممنوع والمقيد، ومنها منع إحضار اللحوم ومنتجات الألبان كإرساليات شخصية، وشروط للحيوانات المصاحبة. لم ننقل القوائم هنا؛ افتح صفحة إعفاءات المسافرين الرسمية.",
+    listLinks: [{ label: "Ticaret Bakanlığı: Yolcu Muafiyetleri", url: "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri" }],
+    tags: ["قيمة", "تبغ", "كحول", "ممنوع", "مقيد", "إلكترونيات", "أغذية", "أدوية"],
+    source: { name: "T.C. Ticaret Bakanlığı: Yolcu Muafiyetleri", url: "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri", pageDate: "3 مارس 2026" }
+  }
 ];
 
-const translations = {
-en:{
-brandSub:"FREE BROWSER TOOLS",headerNote:"Travel prepared. Cross borders informed.",eyebrow:"TRAVEL & CUSTOMS REFERENCE",title:"Customs Restrictions & Banned Items Tracker",intro:"Check common customs allowances, restricted goods and prohibited items before travelling. Search by destination, review warnings and organize what you plan to carry.",adLabel:"ADVERTISEMENT",adText:"Travel advertising space",statCountries:"Demo destinations",statItems:"Customs entries",statRestricted:"Restricted or banned",statSaved:"Your saved items",searchHeading:"Find customs rules",countryLabel:"Destination country",allCountries:"All demo countries",statusLabel:"Item status",allStatuses:"All statuses",allowed:"Generally allowed",restricted:"Restricted",banned:"Prohibited",searchLabel:"Search goods",searchPlaceholder:"Search gold, medicine, cash...",sortLabel:"Sort results",sortName:"Item name",sortStatus:"Restriction level",sortCountry:"Country",countryInfo:"Select a destination to see the sample customs information available for it.",importantWarning:"Important travel warning",warningText:"Rules can change without notice. This is an educational demonstration using illustrative data, not verified live government guidance. Confirm current rules with the destination's official customs authority before travelling.",reset:"Reset filters",sourceDisclaimer:"The embedded entries are illustrative examples. They do not establish current legal permissions, duty-free allowances or exemptions.",savedHeading:"My carrying list",clearAll:"Clear all",emptySaved:"You haven't saved any items yet. Add items from the customs results above.",calculatorHeading:"Estimated import duty calculator",calculatorIntro:"Estimate a simple duty amount using an entered item value and a hypothetical customs rate.",valueLabel:"Declared item value",rateLabel:"Estimated duty rate (%)",calculate:"Calculate estimate",estimatedDuty:"Estimated duty",calculatorDisclaimer:"This is a mathematical estimate only. Actual customs charges may include VAT, excise tax, fees, exchange-rate adjustments and exemptions. Some goods may be prohibited regardless of their declared value.",howTitle:"How to use",step1:"Choose your destination country from the country selector.",step2:"Search for an item such as gold, foreign currency, medicine or electronics.",step3:"Filter by allowed, restricted or prohibited status and review the explanatory notes.",step4:"Save relevant items to your personal carrying list for quick reference.",step5:"Use the duty calculator to estimate a possible charge using your own rate.",step6:"Check the official government customs website before packing or crossing a border.",exampleTitle:"Real example",exampleIntro:"Suppose a traveller declares a laptop valued at $800 and enters a hypothetical duty rate of 5%.",exampleValue:"Declared value",exampleRate:"Illustrative rate",exampleDuty:"Calculated duty",exampleFormula:"Calculation: $800 × 0.05 = $40. This example does not represent an actual country's current laptop duty or personal baggage exemption.",faqTitle:"Frequently asked questions",q1:"1. Are the customs rules updated in real time?",a1:"No. This standalone offline version uses embedded demonstration data. It does not connect to government databases or monitor live regulatory changes.",q2:"2. Can I carry prescription medicine across borders?",a2:"It depends on the destination, medicine ingredients, quantity and documentation. Check official rules and carry the original prescription and packaging where required.",q3:"3. Does the duty calculator show my exact customs bill?",a3:"No. It calculates a simple percentage estimate. Actual charges depend on tariff classification, exemptions, taxes, valuation and local customs procedures.",q4:"4. Can I save my planned travel items?",a4:"Yes. Select Add to my list on any item. Your choices are stored locally in your browser and remain available on the same device unless its site data is cleared.",q5:"5. Where should I confirm the official customs rules?",a5:"Use the destination country's official customs authority, government travel guidance and relevant airport or border authority. Confirm rules shortly before departure.",relatedTitle:"Related tools",related1:"Travel and Visa Guides",relatedDesc1:"Explore travel documentation and entry requirements.",related2:"Immigration Guides",relatedDesc2:"Explore legal relocation and visa pathways.",related3:"Energy Price Tracker",relatedDesc3:"Explore changing energy and fuel costs.",related4:"Digital Privacy Guides",relatedDesc4:"Review practical digital safety guidance.",footerText:"Free browser tools for everyday decisions.",footerDisclaimer:"Demonstration information only. Always consult official authorities for legal and customs requirements.",add:"Add to my list",added:"Saved",remove:"Remove",items:"items",entry:"entries",noResults:"No matching items. Try another search or filter.",countryPrefix:"Sample guidance for",allCountryInfo:"Showing illustrative customs entries from all six demo destinations.",calculateError:"Enter a valid non-negative value and a rate between 0 and 100.",savedEmpty:"Your list is empty.",updated:"Demo dataset timestamp",itemSaved:"Item saved to your carrying list.",itemRemoved:"Item removed from your carrying list.",clearConfirm:"Clear all saved items?",clearDone:"Your carrying list has been cleared.",noCountry:"Unknown destination"}
-,
-ar:{
-brandSub:"أدوات مجانية للمتصفح",headerNote:"استعد لرحلتك واعبر الحدود بمعلومات أوضح.",eyebrow:"مرجع السفر والجمارك",title:"متتبع القيود الجمركية والسلع المحظورة",intro:"تحقق من الإعفاءات الجمركية الشائعة والسلع المقيدة والمحظورة قبل السفر. ابحث حسب وجهتك وراجع التحذيرات ونظم الأغراض التي تخطط لحملها.",adLabel:"إعلان",adText:"مساحة إعلانية لخدمات السفر",statCountries:"وجهات تجريبية",statItems:"سجلات جمركية",statRestricted:"مقيد أو محظور",statSaved:"الأغراض المحفوظة",searchHeading:"ابحث عن القواعد الجمركية",countryLabel:"بلد الوجهة",allCountries:"كل الوجهات التجريبية",statusLabel:"حالة السلعة",allStatuses:"كل الحالات",allowed:"مسموح به عموماً",restricted:"مقيد",banned:"محظور",searchLabel:"ابحث عن السلع",searchPlaceholder:"ابحث عن الذهب أو الأدوية أو النقود...",sortLabel:"ترتيب النتائج",sortName:"اسم السلعة",sortStatus:"مستوى التقييد",sortCountry:"الدولة",countryInfo:"اختر وجهة لعرض المعلومات الجمركية التجريبية المتاحة عنها.",importantWarning:"تحذير مهم للمسافرين",warningText:"قد تتغير القواعد دون إشعار. هذه نسخة توضيحية تعليمية تستخدم بيانات افتراضية وليست إرشادات حكومية مباشرة تم التحقق منها. تأكد من القواعد الحالية لدى هيئة الجمارك الرسمية في وجهتك قبل السفر.",reset:"إعادة ضبط الفلاتر",sourceDisclaimer:"السجلات المضمنة أمثلة توضيحية، ولا تثبت الأذونات القانونية الحالية أو الإعفاءات أو حدود الأمتعة المعفاة من الرسوم.",savedHeading:"قائمة الأغراض التي سأحملها",clearAll:"مسح الكل",emptySaved:"لم تحفظ أي أغراض بعد. أضف أغراضاً من نتائج البحث الجمركي أعلاه.",calculatorHeading:"حاسبة تقديرية للرسوم الجمركية",calculatorIntro:"احسب رسوماً تقديرية بسيطة باستخدام قيمة السلعة ومعدل جمركي افتراضي.",valueLabel:"قيمة السلعة المعلنة",rateLabel:"معدل الرسوم التقديري (%)",calculate:"احسب التقدير",estimatedDuty:"الرسوم التقديرية",calculatorDisclaimer:"هذه نتيجة حسابية تقديرية فقط. قد تشمل الرسوم الفعلية ضريبة القيمة المضافة والضرائب الانتقائية والمصاريف وتعديلات سعر الصرف والإعفاءات. وقد تكون بعض السلع محظورة بغض النظر عن قيمتها المعلنة.",howTitle:"كيفية الاستخدام",step1:"اختر بلد وجهتك من قائمة الدول.",step2:"ابحث عن سلعة مثل الذهب أو العملات الأجنبية أو الأدوية أو الأجهزة الإلكترونية.",step3:"صفِّ النتائج حسب المسموح أو المقيد أو المحظور وراجع الملاحظات التوضيحية.",step4:"احفظ الأغراض ذات الصلة في قائمة الأمتعة الشخصية للرجوع إليها سريعاً.",step5:"استخدم حاسبة الرسوم لتقدير المبلغ المحتمل وفق المعدل الذي تدخله.",step6:"راجع الموقع الحكومي الرسمي للجمارك قبل تجهيز الأمتعة أو عبور الحدود.",exampleTitle:"مثال عملي",exampleIntro:"افترض أن مسافراً يعلن عن حاسوب محمول قيمته 800 دولار ويدخل معدل رسوم افتراضياً قدره 5%.",exampleValue:"القيمة المعلنة",exampleRate:"المعدل التوضيحي",exampleDuty:"الرسوم المحسوبة",exampleFormula:"الحساب: 800 دولار × 0.05 = 40 دولاراً. لا يمثل هذا المثال الرسوم الحالية الفعلية على الحواسيب المحمولة في أي دولة أو إعفاء الأمتعة الشخصية.",faqTitle:"الأسئلة الشائعة",q1:"1. هل يتم تحديث القواعد الجمركية في الوقت الفعلي؟",a1:"لا. تستخدم هذه النسخة المستقلة التي تعمل دون اتصال بيانات تجريبية مضمنة. ولا تتصل بقواعد بيانات حكومية أو تراقب التغييرات التنظيمية المباشرة.",q2:"2. هل يمكنني حمل الأدوية الموصوفة طبياً عبر الحدود؟",a2:"يعتمد ذلك على بلد الوجهة ومكونات الدواء والكمية والمستندات. راجع القواعد الرسمية واحمل الوصفة الطبية الأصلية والعبوة عند اشتراط ذلك.",q3:"3. هل تعرض الحاسبة فاتورة الجمارك الدقيقة؟",a3:"لا. تحسب الحاسبة نسبة مئوية تقديرية بسيطة. وتعتمد الرسوم الفعلية على تصنيف التعريفة والإعفاءات والضرائب والتقييم والإجراءات الجمركية المحلية.",q4:"4. هل يمكنني حفظ الأغراض التي أخطط للسفر بها؟",a4:"نعم. اختر إضافة إلى قائمتي على أي سلعة. تُحفظ اختياراتك محلياً في المتصفح وتظل متاحة على الجهاز نفسه ما لم يتم مسح بيانات الموقع.",q5:"5. أين يمكنني التأكد من القواعد الجمركية الرسمية؟",a5:"راجع هيئة الجمارك الرسمية في بلد الوجهة والإرشادات الحكومية للسفر والجهة المختصة بالمطار أو الحدود. تحقق من القواعد قبل موعد المغادرة بوقت قصير.",relatedTitle:"أدوات ذات صلة",related1:"أدلة السفر والتأشيرات",relatedDesc1:"استكشف وثائق السفر ومتطلبات الدخول.",related2:"أدلة الهجرة",relatedDesc2:"استكشف مسارات الانتقال القانوني والتأشيرات.",related3:"متتبع أسعار الطاقة",relatedDesc3:"تابع التغيرات في تكاليف الطاقة والوقود.",related4:"أدلة الخصوصية الرقمية",relatedDesc4:"راجع إرشادات عملية للأمان الرقمي.",footerText:"أدوات مجانية للمتصفح تساعدك في قراراتك اليومية.",footerDisclaimer:"معلومات توضيحية فقط. راجع الجهات الرسمية دائماً بشأن المتطلبات القانونية والجمركية.",add:"أضف إلى قائمتي",added:"تم الحفظ",remove:"إزالة",items:"أغراض",entry:"سجلات",noResults:"لا توجد أغراض مطابقة. جرب بحثاً أو تصفية أخرى.",countryPrefix:"إرشادات توضيحية عن",allCountryInfo:"تعرض القائمة سجلات جمركية توضيحية من الوجهات التجريبية الست.",calculateError:"أدخل قيمة صحيحة غير سالبة ومعدلاً يتراوح بين صفر و100.",savedEmpty:"قائمتك فارغة.",updated:"تاريخ بيانات العرض التجريبي",itemSaved:"تم حفظ السلعة في قائمة الأمتعة.",itemRemoved:"تمت إزالة السلعة من قائمة الأمتعة.",clearConfirm:"هل تريد مسح جميع الأغراض المحفوظة؟",clearDone:"تم مسح قائمة الأمتعة.",noCountry:"وجهة غير معروفة"}
-};
+var LICENSES = [
+  { name: "GOV.UK: Student visa, money you need", url: "https://www.gov.uk/student-visa/money", status: "verified", statusText: "Open Government Licence v3.0 (منصوص عليها في الصفحة)", used: "أرقام مبلغ الإعالة فقط، مع الإسناد." },
+  { name: "GOV.UK: Bringing goods into the UK", url: "https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain", status: "verified", statusText: "Open Government Licence v3.0 (منصوص عليها في الصفحة)", used: "أرقام الإعفاء فقط، مع الإسناد." },
+  { name: "مصلحة الجمارك المصرية", url: "https://customs.gov.eg/Legislations/TravelAndTourism?travelAndTourismId=1", status: "reserved", statusText: "جميع الحقوق محفوظة (منصوص عليها في الصفحة)", used: "أرقام وشروط فقط بصياغتنا، والقوائم بالرابط لا بالنقل." },
+  { name: "u.ae: Customs clearance", url: "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance", status: "reserved", statusText: "All rights reserved (منصوص عليها في الصفحة)", used: "أرقام وشروط فقط بصياغتنا، والقوائم بالرابط." },
+  { name: "ZATCA: Regulations for Luggage", url: "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs-individual/Travel-pages/luggage.aspx", status: "reserved", statusText: "All rights reserved (منصوص عليها في الصفحة)", used: "أرقام وشروط فقط بصياغتنا، والقوائم بالرابط." },
+  { name: "T.C. Ticaret Bakanlığı: Yolcu Muafiyetleri", url: "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri", status: "reserved", statusText: "Tüm Hakları Saklıdır (منصوص عليها في الصفحة)", used: "أرقام وشروط فقط بصياغتنا، والقوائم بالرابط." },
+  { name: "CBP: Types of Exemptions", url: "https://www.cbp.gov/travel/international-visitors/kbyg/types-exemptions", status: "unverified", statusText: "لا بيان ترخيص في الصفحة المستخدمة", used: "أرقام فقط بصياغتنا، والقوائم بالرابط." },
+  { name: "Zoll online: Reisefreimengen", url: "https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Zoll-und-Steuern/Reisefreimengen/reisefreimengen_node.html", status: "unverified", statusText: "لا بيان ترخيص في الصفحة المستخدمة", used: "أرقام فقط بصياغتنا، والقوائم بالرابط." }
+];
 
-let lang="en";
-let saved = new Set();
-const STORAGE_KEY="adawat_customs_carrying_list_v1";
-
-const $=id=>document.getElementById(id);
-const t=key=>translations[lang][key] || translations.en[key] || key;
-const isArabic=()=>lang==="ar";
-
-function loadSaved(){
-  try{
-    const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-    if(Array.isArray(data)) saved=new Set(data.filter(id=>entries.some(e=>e.id===id)));
-  }catch(e){saved=new Set();}
+/* ===== منطق نقي ===== */
+function parseAmount(v) {
+  if (v === "" || v === null || v === undefined) return NaN;
+  var n = Number(v);
+  return isFinite(n) && n >= 0 ? n : NaN;
 }
-function persistSaved(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify([...saved]));}
-  catch(e){console.warn("Local storage unavailable",e);}
-}
-function translatedItem(item){
+function allowanceVerdict(country, value) {
+  if (!country) return { ok: false, state: "unknown", message: "اختر جهة أولاً." };
+  var v = parseAmount(value);
+  if (!isFinite(v)) return { ok: false, state: "unknown", message: "أدخل قيمة رقمية صفراً أو أكثر." };
+  var limit = country.value.amount, cur = country.value.currency;
+  var fmt = function (n) { return Number(n).toLocaleString("en-US"); };
+  var state, head;
+  if (v <= limit) {
+    state = "ok";
+    head = "قيمتك (" + fmt(v) + " " + cur + ") أقل من الرقم المنشور لهذا البند (" + fmt(limit) + " " + cur + ") بفارق " + fmt(limit - v) + ".";
+  } else {
+    state = "bad";
+    head = "قيمتك (" + fmt(v) + " " + cur + ") أعلى من الرقم المنشور لهذا البند (" + fmt(limit) + " " + cur + ") بفارق " + fmt(v - limit) + ". " + country.overText;
+  }
   return {
-    name:isArabic()?item.ar:item.en,
-    category:isArabic()?item.catAr:item.cat,
-    note:isArabic()?item.noteAr:item.noteEn,
-    country:isArabic()?countries[item.c].ar:countries[item.c].en
+    ok: true, state: state, limit: limit, currency: cur, message: head,
+    scope: "هذه مقارنة رقمية فقط، وليست قراراً جمركياً: لا تحدد قبول السلعة، ولا تحدد أي إعفاء ينطبق عليك، ولا تحسب رسوماً أو ضرائب.",
+    conditions: country.appliesWhen
   };
 }
-function statusText(status){
-  return t(status);
+function convertToEGP(value, rate) {
+  var v = parseAmount(value), r = parseAmount(rate);
+  if (!isFinite(v) || !isFinite(r) || r <= 0) return null;
+  return v * r;
 }
-function renderStats(){
-  $("statCountries").textContent=Object.keys(countries).length;
-  $("statItems").textContent=entries.length;
-  $("statRestricted").textContent=entries.filter(e=>e.s!=="allowed").length;
-  $("statSaved").textContent=saved.size;
-  $("savedCount").textContent=saved.size+" "+t("items");
-}
-function renderCountryInfo(){
-  const c=$("country").value;
-  const box=$("countryInfo");
-  if(c==="all"){
-    box.textContent=t("allCountryInfo");
-  }else{
-    const country=countries[c];
-    box.textContent=t("countryPrefix")+" "+(isArabic()?country.ar:country.en)+": "+(isArabic()?country.noticeAr:country.noticeEn);
-  }
-}
-function renderItems(){
-  const country=$("country").value;
-  const status=$("statusFilter").value;
-  const query=$("searchInput").value.trim().toLowerCase();
-  const sort=$("sortFilter").value;
-  let filtered=entries.filter(item=>{
-    const tr=translatedItem(item);
-    const matchesCountry=country==="all"||item.c===country;
-    const matchesStatus=status==="all"||item.s===status;
-    const matchesQuery=!query||[item.en,item.ar,item.cat,item.catAr,item.noteEn,item.noteAr,tr.name,tr.category,tr.note,tr.country].join(" ").toLowerCase().includes(query);
-    return matchesCountry&&matchesStatus&&matchesQuery;
+function filterCountries(list, q, cat) {
+  var query = (q || "").trim().toLowerCase();
+  return list.filter(function (c) {
+    var okCat = !cat || c.tags.indexOf(cat) !== -1;
+    if (!okCat) return false;
+    if (!query) return true;
+    var hay = [c.name, c.auth, c.who, c.value.text, c.overText, c.tobacco, c.alcohol, c.cash, c.extra,
+               c.listNote, c.tags.join(" "), c.appliesWhen]
+              .join(" ").toLowerCase();
+    return hay.indexOf(query) !== -1;
   });
-  const order={banned:0,restricted:1,allowed:2};
-  filtered.sort((a,b)=>{
-    if(sort==="status")return order[a.s]-order[b.s]||translatedItem(a).name.localeCompare(translatedItem(b).name);
-    if(sort==="country")return translatedItem(a).country.localeCompare(translatedItem(b).country);
-    return translatedItem(a).name.localeCompare(translatedItem(b).name);
-  });
-  $("resultCount").textContent=filtered.length+" "+t("entry");
-  const grid=$("itemsGrid");
-  if(!filtered.length){
-    grid.innerHTML='<div class="empty">'+t("noResults")+'</div>';
-    return;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { COUNTRIES: COUNTRIES, LICENSES: LICENSES, allowanceVerdict: allowanceVerdict,
+                     convertToEGP: convertToEGP, filterCountries: filterCountries, parseAmount: parseAmount,
+                     VERIFIED: VERIFIED };
+}
+</script>
+
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function num(n) { return '<span class="num">' + Number(n).toLocaleString("en-US") + "</span>"; }
+
+  var grid = document.getElementById("countryGrid");
+  var cmpBody = document.getElementById("cmpBody");
+  var countLine = document.getElementById("countLine");
+
+  function cardHtml(c) {
+    return '<div class="card country">' +
+      "<h3>" + esc(c.name) + "</h3>" +
+      '<div class="auth">' + esc(c.auth) + "</div>" +
+      "<dl>" +
+      "<dt>من ينطبق عليه</dt><dd>" + esc(c.who) + "</dd>" +
+      "<dt>حد الإعفاء</dt><dd>" + esc(c.value.text) + "</dd>" +
+      "<dt>عند التجاوز</dt><dd>" + esc(c.overText) + "</dd>" +
+      "<dt>التبغ</dt><dd>" + esc(c.tobacco) + "</dd>" +
+      "<dt>الكحول</dt><dd>" + esc(c.alcohol) + "</dd>" +
+      "<dt>النقود</dt><dd>" + esc(c.cash) + "</dd>" +
+      "<dt>تفاصيل أخرى</dt><dd>" + esc(c.extra) + "</dd>" +
+      "<dt>القوائم الرسمية</dt><dd>" + esc(c.listNote) + "<div>" + c.listLinks.map(function (l) { return '<a class="src" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>"; }).join(" ") + "</div></dd>" +
+      "</dl>" +
+      '<a class="src" href="' + c.source.url + '" target="_blank" rel="noopener">' + esc(c.source.name) + " ↗</a>" +
+      '<div class="meta">تاريخ الجهة: ' + esc(c.source.pageDate) + ' · تحقق: <span class="num">' + VERIFIED + "</span></div>" +
+      '<div class="tagrow">' + c.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+      "</div>";
   }
-  grid.innerHTML=filtered.map(item=>{
-    const tr=translatedItem(item);
-    const savedNow=saved.has(item.id);
-    return `<article class="item">
-      <div class="item-top">
-        <h3>${escapeHTML(tr.name)}</h3>
-        <span class="status ${item.s}">${escapeHTML(statusText(item.s))}</span>
-      </div>
-      <p>${escapeHTML(tr.note)}</p>
-      <div class="item-bottom">
-        <span class="category">${escapeHTML(tr.category)} · ${escapeHTML(tr.country)}</span>
-        <button class="save-btn ${savedNow?"saved":""}" data-save="${item.id}" type="button">${savedNow?"✓ "+t("added"):"+ "+t("add")}</button>
-      </div>
-    </article>`;
-  }).join("");
-}
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-function renderSaved(){
-  const list=$("savedList");
-  const selected=entries.filter(item=>saved.has(item.id));
-  if(!selected.length){
-    list.innerHTML='<div class="empty">'+t("emptySaved")+'</div>';
-  }else{
-    list.innerHTML=selected.map(item=>{
-      const tr=translatedItem(item);
-      return `<div class="saved-row">
-        <div><strong>${escapeHTML(tr.name)}</strong><small>${escapeHTML(tr.country)} · ${escapeHTML(tr.category)} · ${escapeHTML(statusText(item.s))}</small></div>
-        <button class="remove-btn" data-remove="${item.id}" type="button">${t("remove")}</button>
-      </div>`;
+
+  function render() {
+    var q = document.getElementById("q").value;
+    var cat = document.getElementById("cat").value;
+    var list = filterCountries(COUNTRIES, q, cat);
+    grid.innerHTML = list.map(cardHtml).join("") ||
+      '<div class="card"><p style="margin:0">لا نتيجة مطابقة. جرّب كلمة أخرى أو أزل التصفية.</p></div>';
+    countLine.textContent = "يُعرض " + list.length + " من " + COUNTRIES.length + " جهة.";
+  }
+
+  function renderCompare() {
+    cmpBody.innerHTML = COUNTRIES.map(function (c) {
+      return "<tr><td><strong>" + esc(c.name) + "</strong></td>" +
+        "<td>" + num(c.value.amount) + " " + c.value.currency + "</td>" +
+        "<td>" + esc(c.over === "full" ? "على كامل القيمة" : c.over === "excess" ? "على الزائد" : "ضريبة موحدة بعد خصم الإعفاء") + "</td>" +
+        "<td>" + (c.cashShort ? esc(c.cashShort) : "غير مذكور في المصدر") + "</td>" +
+        "<td>" + esc(c.source.pageDate) + "</td></tr>";
     }).join("");
   }
-  renderStats();
-}
-function refresh(){
-  renderCountryInfo();
-  renderItems();
-  renderSaved();
-}
-function setLanguage(next){
-  lang=next;
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.dataset.i18n;
-    if(translations[lang][key]!==undefined)el.textContent=translations[lang][key];
+
+  var pick = document.getElementById("pick");
+  COUNTRIES.forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c.id;
+    o.textContent = c.name + " (" + c.value.currency + ")";
+    pick.appendChild(o);
   });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-    const key=el.dataset.i18nPlaceholder;
-    if(translations[lang][key]!==undefined)el.placeholder=translations[lang][key];
-  });
-  $("langToggle").textContent=lang==="en"?"العربية":"English";
-  $("country").options[0].textContent=t("allCountries");
-  $("statusFilter").options[0].textContent=t("allStatuses");
-  $("statusFilter").options[1].textContent=t("allowed");
-  $("statusFilter").options[2].textContent=t("restricted");
-  $("statusFilter").options[3].textContent=t("banned");
-  $("sortFilter").options[0].textContent=t("sortName");
-  $("sortFilter").options[1].textContent=t("sortStatus");
-  $("sortFilter").options[2].textContent=t("sortCountry");
-  renderStats();
-  refresh();
-  calculate();
-}
-function calculate(){
-  const value=Number($("itemValue").value);
-  const rate=Number($("dutyRate").value);
-  const result=$("dutyResult");
-  if(!Number.isFinite(value)||!Number.isFinite(rate)||value<0||rate<0||rate>100){
-    result.classList.add("danger");
-    $("dutyAmount").textContent="—";
-    $("dutyBreakdown").textContent=t("calculateError");
-    return;
+
+  function current() {
+    for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].id === pick.value) return COUNTRIES[i];
+    return null;
   }
-  result.classList.remove("danger");
-  const amount=value*rate/100;
-  const formatted=n=>n.toLocaleString(lang==="ar"?"ar-EG":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-  $("dutyAmount").textContent=formatted(amount);
-  $("dutyBreakdown").textContent=formatted(value)+" × "+rate+"% = "+formatted(amount);
-}
-
-$("langToggle").addEventListener("click",()=>setLanguage(lang==="en"?"ar":"en"));
-["country","statusFilter","sortFilter"].forEach(id=>$(id).addEventListener("change",refresh));
-$("searchInput").addEventListener("input",renderItems);
-
-$("itemsGrid").addEventListener("click",event=>{
-  const button=event.target.closest("[data-save]");
-  if(!button)return;
-  const id=Number(button.dataset.save);
-  if(saved.has(id)){
-    saved.delete(id);
-  }else{
-    saved.add(id);
-  }
-  persistSaved();
-  renderItems();
-  renderSaved();
-});
-$("savedList").addEventListener("click",event=>{
-  const button=event.target.closest("[data-remove]");
-  if(!button)return;
-  saved.delete(Number(button.dataset.remove));
-  persistSaved();
-  renderItems();
-  renderSaved();
-});
-$("clearSaved").addEventListener("click",()=>{
-  if(!saved.size)return;
-  if(confirm(t("clearConfirm"))){
-    saved.clear();
-    persistSaved();
-    refresh();
-  }
-});
-$("resetFilters").addEventListener("click",()=>{
-  $("country").value="all";
-  $("statusFilter").value="all";
-  $("searchInput").value="";
-  $("sortFilter").value="name";
-  refresh();
-});
-$("calculateDuty").addEventListener("click",calculate);
-$("itemValue").addEventListener("input",calculate);
-$("dutyRate").addEventListener("input",calculate);
-
-loadSaved();
-renderStats();
-refresh();
-calculate();
-
-</script>
-
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Adawat",
-  "applicationCategory":"TravelApplication",
-  "operatingSystem":"Any",
-  "description":"A free offline customs reference demonstration with country filters, travel item lists and an estimated duty calculator.",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {
-      "@type":"Question",
-      "name":"Are the customs rules updated in real time?",
-      "acceptedAnswer":{"@type":"Answer","text":"No. This standalone offline version uses embedded demonstration data. It does not connect to government databases or monitor live regulatory changes."}
-    },
-    {
-      "@type":"Question",
-      "name":"Can I carry prescription medicine across borders?",
-      "acceptedAnswer":{"@type":"Answer","text":"It depends on the destination, medicine ingredients, quantity and documentation. Check official rules and carry the original prescription and packaging where required."}
-    },
-    {
-      "@type":"Question",
-      "name":"Does the duty calculator show my exact customs bill?",
-      "acceptedAnswer":{"@type":"Answer","text":"No. It calculates a simple percentage estimate. Actual charges depend on tariff classification, exemptions, taxes, valuation and local customs procedures."}
-    },
-    {
-      "@type":"Question",
-      "name":"Can I save my planned travel items?",
-      "acceptedAnswer":{"@type":"Answer","text":"Yes. Select Add to my list on any item. Your choices are stored locally in your browser and remain available on the same device unless its site data is cleared."}
-    },
-    {
-      "@type":"Question",
-      "name":"Where should I confirm the official customs rules?",
-      "acceptedAnswer":{"@type":"Answer","text":"Use the destination country's official customs authority, government travel guidance and relevant airport or border authority. Confirm rules shortly before departure."}
+  function runCheck() {
+    var c = current();
+    var box = document.getElementById("verdict");
+    var r = allowanceVerdict(c, document.getElementById("val").value);
+    box.className = "result " + (r.state === "ok" ? "ok" : r.state === "bad" ? "bad" : "unknown");
+    var html = esc(r.message);
+    if (r.ok) {
+      html += '<div class="meta" style="color:inherit">' + esc(r.scope) + "</div>";
+      if (r.conditions) html += '<div class="meta" style="color:inherit">شروط الجهة لهذا الرقم: ' + esc(r.conditions) + "</div>";
+      var egp = convertToEGP(document.getElementById("val").value, document.getElementById("rate").value);
+      if (egp !== null) html += '<div class="meta" style="color:inherit">ما يعادل ' + num(Math.round(egp)) + " جنيه مصري بسعرك.</div>";
+      html += '<div class="meta" style="color:inherit">حد هذه الجهة: ' + num(r.limit) + " " + r.currency + ".</div>";
     }
-  ]
-}
+    box.innerHTML = html;
+  }
+
+  document.getElementById("q").addEventListener("input", render);
+  document.getElementById("cat").addEventListener("change", render);
+  document.getElementById("val").addEventListener("input", runCheck);
+  document.getElementById("rate").addEventListener("input", runCheck);
+  pick.addEventListener("change", runCheck);
+
+  var lb = document.getElementById("licBody");
+  LICENSES.forEach(function (l) {
+    var tr = document.createElement("tr");
+    var chip = l.status === "verified" ? "ok" : (l.status === "reserved" ? "closed" : "guidance");
+    tr.innerHTML = '<td><a class="src" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.name) + " ↗</a></td>" +
+      '<td><span class="chip ' + chip + '">' + esc(l.statusText) + "</span></td>" +
+      "<td>" + esc(l.used) + "</td>";
+    lb.appendChild(tr);
+  });
+
+  render();
+  renderCompare();
+  runCheck();
+})();
 </script>
 </body>
 </html>
