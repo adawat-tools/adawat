@@ -283,9 +283,9 @@
     var litres = galTotal * GAL_TO_L;
     var bottles = Math.ceil(litres / 5);
     $("#out").innerHTML =
-      '<div class="stat"><div class="n">' + fmt(galTotal, 1) + '</div><div class="k">' + esc(L.waterFor) + " (US gallons)</div>" +
-        '<div class="s">' + fmt(litres, 0) + " " + esc(L.litres) + " &middot; about " + bottles + " x " + esc(L.fiveLitre) + "</div></div>" +
-      '<div class="stat"><div class="n">' + fmt(p, 0) + '</div><div class="k">People counted</div><div class="s">' + fmt(days, 0) + " " + esc(L.daysCovered) + " target</div></div>" +
+      '<div class="stat"><div class="n">' + fmt(galTotal, 1) + '</div><div class="k">' + esc(L.waterFor) + " (جالون أمريكي)</div>" +
+        '<div class="s">' + fmt(litres, 0) + " " + esc(L.litres) + " &middot; حوالي " + bottles + " × " + esc(L.fiveLitre) + "</div></div>" +
+      '<div class="stat"><div class="n">' + fmt(p, 0) + '</div><div class="k">عدد الأفراد</div><div class="s">' + fmt(days, 0) + " " + esc(L.daysCovered) + " target</div></div>" +
       '<div class="stat"><div class="n">' + fmt(gal, 1) + '</div><div class="k">' + esc(L.perPerson) + '</div><div class="s">' + (gal === 1 ? "الرقم المنشور من Ready.gov" : "رقمك انت، مش الرقم المنشور") + "</div></div>";
     $("#calcNote").textContent = L.calc + (p === 0 ? " " + L.noPeople : "");
   }
@@ -311,7 +311,7 @@
       '<div class="big">' +
         '<div class="stat"><div class="n">' + fmt(personDays, 1) + '</div><div class="k">' + esc(L.food) + " (" + esc(L.personDays) + ")</div>" +
           '<div class="s">' + fmt(total, 0) + " حصة مقسومة على " + fmt(p, 0) + " people</div></div>" +
-        '<div class="stat"><div class="n">' + fmt(days, 0) + '</div><div class="k">Your target, in days</div></div>' +
+        '<div class="stat"><div class="n">' + fmt(days, 0) + '</div><div class="k">هدفك، بالأيام</div></div>' +
         '<div class="stat"><div class="n">' + (gap > 0 ? fmt(gap, 1) : "0") + '</div><div class="k">' + esc(L.needMore) + "</div>" +
           '<div class="s">' + (gap > 0 ? "ده عدّ لحصصك انت، مش تقييم سعرات." : "حصصك بتغطي الهدف. ده مش مقياس رسمي.") + "</div></div>" +
       "</div>";
@@ -323,7 +323,7 @@
       return '<label><input type="checkbox" data-kit="' + k.id + '"' + (state.kit[k.id] ? " checked" : "") + "><span>" + esc(k.t) + "</span></label>";
     }).join("");
     $("#kitOut").innerHTML = '<div class="big"><div class="stat"><div class="n">' + done + " / " + KIT.length + '</div><div class="k">' + esc(L.kitDone) +
-      '</div><div class="s">' + Math.round((done / KIT.length) * 100) + "% of the published list</div></div></div>";
+      '</div><div class="s">' + Math.round((done / KIT.length) * 100) + "٪ من القائمة المنشورة</div></div></div>";
   }
 
   function sync(){
