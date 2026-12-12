@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 18:59 (توقيت القاهرة)",
+ "updated": "2026-12-12 07:02 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -10,6 +10,18 @@
   "kept": 19
  },
  "jobs": [
+  {
+   "t": "Director, Customer Services",
+   "co": "Elation Health",
+   "cat": "customer support",
+   "type": "عن بُعد",
+   "loc": "Worldwide",
+   "sal": "",
+   "d": "2026-12-11T00:20:21+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-director-customer-services-elation-health-1138858",
+   "x": "Our team is committed to enhancing physician and patient quality of life through Elation Health, a SaaS cloud-based clinical platform. Since inception, we’ve been focused on exceptional customer experience that delights…",
+   "s": "RemoteOK"
+  },
   {
    "t": "Business Operations & Admin Coordinator",
    "co": "D2B",
@@ -164,18 +176,6 @@
    "d": "2026-12-08T15:23:45+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-entry-level-market-specialist-full-training-provide-hillside-assets-limited-1138770",
    "x": "Apply URL* https://hillside-assets.com/work/remoteok HILLSIDE ASSETS LIMITED is an international company working with digital assets, market research, and data-driven trading solutions. We are building a team of speciali…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Client Executive",
-   "co": "Clarium",
-   "cat": "saas, sys admin, consulting",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-07T16:00:06+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-client-executive-clarium-1138717",
-   "x": "Why Clarium? The healthcare industry overspends on its supply chain by over $25B each year, the result of fragmented data, inefficient workflows, and wasted supplies. Clarium is fixing that. Our AI-powered platform, Astr…",
    "s": "RemoteOK"
   },
   {
