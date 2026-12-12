@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوزن الحجمي للشحن — حاسبات</title>
+<meta name="description" content="حاسبة الوزن الحجمي للكرتونة والوزن اللي شركة الشحن هتحاسبك عليه، وتكلفة تقديرية.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/volumetric-weight.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صندوق الأدوات">
+<meta property="og:title" content="الوزن الحجمي للشحن — حاسبات">
+<meta property="og:description" content="حاسبة الوزن الحجمي للكرتونة والوزن اللي شركة الشحن هتحاسبك عليه، وتكلفة تقديرية.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/calculators/volumetric-weight.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "الوزن الحجمي للشحن", "description": "حاسبة الوزن الحجمي للكرتونة والوزن اللي شركة الشحن هتحاسبك عليه، وتكلفة تقديرية.", "url": "https://adawat-tools.github.io/adawat/calculators/volumetric-weight.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "صندوق الأدوات", "url": "https://adawat-tools.github.io/adawat/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / الوزن الحجمي للشحن</div>
+  <h1>الوزن الحجمي للشحن</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">شركات الشحن بتحاسب على أكبر وزن: الفعلي أو الحجمي. الأداة تحسب الاتنين وتقولك الفرق وتكلفة الشحن التقديرية.</p>
+<div class="grid">
+<div><label>الطول (سم)</label><input id="l" type="number" value="40" min="0"></div>
+<div><label>العرض (سم)</label><input id="w" type="number" value="30" min="0"></div>
+<div><label>الارتفاع (سم)</label><input id="h" type="number" value="25" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>الوزن الفعلي (كجم)</label><input id="kg" type="number" value="3" step="0.1" min="0"></div>
+<div><label>معامل الشركة</label><select id="div"><option value="6000">6000 (شائع للشحن الجوي)</option><option value="5000">5000 (شحن سريع)</option><option value="4000">4000 (بعض شركات الطرود)</option></select></div>
+<div><label>سعر الكيلو (جنيه) — اختياري</label><input id="rate" type="number" value="0" step="0.01" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>أدوات قريبة</h2>
+<ul class="hub"><li><a href="installments-vs-cash.html"><b>التقسيط مقابل الكاش</b><span>حاسبة تكلفة التقسيط: الإجمالي المدفوع، الزيادة عن الكاش، والنسبة السنوية التقريبية.</span></a></li>
+<li><a href="quick-maintenance.html"><b>صيانة سريعة للأجهزة</b><span>خطوات أولى للتعامل مع أعطال التكييف والتلاجة والغسالة والسخان، ومتى توقف وتكلم فني.</span></a></li>
+<li><a href="savings-goal.html"><b>حاسبة هدف التمويل</b><span>حاسبة تقولك توصل لمبلغ معين في كام شهر، أو توفر كام شهريًا عشان توصل في مدة محددة.</span></a></li></ul>
+</div>
+<p class="note">معامل القسمة بيختلف من شركة لشركة (4000 أو 5000 أو 6000)، والأداة بتستخدم المعامل اللي تختاره. اسأل شركتك عن معاملها الفعلي قبل ما تعتمد على الرقم.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const l=+$('l').value||0, w=+$('w').value||0, h=+$('h').value||0;
+  const kg=+$('kg').value||0, div=+$('div').value||6000, rate=+$('rate').value||0;
+  const vol=l*w*h/div;
+  const charge=Math.max(kg,vol);
+  const diff=vol-kg;
+  const cost=charge*rate;
+  $('o').innerHTML=`
+   <div>الوزن اللي هيتحسب عليك</div>
+   <div class="big">${nf2(charge)} كجم</div>
+   <div style="margin-top:6px">${diff>0?'الوزن الحجمي أكبر من الفعلي بـ'+nf2(diff)+' كجم، فشركة الشحن هتحاسبك على الحجم.':'الوزن الفعلي أكبر من الحجمي، فالحساب على الفعلي.'}</div>
+   <table>
+    <tr><th>البند</th><th>القيمة</th></tr>
+    <tr><td>الحجم (سم³)</td><td>${nf(l*w*h)}</td></tr>
+    <tr><td>الوزن الحجمي</td><td>${nf2(vol)} كجم</td></tr>
+    <tr><td>الوزن الفعلي</td><td>${nf2(kg)} كجم</td></tr>
+    <tr><td>الوزن المحتسب</td><td>${nf2(charge)} كجم</td></tr>
+    ${rate>0?`<tr><td>تكلفة الشحن التقديرية</td><td>${nf2(cost)} جنيه</td></tr>`:''}
+   </table>
+   <div style="margin-top:12px">لو تقدر تصغّر الكرتونة ${nf2(diff>0?((vol-kg)/vol*100):0)}% من الحجم، الوزن المحتسب ينزل للوزن الفعلي وتوفر فرق الشحن.</div>`;
+}
+['l','w','h','kg','div','rate'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

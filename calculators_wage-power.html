@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قوة راتبك الشرائية — حاسبات</title>
+<meta name="description" content="حاسبة تقارن زيادة راتبك بالتضخم وتقولك قوتك الشرائية زادت ولا قلت.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/wage-power.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صندوق الأدوات">
+<meta property="og:title" content="قوة راتبك الشرائية — حاسبات">
+<meta property="og:description" content="حاسبة تقارن زيادة راتبك بالتضخم وتقولك قوتك الشرائية زادت ولا قلت.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/calculators/wage-power.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "قوة راتبك الشرائية", "description": "حاسبة تقارن زيادة راتبك بالتضخم وتقولك قوتك الشرائية زادت ولا قلت.", "url": "https://adawat-tools.github.io/adawat/calculators/wage-power.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "صندوق الأدوات", "url": "https://adawat-tools.github.io/adawat/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / قوة راتبك الشرائية</div>
+  <h1>قوة راتبك الشرائية</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">أدخل راتبك في سنة وراتبك دلوقتي ومتوسط التضخم، والأداة تقولك الراتب المكافئ، والفرق بين الزيادة اللي خدتها والزيادة اللي كان لازم تاخدها.</p>
+<div class="grid">
+<div><label>راتبك في سنة البداية</label><input id="s0" type="number" value="8000" min="0"></div>
+<div><label>سنة البداية</label><input id="y0" type="number" value="2019" min="1990" max="2100"></div>
+<div><label>راتبك دلوقتي</label><input id="s1" type="number" value="20000" min="0"></div>
+<div><label>السنة الحالية</label><input id="y1" type="number" value="2026" min="1990" max="2100"></div>
+<div><label>متوسط التضخم السنوي (%)</label><input id="i" type="number" value="20" step="0.1" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>أدوات قريبة</h2>
+<ul class="hub"><li><a href="paid-alternatives.html"><b>بدائل مجانية للبرامج المدفوعة</b><span>دليل بدائل مجانية ومفتوحة المصدر لأشهر البرامج والاشتراكات المدفوعة، مع بحث وفلترة بالفئة.</span></a></li>
+<li><a href="ship-checklist.html"><b>قايمة فحص قبل الشحن</b><span>قايمة أسئلة جاهزة قبل شحن أو استيراد أي حاجة، على حسب نوع الشحنة.</span></a></li>
+<li><a href="price-discount.html"><b>سعر البيع والخصم</b><span>حاسبة تحدد السعر قبل الخصم اللي يحافظ على هامش ربحك، وأقصى خصم ممكن من غير خسارة.</span></a></li></ul>
+</div>
+<p class="note">المعادلة: الراتب المكافئ = راتب البداية × (1 + التضخم)<sup>عدد السنين</sup>. المتوسط اللي بتدخله هو اللي بيحدد النتيجة، والأرقام الرسمية بتختلف من سنة لسنة.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const s0=+$('s0').value||0, s1=+$('s1').value||0;
+  const y0=+$('y0').value||0, y1=+$('y1').value||0, i=(+$('i').value||0)/100;
+  const yrs=Math.max(0,y1-y0);
+  const raisePct=s0>0?((s1-s0)/s0*100):0;
+  const need=s0*Math.pow(1+i,yrs), needPct=s0>0?((need-s0)/s0*100):0;
+  const realNow=s1/Math.pow(1+i,yrs);
+  const realChange=s0>0?((realNow-s0)/s0*100):0;
+  const gap=need-s1;
+  $('o').innerHTML=`
+   <div>راتبك الحالي بالقوة الشرائية لسنة ${y0}</div>
+   <div class="big">${nf(realNow)}</div>
+   <div style="margin-top:6px">يعني قوتك الشرائية ${realChange>=0?'زادت':'قلّت'} بنسبة ${nf2(Math.abs(realChange))}% عن ${y0}.</div>
+   <table>
+    <tr><th>البند</th><th>القيمة</th></tr>
+    <tr><td>الزيادة اللي خدتها</td><td>${nf2(raisePct)}%</td></tr>
+    <tr><td>الزيادة المطلوبة لتغطية التضخم</td><td>${nf2(needPct)}%</td></tr>
+    <tr><td>الراتب المكافئ لراتب ${y0}</td><td>${nf(need)}</td></tr>
+    <tr><td>${gap>0?'الناقص':'الزيادة عن المطلوب'}</td><td>${nf(Math.abs(gap))}</td></tr>
+   </table>
+   <div style="margin-top:12px">${gap>0?'عشان ترجع لنفس القوة الشرائية بتاعة '+y0+'، راتبك لازم يزيد '+nf(gap)+' جنيه.':'راتبك سبق التضخم بـ'+nf(-gap)+' جنيه.'}</div>`;
+}
+['s0','s1','y0','y1','i'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

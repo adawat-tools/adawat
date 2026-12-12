@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمع بنود عرض السعر — حاسبات</title>
+<meta name="description" content="حاسبة تجمع بنود عرض السعر مع الخصم والضريبة والمقدم والباقي.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/quote-total.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صندوق الأدوات">
+<meta property="og:title" content="جمع بنود عرض السعر — حاسبات">
+<meta property="og:description" content="حاسبة تجمع بنود عرض السعر مع الخصم والضريبة والمقدم والباقي.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/calculators/quote-total.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "جمع بنود عرض السعر", "description": "حاسبة تجمع بنود عرض السعر مع الخصم والضريبة والمقدم والباقي.", "url": "https://adawat-tools.github.io/adawat/calculators/quote-total.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "صندوق الأدوات", "url": "https://adawat-tools.github.io/adawat/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / جمع بنود عرض السعر</div>
+  <h1>جمع بنود عرض السعر</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">اكتب البنود والكميات والأسعار، والأداة تجمع الإجمالي وتحسب الخصم والضريبة والمقدم والباقي اللي على العميل.</p>
+<div class="grid" style="grid-template-columns:2fr 1fr 1fr">
+<div><label>البند 1</label><input id="d1" type="text" value="تصميم 3 بوستات"></div>
+<div><label>الكمية</label><input id="q1" type="number" value="1" min="0" step="any"></div>
+<div><label>السعر</label><input id="r1" type="number" value="1200" min="0"></div>
+<div><label>البند 2</label><input id="d2" type="text" value="كتابة كابشن"></div>
+<div><label>الكمية</label><input id="q2" type="number" value="3" min="0" step="any"></div>
+<div><label>السعر</label><input id="r2" type="number" value="200" min="0"></div>
+<div><label>البند 3</label><input id="d3" type="text" value=""></div>
+<div><label>الكمية</label><input id="q3" type="number" value="0" min="0" step="any"></div>
+<div><label>السعر</label><input id="r3" type="number" value="0" min="0"></div>
+<div><label>البند 4</label><input id="d4" type="text" value=""></div>
+<div><label>الكمية</label><input id="q4" type="number" value="0" min="0" step="any"></div>
+<div><label>السعر</label><input id="r4" type="number" value="0" min="0"></div>
+<div><label>البند 5</label><input id="d5" type="text" value=""></div>
+<div><label>الكمية</label><input id="q5" type="number" value="0" min="0" step="any"></div>
+<div><label>السعر</label><input id="r5" type="number" value="0" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>خصم (%)</label><input id="disc" type="number" value="0" step="0.1" min="0" max="100"></div>
+<div><label>ضريبة (%)</label><input id="vat" type="number" value="0" step="0.1" min="0"></div>
+<div><label>مقدم مدفوع (%)</label><input id="dep" type="number" value="50" step="1" min="0" max="100"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>أدوات قريبة</h2>
+<ul class="hub"><li><a href="inflation-erosion.html"><b>تآكل المدخرات بالتضخم</b><span>حاسبة توضح القوة الشرائية الحقيقية لمبلغ بعد عدد سنين عند معدل تضخم معين.</span></a></li>
+<li><a href="debt-payoff.html"><b>خطة سداد الديون</b><span>حاسبة سداد ديون متعددة بترتيب كرة الثلج أو الانهيار، بعدد الشهور وإجمالي الفوايد.</span></a></li>
+<li><a href="salary-elsewhere.html"><b>راتبك في مكان تاني</b><span>حاسبة الراتب المكافئ بين مكانين حسب فرق تكلفة المعيشة.</span></a></li></ul>
+</div>
+<p class="note">الأداة بتجمع أرقامك بس. الأسعار لازم تيجي من كارت الأسعار المعتمد، وأي ضريبة أو خصم بتتفق عليه مع العميل لازم يبان مكتوب في العرض.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const rows=[];
+  for(let i=1;i<=5;i++){
+    const d=($('d'+i).value||'').trim(), q=+$('q'+i).value||0, r=+$('r'+i).value||0;
+    if(q>0&&r>0) rows.push({d:d||('بند '+i), q:q, r:r, t:q*r});
+  }
+  const sub=rows.reduce((s,x)=>s+x.t,0);
+  const disc=(+$('disc').value||0)/100, vat=(+$('vat').value||0)/100, dep=(+$('dep').value||0)/100;
+  const discAmt=sub*disc, after=sub-discAmt, vatAmt=after*vat, total=after+vatAmt;
+  const deposit=total*dep, rest=total-deposit;
+  $('o').innerHTML=`
+   <div>إجمالي عرض السعر</div>
+   <div class="big">${nf2(total)}</div>
+   <div style="margin-top:6px">${nf(rows.length)} بند، والمقدم ${nf2(dep*100)}% = ${nf2(deposit)} جنيه، والباقي ${nf2(rest)}.</div>
+   <table>
+    <tr><th>البند</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>
+    ${rows.map(x=>`<tr><td>${x.d}</td><td>${nf2(x.q)}</td><td>${nf2(x.r)}</td><td>${nf2(x.t)}</td></tr>`).join('')}
+    <tr><td colspan="3">المجموع قبل الخصم</td><td>${nf2(sub)}</td></tr>
+    <tr><td colspan="3">الخصم ${nf2(disc*100)}%</td><td>${discAmt>0?'-':''}${nf2(discAmt)}</td></tr>
+    <tr><td colspan="3">الضريبة ${nf2(vat*100)}%</td><td>${nf2(vatAmt)}</td></tr>
+    <tr><td colspan="3"><b>الإجمالي</b></td><td><b>${nf2(total)}</b></td></tr>
+   </table>`;
+}
+for(let i=1;i<=5;i++){['d','q','r'].forEach(p=>$(p+i).addEventListener('input',calc));}
+['disc','vat','dep'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

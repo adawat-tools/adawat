@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرصد إعلانات تعثر الشركات — لقطة من سجلات رسمية</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6f4ee;color:#1a1915;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:1140px;margin:0 auto;padding:26px 18px 60px}
+.hero{background:linear-gradient(155deg,#123c2f 0%,#0b241c 100%);color:#f5f2e7;border-radius:18px;padding:26px 24px 24px}
+.kicker{font-size:13px;color:#b8cdc0;letter-spacing:.01em}
+h1{font-size:29px;margin:6px 0 8px;line-height:1.4;font-weight:800}
+.lede{margin:0 0 16px;color:#dfe7dd;max-width:74ch;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip--warn{background:#f2c469;color:#3a2900;border-color:#f2c469;font-weight:800}
+.panel{background:#fff;border:1px solid #e3ddce;border-radius:16px;padding:20px 22px;margin-top:18px}
+.panel--note{background:#fffaf0;border-color:#ecd9ae}
+.panel--warn{background:#fff5f1;border-color:#efcfc2}
+h2{font-size:19px;margin:0 0 10px;font-weight:800}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-inline-start:22px}
+li{margin:0 0 6px}
+.muted{color:#6d685e;font-size:14px}
+.small{font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid #ddd6c5;border-radius:10px;overflow:hidden;background:#fbf9f3}
+.seg button{border:0;background:transparent;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:#4a463d}
+.seg button+button{border-inline-start:1px solid #e6e0d0}
+.seg button.on{background:#123c2f;color:#fff;font-weight:700}
+.tablewrap{overflow:auto;max-height:none;border:1px solid #ece6d7;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px;border-bottom:1px solid #f0ebdd;text-align:start;vertical-align:middle}
+thead th{background:#faf7ee;font-weight:800;color:#3c3a32;position:sticky;top:0;z-index:2;white-space:nowrap}
+tbody tr:hover{background:#fcfaf3}
+tbody tr.sel{background:#eef5f0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.up{color:#a5330a;font-weight:700}
+.down{color:#0b6b46;font-weight:700}
+.flat{color:#6d685e}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;background:#eef2ec;color:#2c5545;border:1px solid #d9e4dc}
+.tag--us{background:#eef1f8;color:#2b3f6b;border-color:#d6dcee}
+a{color:#0f5f45}
+a:hover{color:#0a4230}
+.chart{margin-top:14px;border:1px solid #ece6d7;border-radius:12px;padding:12px;background:#fdfcf8;min-height:60px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap{font-size:13px;color:#6d685e;margin-top:6px}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;margin:6px 0 14px}
+label{display:block;font-size:13px;color:#4c483f;margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:8px 10px;border:1px solid #d9d2c1;border-radius:9px;font:inherit;font-size:14.5px;background:#fff;color:#1a1915}
+input:focus,select:focus{outline:2px solid #9dc4b2;outline-offset:1px}
+button.btn{font:inherit;font-size:14.5px;padding:9px 16px;border-radius:9px;border:1px solid #123c2f;background:#123c2f;color:#fff;cursor:pointer;font-weight:700}
+button.btn:hover{background:#0d2b22}
+button.ghost{background:#fff;color:#123c2f;border:1px solid #bccfc4;font-weight:600}
+button.ghost:hover{background:#f3f7f4}
+button.del{background:#fff;border:1px solid #e2cdc4;color:#8a3a1c;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.empty{color:#6d685e;font-size:14px;padding:14px 4px}
+footer{margin-top:22px;color:#5d594f;font-size:13.5px}
+footer h2{font-size:16px;color:#2f2d27}
+.srcs{list-style:none;padding:0;margin:0}
+.srcs li{padding:10px 0;border-bottom:1px dashed #e6e0d0}
+.srcs li:last-child{border:0}
+.srcs b{display:block;font-size:14.5px;color:#26241f}
+.srcs span{font-size:13px;color:#6d685e}
+.attr{background:#f3f7f4;border:1px solid #d7e5dc;border-radius:10px;padding:10px 12px;font-size:13px;color:#2c4a3d;margin-top:10px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 0}
+.kv div{background:#faf7ee;border:1px solid #ece5d4;border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:13px;color:#6d685e;font-weight:600}
+.kv span{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+#selftest{display:none}
+@media print{.hero{background:#fff;color:#000}.seg,.actions,button{display:none}body{background:#fff}}
+@media (max-width:700px){.col-spark,.col-act,.col-src,.col-link{display:none}th,td{padding:8px 6px;font-size:13.5px}h1{font-size:23px}.wrap{padding:14px 12px 40px}.panel{padding:16px}.lede{font-size:14.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">أداة مستقلة · ملف واحد · تشتغل من غير إنترنت ومن غير أي مكتبة خارجية</div>
+  <h1>مرصد إعلانات تعثر الشركات</h1>
+  <p class="lede">إعلانات إعسار شركات من سجلين رسميين، منقولة بتاريخها ومصدرها، ومعاها سجل متابعة محلي تكتب فيه اللي بتلاحظه بنفسك.</p>
+  <div class="chips">
+    <span class="chip chip--warn">بيانات ثابتة، مش مراقبة حية</span>
+    <span class="chip">بريطانيا: The Gazette — إعلانات <span class="ltr">2026-12-10</span></span>
+    <span class="chip">أمريكا: SEC EDGAR 8-K بند 1.03 — <span class="ltr">2026-09-01 → 2026-12-11</span></span>
+    <span class="chip">بدون درجات ائتمان وبدون توصيات</span>
+  </div>
+</header>
+
+<section class="panel panel--warn">
+  <h2>اقرأ ده الأول</h2>
+  <ul>
+    <li><strong>كل صف معناه:</strong> واقعة اتسجلت رسميًا واتنشرت في التاريخ المكتوب جنبها. ده <strong>مش دليل على الوضع الحالي للشركة</strong>؛ الشركة ممكن تكون قفلت الملف، أو اتفقت مع الدائنين، أو الوضع اتغيّر بعد التاريخ ده.</li>
+    <li><strong>اللي مش في الصفحة:</strong> مفيش درجات ائتمان، ولا تصنيف مخاطر، ولا توصية بالتعامل أو عدم التعامل، ولا استنتاج إن شركة «متعثرة دلوقتي». مفيش توقعات.</li>
+    <li><strong>البيانات ثابتة:</strong> الصفحة مابتتصلش بالإنترنت ومابتتحدّثش لوحدها. الأرقام دي لقطة وقت القراءة المكتوب فوق، والروابط بتودّي على الإعلان الأصلي لو عايز تتأكد من الحالة الحالية.</li>
+    <li><strong>إعلانات الأفراد مستبعدة:</strong> رخصة السجل البريطاني (OGL) ما تغطيش إعادة استخدام البيانات الشخصية، فالصفحة فيها إعلانات الشركات بس.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <div class="kv" id="stats"></div>
+</section>
+
+<section class="panel">
+  <div class="toolbar">
+    <h2 style="margin:0">الإعلانات</h2>
+    <div class="seg" id="seg">
+      <button data-j="all" class="on">الكل</button>
+      <button data-j="uk">بريطانيا</button>
+      <button data-j="us">أمريكا</button>
+    </div>
+  </div>
+  <form class="grid" id="filters" autocomplete="off" style="grid-template-columns:2fr 1fr">
+    <div>
+      <label for="q">بحث باسم الشركة</label>
+      <input id="q" type="search" placeholder="مثال: LOGISTICS">
+    </div>
+    <div>
+      <label for="ty">نوع الإعلان (بريطانيا)</label>
+      <select id="ty"></select>
+    </div>
+  </form>
+  <div class="tablewrap" style="max-height:560px">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>الشركة</th>
+          <th>نوع الإعلان</th>
+          <th class="num">تاريخ النشر</th>
+          <th class="col-src">السجل</th>
+          <th class="col-link">الإعلان الأصلي</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="count"></p>
+</section>
+
+<section class="panel">
+  <h2>سجل المتابعة المحلي</h2>
+  <p class="muted">اكتب هنا ملاحظاتك إنت: شركة شوفتها، إيه اللي لاحظته، وتاريخ الملاحظة. السجل بيتخزّن في المتصفح على جهازك بس، ومفيش حاجة بتتبعت لحد.</p>
+  <form class="grid" id="logform" autocomplete="off">
+    <div>
+      <label for="f-name">الشركة</label>
+      <input id="f-name" type="text" placeholder="اسم الشركة" required>
+    </div>
+    <div>
+      <label for="f-note">الملاحظة</label>
+      <input id="f-note" type="text" placeholder="مثال: طلبت تأكيد من المورد">
+    </div>
+    <div>
+      <label for="f-date">تاريخ الملاحظة</label>
+      <input id="f-date" type="date" required>
+    </div>
+    <div>
+      <button class="btn" type="submit">أضف للمتابعة</button>
+    </div>
+  </form>
+  <div class="tablewrap">
+    <table id="logtbl">
+      <thead>
+        <tr>
+          <th>الشركة</th>
+          <th>الملاحظة</th>
+          <th class="num">التاريخ</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="logbody"></tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="csv" type="button">تنزيل السجل CSV</button>
+    <button class="btn ghost" id="clear" type="button">مسح السجل</button>
+  </div>
+  <p class="muted small" id="logcount"></p>
+</section>
+
+<footer>
+  <section class="panel">
+    <h2>المصادر وشروط إعادة الاستخدام</h2>
+    <ul class="srcs">
+      <li>
+        <b>The Gazette — Insolvency Notices (السجل الرسمي البريطاني، تصدره TSO تحت إشراف The National Archives)</b>
+        <span>المصدر: <a href="https://www.thegazette.co.uk/insolvency/notice" target="_blank" rel="noopener">thegazette.co.uk/insolvency/notice</a> · بيانات مسحوبة من موجز البيانات الرسمي (Atom) بتاريخ 2026-12-11، وكل الإعلانات المدرجة منشورة 2026-12-10.</span>
+        <span>الترخيص: حقوق التاج (Crown Copyright) متاحة تحت <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a> — إعادة الاستخدام التجاري مسموحة مع الإسناد، والبيانات الشخصية مستثناة (<a href="https://www.thegazette.co.uk/data" target="_blank" rel="noopener">thegazette.co.uk/data</a>).</span>
+      </li>
+      <li>
+        <b>U.S. SEC — EDGAR full-text search، نموذج 8-K البند 1.03 (Bankruptcy or Receivership)</b>
+        <span>المصدر: <a href="https://efts.sec.gov/LATEST/search-index?q=&amp;forms=8-K&amp;items=1.03" target="_blank" rel="noopener">efts.sec.gov (EDGAR full-text search)</a> · نافذة البحث 2026-09-01 → 2026-12-11، واتقرأت 2026-12-11.</span>
+        <span>الاستخدام: SEC بتقول في أسئلتها الشائعة إن «كل المحتوى اللي أنشأته الحكومة على sec.gov ومحتوى الإيداعات العامة في EDGAR متاح للوصول وإعادة الاستخدام» (<a href="https://www.sec.gov/os/webmaster-faq" target="_blank" rel="noopener">sec.gov/os/webmaster-faq</a>).</span>
+      </li>
+      <li>
+        <b>مصادر مصرية — روابط فقط، بدون نسخ بيانات</b>
+        <span>البورصة المصرية: <a href="https://www.egx.com.eg/en/HomePage.aspx" target="_blank" rel="noopener">egx.com.eg</a> · الهيئة العامة للرقابة المالية: <a href="https://fra.gov.eg" target="_blank" rel="noopener">fra.gov.eg</a> · الهيئة العامة للاستثمار: <a href="https://www.gafi.gov.eg" target="_blank" rel="noopener">gafi.gov.eg</a>.</span>
+        <span>مفيش سجل مصري عام اتأكدنا إن شروط إعادة استخدامه بتسمح بالنقل، فمفيش أي بيانات مصرية منقولة هنا. الروابط للفحص المباشر بس.</span>
+      </li>
+    </ul>
+    <div class="attr">
+      الإسناد المطلوب عند مشاركة الصفحة أو البيانات: «Contains public sector information licensed under the Open Government Licence v3.0» للجزء البريطاني، وذكر SEC EDGAR للجزء الأمريكي. الصفحة بتعرض بيانات وصفية للإعلانات (اسم الشركة، نوع الإعلان، التاريخ، الرابط) مش نص الإعلان الكامل.
+    </div>
+    <p class="muted small" style="margin-top:10px">آخر فحص للروابط والشروط: 2026-12-11.</p>
+  </section>
+</footer>
+
+</div>
+<script>
+var DATA = {"uk": [{"id": "5272174", "company": "SLOANE LOGISTICS LIMITED", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272174", "type_ar": "إخطار للدائنين"}, {"id": "5272173", "company": "SLOANE LOGISTICS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272173", "type_ar": "تعيين مصفّين"}, {"id": "5272172", "company": "SLOANE LOGISTICS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272172", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272102", "company": "DRS FOOD LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272102", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272101", "company": "DRS FOOD LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272101", "type_ar": "تعيين مصفّين"}, {"id": "5272095", "company": "ITSCOPE LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272095", "type_ar": "تعيين مصفّين"}, {"id": "5272094", "company": "ITSCOPE LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272094", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272088", "company": "DATAGLOW IT LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272088", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272087", "company": "DATAGLOW IT LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272087", "type_ar": "تعيين مصفّين"}, {"id": "5272086", "company": "REACT PROPERTY MAINTENANCE LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272086", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272085", "company": "REACT PROPERTY MAINTENANCE LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272085", "type_ar": "تعيين مصفّين"}, {"id": "5272083", "company": "SUPER STRUCTURES ASSOCIATES LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272083", "type_ar": "اجتماع دائنين"}, {"id": "5272082", "company": "PC`S MADE SIMPLE LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272082", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272081", "company": "PC`S MADE SIMPLE LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272081", "type_ar": "تعيين مصفّين"}, {"id": "5272067", "company": "IGNITE PLUMBING SERVICES LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272067", "type_ar": "اجتماع دائنين"}, {"id": "5272066", "company": "LIFELONG SECURITY AND CLEANING SERVICES LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272066", "type_ar": "تعيين مصفّين"}, {"id": "5272065", "company": "LIFELONG SECURITY AND CLEANING SERVICES LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272065", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272056", "company": "BEAR FRIEND PRODUCTIONS LTD", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272056", "type_ar": "إخطار للدائنين"}, {"id": "5272055", "company": "BEAR FRIEND PRODUCTIONS LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272055", "type_ar": "تعيين مصفّين"}, {"id": "5272054", "company": "BEAR FRIEND PRODUCTIONS LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272054", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271997", "company": "OAKHEART BURY LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271997", "type_ar": "تعيين مصفّين"}, {"id": "5271996", "company": "OAKHEART BURY LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271996", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271991", "company": "BLUEFIX ENERGY SOLUTIONS LTD", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271991", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271986", "company": "BLUEFIX ENERGY SOLUTIONS LTD", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271986", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271960", "company": "HYDROVERN LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271960", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271959", "company": "HYDROVERN LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271959", "type_ar": "تعيين مصفّين"}, {"id": "5271958", "company": "HYDROVERN LIMITED", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271958", "type_ar": "إخطار للدائنين"}, {"id": "5271712", "company": "VELITAS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271712", "type_ar": "تعيين مصفّين"}, {"id": "5271711", "company": "VELITAS LIMITED", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271711", "type_ar": "إخطار للدائنين"}, {"id": "5271710", "company": "VELITAS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271710", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271652", "company": "FOLLEN (RIBCHESTER) LTD", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271652", "type_ar": "إخطار للدائنين"}, {"id": "5271651", "company": "FOLLEN (RIBCHESTER) LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271651", "type_ar": "تعيين مصفّين"}, {"id": "5271650", "company": "FOLLEN (RIBCHESTER) LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271650", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271641", "company": "DIRECT TRAVELLER LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271641", "type_ar": "اجتماع دائنين"}, {"id": "5271633", "company": "MELISSA OFFER PRIVATE STAFF LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271633", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271632", "company": "MELISSA OFFER PRIVATE STAFF LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271632", "type_ar": "تعيين مصفّين"}, {"id": "5271616", "company": "JIGSAWEARLSDON LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271616", "type_ar": "تعيين مصفّين"}, {"id": "5271615", "company": "JIGSAWEARLSDON LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271615", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271608", "company": "IKANMEDIA LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271608", "type_ar": "تعيين مصفّين"}, {"id": "5271607", "company": "IKANMEDIA LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271607", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271602", "company": "BLACKHALL FARM HOLDINGS LIMITED", "type_en": "Appointment of Administrators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271602", "type_ar": "تعيين مدير إدارة (administration)"}, {"id": "5271566", "company": "SOL PERMANENT COSMETICS LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271566", "type_ar": "اجتماع دائنين"}, {"id": "5271550", "company": "BARRY`S CASH & CARRY LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271550", "type_ar": "تعيين مصفّين"}, {"id": "5271549", "company": "BARRY`S CASH & CARRY LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271549", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271538", "company": "AJ MOBILITY & TRAINING SERVICES LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271538", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271537", "company": "AJ MOBILITY & TRAINING SERVICES LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271537", "type_ar": "تعيين مصفّين"}, {"id": "5271520", "company": "SLEEP CONCEPT LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271520", "type_ar": "تعيين مصفّين"}, {"id": "5271519", "company": "SLEEP CONCEPT LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271519", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271507", "company": "DC NINETEEN LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271507", "type_ar": "تعيين مصفّين"}, {"id": "5271506", "company": "DC NINETEEN LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271506", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271477", "company": "TM WOOD DESIGN LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271477", "type_ar": "اجتماع دائنين"}, {"id": "5271427", "company": "SOLVERA RISK SOLUTIONS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271427", "type_ar": "تعيين مصفّين"}, {"id": "5271426", "company": "SOLVERA RISK SOLUTIONS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271426", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271402", "company": "BOXFIELD SOLUTIONS LIMITED", "type_en": "Notices to Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271402", "type_ar": "إخطار للدائنين"}, {"id": "5271388", "company": "BOXFIELD SOLUTIONS LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271388", "type_ar": "تعيين مصفّين"}, {"id": "5271378", "company": "BOXFIELD SOLUTIONS LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271378", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271367", "company": "FREE TO LEARN LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271367", "type_ar": "تعيين مصفّين"}, {"id": "5271322", "company": "CIAI HOLDINGS LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271322", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271321", "company": "CIAI HOLDINGS LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271321", "type_ar": "تعيين مصفّين"}, {"id": "5271305", "company": "KYLAS FRESH CAFE LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271305", "type_ar": "اجتماع دائنين"}, {"id": "5271297", "company": "MERMAID MIDCO 2 LIMITED and other companies", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271297", "type_ar": "تعيين مصفّين"}, {"id": "5271296", "company": "MERMAID MIDCO 2 LIMITED and other companies", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271296", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271273", "company": "SOLVERA HOLDINGS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271273", "type_ar": "تعيين مصفّين"}, {"id": "5271272", "company": "SOLVERA HOLDINGS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271272", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272167", "company": "GRADE A TILING LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272167", "type_ar": "تعيين مصفّين"}, {"id": "5272166", "company": "SUNSET & MATCH LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272166", "type_ar": "تعيين مصفّين"}, {"id": "5272165", "company": "MITOS GLOBAL LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272165", "type_ar": "تعيين مصفّين"}, {"id": "5272164", "company": "THE VALE NETHERTON LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272164", "type_ar": "تعيين مصفّين"}, {"id": "5272163", "company": "PATTEN ENGINEERING SERVICES LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272163", "type_ar": "تعيين مصفّين"}, {"id": "5272162", "company": "EFFICIENT LIVING SOLUTIONS UK LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272162", "type_ar": "تعيين مصفّين"}, {"id": "5272161", "company": "BOOTH ATLANTIC LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272161", "type_ar": "تعيين مصفّين"}, {"id": "5272147", "company": "SUNSET & MATCH LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272147", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272146", "company": "MITOS GLOBAL LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272146", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272145", "company": "GRADE A TILING LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272145", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272144", "company": "PATTEN ENGINEERING SERVICES LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272144", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272143", "company": "THE VALE NETHERTON LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272143", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272142", "company": "EFFICIENT LIVING SOLUTIONS UK LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272142", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5272141", "company": "BOOTH ATLANTIC LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5272141", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5270077", "company": "XRF DIGITAL LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5270077", "type_ar": "أمر تصفية قضائي"}, {"id": "5270041", "company": "ELMWALK DEVELOPMENTS LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5270041", "type_ar": "أمر تصفية قضائي"}, {"id": "5269866", "company": "AMAR EXPRESS LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269866", "type_ar": "أمر تصفية قضائي"}, {"id": "5269860", "company": "ARK PROJECT PARTNERS LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269860", "type_ar": "أمر تصفية قضائي"}, {"id": "5271713", "company": "LANDMARK APARTMENTS 8 LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271713", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271699", "company": "MCAP SERVICES LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271699", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271698", "company": "L & K CONTRACTORS LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271698", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271697", "company": "ION CATERING SERVICES LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271697", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271696", "company": "HENDRICK SURFACE WORKS LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271696", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271649", "company": "AHCS CAERLEON LIMITED", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271649", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271648", "company": "CB DABS LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271648", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271647", "company": "MM MOTORS (UK) LIMITED", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271647", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271646", "company": "PICK & MIX RETAIL LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271646", "type_ar": "التماس لتصفية الشركة"}, {"id": "5269769", "company": "FINSGATE CONTRACTING LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269769", "type_ar": "أمر تصفية قضائي"}, {"id": "5271667", "company": "JEWELS CAFE LIMITED", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271667", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271666", "company": "SUMMIT UTILITIES LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271666", "type_ar": "التماس لتصفية الشركة"}, {"id": "5269734", "company": "HERMAN CLAUDE LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269734", "type_ar": "أمر تصفية قضائي"}, {"id": "5269726", "company": "MOUNTAIN INVESTMENTS LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269726", "type_ar": "أمر تصفية قضائي"}, {"id": "5269714", "company": "CYGNATURE HOMES LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269714", "type_ar": "أمر تصفية قضائي"}, {"id": "5271622", "company": "BLUEBELLTAME LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271622", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271609", "company": "SOLENT EXECUTIVE SEARCH LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271609", "type_ar": "تعيين مصفّين"}, {"id": "5271604", "company": "SOLENT EXECUTIVE SEARCH LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271604", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5269677", "company": "TIS ASSOCIATES LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269677", "type_ar": "اجتماع دائنين"}, {"id": "5126380", "company": "ABREY CONSTRUCTION LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5126380", "type_ar": "أمر تصفية قضائي"}, {"id": "5271584", "company": "ACARSON TRADING LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271584", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271439", "company": "BENEDICT QUINN LIMITED", "type_en": "Notice of Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271439", "type_ar": "إشعار توزيعات"}, {"id": "5271438", "company": "LANGNESS H1 LTD", "type_en": "Overseas Territories and Dependencies", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271438", "type_ar": "إعلان بأقاليم ما وراء البحار"}, {"id": "5271437", "company": "THE MESS ROOMS SKIPTON LTD", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271437", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271436", "company": "LANGNESS H1 LTD", "type_en": "Overseas Territories and Dependencies", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271436", "type_ar": "إعلان بأقاليم ما وراء البحار"}, {"id": "5271435", "company": "SARUNIA FOOD & DRINK LIMITED", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271435", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271434", "company": "ADVANCED SEATING TECHNOLOGY LIMITED", "type_en": "Moratoria, Prohibited Names and Other: Re-use of a Prohibited Name", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271434", "type_ar": "حظر إعادة استخدام اسم الشركة"}, {"id": "5271375", "company": "ENABLING ME LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271375", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271364", "company": "ENABLING ME LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271364", "type_ar": "تعيين مصفّين"}, {"id": "5269660", "company": "A&V BUILDING SOLUTION LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269660", "type_ar": "أمر تصفية قضائي"}, {"id": "5271561", "company": "BLAT LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271561", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271556", "company": "BLAT LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271556", "type_ar": "تعيين مصفّين"}, {"id": "5271553", "company": "BREAK FREE CONSULTING LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271553", "type_ar": "تعيين مصفّين"}, {"id": "5271552", "company": "BREAK FREE CONSULTING LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271552", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5269615", "company": "ACORN BEAUTY LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269615", "type_ar": "أمر تصفية قضائي"}, {"id": "5269612", "company": "THE ORCHARD COFFEE AND CO LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269612", "type_ar": "أمر تصفية قضائي"}, {"id": "5271540", "company": "PROLOGUE BOOKS LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271540", "type_ar": "تعيين مصفّين"}, {"id": "5271539", "company": "PROLOGUE BOOKS LIMITED", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271539", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5269609", "company": "CANIS (UK) LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269609", "type_ar": "أمر تصفية قضائي"}, {"id": "5271528", "company": "COZY ENERGY LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271528", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271523", "company": "COZY ENERGY LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271523", "type_ar": "تعيين مصفّين"}, {"id": "5271509", "company": "TWINCLIFF SCAFFOLDING LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271509", "type_ar": "تعيين مصفّين"}, {"id": "5271504", "company": "TWINCLIFF SCAFFOLDING LIMITED", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271504", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271500", "company": "DELI AT 80 LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271500", "type_ar": "تعيين مصفّين"}, {"id": "5271496", "company": "DELI AT 80 LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271496", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271487", "company": "PEXABO LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271487", "type_ar": "تعيين مصفّين"}, {"id": "5271486", "company": "PEXABO LTD", "type_en": "Resolutions for Winding Up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271486", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271452", "company": "AURORA RISING LTD", "type_en": "Petitions to Wind Up (Companies)", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271452", "type_ar": "التماس لتصفية الشركة"}, {"id": "5271411", "company": "WINDOWCRAFT LIMITED", "type_en": "Notice of Intended Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271411", "type_ar": "إشعار بتوزيعات مقترحة"}, {"id": "5271405", "company": "HLWKH 554 LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271405", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271404", "company": "S & N MOTORS LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271404", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271370", "company": "GALLAWAY CONSTRUCTION LIMITED", "type_en": "Dismissal of Winding Up Petition", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271370", "type_ar": "رفض التماس التصفية"}, {"id": "5269451", "company": "PRESTIGE ENTERPRISES SOUTH LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269451", "type_ar": "أمر تصفية قضائي"}, {"id": "5269447", "company": "JK TOP SOLUTIONS LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269447", "type_ar": "أمر تصفية قضائي"}, {"id": "5269440", "company": "VOMOO LTD", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269440", "type_ar": "أمر تصفية قضائي"}, {"id": "5269439", "company": "MDC - ICF LIMITED", "type_en": "Winding-Up Orders", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5269439", "type_ar": "أمر تصفية قضائي"}, {"id": "5271258", "company": "MBA HEATING PLUMBING AND MAINTENANCE LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271258", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271257", "company": "FOX TRADING GROUP LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271257", "type_ar": "تعيين مصفّين"}, {"id": "5271256", "company": "FOX TRADING GROUP LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271256", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271255", "company": "RAMAN POWER TECHNOLOGIES LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271255", "type_ar": "تعيين مصفّين"}, {"id": "5271254", "company": "RAMAN POWER TECHNOLOGIES LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271254", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271253", "company": "MBA HEATING PLUMBING AND MAINTENANCE LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271253", "type_ar": "تعيين مصفّين"}, {"id": "5271252", "company": "PROGRESS N RESULTS LIMITED", "type_en": "Notice of Intended Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271252", "type_ar": "إشعار بتوزيعات مقترحة"}, {"id": "5271251", "company": "BMCE MOTORS LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271251", "type_ar": "اجتماع دائنين"}, {"id": "5271250", "company": "HILTFALCON LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271250", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271249", "company": "HILTFALCON LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271249", "type_ar": "تعيين مصفّين"}, {"id": "5271248", "company": "ST GREGORY'S HOMECARE LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271248", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271247", "company": "ST GREGORY'S HOMECARE LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271247", "type_ar": "تعيين مصفّين"}, {"id": "5271246", "company": "ALLENBY'S OF ANWICK LIMITED", "type_en": "Notice of Intended Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271246", "type_ar": "إشعار بتوزيعات مقترحة"}, {"id": "5271244", "company": "J S TIPPER HIRE LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271244", "type_ar": "تعيين مصفّين"}, {"id": "5271243", "company": "JT WINDOWS DOORS & REFURBISHMENT LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271243", "type_ar": "تعيين مصفّين"}, {"id": "5271245", "company": "J S TIPPER HIRE LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271245", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271242", "company": "JT WINDOWS DOORS & REFURBISHMENT LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271242", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271241", "company": "WILKES MANAGEMENT SERVICES LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271241", "type_ar": "اجتماع دائنين"}, {"id": "5271240", "company": "PURPLE CHILLI LTD", "type_en": "Appointment of Administrators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271240", "type_ar": "تعيين مدير إدارة (administration)"}, {"id": "5271239", "company": "LA SPOT LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271239", "type_ar": "تعيين مصفّين"}, {"id": "5271238", "company": "LA SPOT LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271238", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271237", "company": "VERATY CARE SOLUTIONS LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271237", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271236", "company": "VERATY CARE SOLUTIONS LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271236", "type_ar": "تعيين مصفّين"}, {"id": "5271235", "company": "SEASONS SCAFFOLDING LIMITED", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271235", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271234", "company": "SEASONS SCAFFOLDING LIMITED", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271234", "type_ar": "تعيين مصفّين"}, {"id": "5271233", "company": "BLOSSOM AND GRN LTD", "type_en": "Resolutions for Winding-up", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271233", "type_ar": "قرار تصفية (تصفية اختيارية)"}, {"id": "5271232", "company": "BLOSSOM AND GRN LTD", "type_en": "Appointment of Liquidators", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271232", "type_ar": "تعيين مصفّين"}, {"id": "5271231", "company": "TORTUGA 7 LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271231", "type_ar": "اجتماع دائنين"}, {"id": "5271230", "company": "R G WALKER BUILDERS LIMITED", "type_en": "Notice of Intended Dividends", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271230", "type_ar": "إشعار بتوزيعات مقترحة"}, {"id": "5271229", "company": "MY CITYPAD LIMITED", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271229", "type_ar": "اجتماع دائنين"}, {"id": "5271228", "company": "R HAWKINS ELECTRICAL LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271228", "type_ar": "اجتماع دائنين"}, {"id": "5271227", "company": "STEBLES PROPERTY LTD", "type_en": "Meetings of Creditors", "published": "2026-12-10", "url": "https://www.thegazette.co.uk/notice/5271227", "type_ar": "اجتماع دائنين"}], "us": [{"company": "LiveWire Group, Inc.", "cik": "0001898795", "filed": "2026-12-10", "form": "8-K", "items": ["1.01", "1.03", "2.04", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000141/", "doc": "lvwr-20261209.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Dermata Therapeutics, Inc.", "cik": "0001853816", "filed": "2026-12-08", "form": "8-K", "items": ["1.03", "5.02"], "url": "https://www.sec.gov/Archives/edgar/data/1853816/000149315226055796/", "doc": "form8-k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Innventure, Inc.", "cik": "0002001557", "filed": "2026-12-03", "form": "8-K", "items": ["1.03", "2.04", "7.01", "8.01"], "url": "https://www.sec.gov/Archives/edgar/data/2001557/000200155726000209/", "doc": "innv-20261202.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "AMERICAS CARMART INC", "cik": "0000799850", "filed": "2026-11-25", "form": "8-K", "items": ["1.03", "3.01", "5.02", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184326007728/", "doc": "f8ka_112426.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "AMERICAS CARMART INC", "cik": "0000799850", "filed": "2026-11-24", "form": "8-K", "items": ["1.01", "1.03", "2.04", "5.02", "7.01", "8.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184326007671/", "doc": "f8k_112426.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "ESS Tech, Inc.", "cik": "0001819438", "filed": "2026-11-13", "form": "8-K", "items": ["1.03", "2.04", "5.02", "8.01"], "url": "https://www.sec.gov/Archives/edgar/data/1819438/000181943826000091/", "doc": "wk-20261113.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "MERCER INTERNATIONAL INC.", "cik": "0001333274", "filed": "2026-11-10", "form": "8-K", "items": ["1.01", "1.03", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1333274/000119312526454094/", "doc": "d112556d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Childrens Place, Inc.", "cik": "0001041859", "filed": "2026-11-09", "form": "8-K", "items": ["1.01", "1.03", "2.04", "5.02", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1041859/000110465926124175/", "doc": "tm2629319d1_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Karyopharm Therapeutics Inc.", "cik": "0001503802", "filed": "2026-11-03", "form": "8-K", "items": ["1.01", "1.03", "2.03", "2.04", "7.01", "8.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1503802/000119312526444164/", "doc": "d141618d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Getty Images Holdings, Inc.", "cik": "0001898496", "filed": "2026-10-26", "form": "8-K", "items": ["1.01", "1.03", "2.03", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1898496/000121390026112265/", "doc": "ea0309581-8k_getty.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Leslie's, Inc.", "cik": "0001821806", "filed": "2026-10-22", "form": "8-K", "items": ["1.03", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1821806/000119312526428048/", "doc": "lesl-20261020.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Getty Images Holdings, Inc.", "cik": "0001898496", "filed": "2026-10-21", "form": "8-K", "items": ["1.03", "2.04", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1898496/000121390026111193/", "doc": "ea0309225-8k_getty.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "CUMULUS MEDIA INC", "cik": "0001058623", "filed": "2026-10-16", "form": "8-K", "items": ["1.01", "1.02", "1.03", "2.03", "3.02", "3.03", "5.01", "5.02", "5.03", "7.01", "8.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1058623/000110465926116470/", "doc": "tm2625433d5_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Greenlane Holdings, Inc.", "cik": "0001743745", "filed": "2026-10-15", "form": "8-K", "items": ["1.03", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226047256/", "doc": "form8-k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Greenlane Holdings, Inc.", "cik": "0001743745", "filed": "2026-10-07", "form": "8-K", "items": ["1.03", "2.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226046030/", "doc": "form8-k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Leslie's, Inc.", "cik": "0001821806", "filed": "2026-10-05", "form": "8-K", "items": ["1.01", "1.03", "2.03", "3.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1821806/000119312526414287/", "doc": "d190635d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Leslie's, Inc.", "cik": "0001821806", "filed": "2026-09-30", "form": "8-K", "items": ["1.01", "1.03", "2.04", "2.05", "2.06", "3.01", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1821806/000119312526408874/", "doc": "d175109d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Petros Pharmaceuticals, Inc.", "cik": "0001815903", "filed": "2026-09-30", "form": "8-K", "items": ["1.03", "2.04", "5.02"], "url": "https://www.sec.gov/Archives/edgar/data/1815903/000110465926112399/", "doc": "tm2626722d1_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "SANGAMO THERAPEUTICS, INC", "cik": "0001001233", "filed": "2026-09-21", "form": "8-K", "items": ["1.03", "2.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1001233/000119312526396644/", "doc": "d178611d8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Cambium Networks Corp", "cik": "0001738177", "filed": "2026-09-14", "form": "8-K", "items": ["1.03", "2.05", "5.02", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526389901/", "doc": "cmbmf-20260911.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "Synergy CHC Corp.", "cik": "0001562733", "filed": "2026-09-08", "form": "8-K", "items": ["1.03", "5.02"], "url": "https://www.sec.gov/Archives/edgar/data/1562733/000121390026097802/", "doc": "ea0304695-8k_synergy.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "SANGAMO THERAPEUTICS, INC", "cik": "0001001233", "filed": "2026-09-08", "form": "8-K", "items": ["1.03", "2.01", "7.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1001233/000110465926105905/", "doc": "tm2624942d1_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}, {"company": "TWINLAB CONSOLIDATED HOLDINGS, INC.", "cik": "0001590695", "filed": "2026-09-02", "form": "8-K", "items": ["1.01", "1.03", "2.01", "2.04", "2.06", "7.01", "8.01", "9.01"], "url": "https://www.sec.gov/Archives/edgar/data/1590695/000175392626001687/", "doc": "g085921_8k.htm", "type_en": "8-K Item 1.03", "type_ar": "إفلاس أو تعيين حارس/وصي قضائي (8-K بند 1.03)"}], "uk_window": "2026-12-10", "us_from": "2026-09-01", "us_to": "2026-12-11", "fetched": "2026-12-11"};
+
+var store=(function(){try{var k='__probe__';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage;}catch(e){var m={};return {getItem:function(k){return m[k]===undefined?null:m[k];},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];}};}})();
+function fmt(n,d){if(n===null||n===undefined||isNaN(n))return '—';var dd=(d===undefined)?(Math.abs(n)<10?3:2):d;return Number(n).toFixed(dd);}
+function pct(a,b){if(a===null||b===null||a===undefined||b===undefined||isNaN(a)||isNaN(b)||b===0)return null;return (a-b)/b*100;}
+function pctTxt(x){if(x===null)return '<span class="flat">—</span>';var cls=x>0?'up':(x<0?'down':'flat');var s=(x>0?'+':'')+x.toFixed(2)+'%';return '<span class="'+cls+' ltr">'+s+'</span>';}
+function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function download(name,text){var blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8;'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function csvCell(v){var s=String(v===null||v===undefined?'':v);if(/[",\n;]/.test(s))return '"'+s.replace(/"/g,'""')+'"';return s;}
+
+var curJ='all', curType='all';
+
+function allRows(){
+  var rows=[];
+  DATA.uk.forEach(function(n){rows.push({company:n.company,type_ar:n.type_ar,type_en:n.type_en,date:n.published,reg:'uk',url:n.url});});
+  DATA.us.forEach(function(n){rows.push({company:n.company,type_ar:n.type_ar,type_en:n.type_en,date:n.filed,reg:'us',url:n.url});});
+  rows.sort(function(a,b){return a.date===b.date?0:(a.date<b.date?1:-1);});
+  return rows;
+}
+function renderStats(){
+  var uk=DATA.uk.length, us=DATA.us.length;
+  var companies={};
+  allRows().forEach(function(r){companies[r.company.toUpperCase()]=1;});
+  document.getElementById('stats').innerHTML=
+    '<div><b>إعلانات بريطانيا</b><span>'+uk+'</span></div>'+
+    '<div><b>إعلانات أمريكا</b><span>'+us+'</span></div>'+
+    '<div><b>شركات مختلفة</b><span>'+Object.keys(companies).length+'</span></div>'+
+    '<div><b>آخر تاريخ إعلان</b><span>'+allRows()[0].date+'</span></div>';
+  return {uk:uk,us:us,companies:Object.keys(companies).length};
+}
+function filtered(){
+  var q=(document.getElementById('q').value||'').trim().toUpperCase();
+  return allRows().filter(function(r){
+    if(curJ!=='all'&&r.reg!==curJ)return false;
+    if(curType!=='all'&&r.type_en!==curType)return false;
+    if(q&&r.company.toUpperCase().indexOf(q)===-1)return false;
+    return true;
+  });
+}
+function renderTable(){
+  var rows=filtered();
+  var tb=document.getElementById('tbody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="5" class="empty">مفيش نتايج بالفلتر ده.</td></tr>';}
+  else{
+    tb.innerHTML=rows.map(function(r){
+      var tag=r.reg==='uk'?'<span class="tag">The Gazette</span>':'<span class="tag tag--us">SEC EDGAR</span>';
+      return '<tr><td><a href="'+esc(r.url)+'" target="_blank" rel="noopener"><b>'+esc(r.company)+'</b></a></td>'+
+        '<td>'+esc(r.type_ar)+'<div class="muted small">'+esc(r.type_en)+'</div></td>'+
+        '<td class="num"><span class="ltr">'+esc(r.date)+'</span></td>'+
+        '<td class="col-src">'+tag+'</td>'+
+        '<td class="col-link"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">فتح الإعلان</a></td></tr>';
+    }).join('');
+  }
+  document.getElementById('count').textContent='المعروض: '+rows.length+' من '+allRows().length+' إعلان.';
+  return rows.length;
+}
+function typeOptions(){
+  var seen={},out=[];
+  DATA.uk.forEach(function(n){if(!seen[n.type_en]){seen[n.type_en]=1;out.push([n.type_en,n.type_ar]);}});
+  out.sort(function(a,b){return a[1]<b[1]?-1:1;});
+  return out;
+}
+
+/* ---------- local log ---------- */
+var LOGKEY='mia_distress_watch_v1';
+function loadLog(){try{return JSON.parse(store.getItem(LOGKEY)||'[]');}catch(e){return [];}}
+function saveLog(rows){store.setItem(LOGKEY,JSON.stringify(rows));}
+function renderLog(){
+  var rows=loadLog().slice().sort(function(a,b){return a.date===b.date?a.id-b.id:(a.date<b.date?1:-1);});
+  var tb=document.getElementById('logbody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="4" class="empty">السجل فاضي.</td></tr>';}
+  else{
+    tb.innerHTML=rows.map(function(r){
+      return '<tr><td>'+esc(r.name)+'</td><td>'+esc(r.note||'—')+'</td><td class="num"><span class="ltr">'+esc(r.date)+'</span></td>'+
+        '<td><button class="del" type="button" data-del="'+r.id+'">حذف</button></td></tr>';
+    }).join('');
+    Array.prototype.forEach.call(tb.querySelectorAll('button[data-del]'),function(b){
+      b.addEventListener('click',function(){
+        var id=Number(b.getAttribute('data-del'));
+        saveLog(loadLog().filter(function(r){return r.id!==id;}));renderLog();
+      });
+    });
+  }
+  document.getElementById('logcount').textContent='عدد المتابعات: '+rows.length;
+  return rows.length;
+}
+function addEntry(name,note,date){
+  var rows=loadLog();
+  var id=rows.reduce(function(m,r){return Math.max(m,r.id||0);},0)+1;
+  rows.push({id:id,name:name,note:note,date:date,added:new Date().toISOString()});
+  saveLog(rows);renderLog();return id;
+}
+function logCsv(){
+  var rows=loadLog().slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  var out=['الشركة,الملاحظة,التاريخ'];
+  rows.forEach(function(r){out.push([r.name,r.note||'',r.date].map(csvCell).join(','));});
+  return out.join('\n');
+}
+
+/* ---------- wiring ---------- */
+(function(){
+  var ty=document.getElementById('ty');
+  var o0=document.createElement('option');o0.value='all';o0.textContent='كل الأنواع';ty.appendChild(o0);
+  typeOptions().forEach(function(p){
+    var o=document.createElement('option');o.value=p[0];o.textContent=p[1];ty.appendChild(o);
+  });
+  document.getElementById('seg').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-j]');if(!b)return;
+    curJ=b.getAttribute('data-j');
+    Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+    renderTable();
+  });
+  ty.addEventListener('change',function(){curType=ty.value;renderTable();});
+  document.getElementById('q').addEventListener('input',function(){renderTable();});
+  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('logform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('f-name').value.trim();
+    var note=document.getElementById('f-note').value.trim();
+    var d=document.getElementById('f-date').value;
+    if(!n||!d)return;
+    addEntry(n,note,d);
+    this.reset();
+    document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  });
+  document.getElementById('csv').addEventListener('click',function(){
+    if(!loadLog().length){alert('السجل فاضي.');return;}
+    download('watch-'+new Date().toISOString().slice(0,10)+'.csv',logCsv());
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!loadLog().length)return;
+    if(confirm('تمسح كل المتابعات المحلية؟')){saveLog([]);renderLog();}
+  });
+  renderStats();renderTable();renderLog();
+})();
+
+/* ---------- self test ---------- */
+(function(){
+  if(!/[?&]selftest=1/.test(location.search))return;
+  var res=[];
+  function t(name,ok,info){res.push({name:name,ok:!!ok,info:info===undefined?'':String(info)});}
+  var st=renderStats();
+  t('uk notices 170', DATA.uk.length===170, DATA.uk.length);
+  t('us filings 23', DATA.us.length===23, DATA.us.length);
+  t('total rows 193', allRows().length===193, allRows().length);
+  t('uk dates all 2026-12-10', DATA.uk.every(function(n){return n.published==='2026-12-10';}));
+  t('uk urls gazette', DATA.uk.every(function(n){return n.url.indexOf('https://www.thegazette.co.uk/notice/')===0;}));
+  t('us urls sec archives', DATA.us.every(function(n){return n.url.indexOf('https://www.sec.gov/Archives/edgar/data/')===0;}));
+  var des=/\b(ltd|limited|plc|llp|l\.l\.p|cic|lp)\b/i;
+  t('no personal names in uk set', DATA.uk.every(function(n){return des.test(n.company);}));
+  t('uk notice ids unique', (function(){var s={};return DATA.uk.every(function(n){if(s[n.id])return false;s[n.id]=1;return true;})();}));
+  t('companies counted', st.companies>100, st.companies);
+  t('default rows 193', document.querySelectorAll('#tbody tr').length===193);
+  document.querySelector('#seg button[data-j="us"]').click();
+  t('us filter 23', document.querySelectorAll('#tbody tr').length===23, document.querySelectorAll('#tbody tr').length);
+  document.querySelector('#seg button[data-j="uk"]').click();
+  t('uk filter 170', document.querySelectorAll('#tbody tr').length===170, document.querySelectorAll('#tbody tr').length);
+  document.querySelector('#seg button[data-j="all"]').click();
+  var q=document.getElementById('q');q.value='LOGISTICS';q.dispatchEvent(new Event('input'));
+  var rows=document.querySelectorAll('#tbody tr');
+  t('search filters', rows.length>0&&rows.length<193, rows.length);
+  t('search matches', Array.prototype.every.call(rows,function(tr){return tr.textContent.toUpperCase().indexOf('LOGISTICS')>-1;}));
+  q.value='';q.dispatchEvent(new Event('input'));
+  var ty=document.getElementById('ty');ty.value='Appointment of Liquidators';ty.dispatchEvent(new Event('change'));
+  t('type filter 52', document.querySelectorAll('#tbody tr').length===52, document.querySelectorAll('#tbody tr').length);
+  ty.value='all';ty.dispatchEvent(new Event('change'));
+  saveLog([]);
+  addEntry('SLOANE LOGISTICS LIMITED','متابعة مورد','2026-12-11');
+  addEntry('DRS FOOD LTD','طلب تأكيد','2026-12-12');
+  t('log stored 2', loadLog().length===2, loadLog().length);
+  var csv=logCsv();
+  t('csv header+2', csv.split('\n').length===3, csv.split('\n').length);
+  t('dir rtl', document.documentElement.getAttribute('dir')==='rtl');
+  t('lang ar', document.documentElement.getAttribute('lang')==='ar');
+  t('no external resources', performance.getEntriesByType('resource').length===0, performance.getEntriesByType('resource').length);
+  t('disclaimer present', document.body.innerHTML.indexOf('مش دليل على الوضع الحالي')>-1);
+  t('no rating claim', document.body.innerHTML.indexOf('درجات ائتمان')>-1);
+  saveLog([]);renderLog();
+  var pass=res.filter(function(r){return r.ok;}).length;
+  document.title='SELFTEST '+pass+'/'+res.length;
+  var pre=document.createElement('pre');pre.id='selftest';
+  pre.textContent=res.map(function(r){return (r.ok?'PASS':'FAIL')+' | '+r.name+' | '+r.info;}).join('\n')+'\nTOTAL '+pass+'/'+res.length;
+  document.body.appendChild(pre);
+})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

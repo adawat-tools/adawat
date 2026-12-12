@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة هدف التمويل — حاسبات</title>
+<meta name="description" content="حاسبة تقولك توصل لمبلغ معين في كام شهر، أو توفر كام شهريًا عشان توصل في مدة محددة.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/savings-goal.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صندوق الأدوات">
+<meta property="og:title" content="حاسبة هدف التمويل — حاسبات">
+<meta property="og:description" content="حاسبة تقولك توصل لمبلغ معين في كام شهر، أو توفر كام شهريًا عشان توصل في مدة محددة.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/calculators/savings-goal.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة هدف التمويل", "description": "حاسبة تقولك توصل لمبلغ معين في كام شهر، أو توفر كام شهريًا عشان توصل في مدة محددة.", "url": "https://adawat-tools.github.io/adawat/calculators/savings-goal.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "صندوق الأدوات", "url": "https://adawat-tools.github.io/adawat/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / حاسبة هدف التمويل</div>
+  <h1>حاسبة هدف التمويل</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">حدّد المبلغ اللي عايزه، واللي معاك، والتوفير الشهري. الأداة تحسب المدة، أو تحسب التوفير المطلوب لو إنت اللي محدد المدة.</p>
+<div class="grid">
+<div><label>المبلغ اللي عايز توصله</label><input id="goal" type="number" value="100000" min="0"></div>
+<div><label>اللي معاك دلوقتي</label><input id="have" type="number" value="10000" min="0"></div>
+<div><label>بتوفر في الشهر</label><input id="save" type="number" value="3000" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>عائد سنوي متوقع (%) — اختياري</label><input id="ret" type="number" value="0" step="0.1" min="0"></div>
+<div><label>عايز توصل في كام شهر؟</label><input id="inm" type="number" value="12" min="1" max="600"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>أدوات قريبة</h2>
+<ul class="hub"><li><a href="vat-calc.html"><b>حاسبة ضريبة القيمة المضافة</b><span>حاسبة تضيف الضريبة على سعر أو تستخرجها من مبلغ شامل، بأي نسبة تدخلها.</span></a></li>
+<li><a href="unit-converter.html"><b>محوّل وحدات وموازين</b><span>تحويل بين وحدات الطول والوزن والحجم والمساحة ودرجات الحرارة، في الاتجاهين.</span></a></li>
+<li><a href="trip-budget.html"><b>ميزانية رحلة</b><span>حاسبة ميزانية سفر: طيران وإقامة وأكل وأنشطة واحتياطي، بالإجمالي وللفرد ولليلة.</span></a></li></ul>
+</div>
+<p class="note">العائد السنوي اللي بتدخله افتراض ثابت، والواقع بيتغير. لو خليته صفر، الحساب بيبقى توفير بسيط من غير أي فوايد. الأداة مش بتوصي بأي منتج استثماري.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const goal=+$('goal').value||0, have=+$('have').value||0, save=+$('save').value||0;
+  const r=(+$('ret').value||0)/100, n=Math.max(1,Math.min(600,+$('inm').value||1));
+  const i=Math.pow(1+r,1/12)-1;
+  let bal=have, months=0, contributed=0;
+  while(bal<goal && months<600){ bal=bal*(1+i)+save; contributed+=save; months++; }
+  const reached=bal>=goal;
+  const total=contributed, gain=reached?bal-have-contributed:0;
+  const growth=Math.pow(1+i,n);
+  const needMonthly = i>0 ? (goal-have*growth)*i/(growth-1) : (goal-have)/n;
+  const d=new Date(); d.setMonth(d.getMonth()+months);
+  const when=d.toLocaleDateString('ar-EG-u-nu-latn',{year:'numeric',month:'long'});
+  $('o').innerHTML=`
+   <div>${reached?'هتوصل للهدف بعد':'مش هتوصل في 50 سنة بالخطة دي'}</div>
+   <div class="big">${reached?nf(months)+' شهر':'—'}</div>
+   <div style="margin-top:6px">${reached?'يعني حوالي '+when+'.':''}</div>
+   <table>
+    <tr><th>البند</th><th>القيمة</th></tr>
+    <tr><td>الهدف</td><td>${nf(goal)}</td></tr>
+    <tr><td>المتاح دلوقتي</td><td>${nf(have)}</td></tr>
+    <tr><td>التوفير الشهري</td><td>${nf(save)}</td></tr>
+    <tr><td>إجمالي اللي هتحطه من جيبك</td><td>${nf(total)}</td></tr>
+    <tr><td>عائد إضافي من الفوايد (تقديري)</td><td>${nf(gain)}</td></tr>
+    <tr><td>عشان توصل في ${nf(n)} شهر، توفر شهريًا</td><td>${nf(Math.max(0,needMonthly))}</td></tr>
+   </table>
+   <div style="margin-top:12px">${needMonthly>save?'يعني محتاج تزود توفيرك الشهري بحوالي '+nf(needMonthly-save)+' جنيه، أو تطوّل المدة.':'خطتك كفاية للمدة اللي انت محدّدها.'}</div>`;
+}
+['goal','have','save','ret','inm'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

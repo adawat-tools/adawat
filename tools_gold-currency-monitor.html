@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold &amp; Currency Monitor - offline, manual rates</title>
+<!--
+  Offline tool. No network requests at runtime: no scripts, fonts, images, CSS or data
+  are loaded from anywhere. All computation is local to this page.
+  Localization seam: <html lang dir> is set on the root; all dynamic strings live in the
+  L object below; static strings live in the markup (one place per string).
+  No rates are bundled. Every figure shown is typed by the person using the page.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#ffffff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
+    --accent:#1f5fd0; --accent-ink:#ffffff; --warn:#8a4b00; --warn-bg:#fff4e2;
+    --bad:#a02026; --bad-bg:#fdeced; --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1120px;margin-inline:auto;padding:20px}
+  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
+  header.top .wrap{padding-block:16px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
+  section.card > h2{font-size:15px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
+  .banner strong{color:var(--warn)}
+  .banner.bad{border-color:#efb6b9;background:var(--bad-bg);color:var(--bad)}
+  .banner.bad strong{color:var(--bad)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
+  input,select,textarea,button{font:inherit;color:inherit}
+  input[type=text],input[type=number],input[type=date],select,textarea{
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0;width:100%
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid #c9d9f7;outline-offset:0;border-color:var(--accent)}
+  .fld{flex:1 1 140px;min-width:120px}
+  .fld.wide{flex:2 1 240px}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
+  button:hover{background:#f3f5f8}
+  button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+  button.primary:hover{filter:brightness(1.06)}
+  button.danger{color:var(--bad);border-color:#efc2c5}
+  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 8px;border-block-end:1px solid var(--line);text-align:start;vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700;background:#fafbfc}
+  td input{padding:5px 7px;font-size:13.5px}
+  .mono{font-family:var(--mono)}
+  .badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}
+  .b-warn{background:var(--warn-bg);color:var(--warn)}
+  .b-bad{background:var(--bad-bg);color:var(--bad)}
+  .b-neutral{background:#eef1f4;color:var(--muted)}
+  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-block-end:1px dotted var(--line);font-size:13.5px}
+  .kv:last-child{border-block-end:0}
+  .kv .v{font-weight:600;font-family:var(--mono)}
+  .src{font-size:13px;color:var(--muted)}
+  .src li{margin-block:6px}
+  .src a{color:var(--accent)}
+  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
+  .scroll{overflow-x:auto}
+  .age-note{font-size:11.5px;color:var(--muted);display:block}
+  @media print{
+    body{background:#fff}
+    .no-print{display:none !important}
+    section.card{border:0;padding:0;margin-block:10px}
+    header.top{background:#fff}
+  }
+</style>
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/gold-currency-monitor.html">
+<link rel="alternate" hreflang="en" href="https://adawat-tools.github.io/adawat/tools/gold-currency-monitor.html">
+<link rel="alternate" hreflang="ar" href="https://adawat-tools.github.io/adawat/calculators/gold-currency-monitor.html">
+<link rel="alternate" hreflang="x-default" href="https://adawat-tools.github.io/adawat/tools/gold-currency-monitor.html">
+<meta name="description" content="Offline rate notebook for gold and currencies: you type every rate with its date and source, and the page does the arithmetic. No network access.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gold & Currency Monitor","description":"Offline rate notebook for gold and currencies: you type every rate with its date and source, and the page does the arithmetic.","url":"https://adawat-tools.github.io/adawat/tools/gold-currency-monitor.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"publisher":{"@type":"Organization","name":"Adawat","url":"https://adawat-tools.github.io/adawat/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1 id="ttl">Gold &amp; Currency Monitor</h1>
+    <p class="sub" id="sub">Offline rate notebook. You type every rate, with its own date and source.</p>
+    <p class="sub"><a href="../calculators/gold-currency-monitor.html" hreflang="ar" lang="ar">النسخة العربية</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner" role="note">
+    <strong>Nothing on this page is live.</strong>
+    Every rate here is a number you typed. The page has no network access, so it cannot fetch, update or verify a rate,
+    and it does not show or estimate parallel-market ("black market") rates. A rate is only as good as the date and source you gave it.
+  </div>
+
+  <div class="banner bad" id="sampleWarn" hidden>
+    <strong>Sample rows are loaded.</strong> Their labels start with "SAMPLE" and they are placeholders, not data. Replace or remove them before you use any figure on this page.
+  </div>
+
+  <section class="card no-print">
+    <h2>1. Base currency and a new rate</h2>
+    <p class="hint">Rates are stored as <span class="mono">units of the currency per 1 base unit</span>. Example: base USD, rate 0.92 for EUR means 1 USD = 0.92 EUR.</p>
+    <div class="row" style="margin-block-end:12px">
+      <div class="fld" style="flex:0 1 180px">
+        <label class="f" for="base">Base currency</label>
+        <input id="base" type="text" maxlength="10" placeholder="USD">
+      </div>
+      <div class="fld" style="flex:0 1 auto">
+        <button class="tiny" id="btnDemo" type="button">Load clearly-labelled sample rows</button>
+      </div>
+    </div>
+    <form id="addForm">
+      <div class="row">
+        <div class="fld" style="flex:0 1 90px">
+          <label class="f" for="nCode">Code</label>
+          <input id="nCode" type="text" maxlength="12" placeholder="EUR" required>
+        </div>
+        <div class="fld">
+          <label class="f" for="nLabel">Name</label>
+          <input id="nLabel" type="text" maxlength="60" placeholder="Euro">
+        </div>
+        <div class="fld" style="flex:0 1 140px">
+          <label class="f" for="nRate">Units per 1 base</label>
+          <input id="nRate" type="number" step="any" min="0" placeholder="0.92" required>
+        </div>
+        <div class="fld" style="flex:0 1 160px">
+          <label class="f" for="nDate">Rate date</label>
+          <input id="nDate" type="date" required>
+        </div>
+        <div class="fld wide">
+          <label class="f" for="nSource">Source you took it from</label>
+          <input id="nSource" type="text" maxlength="80" placeholder="e.g. ECB reference rate, bank statement, jeweller quote">
+        </div>
+        <div class="fld" style="flex:0 1 auto">
+          <button class="primary" type="submit">Add rate</button>
+        </div>
+      </div>
+      <p class="hint" style="margin-block:8px 0" id="addErr"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>2. Your rates</h2>
+    <p class="hint">Edit any cell directly. The age badge counts days from the rate date to today, on this machine's clock.</p>
+    <div class="scroll">
+      <table id="rateTable">
+        <thead>
+          <tr>
+            <th style="width:80px">Code</th>
+            <th>Name</th>
+            <th style="width:130px">Units per 1 base</th>
+            <th style="width:150px">Rate date</th>
+            <th style="width:120px">Age</th>
+            <th>Source</th>
+            <th style="width:70px"></th>
+          </tr>
+        </thead>
+        <tbody id="rateBody"></tbody>
+      </table>
+    </div>
+    <div id="rateEmpty" class="empty">No rates yet. Add one above.</div>
+  </section>
+
+  <section class="card">
+    <h2>3. Convert an amount</h2>
+    <p class="hint">Multiply only. Each result carries the date of the rate it used.</p>
+    <div class="row">
+      <div class="fld" style="flex:0 1 200px">
+        <label class="f" for="amount">Amount in base</label>
+        <input id="amount" type="number" step="any" min="0" value="100">
+      </div>
+    </div>
+    <div id="convOut" style="margin-block-start:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Cross-rate between two of your rows</h2>
+    <p class="hint">Computed from your own entries as <span class="mono">rate(to) / rate(from)</span>. It is arithmetic on your numbers, not a market quote.</p>
+    <div class="row">
+      <div class="fld" style="flex:0 1 160px">
+        <label class="f" for="crFrom">From</label>
+        <select id="crFrom"></select>
+      </div>
+      <div class="fld" style="flex:0 1 160px">
+        <label class="f" for="crTo">To</label>
+        <select id="crTo"></select>
+      </div>
+      <div class="fld" style="flex:0 1 160px">
+        <label class="f" for="crAmt">Amount</label>
+        <input id="crAmt" type="number" step="any" min="0" value="1">
+      </div>
+    </div>
+    <div id="crossOut" style="margin-block-start:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>5. Snapshots over time</h2>
+    <p class="hint">A snapshot copies your current rates so a later change can be seen against them. Nothing is sent anywhere.</p>
+    <div class="toolbar no-print">
+      <button id="btnSnap" type="button">Save snapshot of current rates</button>
+      <button id="btnExport" type="button">Export everything to a file</button>
+      <button id="btnImport" type="button">Import a file</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+      <button id="btnPrint" type="button">Print / save as PDF</button>
+    </div>
+    <div id="logOut" style="margin-block-start:14px"></div>
+  </section>
+
+  <section class="card">
+    <h2>Where to read official reference rates</h2>
+    <p class="hint">These are pages to open yourself and type from. This tool bundles no rates from them and cannot fetch them. I opened each one on 2026-12-11 to confirm it loads.</p>
+    <ul class="src" id="srcList">
+      <li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">European Central Bank - euro foreign exchange reference rates</a> <span class="age-note">Publisher: ECB. Euro-based daily reference rates. Check the ECB's terms before republishing figures. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.federalreserve.gov/releases/h10/" target="_blank" rel="noopener noreferrer">US Federal Reserve - H.10 Foreign Exchange Rates</a> <span class="age-note">Publisher: Federal Reserve Board. Weekly release of US dollar rates. Checked 2026-12-11.</span></li>
+      <li><a href="https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange" target="_blank" rel="noopener noreferrer">US Treasury - Treasury Reporting Rates of Exchange</a> <span class="age-note">Publisher: US Department of the Treasury. Quarterly rates used for reporting. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.imf.org/external/np/fin/data/rms_sdrv.aspx" target="_blank" rel="noopener noreferrer">IMF - SDR valuation</a> <span class="age-note">Publisher: International Monetary Fund. Daily SDR exchange rates. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.bankofengland.co.uk/statistics/exchange-rates" target="_blank" rel="noopener noreferrer">Bank of England - exchange rates</a> <span class="age-note">Publisher: Bank of England. Sterling effective and spot rates. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.cbe.org.eg/en" target="_blank" rel="noopener noreferrer">Central Bank of Egypt</a> <span class="age-note">Publisher: Central Bank of Egypt. Its published rates and bulletins are on this site; find the rates page from here. Checked 2026-12-11.</span></li>
+      <li><a href="https://www.lbma.org.uk/prices-and-data/precious-metal-prices" target="_blank" rel="noopener noreferrer">LBMA - precious metal prices</a> <span class="age-note">Publisher: London Bullion Market Association. Gold and silver benchmark prices are licensed data; read the terms on the page. Type the figure you are entitled to use. Checked 2026-12-11.</span></li>
+    </ul>
+    <p class="hint" style="margin-block-start:10px">For gold, enter the price per gram or per ounce you actually hold a figure for, and say which unit it is in the Name or Source field. This page does not convert ounces to grams for you.</p>
+  </section>
+
+  <section class="card">
+    <h2>FAQ</h2>
+    <p class="hint"><strong>Are these rates live?</strong><br>No. The page has no network access. Every rate is a number you typed, with its own date and source, and the tool cannot fetch, update or verify a rate.</p>
+    <p class="hint"><strong>Does it show black-market rates?</strong><br>No. It does not show or estimate parallel-market rates, and the cross-rate is arithmetic on your own entries, not a market quote.</p>
+    <p class="hint"><strong>Where do I get official rates?</strong><br>The sources section lists official publishers (ECB, Federal Reserve, US Treasury, IMF, Bank of England, Central Bank of Egypt, LBMA). Open the page yourself and type the figure you are entitled to use.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    Runs entirely in this browser tab. No network requests, no analytics, no accounts, no fees.
+    Saved rates live in this browser profile on this device; use Export to keep a copy, Import to restore it.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* All dynamic UI strings. A translation pass replaces this object and the markup text. */
+  var L = {
+    unitsPerBase: "units per 1 base",
+    asOf: "rate date",
+    noDate: "no date",
+    today: "today",
+    dayAgo: "day ago",
+    daysAgo: "days ago",
+    fresh: "same day or yesterday",
+    recent: "within a week",
+    stale: "older than a week",
+    derived: "derived from your entered rates",
+    mixedDates: "the two rate dates differ",
+    pickTwo: "Add at least two rates to compute a cross-rate.",
+    needRate: "Enter a positive rate.",
+    needCode: "Enter a currency or metal code.",
+    needDate: "Enter the date the rate was published or quoted.",
+    dup: "This code is already in the list.",
+    noRows: "No rates yet. Add one above.",
+    snapEmpty: "No snapshots yet.",
+    firstSnap: "first snapshot, nothing to compare against",
+    removed: "removed",
+    added: "added",
+    amountIn: "Amount in",
+    equals: "equals",
+    rateLine: "at",
+    sampleTag: "SAMPLE"
+  };
+
+  var KEY = "gcm.v1";
+  var state = { base: "USD", rows: [], log: [] };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var uid = function(){ return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+  var todayMid = function(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  var ageDays = function(dstr){
+    if(!dstr) return null;
+    var p = String(dstr).split("-").map(Number);
+    if(p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
+    return Math.round((todayMid() - new Date(p[0], p[1] - 1, p[2])) / 86400000);
+  };
+  var fmt = function(n, max){
+    if(typeof n !== "number" || !isFinite(n)) return "-";
+    return new Intl.NumberFormat(undefined, { maximumFractionDigits: (max == null ? 6 : max) }).format(n);
+  };
+  var num = function(v){ var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : NaN; };
+  var isoToday = function(){ var d = todayMid(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){ /* storage full or blocked: keep working in memory */ }
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && Array.isArray(d.rows)){
+        state.base = typeof d.base === "string" && d.base ? d.base : "USD";
+        state.rows = d.rows.filter(function(r){ return r && typeof r.code === "string"; });
+        state.log = Array.isArray(d.log) ? d.log : [];
+      }
+    } catch(e){ /* corrupt or blocked storage: start clean */ }
+  }
+
+  function ageBadge(dstr){
+    var a = ageDays(dstr);
+    if(a === null) return '<span class="badge b-neutral">' + L.noDate + "</span>";
+    var cls = a <= 1 ? "b-ok" : (a <= 7 ? "b-warn" : "b-bad");
+    var txt = a <= 0 ? L.today : (a === 1 ? "1 " + L.dayAgo : a + " " + L.daysAgo);
+    return '<span class="badge ' + cls + '">' + esc(txt) + "</span>";
+  }
+
+  function renderTable(){
+    var tb = $("#rateBody");
+    tb.innerHTML = state.rows.map(function(r){
+      return '<tr data-id="' + r.id + '">' +
+        '<td><input class="mono" data-f="code" type="text" maxlength="12" value="' + esc(r.code) + '" aria-label="Code"></td>' +
+        '<td><input data-f="label" type="text" maxlength="60" value="' + esc(r.label || "") + '" aria-label="Name"></td>' +
+        '<td><input class="mono" data-f="rate" type="number" step="any" min="0" value="' + esc(r.rate) + '" aria-label="Units per 1 base"></td>' +
+        '<td><input data-f="date" type="date" value="' + esc(r.date || "") + '" aria-label="Rate date"></td>' +
+        '<td>' + ageBadge(r.date) + '</td>' +
+        '<td><input data-f="source" type="text" maxlength="80" value="' + esc(r.source || "") + '" aria-label="Source"></td>' +
+        '<td><button class="tiny danger" data-del="' + r.id + '" type="button" aria-label="Remove">Remove</button></td>' +
+      '</tr>';
+    }).join("");
+    $("#rateEmpty").hidden = state.rows.length > 0;
+    $("#rateTable").hidden = state.rows.length === 0;
+    var anySample = state.rows.some(function(r){ return /^SAMPLE/i.test(r.label || "") || /^SAMPLE/i.test(r.source || ""); });
+    $("#sampleWarn").hidden = !anySample;
+  }
+
+  function renderConvert(){
+    var amt = num($("#amount").value);
+    var out = $("#convOut");
+    if(!state.rows.length){ out.innerHTML = '<div class="empty">' + esc(L.noRows) + "</div>"; return; }
+    if(!isFinite(amt)){ out.innerHTML = '<div class="empty">Enter an amount.</div>'; return; }
+    out.innerHTML = '<div class="grid2">' + state.rows.map(function(r){
+      var rate = num(r.rate);
+      if(!isFinite(rate)) return "";
+      var v = amt * rate;
+      return '<div class="kv"><span>' + esc(fmt(amt, 4)) + " " + esc(state.base) + " &rarr; " + esc(r.code) +
+        '<span class="age-note">' + esc(L.rateLine) + " " + esc(fmt(rate, 6)) + " " + esc(L.unitsPerBase) + ", " + esc(L.asOf) + " " + esc(r.date || "?") + '</span></span>' +
+        '<span class="v">' + esc(fmt(v, 4)) + " " + esc(r.code) + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  function fillCrossSelects(){
+    var opts = state.rows.map(function(r){
+      return '<option value="' + r.id + '">' + esc(r.code) + (r.label ? " - " + esc(r.label) : "") + "</option>";
+    }).join("");
+    var f = $("#crFrom"), t = $("#crTo");
+    var fv = f.value, tv = t.value;
+    f.innerHTML = opts; t.innerHTML = opts;
+    if(fv && state.rows.some(function(r){ return r.id === fv; })) f.value = fv;
+    if(tv && state.rows.some(function(r){ return r.id === tv; })) t.value = tv;
+  }
+
+  function renderCross(){
+    var out = $("#crossOut");
+    if(state.rows.length < 2){ out.innerHTML = '<div class="empty">' + esc(L.pickTwo) + "</div>"; return; }
+    var a = state.rows.find(function(r){ return r.id === $("#crFrom").value; });
+    var b = state.rows.find(function(r){ return r.id === $("#crTo").value; });
+    if(!a || !b){ out.innerHTML = '<div class="empty">' + esc(L.pickTwo) + "</div>"; return; }
+    var ra = num(a.rate), rb = num(b.rate), amt = num($("#crAmt").value);
+    if(!isFinite(ra) || !isFinite(rb) || ra <= 0 || rb <= 0){ out.innerHTML = '<div class="empty">' + esc(L.needRate) + "</div>"; return; }
+    if(!isFinite(amt)) amt = 0;
+    var cross = rb / ra;
+    var res = amt * cross;
+    var datesDiffer = (a.date || "") !== (b.date || "");
+    out.innerHTML = '<div class="kv"><span>1 ' + esc(a.code) + " = " + esc(fmt(cross, 6)) + " " + esc(b.code) +
+      '<span class="age-note">' + esc(L.derived) + ": " + esc(fmt(rb, 6)) + " / " + esc(fmt(ra, 6)) + ", " + esc(L.asOf) + " " + esc(a.date || "?") + " and " + esc(b.date || "?") + '</span></span>' +
+      '<span class="v">' + esc(fmt(cross, 6)) + "</span></div>" +
+      '<div class="kv"><span>' + esc(fmt(amt, 4)) + " " + esc(a.code) + " &rarr; " + esc(b.code) +
+      '<span class="age-note">' + esc(L.asOf) + " " + esc(a.date || "?") + " and " + esc(b.date || "?") + '</span></span>' +
+      '<span class="v">' + esc(fmt(res, 4)) + " " + esc(b.code) + "</span></div>" +
+      (datesDiffer ? '<p class="hint" style="margin-block-start:8px;color:var(--warn)">Careful: ' + esc(L.mixedDates) + " (" + esc(a.date || "?") + " vs " + esc(b.date || "?") + ").</p>" : "");
+  }
+
+  function renderLog(){
+    var out = $("#logOut");
+    if(!state.log.length){ out.innerHTML = '<div class="empty">' + esc(L.snapEmpty) + "</div>"; return; }
+    var html = "";
+    for(var i = state.log.length - 1; i >= 0; i--){
+      var s = state.log[i];
+      var prev = i > 0 ? state.log[i - 1] : null;
+      var lines = s.rows.map(function(r){
+        var d = "";
+        if(prev){
+          var p = prev.rows.find(function(x){ return x.code === r.code; });
+          if(!p){ d = '<span class="badge b-neutral">' + esc(L.added) + "</span>"; }
+          else {
+            var diff = num(r.rate) - num(p.rate);
+            var pct = num(p.rate) ? (diff / num(p.rate)) * 100 : null;
+            d = '<span class="badge ' + (diff === 0 ? "b-neutral" : (diff > 0 ? "b-warn" : "b-ok")) + '">' +
+                (diff > 0 ? "+" : "") + esc(fmt(diff, 6)) + (pct === null ? "" : " (" + (pct > 0 ? "+" : "") + esc(fmt(pct, 3)) + "%)") + "</span>";
+          }
+        }
+        var gone = prev && !prev.rows.some(function(x){ return x.code === r.code; }) ? "" : "";
+        return '<div class="kv"><span>' + esc(r.code) + " " + esc(fmt(num(r.rate), 6)) + " " + esc(L.unitsPerBase) +
+          '<span class="age-note">' + esc(L.asOf) + " " + esc(r.date || "?") + " &middot; " + esc(r.source || "no source") + '</span></span><span>' + d + "</span></div>";
+      }).join("");
+      var removed = "";
+      if(prev){
+        prev.rows.forEach(function(p){
+          if(!s.rows.some(function(x){ return x.code === p.code; })){
+            removed += '<div class="kv"><span>' + esc(p.code) + '<span class="age-note">' + esc(L.removed) + "</span></span><span></span></div>";
+          }
+        });
+      }
+      html += '<div style="border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-block-end:10px">' +
+        '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
+        '<strong>Snapshot ' + (i + 1) + '</strong><span class="mono" style="font-size:12.5px;color:var(--muted)">' + esc(s.at) + " &middot; base " + esc(s.base) + "</span></div>" +
+        (prev ? "" : '<p class="hint" style="margin-block:4px 8px">' + esc(L.firstSnap) + "</p>") +
+        lines + removed + "</div>";
+    }
+    out.innerHTML = html;
+  }
+
+  function renderAll(){ renderTable(); fillCrossSelects(); renderConvert(); renderCross(); renderLog(); }
+
+  function restoreFocus(sel){
+    if(!sel) return;
+    var el = document.querySelector(sel);
+    if(el && el.focus){ el.focus(); if(el.setSelectionRange && el.type === "text"){ try{ el.setSelectionRange(el.value.length, el.value.length); }catch(e){} } }
+  }
+
+  /* events */
+  $("#base").addEventListener("change", function(){
+    var v = this.value.trim().toUpperCase() || "USD";
+    this.value = v; state.base = v; save(); renderConvert();
+  });
+
+  $("#addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = $("#nCode").value.trim().toUpperCase();
+    var rate = num($("#nRate").value);
+    var date = $("#nDate").value;
+    var err = "";
+    if(!code) err = L.needCode;
+    else if(!isFinite(rate) || rate <= 0) err = L.needRate;
+    else if(!date) err = L.needDate;
+    else if(state.rows.some(function(r){ return r.code.toUpperCase() === code; })) err = L.dup;
+    $("#addErr").textContent = err;
+    if(err) return;
+    state.rows.push({ id: uid(), code: code, label: $("#nLabel").value.trim(), rate: rate, date: date, source: $("#nSource").value.trim() });
+    save();
+    $("#nCode").value = ""; $("#nLabel").value = ""; $("#nRate").value = ""; $("#nSource").value = "";
+    renderAll();
+  });
+
+  $("#rateBody").addEventListener("change", function(e){
+    var t = e.target;
+    if(!t || !t.getAttribute) return;
+    var f = t.getAttribute("data-f");
+    if(!f) return;
+    var tr = t.closest("tr");
+    var id = tr && tr.getAttribute("data-id");
+    var row = state.rows.find(function(r){ return r.id === id; });
+    if(!row) return;
+    if(f === "rate"){
+      var n = num(t.value);
+      if(!isFinite(n) || n <= 0){ t.value = row.rate; return; }
+      row.rate = n;
+    } else if(f === "code"){
+      var c = t.value.trim().toUpperCase();
+      if(!c){ t.value = row.code; return; }
+      row.code = c;
+    } else if(f === "date"){
+      row.date = t.value;
+    } else {
+      row[f] = t.value;
+    }
+    save();
+    var sel = 'tr[data-id="' + id + '"] input[data-f="' + f + '"]';
+    renderAll();
+    restoreFocus(sel);
+  });
+
+  $("#rateBody").addEventListener("click", function(e){
+    var b = e.target.closest("[data-del]");
+    if(!b) return;
+    var id = b.getAttribute("data-del");
+    state.rows = state.rows.filter(function(r){ return r.id !== id; });
+    save(); renderAll();
+  });
+
+  $("#amount").addEventListener("input", renderConvert);
+  $("#crFrom").addEventListener("change", renderCross);
+  $("#crTo").addEventListener("change", renderCross);
+  $("#crAmt").addEventListener("input", renderCross);
+
+  $("#btnSnap").addEventListener("click", function(){
+    var d = new Date();
+    var at = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") +
+             " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    state.log.push({
+      at: at, base: state.base,
+      rows: state.rows.map(function(r){ return { code: r.code, rate: r.rate, date: r.date, source: r.source }; })
+    });
+    save(); renderLog();
+  });
+
+  $("#btnExport").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify({ tool: "gold-currency-monitor", exported_at: new Date().toISOString(), state: state }, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rates-" + isoToday() + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $("#btnImport").addEventListener("click", function(){ $("#importFile").click(); });
+  $("#importFile").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var d = JSON.parse(String(rd.result));
+        var s = d && d.state ? d.state : d;
+        if(!s || !Array.isArray(s.rows)) throw new Error("no rows");
+        state.base = typeof s.base === "string" && s.base ? s.base : "USD";
+        state.rows = s.rows.filter(function(r){ return r && typeof r.code === "string"; }).map(function(r){
+          return { id: uid(), code: r.code, label: r.label || "", rate: num(r.rate), date: r.date || "", source: r.source || "" };
+        });
+        state.log = Array.isArray(s.log) ? s.log : [];
+        $("#base").value = state.base;
+        save(); renderAll();
+        $("#addErr").textContent = "Imported " + state.rows.length + " rate(s) from the file you picked.";
+      } catch(err){
+        $("#addErr").textContent = "That file could not be read as an export from this tool. Nothing was changed.";
+      }
+    };
+    rd.readAsText(f);
+    this.value = "";
+  });
+  $("#btnPrint").addEventListener("click", function(){ window.print(); });
+
+  $("#btnDemo").addEventListener("click", function(){
+    var t = isoToday();
+    state.rows = [
+      { id: uid(), code: "XXX", label: "SAMPLE row - replace with your own", rate: 1, date: t, source: "SAMPLE - no real source" },
+      { id: uid(), code: "YYY", label: "SAMPLE row - replace with your own", rate: 2, date: t, source: "SAMPLE - no real source" }
+    ];
+    save(); renderAll();
+  });
+
+  /* boot */
+  load();
+  $("#base").value = state.base;
+  $("#nDate").value = isoToday();
+  renderAll();
+})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

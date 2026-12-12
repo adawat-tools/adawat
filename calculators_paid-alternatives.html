@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بدائل مجانية للبرامج المدفوعة — حاسبات</title>
+<meta name="description" content="دليل بدائل مجانية ومفتوحة المصدر لأشهر البرامج والاشتراكات المدفوعة، مع بحث وفلترة بالفئة.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/paid-alternatives.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صندوق الأدوات">
+<meta property="og:title" content="بدائل مجانية للبرامج المدفوعة — حاسبات">
+<meta property="og:description" content="دليل بدائل مجانية ومفتوحة المصدر لأشهر البرامج والاشتراكات المدفوعة، مع بحث وفلترة بالفئة.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/calculators/paid-alternatives.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "بدائل مجانية للبرامج المدفوعة", "description": "دليل بدائل مجانية ومفتوحة المصدر لأشهر البرامج والاشتراكات المدفوعة، مع بحث وفلترة بالفئة.", "url": "https://adawat-tools.github.io/adawat/calculators/paid-alternatives.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "صندوق الأدوات", "url": "https://adawat-tools.github.io/adawat/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / بدائل مجانية للبرامج المدفوعة</div>
+  <h1>بدائل مجانية للبرامج المدفوعة</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">جدول تقدر تدوّر فيه بالاسم أو تفلتر بالفئة، وتشوف البديل المجاني لكل برنامج بتدفع فيه. مفيش أسعار ولا عروض، الهدف إنك تعرف اسم البديل.</p>
+<div class="grid">
+<div><label>دوّر بالاسم</label><input id="q" type="text" value="" placeholder="مثال: فوتوشوب، أوفيس، فوتوشوب"></div>
+<div><label>الفئة</label><select id="cat"><option value="">كل الفئات</option></select></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>أدوات قريبة</h2>
+<ul class="hub"><li><a href="ship-checklist.html"><b>قايمة فحص قبل الشحن</b><span>قايمة أسئلة جاهزة قبل شحن أو استيراد أي حاجة، على حسب نوع الشحنة.</span></a></li>
+<li><a href="price-discount.html"><b>سعر البيع والخصم</b><span>حاسبة تحدد السعر قبل الخصم اللي يحافظ على هامش ربحك، وأقصى خصم ممكن من غير خسارة.</span></a></li>
+<li><a href="volumetric-weight.html"><b>الوزن الحجمي للشحن</b><span>حاسبة الوزن الحجمي للكرتونة والوزن اللي شركة الشحن هتحاسبك عليه، وتكلفة تقديرية.</span></a></li></ul>
+</div>
+<p class="note">الأسماء والملاحظات مكتوبة على أساس الاستخدام الشائع، ومفيش أي أسعار أو خطط مذكورة لأنها بتتغير. راجع صفحة البرنامج نفسه قبل ما تعتمد عليه في شغل مهم.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+const DATA=[
+ ["أوفيس وملفات","Microsoft Office / Word وExcel","LibreOffice","حزمة كاملة: كاتب وجداول وعروض، تفتح وتصدّر ملفات أوفيس، ومجانية بالكامل."],
+ ["أوفيس وملفات","Google Docs للملفات الكبيرة","OnlyOffice أو Collabora","نسخة مكتبية على السيرفر بتشتغل في المتصفح لو عندك سيرفر خاص."],
+ ["صور","Adobe Photoshop","GIMP","تحرير صور كامل الطبقات والأدوات، مجاني ومفتوح المصدر."],
+ ["صور","Adobe Photoshop (على السريع)","Photopea","نفس فكرة فوتوشوب في المتصفح، من غير تثبيت."],
+ ["صور","Adobe Illustrator","Inkscape","رسم فيكتور وSVG، بديل مباشر للأشكال واللوجوهات."],
+ ["صور","Lightroom","Darktable","تنظيم الصور ومعالجة RAW وتحسين الألوان."],
+ ["فيديو","Adobe Premiere","DaVinci Resolve","مونتاج وتصحيح ألوان وصوت في برنامج واحد، النسخة المجانية كفاية لمعظم الشغل."],
+ ["فيديو","Premiere (خفيف)","Shotcut أو Kdenlive","مونتاج بسيط وسريع على أي جهاز متوسط."],
+ ["فيديو","After Effects","Blender (Compositor) أو Natron","موشن وتجميع طبقات، ومنحنى تعلّم أطول من الأصل."],
+ ["صوت","Adobe Audition","Audacity","تنضيف وتسجيل وتحرير صوت، مشهور وسهل."],
+ ["صوت","iZotope RX للتنضيف","Audacity + Noise Reduction","فلتر ضوضاء وقص وتنضيف كلام، كفاية لملفات البودكاست."],
+ ["تصميم واجهات","Figma","Penpot","تصميم واجهات ونماذج تفاعلية في المتصفح، مفتوح المصدر."],
+ ["تصميم واجهات","Canva Pro","Canva المجاني أو Inkscape","النسخة المجانية بتغطي السوشيال، والإنكسكيب للتحكم الكامل."],
+ ["ملاحظات","Notion","AppFlowy أو AnyType","صفحات وقواعد بيانات وربط ملاحظات، نسخة محلية بخصوصية أعلى."],
+ ["ملاحظات","Evernote","Joplin","ملاحظات ومزامنة وماركداون، مفتوح المصدر."],
+ ["مهام","Todoist","Super Productivity","مهام ومشاريع وتتبع وقت، بدون اشتراك."],
+ ["جداول وقواعد بيانات","Airtable","NocoDB أو Baserow","جداول زي إيرتيبل مع واجهات ونماذج، تستضيفها بنفسك."],
+ ["أتمتة","Zapier","n8n","ربط تطبيقات وبناء سيناريوهات أتمتة، نسخة مجانية بالاستضافة الذاتية."],
+ ["إيميل","Gmail / Outlook بمساحة أكبر","Proton Mail (خطة مجانية)","إيميل مشفّر، والخطة المجانية كفاية للاستخدام الشخصي."],
+ ["إيميل تسويقي","Mailchimp","Listmonk","قوائم بريدية وحملات، تستضيفه على سيرفرك."],
+ ["استبيانات","SurveyMonkey","LimeSurvey","استبيانات كاملة بالاستضافة الذاتية."],
+ ["اجتماعات","Zoom Pro","Jitsi Meet","اجتماعات فيديو في المتصفح من غير حساب ولا حد زمني افتراضي."],
+ ["شات فريق","Slack","Mattermost أو Element","شات فرق بالقنوات والمواضيع، تستضيفه بنفسك."],
+ ["تخزين سحابي","Dropbox / Google Drive","Nextcloud","تخزين ومزامنة ومشاركة، على سيرفرك أو استضافة رخيصة."],
+ ["كلمات سر","1Password / LastPass","Bitwarden أو KeePassXC","خزنة كلمات سر، الأولى في المتصفح والموبايل والثانية ملف محلي."],
+ ["تصحيح إنجليزي","Grammarly Premium","LanguageTool","تصحيح نحوي وإملائي، فيه نسخة متصفح ونسخة تستضيفها."],
+ ["مواعيد","Calendly","Cal.com","لينك حجز مواعيد وربط بالتقويم، مفتوح المصدر."],
+ ["مونتاج سوشيال","Hootsuite","Postiz","جدولة ونشر على المنصات، نسخة مفتوحة المصدر."],
+ ["ملفات مضغوطة","WinRAR","7-Zip","ضغط وفك ضغط كل الصيغ الشائعة."],
+ ["مشغّل وسائط","برامج مشغلات مدفوعة","VLC","بيشغّل أي صيغة تقريبًا على أي نظام."],
+ ["تسجيل شاشة","Camtasia","OBS Studio","تسجيل شاشة وبث مباشر بجودة عالية."],
+ ["تحويل PDF","برامج PDF مدفوعة","LibreOffice + أدوات المتصفح","تصدير PDF من أي ملف مكتبي، ودمج وتقسيم من أدوات مجانية."],
+ ["كود وتحرير","Sublime Text / JetBrains","VS Code أو VSCodium","محرر أكواد كامل بالإضافة البرمجية."],
+ ["قواعد بيانات","TablePlus","DBeaver","إدارة قواعد بيانات بأكثر من نوع اتصال."]
+];
+const cats=[...new Set(DATA.map(r=>r[0]))];
+const sel=$('cat');
+cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+function calc(){
+  const q=($('q').value||'').trim().toLowerCase(), c=sel.value;
+  const rows=DATA.filter(r=>(!c||r[0]===c)&&(!q||(r[1]+' '+r[2]+' '+r[0]).toLowerCase().includes(q)));
+  if(!rows.length){$('o').innerHTML='<div class="hint">مفيش نتايج مطابقة. جرّب اسم تاني أو اختار «كل الفئات».</div>';return;}
+  $('o').innerHTML=`<div>عدد البدائل المعروضة</div><div class="big">${nf(rows.length)}</div>
+   <table><tr><th>الفئة</th><th>المدفوع</th><th>البديل المجاني</th><th>ملاحظة</th></tr>
+   ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${r[3]}</td></tr>`).join('')}
+   </table>`;
+}
+['q','cat'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

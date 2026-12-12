@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold vs cash calculator: what inflation does to your savings — Adawat</title>
+<meta name="description" content="How many grams of gold your money buys after the maker's premium, and what cash keeps of its purchasing power under inflation, year by year. Runs in your browser.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/gold-hedge.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this calculator use the live gold price?","acceptedAnswer":{"@type":"Answer","text":"No. You type today's 21K price per gram yourself, because shop prices differ by making charges, hallmarking and local demand. The maths then runs entirely in your browser."}},{"@type":"Question","name":"Why subtract a making charge?","acceptedAnswer":{"@type":"Answer","text":"When you buy jewellery or a small bar you pay the gold price plus a maker's premium. That premium is money you spend but never get back in grams, so it is deducted before counting the gold you own."}},{"@type":"Question","name":"Is gold guaranteed to beat inflation?","acceptedAnswer":{"@type":"Answer","text":"No. The result is a scenario built on the inflation and gold-growth rates you choose. If inflation outruns gold growth the answer flips and cash wins."}},{"@type":"Question","name":"What about selling costs and taxes?","acceptedAnswer":{"@type":"Answer","text":"They are not included. Dealers buy back below the selling price and some countries tax gains, so treat the figure as an upper bound."}},{"@type":"Question","name":"Can I compare karats?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick 18K, 21K or 24K and the calculator converts the 21K price you entered to that purity before working out grams and future value."}}]}</script>
+</head>
+<body data-title-ar="حاسبة التحوط بالذهب والقوة الشرائية — صندوق الأدوات" data-title-en="Gold vs cash calculator — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
+  <h1 data-ar="حاسبة التحوط بالذهب والقوة الشرائية" data-en="Gold vs cash: what inflation does to your savings">Gold vs cash: what inflation does to your savings</h1>
+  <p class="lead" data-ar="اكتب المبلغ وسعر جرام الذهب النهارده، والحاسبة تقولك كام جرام تقدر تشتري بعد المصنعية، وإيه اللي بيفضل من قوة شراء فلوسك لو سيبتها كاش مع تضخم بالسنة، وتقارن بالذهب سنة بسنة." data-en="Enter an amount and today's price per gram. You get the grams your money buys after the maker's premium, what cash keeps of its purchasing power under inflation, and a year-by-year comparison of the two.">Enter an amount and today's price per gram to see the grams your money buys, and what cash keeps of its purchasing power under inflation.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field"><label for="amount" data-ar="المبلغ (جنيه)" data-en="Amount (EGP)">Amount (EGP)</label><input type="number" id="amount" value="100000" min="0" step="1000"></div>
+      <div class="field sm"><label for="karat" data-ar="العيار" data-en="Karat">Karat</label><select id="karat"><option value="21" selected>21</option><option value="24">24</option><option value="18">18</option></select></div>
+      <div class="field sm"><label for="gram21" data-ar="سعر جرام 21 النهارده" data-en="Today's 21K price / gram">Today's 21K price / gram</label><input type="number" id="gram21" value="0" min="0" step="1"></div>
+      <div class="field sm"><label for="making" data-ar="مصنعية %" data-en="Making charge %">Making charge %</label><input type="number" id="making" value="3" min="0" max="50" step="0.5"></div>
+      <div class="field sm"><label for="infl" data-ar="تضخم سنوي %" data-en="Inflation / year %">Inflation / year %</label><input type="number" id="infl" value="20" min="0" max="300" step="0.5"></div>
+      <div class="field sm"><label for="goldgrow" data-ar="زيادة الذهب سنوي %" data-en="Gold growth / year %">Gold growth / year %</label><input type="number" id="goldgrow" value="20" min="-50" max="300" step="0.5"></div>
+      <div class="field sm"><label for="years" data-ar="المدة (سنين)" data-en="Years">Years</label><input type="number" id="years" value="3" min="1" max="40" step="1"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="calc" data-testid="calc" data-ar="احسب" data-en="Calculate">Calculate</button></div>
+    <div class="help" data-ar="سعر الجرام بتكتبه انت من السوق — مفيش مصدر مجاني مضمون لسعر الصاغة لكل عيار." data-en="You type the gram price from your local market — there is no reliable free feed for shop prices per karat.">You type the gram price from your local market.</div>
+  </div>
+
+  <div class="panel" id="out" hidden>
+    <div class="kv" id="kpis"></div>
+    <h2 data-ar="المقارنة سنة بسنة" data-en="Year by year">Year by year</h2>
+    <div id="chart"></div>
+    <table id="table"></table>
+    <p class="mini" id="verdict"></p>
+  </div>
+
+  <h2 data-ar="طريقة الاستخدام" data-en="How to use it">How to use it</h2>
+  <ol>
+    <li data-ar="اكتب المبلغ اللي معاك بالجنيه." data-en="Enter the amount you have in EGP.">Enter the amount you have in EGP.</li>
+    <li data-ar="اكتب سعر جرام عيار 21 النهارده من السوق أو من موقع أسعار بتثق فيه." data-en="Type today's 21K price per gram from your market or a price site you trust.">Type today's 21K price per gram.</li>
+    <li data-ar="حدد المصنعية (٣٪ رقم شائع للسبائك الصغيرة)." data-en="Set the making charge (3% is common for small bars).">Set the making charge.</li>
+    <li data-ar="حدد التضخم السنوي وزيادة سعر الذهب المتوقعة والمدة، واضغط احسب." data-en="Set expected yearly inflation, expected gold growth and the horizon, then press Calculate.">Set inflation, gold growth and the horizon.</li>
+  </ol>
+
+  <h2 data-ar="مثال حقيقي" data-en="A worked example">A worked example</h2>
+  <p data-ar="١٠٠٬٠٠٠ ج، عيار ٢١ بسعر ٤٬٠٠٠ ج للجرام ومصنعية ٣٪: الجرام عليك ٤٬١٢٠ ج، فتشتري ٢٤٫٣ جرام. بتضخم ٢٠٪ وزيادة ٢٠٪ في الذهب، بعد ٣ سنين الكاش قوته الشرائية حوالي ٥٧٬٨٧٠ ج والذهب حوالي ١٦٧٬٧٦٧ ج. خلي التضخم ١٠٪ وشوف الفرق بيصغر." data-en="100,000 EGP at 4,000 per gram with a 3% premium: your cost is 4,120 per gram, so you buy 24.3 grams. With 20% inflation and 20% gold growth, after three years cash is worth about 57,870 EGP of goods while the gold is worth about 167,767 EGP. Drop inflation to 10% and the gap shrinks.">100,000 EGP at 4,000 per gram with a 3% premium buys 24.3 grams; after three years at 20% inflation and 20% gold growth, cash buys about 57,870 EGP of goods while the gold is worth about 167,767 EGP.</p>
+
+  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
+  <details><summary data-ar="الحاسبة بتستخدم سعر الذهب اللايف؟" data-en="Does it use the live gold price?">Does it use the live gold price?</summary><p data-ar="لأ. انت بتكتب سعر جرام ٢١ بنفسك، لأن سعر المحلات بيختلف بالمصنعية والدمغة والطلب المحلي." data-en="No. You type the 21K gram price yourself, because shop prices differ by making charges, hallmarking and local demand.">No, you type the price yourself.</p></details>
+  <details><summary data-ar="ليه بتخصم المصنعية؟" data-en="Why subtract a making charge?">Why subtract a making charge?</summary><p data-ar="لأنك بتدفعها فلوس ومش بترجعلك جرامات، فبتقلل الجرامات اللي بتملكها فعلًا." data-en="You pay it but never get it back as grams, so it reduces the gold you actually own.">Because it never comes back as grams.</p></details>
+  <details><summary data-ar="الذهب مضمون إنه يغلب التضخم؟" data-en="Is gold guaranteed to beat inflation?">Is gold guaranteed to beat inflation?</summary><p data-ar="لأ. النتيجة بتعتمد على الأرقام اللي انت بتفترضها؛ لو التضخم سبق الذهب النتيجة بتنقلب." data-en="No. The result depends on the rates you assume; if inflation outruns gold growth, cash wins.">No, it depends on your assumptions.</p></details>
+  <details><summary data-ar="فيه مصاريف بيع أو ضرائب؟" data-en="What about selling costs and taxes?">What about selling costs and taxes?</summary><p data-ar="مش داخلة. التجار بيشتروا بأقل من سعر البيع وبعض الدول بتحاسب على الربح، فاعتبر الرقم حد أقصى." data-en="Not included. Dealers buy back below the selling price and some countries tax gains, so treat the figure as an upper bound.">Not included.</p></details>
+  <details><summary data-ar="أقدر أقارن العيارات؟" data-en="Can I compare karats?">Can I compare karats?</summary><p data-ar="أيوه. اختار ١٨ أو ٢١ أو ٢٤ والحاسبة بتحوّل سعر ٢١ للعيار اللي اختارته قبل ما تحسب الجرامات." data-en="Yes. Pick 18K, 21K or 24K and the 21K price you entered is converted to that purity before grams and future value are worked out.">Yes, pick any of the three karats.</p></details>
+
+  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
+  <p><a href="gold-currency-monitor.html" data-ar="مرصد الذهب والعملات" data-en="Gold and currency monitor">Gold and currency monitor</a> · <a href="../calculators/inflation-erosion.html" data-ar="تآكل المدخرات مع التضخم" data-en="Savings erosion under inflation">Savings erosion under inflation</a> · <a href="../calculators/fx-parallel.html" data-ar="الدولار الموازي" data-en="Official vs parallel FX">Official vs parallel FX</a> · <a href="frugal.html" data-ar="أدلة التوفير" data-en="Frugal guides">Frugal guides</a></p>
+
+  <div class="note" data-ar="الحساب تقديري: التضخم وزيادة الذهب أرقام انت بتفترضها، ومش تنبؤ. دي أداة حساب مش نصيحة استثمارية." data-en="The result is a projection, not a forecast: inflation and gold growth are your own assumptions. This is a calculator, not investment advice.">A projection, not a forecast.</div>
+</main>
+<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
+<script>
+(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
+function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
+Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
+var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
+try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
+window.ADW={lang:lang,apply:apply};
+document.addEventListener('DOMContentLoaded',function(){apply(lang());
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
+(function(){
+var ids=['amount','karat','gram21','making','infl','goldgrow','years'],el={};ids.forEach(function(i){el[i]=document.getElementById(i);});
+var out=document.getElementById('out'),kpis=document.getElementById('kpis'),table=document.getElementById('table'),chart=document.getElementById('chart'),verdict=document.getElementById('verdict');
+function EN(){return !window.ADW||window.ADW.lang()==='en';}
+function money(n){return isFinite(n)?(EN()?'EGP ':'')+Math.round(n).toLocaleString(EN()?'en-US':'ar-EG')+(EN()?'':' ج'):'—';}
+function num(n,d){return (Math.round(n*10)/10).toLocaleString(EN()?'en-US':'ar-EG')+(d?' '+d:'');}
+function compute(){var amount=Number(el.amount.value)||0,karat=Number(el.karat.value)||21,gram21=Number(el.gram21.value)||0,making=Number(el.making.value)||0,infl=Number(el.infl.value)||0,grow=Number(el.goldgrow.value)||0,years=Math.max(1,Math.round(Number(el.years.value)||1));
+if(amount<=0)return{err:EN()?'Enter an amount first.':'اكتب المبلغ الأول.'};
+if(gram21<=0)return{err:EN()?"Enter today's 21K price per gram.":'اكتب سعر جرام 21 النهارده.'};
+var gramPrice=gram21*(karat/21),unitCost=gramPrice*(1+making/100),grams=amount/unitCost,rows=[],cash=amount,goldValue=amount,gp=gramPrice;
+for(var y=1;y<=years;y++){cash/=(1+infl/100);gp*=(1+grow/100);goldValue=grams*gp;rows.push({y:y,cash:cash,gold:goldValue,gp:gp});}
+var last=rows[rows.length-1];return{amount:amount,karat:karat,unitCost:unitCost,grams:grams,rows:rows,cash:last.cash,gold:last.gold,infl:infl,grow:grow,years:years};}
+function render(){var r=compute();out.hidden=false;
+if(r.err){kpis.innerHTML='<div class="box"><span class="n">—</span><span class="l">'+r.err+'</span></div>';table.innerHTML='';chart.innerHTML='';verdict.textContent='';return;}
+var diff=r.gold-r.cash;
+kpis.innerHTML='<div class="box"><span class="n">'+num(r.grams,EN()?'g':'جم')+'</span><span class="l">'+(EN()?'Gold you buy now':'ذهب تشتريه دلوقتي')+'</span></div>'+
+'<div class="box"><span class="n">'+money(r.unitCost)+'</span><span class="l">'+(EN()?'Cost per gram incl. premium':'سعر الجرام شامل المصنعية')+'</span></div>'+
+'<div class="box"><span class="n">'+money(r.cash)+'</span><span class="l">'+(EN()?'Cash purchasing power after '+r.years+'y':'قوة شراء الكاش بعد '+r.years+' سنين')+'</span></div>'+
+'<div class="box"><span class="n">'+money(r.gold)+'</span><span class="l">'+(EN()?'Gold value after '+r.years+'y':'قيمة الذهب بعد '+r.years+' سنين')+'</span></div>'+
+'<div class="box"><span class="n" style="color:'+(diff>=0?'#15803d':'#b91c1c')+'">'+(diff>=0?'+':'')+money(diff)+'</span><span class="l">'+(EN()?'Gold minus cash':'الفرق (ذهب − كاش)')+'</span></div>';
+var max=Math.max.apply(null,r.rows.map(function(x){return Math.max(x.cash,x.gold);}));
+chart.innerHTML=r.rows.map(function(x){return '<div style="margin:8px 0"><div class="mini">'+(EN()?'Year ':'سنة ')+x.y+' — '+money(x.gp)+'</div><div class="progress" style="margin-top:4px"><i style="width:'+Math.round(x.cash/max*100)+'%;background:#94a3b8"></i></div><div class="progress" style="margin-top:4px"><i style="width:'+Math.round(x.gold/max*100)+'%;background:#0f766e"></i></div></div>';}).join('');
+table.innerHTML='<thead><tr><th>'+(EN()?'Year':'السنة')+'</th><th>'+(EN()?'Cash power':'قوة شراء الكاش')+'</th><th>'+(EN()?'Gold per gram':'سعر الجرام')+'</th><th>'+(EN()?'Gold value':'قيمة الذهب')+'</th></tr></thead><tbody>'+r.rows.map(function(x){return '<tr><td>'+x.y+'</td><td>'+money(x.cash)+'</td><td>'+money(x.gp)+'</td><td>'+money(x.gold)+'</td></tr>';}).join('')+'</tbody>';
+verdict.textContent=EN()?('Assuming '+num(r.infl,'%')+' inflation and '+num(r.grow,'%')+' gold growth a year: cash loses '+num((1-r.cash/r.amount)*100,'%')+' of its purchasing power, and gold ends '+money(diff)+' ahead.'):('بافتراض تضخم '+num(r.infl,'%')+' في السنة وزيادة '+num(r.grow,'%')+' في الذهب: الكاش بيخسر '+num((1-r.cash/r.amount)*100,'%')+' من قوته الشرائية، والذهب بيكسب '+money(diff)+'.');}
+document.getElementById('calc').addEventListener('click',render);
+ids.forEach(function(i){el[i].addEventListener('change',function(){if(!out.hidden)render();});});
+document.addEventListener('langchange',render);})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

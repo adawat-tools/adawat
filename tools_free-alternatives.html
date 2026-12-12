@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بدائل مجانية للبرامج المدفوعة — الترخيص وحدود المجانية</title>
+<style>
+:root{
+  --ink:#14201f; --muted:#5c6b68; --line:#dfe7e4; --bg:#f5f8f7; --card:#fff;
+  --accent:#6b4b8a; --accent-soft:#f0eaf6; --warn:#7a4d00; --warn-bg:#fff5df;
+  --bad:#9b2323; --bad-bg:#fdeaea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"DejaVu Sans",Arial,sans-serif;
+  line-height:1.75;font-size:16px}
+.wrap{max-width:1020px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:1.4rem;margin:0 0 6px;line-height:1.4}
+.sub{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card h2{font-size:1.06rem;margin:0 0 4px}
+.card p.lead{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.filters{display:grid;gap:10px;grid-template-columns:1.6fr 1fr 1fr;align-items:end}
+@media (max-width:640px){.filters{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.84rem;margin-bottom:4px}
+input,select{width:100%;padding:9px 11px;border:1px solid #c8d5d1;border-radius:10px;
+  font:inherit;font-size:.94rem;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.count{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+button{font:inherit;font-size:.9rem;font-weight:600;border-radius:10px;padding:8px 14px;
+  border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
+caption{text-align:right;font-weight:600;font-size:.95rem;padding:6px 0}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+thead th{background:var(--accent-soft);font-size:.82rem;border-bottom:1px solid #ddd0ea}
+tbody tr:nth-child(even) td{background:#fbfafc}
+.paid{font-weight:600}
+.alt{font-weight:700;color:#3f2a58}
+.lic{font-size:.82rem;background:#f4f1f8;border:1px solid #e3daee;border-radius:8px;padding:1px 7px;display:inline-block;white-space:nowrap}
+.lim{font-size:.85rem}
+.src{font-size:.76rem;color:var(--muted);line-height:1.5}
+.src code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;
+  display:inline-block;font-size:.72rem;word-break:break-all;color:#33524d}
+.tag{display:inline-block;font-size:.72rem;border-radius:999px;padding:1px 8px;margin-inline-start:4px}
+.tag.free{background:#e8f6ee;color:#14603f}
+.tag.prop{background:#fdf0e3;color:#7a4d00}
+.tag.cat{background:#eef2f6;color:#41505e}
+ul,ol{padding-inline-start:20px;margin:8px 0}
+li{margin:4px 0;font-size:.9rem}
+.note{background:var(--warn-bg);border:1px solid #f0d9a8;color:var(--warn);border-radius:10px;
+  padding:10px 12px;font-size:.87rem;margin:12px 0 0}
+footer{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
+.print-only{display:none}
+@media (max-width:640px){
+  .rtable{display:block}
+  .rtable thead{display:none}
+  .rtable tbody{display:block}
+  .rtable tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:#fff}
+  .rtable td{display:block;border:none;padding:3px 0;font-size:.88rem}
+  .rtable td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.76rem;font-weight:600}
+  .rtable td:first-child{border-bottom:1px solid var(--line);margin-bottom:5px;padding-bottom:5px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .no-print{display:none !important}
+  .print-only{display:block !important}
+  .card{border:1px solid #999;break-inside:avoid}
+  .rtable tr{break-inside:avoid;page-break-inside:avoid}
+  thead th{background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tbody tr:nth-child(even) td{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>بدائل مجانية للبرامج المدفوعة</h1>
+  <p class="sub">لكل برنامج مدفوع شائع: البديل المجاني، رخصة البرنامج، وحدود النسخة المجانية — كلها متحققة من المصدر الرسمي بتاريخ <strong>١١ ديسمبر ٢٠٢٦</strong>.</p>
+</header>
+
+<section class="card no-print">
+  <h2>إزاي تستخدم الدليل</h2>
+  <ol>
+    <li>دوّر باسم البرنامج اللي بتدفع فيه، أو فلتر بالقسم أو بنوع الترخيص.</li>
+    <li>اقرا عمود «حدود المجانية» قبل ما تعتمد على البديل في شغل مهم: بعض البدائل مجانية بالكامل، وبعضها نسخة مجانية بحدود.</li>
+    <li>عمود «المصدر» فيه اسم الصفحة والرابط وتاريخ التحقق. اضغط على الرابط لو عندك إنترنت عشان تشوف الوضع الحالي، لأن الشروط بتتغير.</li>
+    <li>تقدر تطبع الصفحة أو تحفظها PDF من المتصفح؛ الفلاتر بتتشال من الطباعة وكل الجدول بيتطبع.</li>
+  </ol>
+</section>
+
+<section class="card no-print">
+  <h2>فلترة</h2>
+  <div class="filters">
+    <div><label for="q">دوّر بالاسم</label><input id="q" type="text" placeholder="مثال: Photoshop أو كلمات سر"></div>
+    <div><label for="cat">القسم</label><select id="cat"><option value="">كل الأقسام</option></select></div>
+    <div><label for="lic">نوع الترخيص</label>
+      <select id="lic">
+        <option value="">الكل</option>
+        <option value="open">مفتوح المصدر</option>
+        <option value="prop">ملكية خاصة (مجاني بحدود)</option>
+      </select></div>
+  </div>
+  <p class="count" id="count"></p>
+</section>
+
+<section class="card">
+  <h2 class="no-print">الجدول</h2>
+  <h2 class="print-only" style="display:none">الجدول — تحقق بتاريخ ١١ ديسمبر ٢٠٢٦</h2>
+  <div id="tableHost"></div>
+  <div class="note no-print" id="empty" style="display:none">مفيش نتائج مطابقة للفلتر. جرّب كلمة تانية أو شيل الفلاتر.</div>
+</section>
+
+<section class="card">
+  <h2>المنهجية والحدود</h2>
+  <ul>
+    <li>كل رخصة هنا متحققة من صفحة الرخصة أو ملف الرخصة الرسمي للبرنامج نفسه، وكل حد للنسخة المجانية متحقق من صفحة التسعير أو صفحة المنتج الرسمية. التاريخ المكتوب هو يوم التحقق.</li>
+    <li>«مفيش نسخة مدفوعة» معناها إن البرنامج مفتوح المصدر ومفيش نسخة تجارية منه بتتباع. بعض المشاريع بتقبل تبرعات أو بتقدم استضافة/دعم مدفوع اختياري، وده مكتوب في عمود الحدود.</li>
+    <li>الشروط والأسعار بتتغير. الرقم اللي في العمود صحيح يوم التحقق بس، وراجع المصدر قبل أي قرار شراء أو ترحيل شغل.</li>
+    <li>الأداة دي بتقارن البرامج مش بتقيّم جودتها. البديل المجاني مش دايمًا بيعمل كل حاجة بنفس المستوى، وخصوصًا في التوافق مع ملفات الشركات الكبيرة والدعم الفني.</li>
+    <li>التراخيص المكتوبة هي ترخيص البرنامج نفسه. ملفاتك اللي بتعملها بالبرنامج ملكك في العادة، لكن راجع شروط كل برنامج لو الشغل تجاري.</li>
+  </ul>
+  <p class="lead" style="margin-top:10px">اتشال من الدليل: أي برنامج ما قدرتش أتحقق من رخصته أو من حدود نسخته المجانية من مصدره الرسمي (زي Scribus وPhotopea وdraw.io وMattermost). مفيش أرقام مقدّرة ولا أسعار مخمّنة في الصفحة.</p>
+</section>
+
+<footer>دليل البدائل المجانية — ملف واحد يعمل بدون إنترنت. الروابط للعرض بس ومش بتتفتح أوتوماتيك.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CHECKED = "١١ ديسمبر ٢٠٢٦";
+  var CHECKED_ISO = "2026-12-11";
+
+  var DATA = [
+    { paid:"Microsoft Office (Word / Excel / PowerPoint)", cat:"مكتب", alt:"LibreOffice", lic:"MPL-2.0", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة ولا حساب ولا اشتراك. بيقرا ويكتب ملفات Office، وفيه Writer وCalc وImpress وDraw.",
+      src:"LibreOffice — صفحة التراخيص", url:"https://www.libreoffice.org/about-us/licenses/" },
+
+    { paid:"Adobe Photoshop", cat:"تصميم وصور", alt:"GIMP", lic:"GPLv3 أو أحدث", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة ولا حساب. محرر صور نقطية بطبقات وأدوات تصحيح.",
+      src:"GIMP — ملف الرخصة في المستودع الرسمي", url:"https://gitlab.gnome.org/GNOME/gimp/-/raw/master/COPYING" },
+
+    { paid:"Adobe Illustrator", cat:"تصميم وصور", alt:"Inkscape", lic:"GPLv2 أو أحدث", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. محرر رسوم متجهة (SVG).",
+      src:"Inkscape — صفحة About", url:"https://inkscape.org/about/" },
+
+    { paid:"Corel Painter / برامج الرسم الرقمي", cat:"تصميم وصور", alt:"Krita", lic:"GPLv3", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. برنامج رسم رقمي بفرش وطبقات.",
+      src:"Krita — ملف الرخصة في المستودع الرسمي", url:"https://invent.kde.org/graphics/krita/-/raw/master/COPYING" },
+
+    { paid:"Autodesk Maya / 3ds Max", cat:"3D وأنيميشن", alt:"Blender", lic:"GPLv2 أو أحدث (الملفات التنفيذية بتتوزع تحت GPLv3+)", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. الشغل اللي بتعمله بيه ملكك وبتقدر تبيعه.",
+      src:"Blender — صفحة الرخصة", url:"https://www.blender.org/about/license/" },
+
+    { paid:"Adobe Premiere Pro", cat:"فيديو", alt:"DaVinci Resolve — النسخة المجانية", lic:"ملكية خاصة، مجانية الاستخدام", kind:"prop",
+      limits:"النسخة المجانية بتشتغل بصيغ 8-bit لحد 60 إطار/ثانية ودقة لحد 3840×2160. النسخة المدفوعة بتضيف Neural Engine وFX إضافية وتقليل تشويش مكاني وزمني وتعديل نصي وmagic mask وفيلم جرين، ودقة أعلى من 4K وحتى 120 إطار/ثانية.",
+      src:"Blackmagic Design — صفحة DaVinci Resolve", url:"https://www.blackmagicdesign.com/products/davinciresolve" },
+
+    { paid:"Adobe Premiere Pro (بديل مفتوح المصدر)", cat:"فيديو", alt:"Shotcut", lic:"GPLv3", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. مونتاج فيديو بمسارات متعددة ودعم دقة 4K.",
+      src:"Shotcut — الموقع الرسمي", url:"https://www.shotcut.org/" },
+
+    { paid:"Adobe Audition", cat:"صوت", alt:"Audacity", lic:"GPLv3 (وبعض الأجزاء GPLv2 أو أحدث)", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. تسجيل وتحرير صوت متعدد المسارات.",
+      src:"Audacity — ملف الرخصة", url:"https://github.com/audacity/audacity/blob/master/LICENSE.txt" },
+
+    { paid:"Camtasia / XSplit", cat:"فيديو", alt:"OBS Studio", lic:"GPLv2", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. تسجيل الشاشة وبث مباشر بعدد مشاهد غير محدود.",
+      src:"OBS Studio — الموقع الرسمي", url:"https://obsproject.com/" },
+
+    { paid:"WinRAR", cat:"أدوات نظام", alt:"7-Zip", lic:"LGPL (مع قيد رخصة unRAR على كود RAR)", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة ولا رسالة تجربة. بيفك ضغط RAR وZIP و7z وغيرها.",
+      src:"7-Zip — صفحة الرخصة", url:"https://www.7-zip.org/" },
+
+    { paid:"Adobe Acrobat Reader", cat:"PDF", alt:"SumatraPDF", lic:"AGPLv3", kind:"open",
+      limits:"مجاني بالكامل: بدون إعلانات وبدون برامج مرفقة. قارئ PDF وEPUB وCBZ.",
+      src:"SumatraPDF — صفحة القارئ", url:"https://www.sumatrapdfreader.org/free-pdf-reader" },
+
+    { paid:"مشغّلات وسائط مدفوعة", cat:"وسائط", alt:"VLC media player", lic:"GPLv2", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة ولا إعلانات. بيشغل معظم الصيغ بدون أكواد إضافية.",
+      src:"VideoLAN — صفحة التراخيص", url:"https://www.videolan.org/legal.html" },
+
+    { paid:"1Password / LastPass", cat:"كلمات سر وأمان", alt:"Bitwarden — الخطة المجانية", lic:"ملكية خاصة، خطة مجانية", kind:"prop",
+      limits:"الخطة المجانية: كلمات سر وأجهزة غير محدودة، ومشاركة عناصر مع مستخدم واحد تاني، وBitwarden Send. الميزات المتقدمة (تقارير صحة الخزنة، مشاركة مع أكتر من مستخدم، تخزين مرفقات) في الخطط المدفوعة.",
+      src:"Bitwarden — صفحة التسعير", url:"https://bitwarden.com/pricing/" },
+
+    { paid:"1Password (بديل محلي مفتوح المصدر)", cat:"كلمات سر وأمان", alt:"KeePassXC", lic:"GPLv3", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. قاعدة البيانات ملف محلي على جهازك، من غير حساب ولا خدمة سحابية.",
+      src:"KeePassXC — الموقع الرسمي", url:"https://keepassxc.org/" },
+
+    { paid:"Notion / Evernote", cat:"ملاحظات وإنتاجية", alt:"Obsidian", lic:"ملكية خاصة، مجاني للاستخدام الشخصي", kind:"prop",
+      limits:"مجاني للاستخدام الشخصي بدون حدود على عدد الملاحظات. المزامنة (Sync) والنشر (Publish) خدمات اختيارية مدفوعة، وفيه ترخيص تجاري اختياري 50 دولار لكل مستخدم في السنة للاستخدام في الشركات.",
+      src:"Obsidian — صفحة التسعير", url:"https://obsidian.md/pricing" },
+
+    { paid:"Evernote (بديل مفتوح المصدر)", cat:"ملاحظات وإنتاجية", alt:"Joplin", lic:"AGPL-3.0 أو أحدث", kind:"open",
+      limits:"التطبيق مجاني بالكامل ومفتوح المصدر، وتقدر تزامن ملاحظاتك على تخزينك انت (ملفات أو WebDAV أو خدمات سحابية). Joplin Cloud خدمة استضافة اختيارية مدفوعة.",
+      src:"Joplin — ملف الرخصة وصفحة الخطط", url:"https://joplinapp.org/plans/" },
+
+    { paid:"QuickBooks", cat:"محاسبة وفلوس", alt:"GnuCash", lic:"GPLv2 أو GPLv3", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. محاسبة شخصية وللشركات الصغيرة بحسابات مزدوجة.",
+      src:"GnuCash — الموقع الرسمي", url:"https://www.gnucash.org/" },
+
+    { paid:"TeamViewer", cat:"تحكم عن بعد", alt:"RustDesk", lic:"AGPLv3", kind:"open",
+      limits:"التطبيق مجاني ومفتوح المصدر، وخطة الاستضافة الذاتية (سيرفر بتاعك) مجانية. فيه خطط Pro مدفوعة للسيرفر المُدار بعدد اتصالات متزامنة أكبر.",
+      src:"RustDesk — صفحة التسعير", url:"https://rustdesk.com/pricing/" },
+
+    { paid:"Dropbox", cat:"تخزين سحابي", alt:"Nextcloud", lic:"AGPLv3 (السيرفر)", kind:"open",
+      limits:"برنامج السيرفر مجاني للاستضافة الذاتية بدون حد على عدد المستخدمين، وتطبيقات الموبايل والديسكتوب مجانية. الاستضافة المُدارة (المدفوعة) اختيارية لو مش عايز تدير سيرفر.",
+      src:"Nextcloud — صفحة التسعير", url:"https://nextcloud.com/pricing/" },
+
+    { paid:"Zoom", cat:"اجتماعات", alt:"Jitsi Meet", lic:"Apache-2.0", kind:"open",
+      limits:"مجاني ومفتوح المصدر 100%: تقدر تستخدم خدمة meet.jit.si العامة أو تستضيف نسختك بنفسك. مفيش حد على عدد المشاركين في النسخة اللي بتستضيفها، والحدود بتيجي من سيرفرك.",
+      src:"Jitsi — صفحة About Jitsi Meet", url:"https://jitsi.org/jitsi-meet/" },
+
+    { paid:"MATLAB", cat:"علمي وهندسي", alt:"GNU Octave", lic:"GPLv3", kind:"open",
+      limits:"مجاني بالكامل: مفيش نسخة مدفوعة. لغة حسابية متوافقة مع كثير من سكربتات MATLAB، مع واجهة رسومية.",
+      src:"GNU Octave — ملف الرخصة", url:"https://raw.githubusercontent.com/gnu-octave/octave/default/COPYING" }
+  ];
+
+  var host = document.getElementById("tableHost");
+  var qEl = document.getElementById("q");
+  var catEl = document.getElementById("cat");
+  var licEl = document.getElementById("lic");
+  var countEl = document.getElementById("count");
+  var emptyEl = document.getElementById("empty");
+
+  var cats = [];
+  DATA.forEach(function(d){ if (cats.indexOf(d.cat) === -1) cats.push(d.cat); });
+  cats.forEach(function(c){
+    var o = document.createElement("option"); o.value = c; o.textContent = c; catEl.appendChild(o);
+  });
+
+  function norm(s){ return String(s).toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه"); }
+
+  function render(){
+    var q = norm(qEl.value.trim());
+    var cat = catEl.value, lic = licEl.value;
+    var rows = DATA.filter(function(d){
+      if (cat && d.cat !== cat) return false;
+      if (lic && d.kind !== lic) return false;
+      if (q){
+        var hay = norm([d.paid, d.alt, d.cat, d.lic, d.limits].join(" "));
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    countEl.textContent = "ظاهر " + rows.length + " من " + DATA.length + " بديل — تحقق بتاريخ " + CHECKED + ".";
+    emptyEl.style.display = rows.length ? "none" : "block";
+    host.textContent = "";
+    if (!rows.length) return;
+
+    var t = document.createElement("table");
+    t.className = "rtable";
+    var thead = document.createElement("thead"); var trh = document.createElement("tr");
+    ["البرنامج المدفوع","البديل المجاني","الترخيص","حدود المجانية","المصدر وتاريخ التحقق"].forEach(function(h){
+      var th = document.createElement("th"); th.textContent = h; trh.appendChild(th);
+    });
+    thead.appendChild(trh); t.appendChild(thead);
+
+    var tb = document.createElement("tbody");
+    rows.forEach(function(d){
+      var tr = document.createElement("tr");
+
+      var c1 = document.createElement("td");
+      c1.setAttribute("data-label","البرنامج المدفوع");
+      var s1 = document.createElement("span"); s1.className = "paid"; s1.textContent = d.paid; c1.appendChild(s1);
+      var t1 = document.createElement("span"); t1.className = "tag cat"; t1.textContent = d.cat; c1.appendChild(t1);
+      tr.appendChild(c1);
+
+      var c2 = document.createElement("td");
+      c2.setAttribute("data-label","البديل المجاني");
+      var s2 = document.createElement("span"); s2.className = "alt"; s2.textContent = d.alt; c2.appendChild(s2);
+      tr.appendChild(c2);
+
+      var c3 = document.createElement("td");
+      c3.setAttribute("data-label","الترخيص");
+      var s3 = document.createElement("span"); s3.className = "lic"; s3.textContent = d.lic; c3.appendChild(s3);
+      var k = document.createElement("span");
+      k.className = "tag " + (d.kind === "open" ? "free" : "prop");
+      k.textContent = d.kind === "open" ? "مفتوح المصدر" : "نسخة مجانية بحدود";
+      c3.appendChild(k);
+      tr.appendChild(c3);
+
+      var c4 = document.createElement("td");
+      c4.setAttribute("data-label","حدود المجانية");
+      c4.className = "lim"; c4.textContent = d.limits;
+      tr.appendChild(c4);
+
+      var c5 = document.createElement("td");
+      c5.setAttribute("data-label","المصدر وتاريخ التحقق");
+      c5.className = "src";
+      var nm = document.createElement("div"); nm.textContent = d.src; c5.appendChild(nm);
+      var cd = document.createElement("code"); cd.textContent = d.url; c5.appendChild(cd);
+      var dt = document.createElement("div"); dt.textContent = "تاريخ التحقق: " + CHECKED; c5.appendChild(dt);
+      tr.appendChild(c5);
+
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    host.appendChild(t);
+  }
+
+  qEl.addEventListener("input", render);
+  catEl.addEventListener("change", render);
+  licEl.addEventListener("change", render);
+  render();
+})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

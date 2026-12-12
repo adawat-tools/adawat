@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استهلاك الغاز والمياه — حاسبات</title>
+<meta name="description" content="حاسبة استهلاك المياه الشهري من عدد الأفراد، وتكلفة الغاز اليومية من أيام الأنبوبة.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/gas-water.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صندوق الأدوات">
+<meta property="og:title" content="استهلاك الغاز والمياه — حاسبات">
+<meta property="og:description" content="حاسبة استهلاك المياه الشهري من عدد الأفراد، وتكلفة الغاز اليومية من أيام الأنبوبة.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/calculators/gas-water.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "استهلاك الغاز والمياه", "description": "حاسبة استهلاك المياه الشهري من عدد الأفراد، وتكلفة الغاز اليومية من أيام الأنبوبة.", "url": "https://adawat-tools.github.io/adawat/calculators/gas-water.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "صندوق الأدوات", "url": "https://adawat-tools.github.io/adawat/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / استهلاك الغاز والمياه</div>
+  <h1>استهلاك الغاز والمياه</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">اعرف استهلاكك الشهري وتكلفته، وقارن أيام الأنبوبة الحالية باللي قبلها عشان تكتشف تغيّر في الاستهلاك.</p>
+<div class="grid">
+<div><label>عدد أفراد البيت</label><input id="p" type="number" value="4" min="1" max="20"></div>
+<div><label>استهلاك المياه للفرد في اليوم (لتر)</label><input id="lp" type="number" value="120" min="0"></div>
+<div><label>سعر المتر المكعب (جنيه)</label><input id="mp" type="number" value="10" step="0.01" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>أيام الأنبوبة بتقعد (الأنبوبة الحالية)</label><input id="days" type="number" value="25" min="0"></div>
+<div><label>سعر الأنبوبة (جنيه)</label><input id="gp" type="number" value="150" min="0"></div>
+<div><label>الشهر اللي فات قعدت كام يوم؟</label><input id="prev" type="number" value="30" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>أدوات قريبة</h2>
+<ul class="hub"><li><a href="packing-list.html"><b>قايمة شنطة السفر</b><span>قايمة تجهيز شنطة سفر بالكميات حسب عدد الليالي والفصل ونوع السفر.</span></a></li>
+<li><a href="freelance-rate.html"><b>أجرة ساعة العمل الحر</b><span>حاسبة سعر ساعتك في العمل الحر على أساس الدخل المطلوب ومصاريف الشغل ونسبة الوقت المدفوع.</span></a></li>
+<li><a href="print-cost.html"><b>تكلفة الطباعة</b><span>حاسبة تكلفة طباعة الكتب والمطبوعات: ورق وحبر وتغليف وهالك، وتكلفة النسخة وسعر البيع.</span></a></li></ul>
+</div>
+<p class="note">سعر المتر المكعب وسعر الأنبوبة بتدخلهم إنت. فاتورة المياه الرسمية بتكون بشرائح تصاعدية، فالحساب هنا تقدير للاستهلاك مش نسخة من الفاتورة.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const p=Math.max(1,+$('p').value||1), lp=+$('lp').value||0, mp=+$('mp').value||0;
+  const days=+$('days').value||0, gp=+$('gp').value||0, prev=+$('prev').value||0;
+  const m3Day=p*lp/1000, m3Month=m3Day*30, waterCost=m3Month*mp;
+  const gasDay=days>0?gp/days:0, gasMonth=gasDay*30;
+  const diff=prev>0&&days>0?((days-prev)/prev*100):0;
+  $('o').innerHTML=`
+   <div>تكلفة المياه والغاز في الشهر</div>
+   <div class="big">${nf2(waterCost+gasMonth)}</div>
+   <table>
+    <tr><th>البند</th><th>القيمة</th></tr>
+    <tr><td>المياه في الشهر</td><td>${nf2(m3Month)} متر مكعب = ${nf2(waterCost)} جنيه</td></tr>
+    <tr><td>الغاز في الشهر</td><td>${nf2(gasMonth)} جنيه</td></tr>
+    <tr><td>تكلفة الغاز في اليوم</td><td>${nf2(gasDay)} جنيه</td></tr>
+    <tr><td>الإجمالي الشهري</td><td>${nf2(waterCost+gasMonth)} جنيه</td></tr>
+   </table>
+   <div style="margin-top:12px">${diff!==0?'الأنبوبة الحالية قعدت '+nf2(Math.abs(diff))+'% '+(diff<0?'أقل':'أكثر')+' من اللي قبلها، وده مؤشر إن الاستهلاك اتغير أو فيه تسريب.':'سجّل أيام كل أنبوبة، الفرق بينها أسرع طريقة تكشف تسريب في الغاز.'}</div>
+   <div style="margin-top:6px">المياه: ${nf2(lp)} لتر للفرد في اليوم افتراض بتعدّله إنت. الفاتورة الحقيقية بتكون بشرائح، فخد الرقم كتقدير للاستهلاك مش كفاتورة.</div>`;
+}
+['p','lp','mp','days','gp','prev'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

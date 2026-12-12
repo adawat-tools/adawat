@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Zero-Capital Side Hustle Planner | Adawat</title>
+  <meta name="description" content="Discover practical zero-capital business ideas, estimate startup costs, calculate potential profits, and build actionable micro-business plans with this free tool.">
+  <!-- Replace the placeholder domain with the real domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/micro-business-ideas.html">
+  <meta property="og:title" content="Zero-Capital Side Hustle Planner | Adawat">
+  <meta property="og:description" content="Explore low-cost business ideas, estimate earnings, and create practical micro-business plans for free.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Zero-Capital Side Hustle Planner",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "description": "A free browser-based tool for exploring zero-capital business ideas and generating practical micro-business plans.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json" id="faqSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I really start a business with zero capital?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Service-based businesses, digital products, commission-based sales, and skill-based work can often begin using resources you already own. Some ideas may still require internet access or basic equipment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the estimated profits guaranteed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Estimates are illustrative planning figures. Actual results depend on demand, pricing, competition, execution, and operating expenses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need professional experience?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not always. Some ideas require specialized skills, while others can be learned through free educational resources and practice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I receive my first payment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Payment methods depend on your location and customers. Options may include bank transfers, mobile wallets, cash, and supported payment providers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I save my business plans?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Save selected ideas in your browser using local storage. Your saved list stays on the same browser and device unless browser data is cleared."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface2: #f8fafc;
+      --text: #182235;
+      --muted: #6b778b;
+      --line: #e5eaf1;
+      --primary: #365ce8;
+      --primary-dark: #2645bf;
+      --primary-light: #edf1ff;
+      --green: #16875b;
+      --green-light: #e8f7ef;
+      --orange: #b76a19;
+      --orange-light: #fff3e4;
+      --red: #c04444;
+      --shadow: 0 8px 30px rgba(22, 36, 63, .055);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: #101827;
+      color: white;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 37px;
+      height: 37px;
+      border-radius: 11px;
+      background: var(--primary);
+      font-size: 20px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .header-note {
+      color: #aab5c8;
+      font-size: 12px;
+    }
+
+    .language-btn {
+      border: 1px solid #39465b;
+      background: #1c293c;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .language-btn:hover { background: #293950; }
+
+    .hero {
+      padding: 43px 0 27px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 4vw, 39px);
+      letter-spacing: -1.1px;
+      line-height: 1.2;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      max-width: 710px;
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin: 22px 0 25px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    .stat-detail {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .ad-slot {
+      border: 1px dashed #cbd3e1;
+      background: #edf0f5;
+      border-radius: 12px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #8792a5;
+      gap: 2px;
+      margin: 20px 0 25px;
+      text-align: center;
+    }
+
+    .ad-slot strong {
+      font-size: 10px;
+      letter-spacing: 1.3px;
+    }
+
+    .ad-slot span { font-size: 12px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      padding: 19px 21px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      font-size: 17px;
+      margin: 0;
+    }
+
+    .panel-header p {
+      color: var(--muted);
+      margin: 3px 0 0;
+      font-size: 12px;
+    }
+
+    .panel-body { padding: 20px; }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) 155px 155px;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .field {
+      width: 100%;
+      min-width: 0;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(54,92,232,.09);
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 13px;
+    }
+
+    .ideas-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .idea-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border .2s, transform .2s;
+    }
+
+    .idea-card:hover {
+      border-color: #b9c7ff;
+      transform: translateY(-2px);
+    }
+
+    .idea-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .idea-name {
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .category {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .save-btn {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .save-btn.saved {
+      color: var(--primary);
+      background: var(--primary-light);
+      border-color: #cbd5ff;
+    }
+
+    .idea-description {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 9px 0 13px;
+    }
+
+    .idea-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface2);
+      border-radius: 9px;
+      padding: 10px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .metric-value {
+      font-weight: 800;
+      font-size: 13px;
+      display: block;
+    }
+
+    .idea-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 10px;
+    }
+
+    .risk {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .risk.low { color: var(--green); }
+    .risk.medium { color: var(--orange); }
+
+    .details-btn {
+      border: none;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .details-btn:hover { background: var(--primary-dark); }
+
+    .sidebar {
+      display: grid;
+      gap: 16px;
+    }
+
+    .side-title {
+      font-weight: 800;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .saved-count {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 15px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .saved-item {
+      border-bottom: 1px solid var(--line);
+      padding: 11px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .saved-item:last-child { border-bottom: 0; }
+
+    .saved-name {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .saved-meta {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .remove-btn {
+      color: var(--red);
+      background: #fff1f1;
+      border: 0;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+    }
+
+    .clear-btn {
+      width: 100%;
+      background: white;
+      color: var(--red);
+      border: 1px solid #f0d4d4;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .clear-btn:hover { background: #fff5f5; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 22px 8px;
+      font-size: 12px;
+    }
+
+    .side-tip {
+      background: #edf2ff;
+      border: 1px solid #dce4ff;
+      padding: 17px;
+      border-radius: 13px;
+    }
+
+    .side-tip strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .side-tip p {
+      margin: 0;
+      color: #62708b;
+      font-size: 11px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 14px;
+    }
+
+    .content-section {
+      margin-top: 25px;
+      padding: 26px;
+    }
+
+    .content-section h2 {
+      font-size: 21px;
+      margin: 0 0 17px;
+      letter-spacing: -.4px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-number {
+      flex: 0 0 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 800;
+    }
+
+    .step strong { font-size: 13px; }
+    .step p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .example-box {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .example-box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .example-box > p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .calculation {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .calc-cell {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 13px;
+    }
+
+    .calc-cell span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .calc-cell strong {
+      font-size: 19px;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .profit {
+      color: var(--green);
+    }
+
+    .note {
+      border-inline-start: 3px solid var(--orange);
+      background: var(--orange-light);
+      padding: 11px 14px;
+      border-radius: 5px;
+      color: #775326;
+      font-size: 11px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: white;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    details p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 10px 0 0;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .related-card {
+      text-decoration: none;
+      color: var(--text);
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface2);
+      transition: .2s;
+    }
+
+    .related-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .related-card strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .related-card span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer {
+      margin-top: 35px;
+      background: #101827;
+      color: #aab5c8;
+      padding: 25px 0;
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,19,33,.65);
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      width: min(650px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: white;
+      border-radius: 17px;
+      padding: 25px;
+      box-shadow: 0 20px 80px rgba(0,0,0,.2);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-head h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .close-btn {
+      border: 0;
+      background: #f0f2f7;
+      border-radius: 8px;
+      width: 33px;
+      height: 33px;
+      font-size: 18px;
+    }
+
+    .plan-output {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .plan-output h3 {
+      font-size: 13px;
+      margin: 14px 0 5px;
+    }
+
+    .plan-output p, .plan-output li {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .plan-output ul { padding-inline-start: 20px; }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .primary-btn, .secondary-btn {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: white;
+    }
+
+    .secondary-btn {
+      background: #edf0f5;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #182235;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 9px;
+      z-index: 30;
+      font-size: 12px;
+      opacity: 0;
+      transition: .25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    [dir="rtl"] .idea-top,
+    [dir="rtl"] .idea-footer,
+    [dir="rtl"] .panel-header,
+    [dir="rtl"] .modal-head {
+      flex-direction: row;
+    }
+
+    [dir="rtl"] .step { text-align: right; }
+
+    @media(max-width: 850px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .sidebar { grid-template-columns: 1fr 1fr; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 600px) {
+      .container { width: min(100% - 24px, 1160px); }
+      .header-inner { min-height: 65px; }
+      .header-note { display: none; }
+      .hero { padding-top: 30px; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .stat { padding: 12px; }
+      .stat-value { font-size: 21px; }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar input { grid-column: 1 / -1; }
+      .sidebar { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .calculation { grid-template-columns: 1fr; }
+      .content-section { padding: 19px; }
+      .idea-metrics { gap: 5px; }
+      .metric-value { font-size: 11px; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    @media print {
+      header, .ad-slot, .modal-actions, .close-btn, footer, .sidebar, .toolbar, .save-btn { display: none !important; }
+      body { background: white; }
+      .container { width: 100%; }
+      .panel, .content-section { box-shadow: none; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container header-inner">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <span>Adawat</span>
+    </div>
+    <div class="header-right">
+      <span class="header-note" data-i18n="headerNote">Free business planning tools</span>
+      <button class="language-btn" id="languageToggle" type="button">العربية</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">● Practical business planning</span>
+    <h1 data-i18n="heroTitle">Build a Business With Almost Zero Capital</h1>
+    <p data-i18n="heroDescription">Discover realistic micro-business opportunities you can start using your existing skills, equipment, and resources. Compare costs, estimate potential earnings, and create an actionable starter plan.</p>
+  </section>
+
+  <section class="stats" aria-label="Business idea statistics">
+    <div class="stat">
+      <span class="stat-label" data-i18n="statIdeas">Available ideas</span>
+      <strong class="stat-value" id="totalIdeas">16</strong>
+      <span class="stat-detail" data-i18n="statIdeasDetail">Practical opportunities</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label" data-i18n="statZero">Zero-cost ideas</span>
+      <strong class="stat-value" id="zeroIdeas">0</strong>
+      <span class="stat-detail" data-i18n="statZeroDetail">Estimated startup cost</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label" data-i18n="statCategories">Categories</span>
+      <strong class="stat-value" id="totalCategories">0</strong>
+      <span class="stat-detail" data-i18n="statCategoriesDetail">Business types</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label" data-i18n="statSaved">Your saved ideas</span>
+      <strong class="stat-value" id="savedStat">0</strong>
+      <span class="stat-detail" data-i18n="statSavedDetail">Stored in this browser</span>
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-label="Advertisement placeholder">
+    <strong data-i18n="adLabel">ADVERTISEMENT</strong>
+    <span data-i18n="adText">Ad placement reserved — advertising content may appear here.</span>
+  </div>
+
+  <section class="main-grid">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 data-i18n="exploreTitle">Explore business opportunities</h2>
+          <p data-i18n="exploreSubtitle">Search, compare, and generate a starter plan.</p>
+        </div>
+        <span class="saved-count" id="resultCount">16 ideas</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="toolbar">
+          <input class="field" id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search ideas, skills, or keywords...">
+          <select class="field" id="categoryFilter" aria-label="Filter by category">
+            <option value="all" data-i18n="allCategories">All categories</option>
+          </select>
+          <select class="field" id="sortFilter" aria-label="Sort ideas">
+            <option value="cost" data-i18n="sortCost">Lowest startup cost</option>
+            <option value="profit" data-i18n="sortProfit">Highest monthly profit</option>
+            <option value="time" data-i18n="sortTime">Fastest to start</option>
+            <option value="name" data-i18n="sortName">Alphabetical</option>
+          </select>
+        </div>
+
+        <div class="results-meta">
+          <span data-i18n="resultsLabel">Available opportunities</span>
+          <span id="shownCount">16 results</span>
+        </div>
+
+        <div class="ideas-list" id="ideasList"></div>
+        <div class="empty" id="noResults" hidden data-i18n="noResults">No matching opportunities found. Try another search.</div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="side-title" data-i18n="savedTitle">Saved business ideas</h2>
+            <p data-i18n="savedSubtitle">Your personal shortlist</p>
+          </div>
+          <span class="saved-count" id="savedCount">0</span>
+        </div>
+        <div class="panel-body">
+          <div id="savedList"></div>
+          <button class="clear-btn" id="clearSaved" type="button" data-i18n="clearButton">Clear all saved ideas</button>
+          <div class="updated" id="updatedText"></div>
+        </div>
+      </section>
+
+      <section class="side-tip">
+        <strong data-i18n="tipTitle">Start small, validate first</strong>
+        <p data-i18n="tipText">Before spending money, talk to potential customers. Try to secure one paying customer before investing in tools, materials, or subscriptions.</p>
+      </section>
+    </aside>
+  </section>
+
+  <!-- CONTENT SECTION 1: HOW TO USE -->
+  <section class="panel content-section">
+    <h2 data-i18n="howTitle">How to use this tool</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-number">1</span>
+        <div>
+          <strong data-i18n="step1Title">Explore the opportunities</strong>
+          <p data-i18n="step1Text">Browse the available ideas and identify opportunities that match your abilities, interests, and available resources.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <div>
+          <strong data-i18n="step2Title">Filter and compare</strong>
+          <p data-i18n="step2Text">Search by keyword, choose a category, and sort opportunities by estimated cost, profit, or starting time.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <div>
+          <strong data-i18n="step3Title">Save promising ideas</strong>
+          <p data-i18n="step3Text">Add suitable opportunities to your saved list so you can compare them later.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-number">4</span>
+        <div>
+          <strong data-i18n="step4Title">Generate a starter plan</strong>
+          <p data-i18n="step4Text">Open an idea to see a practical action plan, basic requirements, and illustrative financial estimates.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-number">5</span>
+        <div>
+          <strong data-i18n="step5Title">Test before investing</strong>
+          <p data-i18n="step5Text">Contact potential customers, validate demand, and try to complete your first small order before taking on expenses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 2: REAL EXAMPLE -->
+  <section class="panel content-section">
+    <h2 data-i18n="exampleTitle">Real example: A home-based digital service</h2>
+    <div class="example-box">
+      <h3 data-i18n="exampleBusiness">Basic spreadsheet organization service</h3>
+      <p data-i18n="exampleDescription">Imagine offering small local businesses a service to organize their product lists, customer records, and basic sales spreadsheets using a computer you already own.</p>
+      <div class="calculation">
+        <div class="calc-cell">
+          <span data-i18n="exampleRevenue">Monthly revenue</span>
+          <strong>EGP 6,000</strong>
+        </div>
+        <div class="calc-cell">
+          <span data-i18n="exampleExpenses">Monthly expenses</span>
+          <strong>EGP 500</strong>
+        </div>
+        <div class="calc-cell">
+          <span data-i18n="exampleProfit">Estimated net profit</span>
+          <strong class="profit">EGP 5,500</strong>
+        </div>
+      </div>
+      <p data-i18n="exampleMath">Calculation: 4 customers × EGP 1,500 per project = EGP 6,000 revenue. After EGP 500 in estimated expenses, the remaining amount is EGP 5,500.</p>
+      <div class="note" data-i18n="exampleNote">Illustrative scenario, not a guaranteed result. Actual customer demand, pricing, time, and expenses can vary considerably.</div>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 3: FAQ -->
+  <section class="panel content-section">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary data-i18n="faqQ1">Can I really start a business with zero capital?</summary>
+        <p data-i18n="faqA1">Yes. Service-based businesses, digital products, commission-based sales, and skill-based work can often begin using resources you already own. Some ideas may still require internet access or basic equipment.</p>
+      </details>
+      <details>
+        <summary data-i18n="faqQ2">Are the estimated profits guaranteed?</summary>
+        <p data-i18n="faqA2">No. Estimates are illustrative planning figures. Actual results depend on demand, pricing, competition, execution, and operating expenses.</p>
+      </details>
+      <details>
+        <summary data-i18n="faqQ3">Do I need professional experience?</summary>
+        <p data-i18n="faqA3">Not always. Some ideas require specialized skills, while others can be learned through free educational resources and practice.</p>
+      </details>
+      <details>
+        <summary data-i18n="faqQ4">How can I receive my first payment?</summary>
+        <p data-i18n="faqA4">Payment methods depend on your location and customers. Options may include bank transfers, mobile wallets, cash, and supported payment providers.</p>
+      </details>
+      <details>
+        <summary data-i18n="faqQ5">Can I save my business plans?</summary>
+        <p data-i18n="faqA5">Yes. Save selected ideas in your browser using local storage. Your saved list stays on the same browser and device unless browser data is cleared.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 4: RELATED TOOLS -->
+  <section class="panel content-section">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <div class="related-grid">
+      <a class="related-card" href="gold-currency-monitor.html">
+        <strong data-i18n="related1Title">Migration and Work Guides</strong>
+        <span data-i18n="related1Text">Explore legal work and relocation pathways.</span>
+      </a>
+      <a class="related-card" href="debt-payoff.html">
+        <strong data-i18n="related2Title">Debt Repayment Planner</strong>
+        <span data-i18n="related2Text">Create a structured debt repayment strategy.</span>
+      </a>
+      <a class="related-card" href="free-alternatives.html">
+        <strong data-i18n="related3Title">Free Software Alternatives</strong>
+        <span data-i18n="related3Text">Discover free alternatives to paid software.</span>
+      </a>
+      <a class="related-card" href="repair-guides.html">
+        <strong data-i18n="related4Title">DIY Repair Guides</strong>
+        <span data-i18n="related4Text">Learn practical repair and maintenance skills.</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 Adawat. <span data-i18n="footerRights">Free tools for practical decisions.</span></span>
+    <span data-i18n="footerDisclaimer">Estimates are educational and should be independently verified.</span>
+  </div>
+</footer>
+
+<div class="modal" id="ideaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button class="close-btn" id="closeModal" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="planContent" class="plan-output"></div>
+    <div class="modal-actions">
+      <button class="primary-btn" id="printPlan" type="button" data-i18n="printButton">Print plan</button>
+      <button class="secondary-btn" id="copyPlan" type="button" data-i18n="copyButton">Copy plan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* Embedded demo data: illustrative opportunities, not live market quotations. */
+const ideas = [
+  {
+    id: 1, category: "Digital services", categoryAr: "الخدمات الرقمية",
+    name: "Spreadsheet Organization", nameAr: "تنظيم جداول البيانات",
+    description: "Organize product catalogs, customer lists, inventory sheets, and basic business records.",
+    descriptionAr: "تنظيم كتالوجات المنتجات وقوائم العملاء والمخزون والسجلات التجارية الأساسية.",
+    cost: 0, profit: 6000, days: 1, hours: 2, risk: "Low",
+    skills: "Excel data organization computer administration",
+    skillsAr: "إكسل تنظيم البيانات الكمبيوتر الإدارة",
+    customers: "Small shops, independent sellers, and local businesses.",
+    customersAr: "المتاجر الصغيرة والبائعون المستقلون والشركات المحلية.",
+    steps: ["Prepare two sample spreadsheets.", "Contact ten local businesses.", "Offer a small introductory project.", "Deliver the organized file and request feedback."],
+    stepsAr: ["جهّز نموذجين لجداول بيانات.", "تواصل مع عشرة أنشطة تجارية محلية.", "اعرض مشروعاً تجريبياً صغيراً.", "سلّم الملف المنظم واطلب رأي العميل."]
+  },
+  {
+    id: 2, category: "Digital services", categoryAr: "الخدمات الرقمية",
+    name: "Product Listing Optimization", nameAr: "تحسين قوائم المنتجات",
+    description: "Rewrite product titles and descriptions to make online listings clearer and more useful.",
+    descriptionAr: "إعادة صياغة عناوين المنتجات وأوصافها لجعل عروض البيع أوضح وأكثر فائدة.",
+    cost: 0, profit: 5000, days: 1, hours: 3, risk: "Low",
+    skills: "Writing product descriptions research",
+    skillsAr: "الكتابة أوصاف المنتجات البحث",
+    customers: "Online sellers and small retailers.",
+    customersAr: "البائعون عبر الإنترنت وتجار التجزئة الصغار.",
+    steps: ["Select a product category.", "Create five sample descriptions.", "Approach online sellers.", "Offer a fixed-price starter package."],
+    stepsAr: ["اختر فئة منتجات.", "أنشئ خمسة أوصاف تجريبية.", "تواصل مع البائعين عبر الإنترنت.", "اعرض باقة بداية بسعر ثابت."]
+  },
+  {
+    id: 3, category: "Repair & maintenance", categoryAr: "الصيانة والإصلاح",
+    name: "Basic Household Maintenance", nameAr: "الصيانة المنزلية الأساسية",
+    description: "Offer simple, safe maintenance tasks such as tightening handles and assembling basic furniture.",
+    descriptionAr: "تقديم مهام صيانة بسيطة وآمنة مثل تثبيت المقابض وتجميع الأثاث البسيط.",
+    cost: 100, profit: 4500, days: 2, hours: 4, risk: "Medium",
+    skills: "Hand tools furniture assembly maintenance",
+    skillsAr: "الأدوات اليدوية تجميع الأثاث الصيانة",
+    customers: "Neighbors, tenants, and property owners.",
+    customersAr: "الجيران والمستأجرون وأصحاب العقارات.",
+    steps: ["List tasks you can safely perform.", "Check tools already available.", "Set a simple service price.", "Start with nearby customers."],
+    stepsAr: ["حدد المهام التي تستطيع تنفيذها بأمان.", "افحص الأدوات المتاحة لديك.", "حدد سعراً واضحاً للخدمة.", "ابدأ بالعملاء القريبين."]
+  },
+  {
+    id: 4, category: "Recycling", categoryAr: "إعادة التدوير",
+    name: "Reusable Material Sorting", nameAr: "فرز المواد القابلة لإعادة الاستخدام",
+    description: "Collect, sort, and prepare reusable cardboard, paper, and packaging for local recycling buyers.",
+    descriptionAr: "جمع وفرز وتجهيز الكرتون والورق ومواد التغليف القابلة لإعادة الاستخدام للمشترين المحليين.",
+    cost: 150, profit: 2500, days: 3, hours: 3, risk: "Medium",
+    skills: "Sorting logistics negotiation",
+    skillsAr: "الفرز الخدمات اللوجستية التفاوض",
+    customers: "Recycling centers and local material buyers.",
+    customersAr: "مراكز إعادة التدوير ومشترو المواد المحليون.",
+    steps: ["Identify accepted materials.", "Find buyers and confirm prices.", "Arrange safe collection and storage.", "Sort and deliver small batches."],
+    stepsAr: ["تعرف على المواد المقبولة.", "ابحث عن المشترين وتأكد من الأسعار.", "رتب الجمع والتخزين الآمن.", "افرز الكميات الصغيرة وسلّمها."]
+  },
+  {
+    id: 5, category: "Commission sales", categoryAr: "البيع بالعمولة",
+    name: "Local Product Referral Service", nameAr: "خدمة إحالة العملاء للمنتجات المحلية",
+    description: "Connect interested buyers with local suppliers and earn an agreed commission on completed sales.",
+    descriptionAr: "ربط المشترين المهتمين بالموردين المحليين مقابل عمولة متفق عليها عند إتمام البيع.",
+    cost: 0, profit: 4000, days: 2, hours: 3, risk: "Medium",
+    skills: "Communication sales networking",
+    skillsAr: "التواصل المبيعات العلاقات",
+    customers: "Local wholesalers, manufacturers, and retailers.",
+    customersAr: "تجار الجملة والمصنعون وتجار التجزئة المحليون.",
+    steps: ["Choose a product category.", "Agree on commission terms in writing.", "Find potential customers.", "Track completed referrals and payments."],
+    stepsAr: ["اختر فئة منتجات.", "اتفق على شروط العمولة كتابةً.", "ابحث عن العملاء المحتملين.", "تابع الإحالات المكتملة والمدفوعات."]
+  },
+  {
+    id: 6, category: "Digital services", categoryAr: "الخدمات الرقمية",
+    name: "Audio Transcription", nameAr: "تفريغ التسجيلات الصوتية",
+    description: "Convert interviews, meetings, and recordings into clean searchable documents.",
+    descriptionAr: "تحويل المقابلات والاجتماعات والتسجيلات إلى مستندات مكتوبة ومنظمة قابلة للبحث.",
+    cost: 0, profit: 5500, days: 1, hours: 3, risk: "Low",
+    skills: "Listening typing language accuracy",
+    skillsAr: "الاستماع الكتابة اللغات الدقة",
+    customers: "Researchers, content creators, and small organizations.",
+    customersAr: "الباحثون وصناع المحتوى والمؤسسات الصغيرة.",
+    steps: ["Prepare a short transcription sample.", "Choose a clear pricing structure.", "Contact researchers and creators.", "Deliver a reviewed document."],
+    stepsAr: ["جهّز نموذج تفريغ قصيراً.", "اختر نظام تسعير واضحاً.", "تواصل مع الباحثين وصناع المحتوى.", "سلّم مستنداً تمت مراجعته."]
+  },
+  {
+    id: 7, category: "Home-based production", categoryAr: "الإنتاج المنزلي",
+    name: "Made-to-Order Gift Packaging", nameAr: "تغليف الهدايا حسب الطلب",
+    description: "Create customized gift packaging using materials purchased only after receiving confirmed orders.",
+    descriptionAr: "تنفيذ تغليف هدايا مخصص باستخدام خامات تُشترى بعد تأكيد الطلبات.",
+    cost: 200, profit: 3500, days: 3, hours: 3, risk: "Medium",
+    skills: "Crafts design packaging",
+    skillsAr: "الحرف التصميم التغليف",
+    customers: "Gift shops, event organizers, and individuals.",
+    customersAr: "محلات الهدايا ومنظمو المناسبات والأفراد.",
+    steps: ["Create sample designs from available materials.", "Photograph the samples.", "Show designs to potential customers.", "Collect deposits before buying custom materials."],
+    stepsAr: ["اصنع نماذج من الخامات المتاحة.", "صوّر النماذج.", "اعرض التصاميم على العملاء المحتملين.", "احصل على مقدم قبل شراء الخامات الخاصة."]
+  },
+  {
+    id: 8, category: "Education", categoryAr: "التعليم",
+    name: "One-to-One Tutoring", nameAr: "الدروس التعليمية الفردية",
+    description: "Teach a subject or practical skill you already understand through short individual sessions.",
+    descriptionAr: "تدريس مادة أو مهارة عملية تتقنها بالفعل من خلال جلسات فردية قصيرة.",
+    cost: 0, profit: 7000, days: 1, hours: 2, risk: "Low",
+    skills: "Teaching communication subject knowledge",
+    skillsAr: "التدريس التواصل المعرفة التخصصية",
+    customers: "Students, parents, and adult learners.",
+    customersAr: "الطلاب وأولياء الأمور والمتعلمون البالغون.",
+    steps: ["Select a subject and target level.", "Prepare a sample lesson.", "Offer a short introductory session.", "Collect feedback and schedule repeat lessons."],
+    stepsAr: ["اختر المادة والمستوى المستهدف.", "حضّر درساً تجريبياً.", "اعرض جلسة تعريفية قصيرة.", "اجمع الآراء وحدد مواعيد للدروس التالية."]
+  },
+  {
+    id: 9, category: "Digital services", categoryAr: "الخدمات الرقمية",
+    name: "Presentation Design", nameAr: "تصميم العروض التقديمية",
+    description: "Turn rough notes and existing content into clean business and educational presentations.",
+    descriptionAr: "تحويل الملاحظات والمحتوى الموجود إلى عروض تقديمية تجارية وتعليمية منظمة.",
+    cost: 0, profit: 6500, days: 1, hours: 4, risk: "Low",
+    skills: "Presentation design writing organization",
+    skillsAr: "تصميم العروض الكتابة التنظيم",
+    customers: "Students, consultants, and small businesses.",
+    customersAr: "الطلاب والاستشاريون والشركات الصغيرة.",
+    steps: ["Create three sample slides.", "Choose a clear service package.", "Contact prospective clients.", "Deliver a first draft and revise."],
+    stepsAr: ["أنشئ ثلاثة نماذج من الشرائح.", "حدد باقة خدمة واضحة.", "تواصل مع العملاء المحتملين.", "سلّم مسودة أولية ثم نفّذ التعديلات."]
+  },
+  {
+    id: 10, category: "Home-based production", categoryAr: "الإنتاج المنزلي",
+    name: "Pre-Order Homemade Food", nameAr: "الطعام المنزلي بالطلب المسبق",
+    description: "Prepare a limited menu and buy ingredients only after confirming customer orders.",
+    descriptionAr: "إعداد قائمة محدودة وشراء المكونات بعد تأكيد طلبات العملاء فقط.",
+    cost: 250, profit: 5000, days: 3, hours: 4, risk: "Medium",
+    skills: "Cooking food hygiene planning",
+    skillsAr: "الطبخ سلامة الغذاء التخطيط",
+    customers: "Nearby households and office workers.",
+    customersAr: "الأسر القريبة والعاملون في المكاتب.",
+    steps: ["Choose two or three suitable dishes.", "Calculate ingredient and delivery costs.", "Check local food safety requirements.", "Take confirmed orders before purchasing ingredients."],
+    stepsAr: ["اختر طبقين أو ثلاثة مناسبين.", "احسب تكاليف المكونات والتوصيل.", "تحقق من اشتراطات سلامة الغذاء المحلية.", "استقبل الطلبات المؤكدة قبل شراء المكونات."]
+  },
+  {
+    id: 11, category: "Digital services", categoryAr: "الخدمات الرقمية",
+    name: "Translation and Localization", nameAr: "الترجمة والتعريب",
+    description: "Translate and adapt short business documents, product pages, and informational materials.",
+    descriptionAr: "ترجمة وتكييف المستندات التجارية القصيرة وصفحات المنتجات والمواد التعريفية.",
+    cost: 0, profit: 7500, days: 1, hours: 3, risk: "Low",
+    skills: "Languages translation proofreading",
+    skillsAr: "اللغات الترجمة التدقيق اللغوي",
+    customers: "Small companies, independent sellers, and agencies.",
+    customersAr: "الشركات الصغيرة والبائعون المستقلون والوكالات.",
+    steps: ["Prepare a bilingual sample.", "Define language pairs and subject areas.", "Contact potential clients.", "Proofread and deliver formatted documents."],
+    stepsAr: ["جهّز نموذجاً ثنائي اللغة.", "حدد أزواج اللغات والتخصصات.", "تواصل مع العملاء المحتملين.", "راجع المستندات وسلّمها بتنسيق مناسب."]
+  },
+  {
+    id: 12, category: "Repair & maintenance", categoryAr: "الصيانة والإصلاح",
+    name: "Basic Computer Assistance", nameAr: "المساعدة الأساسية في الكمبيوتر",
+    description: "Help people with basic software setup, file organization, and routine computer tasks.",
+    descriptionAr: "مساعدة الأشخاص في إعداد البرامج الأساسية وتنظيم الملفات والمهام المعتادة على الكمبيوتر.",
+    cost: 0, profit: 5000, days: 1, hours: 3, risk: "Medium",
+    skills: "Computer troubleshooting file management",
+    skillsAr: "حل مشكلات الكمبيوتر إدارة الملفات",
+    customers: "Students, home users, and small offices.",
+    customersAr: "الطلاب والمستخدمون المنزليون والمكاتب الصغيرة.",
+    steps: ["List the tasks you can reliably perform.", "Prepare a simple service checklist.", "Offer appointments to nearby clients.", "Keep customer files private and secure."],
+    stepsAr: ["حدد المهام التي تستطيع تنفيذها بكفاءة.", "جهّز قائمة تحقق للخدمة.", "اعرض مواعيد على العملاء القريبين.", "حافظ على خصوصية ملفات العملاء وأمانها."]
+  },
+  {
+    id: 13, category: "Education", categoryAr: "التعليم",
+    name: "Practical Skills Workshops", nameAr: "ورش تعليم المهارات العملية",
+    description: "Run small online or in-person workshops teaching a specific skill in a short session.",
+    descriptionAr: "تنظيم ورش صغيرة عبر الإنترنت أو حضورياً لتعليم مهارة محددة في جلسة قصيرة.",
+    cost: 0, profit: 4500, days: 3, hours: 5, risk: "Medium",
+    skills: "Teaching presentation planning",
+    skillsAr: "التدريس العرض التخطيط",
+    customers: "Beginners, job seekers, and hobby groups.",
+    customersAr: "المبتدئون والباحثون عن عمل ومجموعات الهوايات.",
+    steps: ["Choose one practical topic.", "Outline a 60-minute session.", "Find a small interested group.", "Run the first session and collect feedback."],
+    stepsAr: ["اختر موضوعاً عملياً واحداً.", "ضع مخططاً لجلسة مدتها ساعة.", "ابحث عن مجموعة صغيرة مهتمة.", "نفّذ الجلسة الأولى واجمع الآراء."]
+  },
+  {
+    id: 14, category: "Commission sales", categoryAr: "البيع بالعمولة",
+    name: "Appointment Setting", nameAr: "حجز مواعيد العملاء",
+    description: "Arrange qualified appointments for service providers under a clear agreed fee structure.",
+    descriptionAr: "تنظيم مواعيد لعملاء مهتمين لصالح مقدمي الخدمات مقابل أجر متفق عليه بوضوح.",
+    cost: 0, profit: 5500, days: 2, hours: 3, risk: "Medium",
+    skills: "Communication organization sales",
+    skillsAr: "التواصل التنظيم المبيعات",
+    customers: "Consultants, repair services, and independent professionals.",
+    customersAr: "الاستشاريون وخدمات الصيانة والمهنيون المستقلون.",
+    steps: ["Choose a service provider.", "Agree on qualified appointment criteria.", "Contact potential customers with permission.", "Track bookings and agreed payments."],
+    stepsAr: ["اختر مقدم خدمة.", "اتفق على معايير الموعد المؤهل.", "تواصل مع العملاء المحتملين بموافقتهم.", "تابع الحجوزات والمدفوعات المتفق عليها."]
+  },
+  {
+    id: 15, category: "Recycling", categoryAr: "إعادة التدوير",
+    name: "Second-Hand Item Reselling", nameAr: "إعادة بيع الأغراض المستعملة",
+    description: "Sell unwanted items for owners on a commission basis without purchasing inventory.",
+    descriptionAr: "بيع الأغراض غير المستخدمة لأصحابها مقابل عمولة دون شراء مخزون مسبقاً.",
+    cost: 0, profit: 3000, days: 2, hours: 3, risk: "Medium",
+    skills: "Photography negotiation sales",
+    skillsAr: "التصوير التفاوض المبيعات",
+    customers: "Households, students, and people moving home.",
+    customersAr: "الأسر والطلاب والأشخاص الذين ينتقلون إلى منزل جديد.",
+    steps: ["Agree on a commission with item owners.", "Photograph and describe items accurately.", "Arrange safe buyer communication.", "Confirm payment and delivery terms."],
+    stepsAr: ["اتفق مع أصحاب الأغراض على العمولة.", "صوّر الأغراض واكتب أوصافاً دقيقة.", "نظّم التواصل الآمن مع المشترين.", "أكد شروط الدفع والتسليم."]
+  },
+  {
+    id: 16, category: "Digital services", categoryAr: "الخدمات الرقمية",
+    name: "Document Formatting", nameAr: "تنسيق المستندات",
+    description: "Format reports, CVs, proposals, and business documents into professional layouts.",
+    descriptionAr: "تنسيق التقارير والسير الذاتية والعروض والمستندات التجارية بشكل احترافي.",
+    cost: 0, profit: 4800, days: 1, hours: 2, risk: "Low",
+    skills: "Word formatting proofreading layout",
+    skillsAr: "وورد التنسيق التدقيق التخطيط",
+    customers: "Job seekers, students, and small businesses.",
+    customersAr: "الباحثون عن عمل والطلاب والشركات الصغيرة.",
+    steps: ["Prepare before-and-after examples.", "Set prices by document length.", "Contact students and professionals.", "Deliver editable and final copies."],
+    stepsAr: ["جهّز نماذج قبل التنسيق وبعده.", "حدد الأسعار حسب حجم المستند.", "تواصل مع الطلاب والمهنيين.", "سلّم نسخاً قابلة للتعديل ونسخاً نهائية."]
+  }
+];
+
+const translations = {
+  en: {
+    headerNote:"Free business planning tools",
+    eyebrow:"● Practical business planning",
+    heroTitle:"Build a Business With Almost Zero Capital",
+    heroDescription:"Discover realistic micro-business opportunities you can start using your existing skills, equipment, and resources. Compare costs, estimate potential earnings, and create an actionable starter plan.",
+    statIdeas:"Available ideas", statIdeasDetail:"Practical opportunities",
+    statZero:"Zero-cost ideas", statZeroDetail:"Estimated startup cost",
+    statCategories:"Categories", statCategoriesDetail:"Business types",
+    statSaved:"Your saved ideas", statSavedDetail:"Stored in this browser",
+    adLabel:"ADVERTISEMENT", adText:"Ad placement reserved — advertising content may appear here.",
+    exploreTitle:"Explore business opportunities", exploreSubtitle:"Search, compare, and generate a starter plan.",
+    allCategories:"All categories", sortCost:"Lowest startup cost", sortProfit:"Highest monthly profit", sortTime:"Fastest to start", sortName:"Alphabetical",
+    searchPlaceholder:"Search ideas, skills, or keywords...",
+    resultsLabel:"Available opportunities", savedTitle:"Saved business ideas", savedSubtitle:"Your personal shortlist",
+    clearButton:"Clear all saved ideas", tipTitle:"Start small, validate first",
+    tipText:"Before spending money, talk to potential customers. Try to secure one paying customer before investing in tools, materials, or subscriptions.",
+    howTitle:"How to use this tool",
+    step1Title:"Explore the opportunities", step1Text:"Browse the available ideas and identify opportunities that match your abilities, interests, and available resources.",
+    step2Title:"Filter and compare", step2Text:"Search by keyword, choose a category, and sort opportunities by estimated cost, profit, or starting time.",
+    step3Title:"Save promising ideas", step3Text:"Add suitable opportunities to your saved list so you can compare them later.",
+    step4Title:"Generate a starter plan", step4Text:"Open an idea to see a practical action plan, basic requirements, and illustrative financial estimates.",
+    step5Title:"Test before investing", step5Text:"Contact potential customers, validate demand, and try to complete your first small order before taking on expenses.",
+    exampleTitle:"Real example: A home-based digital service",
+    exampleBusiness:"Basic spreadsheet organization service",
+    exampleDescription:"Imagine offering small local businesses a service to organize their product lists, customer records, and basic sales spreadsheets using a computer you already own.",
+    exampleRevenue:"Monthly revenue", exampleExpenses:"Monthly expenses", exampleProfit:"Estimated net profit",
+    exampleMath:"Calculation: 4 customers × EGP 1,500 per project = EGP 6,000 revenue. After EGP 500 in estimated expenses, the remaining amount is EGP 5,500.",
+    exampleNote:"Illustrative scenario, not a guaranteed result. Actual customer demand, pricing, time, and expenses can vary considerably.",
+    faqTitle:"Frequently asked questions",
+    faqQ1:"Can I really start a business with zero capital?",faqA1:"Yes. Service-based businesses, digital products, commission-based sales, and skill-based work can often begin using resources you already own. Some ideas may still require internet access or basic equipment.",
+    faqQ2:"Are the estimated profits guaranteed?",faqA2:"No. Estimates are illustrative planning figures. Actual results depend on demand, pricing, competition, execution, and operating expenses.",
+    faqQ3:"Do I need professional experience?",faqA3:"Not always. Some ideas require specialized skills, while others can be learned through free educational resources and practice.",
+    faqQ4:"How can I receive my first payment?",faqA4:"Payment methods depend on your location and customers. Options may include bank transfers, mobile wallets, cash, and supported payment providers.",
+    faqQ5:"Can I save my business plans?",faqA5:"Yes. Save selected ideas in your browser using local storage. Your saved list stays on the same browser and device unless browser data is cleared.",
+    relatedTitle:"Related tools",
+    related1Title:"Migration and Work Guides",related1Text:"Explore legal work and relocation pathways.",
+    related2Title:"Debt Repayment Planner",related2Text:"Create a structured debt repayment strategy.",
+    related3Title:"Free Software Alternatives",related3Text:"Discover free alternatives to paid software.",
+    related4Title:"DIY Repair Guides",related4Text:"Learn practical repair and maintenance skills.",
+    footerRights:"Free tools for practical decisions.",footerDisclaimer:"Estimates are educational and should be independently verified.",
+    save:"Save idea", saved:"Saved", details:"View plan", noResults:"No matching opportunities found. Try another search.",
+    remove:"Remove", emptySaved:"You have not saved any ideas yet.", clearConfirm:"Remove all saved ideas?",
+    printButton:"Print plan",copyButton:"Copy plan",toastSaved:"Idea saved successfully.",toastRemoved:"Idea removed.",toastCleared:"Saved list cleared.",toastCopied:"Plan copied.",
+    toastCopyError:"Copy is unavailable in this browser.",
+    cat:"Category",startup:"Startup cost",monthly:"Monthly potential",start:"Time to start",risk:"Risk level",skills:"Skills needed",customers:"Potential customers",plan:"Suggested action plan",disclaimer:"Financial estimates are illustrative and not guaranteed. Verify local requirements, customer demand, costs, and applicable laws before starting.",
+    days:"days",hours:"hours", low:"Low",medium:"Medium",currency:"EGP",
+    updated:"Demo data last updated: December 11, 2026",
+    ideaCount:"ideas",resultCount:"results",searchResults:"Search results",
+    generated:"Starter business plan",estimated:"Estimated figures",noCost:"No upfront purchase estimated"
+  },
+  ar: {
+    headerNote:"أدوات مجانية لتخطيط الأعمال",
+    eyebrow:"● تخطيط عملي للمشروعات",
+    heroTitle:"ابدأ مشروعاً برأس مال شبه معدوم",
+    heroDescription:"اكتشف فرصاً واقعية للمشروعات متناهية الصغر يمكنك البدء بها باستخدام مهاراتك ومعداتك ومواردك الحالية. قارن التكاليف وقدّر الأرباح المحتملة وأنشئ خطة بداية قابلة للتنفيذ.",
+    statIdeas:"الأفكار المتاحة",statIdeasDetail:"فرص عملية",
+    statZero:"أفكار بلا تكلفة بداية",statZeroDetail:"تكلفة التأسيس التقديرية",
+    statCategories:"التصنيفات",statCategoriesDetail:"أنواع المشروعات",
+    statSaved:"الأفكار المحفوظة",statSavedDetail:"محفوظة في هذا المتصفح",
+    adLabel:"مساحة إعلانية",adText:"مساحة مخصصة للإعلانات — قد يظهر محتوى إعلاني هنا.",
+    exploreTitle:"استكشف فرص المشروعات",exploreSubtitle:"ابحث وقارن وأنشئ خطة بداية.",
+    allCategories:"كل التصنيفات",sortCost:"الأقل تكلفة للبدء",sortProfit:"أعلى ربح شهري",sortTime:"الأسرع في البدء",sortName:"الترتيب الأبجدي",
+    searchPlaceholder:"ابحث عن فكرة أو مهارة أو كلمة...",
+    resultsLabel:"الفرص المتاحة",savedTitle:"أفكار المشروعات المحفوظة",savedSubtitle:"قائمتك المختصرة",
+    clearButton:"مسح كل الأفكار المحفوظة",tipTitle:"ابدأ صغيراً واختبر الطلب أولاً",
+    tipText:"قبل إنفاق المال، تحدث مع العملاء المحتملين. حاول الحصول على عميل يدفع مقابل الخدمة قبل الاستثمار في الأدوات أو الخامات أو الاشتراكات.",
+    howTitle:"كيفية استخدام الأداة",
+    step1Title:"استكشف الفرص",step1Text:"تصفح الأفكار المتاحة وحدد الفرص التي تناسب قدراتك واهتماماتك والموارد الموجودة لديك.",
+    step2Title:"صفِّ النتائج وقارن",step2Text:"ابحث بالكلمات المفتاحية واختر التصنيف ورتب الفرص حسب تكلفة البداية أو الربح أو سرعة التنفيذ.",
+    step3Title:"احفظ الأفكار المناسبة",step3Text:"أضف الفرص المناسبة إلى قائمتك المحفوظة حتى تتمكن من مقارنتها لاحقاً.",
+    step4Title:"أنشئ خطة بداية",step4Text:"افتح أي فكرة للاطلاع على خطة عمل عملية والمتطلبات الأساسية والتقديرات المالية التوضيحية.",
+    step5Title:"اختبر الفكرة قبل الاستثمار",step5Text:"تواصل مع العملاء المحتملين واختبر الطلب وحاول تنفيذ أول طلب صغير قبل تحمل أي مصروفات.",
+    exampleTitle:"مثال واقعي: خدمة رقمية من المنزل",
+    exampleBusiness:"خدمة تنظيم جداول البيانات",
+    exampleDescription:"تخيل تقديم خدمة للمتاجر الصغيرة لتنظيم قوائم المنتجات وسجلات العملاء وجداول المبيعات الأساسية باستخدام جهاز كمبيوتر تمتلكه بالفعل.",
+    exampleRevenue:"الإيرادات الشهرية",exampleExpenses:"المصروفات الشهرية",exampleProfit:"صافي الربح التقديري",
+    exampleMath:"الحساب: 4 عملاء × 1,500 جنيه للمشروع = 6,000 جنيه إيرادات. بعد خصم 500 جنيه مصروفات تقديرية، يتبقى 5,500 جنيه.",
+    exampleNote:"هذا سيناريو توضيحي وليس نتيجة مضمونة. يختلف الطلب الفعلي والأسعار والوقت والمصروفات من حالة إلى أخرى.",
+    faqTitle:"الأسئلة الشائعة",
+    faqQ1:"هل يمكن فعلاً بدء مشروع دون رأس مال؟",faqA1:"نعم. يمكن غالباً بدء الخدمات والمنتجات الرقمية والبيع بالعمولة والعمل المعتمد على المهارات باستخدام الموارد التي تمتلكها بالفعل. وقد تحتاج بعض الأفكار إلى الإنترنت أو معدات أساسية.",
+    faqQ2:"هل الأرباح التقديرية مضمونة؟",faqA2:"لا. التقديرات أرقام توضيحية للتخطيط فقط. تعتمد النتائج الفعلية على الطلب والأسعار والمنافسة والتنفيذ والمصروفات التشغيلية.",
+    faqQ3:"هل أحتاج إلى خبرة مهنية؟",faqA3:"ليس دائماً. بعض الأفكار تحتاج إلى مهارات متخصصة، بينما يمكن تعلم أفكار أخرى من خلال المصادر التعليمية المجانية والتدريب.",
+    faqQ4:"كيف يمكنني استلام أول دفعة مالية؟",faqA4:"تعتمد وسائل الدفع على موقعك والعملاء. قد تشمل الخيارات التحويل البنكي والمحافظ الإلكترونية والنقد ومزودي الدفع المدعومين.",
+    faqQ5:"هل يمكنني حفظ خطط المشروعات؟",faqA5:"نعم. احفظ الأفكار المختارة في متصفحك باستخدام التخزين المحلي. تظل قائمتك متاحة على المتصفح والجهاز نفسيهما ما لم يتم مسح بيانات المتصفح.",
+    relatedTitle:"أدوات ذات صلة",
+    related1Title:"أدلة الهجرة والعمل",related1Text:"استكشف مسارات العمل والانتقال القانونية.",
+    related2Title:"مخطط سداد الديون",related2Text:"أنشئ استراتيجية منظمة لسداد الديون.",
+    related3Title:"بدائل البرامج المجانية",related3Text:"اكتشف بدائل مجانية للبرامج المدفوعة.",
+    related4Title:"أدلة الإصلاح الذاتي",related4Text:"تعلم مهارات الإصلاح والصيانة العملية.",
+    footerRights:"أدوات مجانية لاتخاذ قرارات عملية.",footerDisclaimer:"التقديرات تعليمية ويجب التحقق منها بشكل مستقل.",
+    save:"حفظ الفكرة",saved:"محفوظة",details:"عرض الخطة",noResults:"لم يتم العثور على فرص مطابقة. جرب بحثاً آخر.",
+    remove:"حذف",emptySaved:"لم تحفظ أي أفكار حتى الآن.",clearConfirm:"هل تريد حذف كل الأفكار المحفوظة؟",
+    printButton:"طباعة الخطة",copyButton:"نسخ الخطة",toastSaved:"تم حفظ الفكرة بنجاح.",toastRemoved:"تم حذف الفكرة.",toastCleared:"تم مسح القائمة المحفوظة.",toastCopied:"تم نسخ الخطة.",
+    toastCopyError:"النسخ غير متاح في هذا المتصفح.",
+    cat:"التصنيف",startup:"تكلفة البداية",monthly:"الربح الشهري المحتمل",start:"وقت البدء",risk:"مستوى المخاطرة",skills:"المهارات المطلوبة",customers:"العملاء المحتملون",plan:"خطة العمل المقترحة",disclaimer:"التقديرات المالية توضيحية وغير مضمونة. تحقق من المتطلبات المحلية وطلب العملاء والتكاليف والقوانين المعمول بها قبل البدء.",
+    days:"أيام",hours:"ساعات",low:"منخفضة",medium:"متوسطة",currency:"جنيه",
+    updated:"آخر تحديث للبيانات التجريبية: 11 ديسمبر 2026",
+    ideaCount:"فكرة",resultCount:"نتيجة",searchResults:"نتائج البحث",
+    generated:"خطة المشروع الأولية",estimated:"أرقام تقديرية",noCost:"لا توجد مشتريات أولية مقدرة"
+  }
+};
+
+const STORAGE_KEY = "adawat_zero_capital_saved_v1";
+let language = "en";
+let savedIds = loadSaved();
+let currentPlan = null;
+let toastTimer = null;
+
+const $ = id => document.getElementById(id);
+
+function loadSaved() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data.filter(id => ideas.some(item => item.id === id)) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds));
+  } catch (e) {
+    showToast(language === "ar" ? "تعذر الحفظ في هذا المتصفح." : "Browser storage is unavailable.");
+  }
+}
+
+function t(key) {
+  return translations[language][key] ?? translations.en[key] ?? key;
+}
+
+function textFor(item, field) {
+  if (language === "ar" && item[field + "Ar"]) return item[field + "Ar"];
+  return item[field] || "";
+}
+
+function formatMoney(value) {
+  return new Intl.NumberFormat(language === "ar" ? "ar-EG" : "en-US", {
+    maximumFractionDigits: 0
+  }).format(value) + " " + t("currency");
+}
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  document.title = language === "ar"
+    ? "مخطط المشروعات برأس مال شبه معدوم | Adawat"
+    : "Zero-Capital Side Hustle Planner | Adawat";
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[language][key] !== undefined) {
+      el.textContent = translations[language][key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+
+  $("languageToggle").textContent = language === "en" ? "العربية" : "English";
+  populateCategories();
+  renderAll();
+  if (currentPlan) showPlan(currentPlan);
+}
+
+function populateCategories() {
+  const select = $("categoryFilter");
+  const current = select.value || "all";
+  const categories = [...new Set(ideas.map(i => i.category))];
+
+  select.innerHTML = `<option value="all">${t("allCategories")}</option>` +
+    categories.map(category => {
+      const item = ideas.find(i => i.category === category);
+      return `<option value="${escapeHTML(category)}">${escapeHTML(textFor(item, "category"))}</option>`;
+    }).join("");
+
+  select.value = categories.includes(current) || current === "all" ? current : "all";
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function getFilteredIdeas() {
+  const query = $("searchInput").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+  const sort = $("sortFilter").value;
+
+  let filtered = ideas.filter(item => {
+    const searchable = [
+      item.name, item.nameAr, item.description, item.descriptionAr,
+      item.category, item.categoryAr, item.skills, item.skillsAr
+    ].join(" ").toLowerCase();
+
+    return (!query || searchable.includes(query)) &&
+      (category === "all" || item.category === category);
+  });
+
+  filtered.sort((a, b) => {
+    if (sort === "cost") return a.cost - b.cost || b.profit - a.profit;
+    if (sort === "profit") return b.profit - a.profit;
+    if (sort === "time") return a.days - b.days;
+    return textFor(a, "name").localeCompare(textFor(b, "name"), language);
+  });
+
+  return filtered;
+}
+
+function renderStats() {
+  $("totalIdeas").textContent = ideas.length;
+  $("zeroIdeas").textContent = ideas.filter(i => i.cost === 0).length;
+  $("totalCategories").textContent = new Set(ideas.map(i => i.category)).size;
+  $("savedStat").textContent = savedIds.length;
+}
+
+function renderIdeas() {
+  const filtered = getFilteredIdeas();
+  $("ideasList").innerHTML = "";
+  $("noResults").hidden = filtered.length > 0;
+  $("resultCount").textContent = filtered.length + " " + t("ideaCount");
+  $("shownCount").textContent = filtered.length + " " + t("resultCount");
+
+  filtered.forEach(item => {
+    const isSaved = savedIds.includes(item.id);
+    const card = document.createElement("article");
+    card.className = "idea-card";
+    card.innerHTML = `
+      <div class="idea-top">
+        <div>
+          <span class="category">${escapeHTML(textFor(item, "category"))}</span>
+          <div class="idea-name">${escapeHTML(textFor(item, "name"))}</div>
+        </div>
+        <button type="button" class="save-btn ${isSaved ? "saved" : ""}" data-action="save" data-id="${item.id}">
+          ${isSaved ? "★ " + t("saved") : "+ " + t("save")}
+        </button>
+      </div>
+      <p class="idea-description">${escapeHTML(textFor(item, "description"))}</p>
+      <div class="idea-metrics">
+        <div>
+          <span class="metric-label">${t("startup")}</span>
+          <span class="metric-value">${formatMoney(item.cost)}</span>
+        </div>
+        <div>
+          <span class="metric-label">${t("monthly")}</span>
+          <span class="metric-value">${formatMoney(item.profit)}</span>
+        </div>
+        <div>
+          <span class="metric-label">${t("start")}</span>
+          <span class="metric-value">${item.days} ${t("days")}</span>
+        </div>
+      </div>
+      <div class="idea-footer">
+        <span class="risk ${item.risk.toLowerCase()}">${t("risk")}: ${item.risk === "Low" ? t("low") : t("medium")}</span>
+        <button type="button" class="details-btn" data-action="details" data-id="${item.id}">${t("details")} →</button>
+      </div>
+    `;
+    $("ideasList").appendChild(card);
+  });
+}
+
+function renderSaved() {
+  $("savedList").innerHTML = "";
+  $("savedCount").textContent = savedIds.length;
+  $("savedStat").textContent = savedIds.length;
+
+  if (!savedIds.length) {
+    $("savedList").innerHTML = `<div class="empty">${t("emptySaved")}</div>`;
+    return;
+  }
+
+  savedIds.forEach(id => {
+    const item = ideas.find(i => i.id === id);
+    if (!item) return;
+    const row = document.createElement("div");
+    row.className = "saved-item";
+    row.innerHTML = `
+      <div>
+        <div class="saved-name">${escapeHTML(textFor(item, "name"))}</div>
+        <div class="saved-meta">${formatMoney(item.profit)}</div>
+      </div>
+      <button type="button" class="remove-btn" data-action="remove" data-id="${item.id}">${t("remove")}</button>
+    `;
+    $("savedList").appendChild(row);
+  });
+}
+
+function renderAll() {
+  renderStats();
+  renderIdeas();
+  renderSaved();
+  $("updatedText").textContent = t("updated");
+}
+
+function toggleSaved(id) {
+  if (savedIds.includes(id)) {
+    savedIds = savedIds.filter(value => value !== id);
+    showToast(t("toastRemoved"));
+  } else {
+    savedIds.push(id);
+    showToast(t("toastSaved"));
+  }
+  saveStorage();
+  renderAll();
+}
+
+function showToast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function showPlan(item) {
+  currentPlan = item;
+  $("modalTitle").textContent = textFor(item, "name");
+
+  const steps = item.steps.map((step, index) => {
+    const content = language === "ar" ? item.stepsAr[index] : step;
+    return `<li>${escapeHTML(content)}</li>`;
+  }).join("");
+
+  $("planContent").innerHTML = `
+    <p><strong>${t("generated")}</strong></p>
+    <p>${escapeHTML(textFor(item, "description"))}</p>
+    <h3>${t("cat")}</h3>
+    <p>${escapeHTML(textFor(item, "category"))}</p>
+    <h3>${t("estimated")}</h3>
+    <p>${t("startup")}: <strong>${formatMoney(item.cost)}</strong></p>
+    <p>${t("monthly")}: <strong>${formatMoney(item.profit)}</strong></p>
+    <p>${t("start")}: <strong>${item.days} ${t("days")}</strong></p>
+    <p>${t("risk")}: <strong>${item.risk === "Low" ? t("low") : t("medium")}</strong></p>
+    <h3>${t("skills")}</h3>
+    <p>${escapeHTML(language === "ar" ? item.skillsAr : item.skills)}</p>
+    <h3>${t("customers")}</h3>
+    <p>${escapeHTML(language === "ar" ? item.customersAr : item.customers)}</p>
+    <h3>${t("plan")}</h3>
+    <ol>${steps}</ol>
+    <div class="note">${t("disclaimer")}</div>
+  `;
+
+  $("ideaModal").classList.add("open");
+}
+
+function closeModal() {
+  $("ideaModal").classList.remove("open");
+}
+
+function copyPlan() {
+  if (!currentPlan) return;
+
+  const item = currentPlan;
+  const steps = language === "ar" ? item.stepsAr : item.steps;
+
+  const content = [
+    t("generated") + ": " + textFor(item, "name"),
+    textFor(item, "description"),
+    t("startup") + ": " + formatMoney(item.cost),
+    t("monthly") + ": " + formatMoney(item.profit),
+    t("start") + ": " + item.days + " " + t("days"),
+    t("skills") + ": " + (language === "ar" ? item.skillsAr : item.skills),
+    t("customers") + ": " + (language === "ar" ? item.customersAr : item.customers),
+    t("plan") + ":",
+    ...steps.map((s, i) => (i + 1) + ". " + s),
+    t("disclaimer")
+  ].join("\n");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(content)
+      .then(() => showToast(t("toastCopied")))
+      .catch(() => fallbackCopy(content));
+  } else {
+    fallbackCopy(content);
+  }
+}
+
+function fallbackCopy(content) {
+  const area = document.createElement("textarea");
+  area.value = content;
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+    showToast(t("toastCopied"));
+  } catch (e) {
+    showToast(t("toastCopyError"));
+  }
+  area.remove();
+}
+
+$("languageToggle").addEventListener("click", () => {
+  language = language === "en" ? "ar" : "en";
+  applyLanguage();
+});
+
+$("searchInput").addEventListener("input", renderIdeas);
+$("categoryFilter").addEventListener("change", renderIdeas);
+$("sortFilter").addEventListener("change", renderIdeas);
+
+$("ideasList").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+  const item = ideas.find(i => i.id === id);
+  if (!item) return;
+
+  if (button.dataset.action === "save") toggleSaved(id);
+  if (button.dataset.action === "details") showPlan(item);
+});
+
+$("savedList").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action='remove']");
+  if (!button) return;
+  toggleSaved(Number(button.dataset.id));
+});
+
+$("clearSaved").addEventListener("click", () => {
+  if (!savedIds.length) return;
+  if (!confirm(t("clearConfirm"))) return;
+  savedIds = [];
+  saveStorage();
+  renderAll();
+  showToast(t("toastCleared"));
+});
+
+$("closeModal").addEventListener("click", closeModal);
+
+$("ideaModal").addEventListener("click", event => {
+  if (event.target === $("ideaModal")) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+$("printPlan").addEventListener("click", () => window.print());
+$("copyPlan").addEventListener("click", copyPlan);
+
+applyLanguage();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>AI Fact-Check & Media Verifier | Adawat</title>
+  <meta name="description" content="Check suspicious news claims, identify misinformation signals, evaluate source credibility, and explore a curated offline collection of media verification examples. Free browser-based fact-checking tool.">
+  <!-- Replace the placeholder domain with the real Adawat domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/media-verifier.html">
+  <meta property="og:title" content="AI Fact-Check & Media Verifier | Adawat">
+  <meta property="og:description" content="Evaluate news claims, spot misinformation signals, and learn practical media verification techniques with this free offline tool.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat AI Fact-Check & Media Verifier",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "An offline browser-based tool for evaluating suspicious news claims and learning misinformation verification techniques."
+  }
+  </script>
+
+  <script type="application/ld+json" id="faqSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this tool verify whether a news story is true?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It evaluates warning signals in submitted text using offline rules. It does not independently establish whether a claim is true or false."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the confidence score calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The score begins at 100 and is reduced according to signals such as sensational language, missing attribution, unclear dates, suspicious URLs, and unsupported numerical claims."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can this tool verify images and videos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The current version evaluates text only. It cannot perform reverse image searches, inspect video metadata, or authenticate visual media."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the tool send my submitted text anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All analysis happens locally in your browser. Submitted text is not uploaded to an external server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a high score mean a story is confirmed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A high score means fewer warning signals were detected by the offline rules. Always check original sources and independent reporting before sharing important claims."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface2: #f8fafc;
+      --text: #172235;
+      --muted: #738096;
+      --border: #e3e9f1;
+      --primary: #4169e1;
+      --primary-dark: #3155c2;
+      --green: #169b72;
+      --yellow: #d99a25;
+      --red: #dc5555;
+      --navy: #101827;
+      --shadow: 0 8px 28px rgba(28, 46, 77, .055);
+      --radius: 15px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 17px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: -.8px;
+    }
+
+    .brand span { color: #83a5ff; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-note {
+      color: #aebbd0;
+      font-size: 12px;
+    }
+
+    .language-button {
+      border: 1px solid #53647e;
+      color: white;
+      background: #1d2a40;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+    }
+
+    main {
+      width: min(1120px, 92%);
+      margin: 30px auto 70px;
+    }
+
+    .hero { margin-bottom: 22px; }
+
+    .eyebrow {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 4vw, 38px);
+      letter-spacing: -1.2px;
+      line-height: 1.2;
+      margin: 8px 0;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 8px 0;
+    }
+
+    .ad-slot {
+      border: 1px dashed #bdc8d8;
+      border-radius: 12px;
+      background: #edf1f7;
+      min-height: 76px;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #8b97a9;
+      font-size: 12px;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .ad-label {
+      font-size: 9px;
+      border: 1px solid #c2ccda;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin: 20px 0;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 850;
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 0;
+      letter-spacing: -.3px;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 155px;
+      resize: vertical;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface2);
+      color: var(--text);
+      outline: none;
+      transition: border .2s;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--primary);
+      outline: 2px solid rgba(65,105,225,.09);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 750;
+      margin: 14px 0 7px;
+    }
+
+    input, select {
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      background: white;
+      min-width: 0;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 17px;
+      font-size: 12px;
+      font-weight: 750;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-light {
+      background: #edf1f8;
+      color: #43516a;
+    }
+
+    .btn-light:hover { background: #e1e8f3; }
+
+    .btn-danger {
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .result.show { display: block; }
+
+    .score-layout {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 23px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .score-circle {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) var(--score), #e9edf4 0);
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin: auto;
+    }
+
+    .score-circle::before {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .score-number {
+      position: relative;
+      z-index: 1;
+      font-size: 31px;
+      font-weight: 850;
+    }
+
+    .score-number small {
+      display: block;
+      font-size: 10px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .score-description {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .risk-tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 7px;
+    }
+
+    .risk-low { color: #087b59; background: #e4f7ef; }
+    .risk-medium { color: #9b6a12; background: #fff4dc; }
+    .risk-high { color: #bc3d3d; background: #ffebeb; }
+
+    .analysis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .analysis-list li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .analysis-icon { font-weight: 900; }
+    .positive { color: var(--green); }
+    .warning { color: var(--yellow); }
+    .negative { color: var(--red); }
+
+    .disclaimer {
+      background: #fff8e9;
+      border: 1px solid #f2e3bc;
+      border-radius: 9px;
+      padding: 12px;
+      color: #826323;
+      font-size: 11px;
+      margin-top: 17px;
+    }
+
+    .section-title {
+      margin: 34px 0 13px;
+      font-size: 23px;
+      letter-spacing: -.6px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 180px 170px;
+      gap: 10px;
+      margin: 17px 0;
+    }
+
+    .toolbar input { width: 100%; }
+
+    .feed-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .feed-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+      background: white;
+      min-width: 0;
+    }
+
+    .feed-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .category {
+      background: #edf2ff;
+      color: #4867bc;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .feed-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .feed-description {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .feed-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .save-button {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 10px;
+      color: var(--primary);
+      font-weight: 750;
+    }
+
+    .saved-section { margin-top: 25px; }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .empty-state {
+      padding: 25px 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .steps {
+      counter-reset: steps;
+      list-style: none;
+      padding: 0;
+    }
+
+    .steps li {
+      counter-increment: steps;
+      padding: 11px 0 11px 43px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .steps li::before {
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      background: #edf2ff;
+      color: var(--primary);
+      font-weight: 800;
+      border-radius: 8px;
+    }
+
+    .example-box {
+      background: #f5f7fc;
+      border: 1px solid var(--border);
+      padding: 17px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .example-math {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .math-cell {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .math-cell strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 0;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    .related-card {
+      display: block;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      transition: .2s;
+    }
+
+    .related-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .related-card strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .related-card span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #aebbd0;
+      padding: 24px 5%;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    [dir="rtl"] body { text-align: right; }
+    [dir="rtl"] .steps li { padding: 11px 43px 11px 0; }
+    [dir="rtl"] .steps li::before { left: auto; right: 0; }
+    [dir="rtl"] .analysis-list li { text-align: right; }
+    [dir="rtl"] .score-layout { direction: rtl; }
+    [dir="rtl"] .feed-top, [dir="rtl"] .feed-meta,
+    [dir="rtl"] .saved-item { direction: rtl; }
+    [dir="rtl"] .header-right { direction: rtl; }
+
+    @media(max-width:760px) {
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar input { grid-column: 1/-1; }
+      .feed-list { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: repeat(2,1fr); }
+      .header-note { display: none; }
+      .panel { padding: 17px; }
+    }
+
+    @media(max-width:430px) {
+      .score-layout { grid-template-columns: 1fr; text-align: center; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+      .example-math { grid-template-columns: 1fr 1fr; }
+      header { padding: 14px 4%; }
+      main { width: 94%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Adawat<span>.</span></div>
+  <div class="header-right">
+    <span class="header-note" data-i18n="headerNote">Free tools for smarter decisions</span>
+    <button class="language-button" id="languageToggle" type="button">العربية</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">MEDIA LITERACY & VERIFICATION</div>
+    <h1 data-i18n="pageTitle">AI Fact-Check & Media Verifier</h1>
+    <p data-i18n="heroDescription">Evaluate suspicious news claims, discover common misinformation signals, and explore practical verification examples. This tool works offline and keeps your text on your device.</p>
+  </section>
+
+  <div class="ad-slot">
+    <span class="ad-label" data-i18n="adLabel">Advertisement</span>
+    <span data-i18n="adText">Advertisement placement — reserved space</span>
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label" data-i18n="statOne">Demo records</div>
+      <div class="stat-value" id="totalCount">16</div>
+      <div class="stat-sub" data-i18n="statOneSub">Illustrative examples</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statTwo">High-risk examples</div>
+      <div class="stat-value" id="highCount">0</div>
+      <div class="stat-sub" data-i18n="statTwoSub">Based on demo rules</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statThree">Saved items</div>
+      <div class="stat-value" id="savedCount">0</div>
+      <div class="stat-sub" data-i18n="statThreeSub">Stored on this device</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statFour">Last updated</div>
+      <div class="stat-value" style="font-size:15px;margin-top:12px" id="lastUpdated">Today</div>
+      <div class="stat-sub" data-i18n="statFourSub">Local demo dataset</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2 data-i18n="checkerTitle">News Claim Checker</h2>
+        <div class="muted" data-i18n="checkerDescription">Paste a news report, social media post, or suspicious headline for offline analysis.</div>
+      </div>
+      <span class="category" data-i18n="offlineTag">OFFLINE</span>
+    </div>
+
+    <label class="field-label" for="claimInput" data-i18n="claimLabel">News text or claim</label>
+    <textarea id="claimInput" data-i18n-placeholder="claimPlaceholder" placeholder="Example: BREAKING! A shocking event has happened everywhere. Experts confirm this unbelievable report. Share immediately!"></textarea>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="analyzeButton" data-i18n="analyzeButton">Analyze claim</button>
+      <button class="btn btn-light" id="exampleButton" data-i18n="loadExample">Load example</button>
+      <button class="btn btn-light" id="clearButton" data-i18n="clearButton">Clear</button>
+    </div>
+
+    <div class="result" id="analysisResult" aria-live="polite">
+      <div class="score-layout">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-number"><span id="scoreNumber">0</span><small data-i18n="scoreLabel">SCORE / 100</small></div>
+        </div>
+        <div>
+          <h3 data-i18n="analysisSummary">Analysis summary</h3>
+          <div id="riskTag" class="risk-tag risk-medium">Moderate warning signals</div>
+          <p class="score-description" id="scoreDescription"></p>
+        </div>
+      </div>
+
+      <h3 data-i18n="detectedSignals">Detected signals</h3>
+      <ul class="analysis-list" id="analysisList"></ul>
+
+      <h3 style="margin-top:22px" data-i18n="verificationChecklist">Verification checklist</h3>
+      <ul class="analysis-list" id="checklist"></ul>
+
+      <div class="disclaimer" data-i18n="disclaimer">
+        Important: This is a rule-based text screening tool, not an AI investigation or a professional fact-checking service. A score is not proof that a story is true or false.
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2 data-i18n="explorerTitle">Media Verification Explorer</h2>
+        <div class="muted" data-i18n="explorerDescription">Browse illustrative claims and misinformation patterns. These records are fictional educational examples, not current news reports.</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search claims, categories, or keywords...">
+      <select id="categoryFilter" aria-label="Filter category">
+        <option value="all" data-i18n="allCategories">All categories</option>
+        <option value="Conflict" data-i18n="catConflict">Conflict</option>
+        <option value="Health" data-i18n="catHealth">Health</option>
+        <option value="Politics" data-i18n="catPolitics">Politics</option>
+        <option value="Technology" data-i18n="catTechnology">Technology</option>
+        <option value="Weather" data-i18n="catWeather">Weather</option>
+        <option value="Economy" data-i18n="catEconomy">Economy</option>
+      </select>
+      <select id="sortFilter" aria-label="Sort records">
+        <option value="risk" data-i18n="sortRisk">Highest risk first</option>
+        <option value="score" data-i18n="sortScore">Highest score first</option>
+        <option value="newest" data-i18n="sortNewest">Newest first</option>
+        <option value="oldest" data-i18n="sortOldest">Oldest first</option>
+      </select>
+    </div>
+
+    <div class="feed-list" id="feedList"></div>
+    <div class="empty-state" id="emptyState" style="display:none" data-i18n="emptyResults">No matching records found.</div>
+
+    <div class="saved-section">
+      <div class="panel-heading">
+        <div>
+          <h3 data-i18n="savedTitle">Your saved records</h3>
+          <div class="muted" data-i18n="savedDescription">Your saved items remain on this browser using local storage.</div>
+        </div>
+        <button class="btn btn-danger" id="clearSaved" data-i18n="removeAll">Remove all</button>
+      </div>
+      <div id="savedList"></div>
+    </div>
+  </section>
+
+  <h2 class="section-title" data-i18n="howTitle">How to use</h2>
+  <section class="panel">
+    <ol class="steps">
+      <li data-i18n="step1">Copy the suspicious headline, news report, or social media claim you want to evaluate.</li>
+      <li data-i18n="step2">Paste the complete text into the News Claim Checker input field.</li>
+      <li data-i18n="step3">Select Analyze Claim to identify warning signals such as sensational language, missing sources, dates, and suspicious URLs.</li>
+      <li data-i18n="step4">Review the confidence score, individual explanations, and verification checklist.</li>
+      <li data-i18n="step5">Compare the claim with original reporting and independent sources before accepting or sharing it.</li>
+      <li data-i18n="step6">Explore the demo records, search by category, and save useful examples for later reference.</li>
+    </ol>
+  </section>
+
+  <h2 class="section-title" data-i18n="exampleTitle">Real example</h2>
+  <section class="panel">
+    <p class="muted" data-i18n="exampleIntro">A worked numerical example showing how the offline scoring system evaluates a hypothetical viral claim.</p>
+    <div class="example-box">
+      <strong data-i18n="exampleClaimLabel">Example claim:</strong>
+      <p data-i18n="exampleClaim">BREAKING! Officials confirm that 50,000 people have been affected by a major incident. Experts say the situation is unbelievable. Share immediately!</p>
+      <strong data-i18n="exampleCalculation">Illustrative score calculation:</strong>
+      <div class="example-math">
+        <div class="math-cell">
+          <strong>100</strong>
+          <span data-i18n="startingScore">Starting score</span>
+        </div>
+        <div class="math-cell">
+          <strong>-15</strong>
+          <span data-i18n="hypePenalty">Sensational language</span>
+        </div>
+        <div class="math-cell">
+          <strong>-20</strong>
+          <span data-i18n="sourcePenalty">No identifiable source</span>
+        </div>
+        <div class="math-cell">
+          <strong>-10</strong>
+          <span data-i18n="datePenalty">No specific date</span>
+        </div>
+        <div class="math-cell">
+          <strong>-10</strong>
+          <span data-i18n="numberPenalty">Unsupported statistic</span>
+        </div>
+        <div class="math-cell">
+          <strong style="color:var(--red)">45 / 100</strong>
+          <span data-i18n="finalScore">Final screening score</span>
+        </div>
+      </div>
+      <p class="muted" data-i18n="exampleConclusion" style="margin-top:13px">Interpretation: Several warning signals are present. This does not establish that the claim is false; it means the claim needs independent verification.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title" data-i18n="faqTitle">Frequently asked questions</h2>
+  <section class="panel">
+
+    <details class="faq-item">
+      <summary data-i18n="faqQ1">Does this tool verify whether a news story is true?</summary>
+      <p data-i18n="faqA1">No. It evaluates warning signals in submitted text using offline rules. It does not independently establish whether a claim is true or false.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary data-i18n="faqQ2">How is the confidence score calculated?</summary>
+      <p data-i18n="faqA2">The score begins at 100 and is reduced according to signals such as sensational language, missing attribution, unclear dates, suspicious URLs, and unsupported numerical claims.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary data-i18n="faqQ3">Can this tool verify images and videos?</summary>
+      <p data-i18n="faqA3">The current version evaluates text only. It cannot perform reverse image searches, inspect video metadata, or authenticate visual media.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary data-i18n="faqQ4">Does the tool send my submitted text anywhere?</summary>
+      <p data-i18n="faqA4">No. All analysis happens locally in your browser. Submitted text is not uploaded to an external server.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary data-i18n="faqQ5">Does a high score mean a story is confirmed?</summary>
+      <p data-i18n="faqA5">No. A high score means fewer warning signals were detected by the offline rules. Always check original sources and independent reporting before sharing important claims.</p>
+    </details>
+
+  </section>
+
+  <h2 class="section-title" data-i18n="relatedTitle">Related tools</h2>
+  <section class="related-grid">
+    <a class="related-card" href="gold-currency-monitor.html">
+      <strong data-i18n="related1Title">Digital Privacy Checker</strong>
+      <span data-i18n="related1Desc">Review basic online privacy and security practices.</span>
+    </a>
+    <a class="related-card" href="privacy-kit.html">
+      <strong data-i18n="related2Title">Digital Safety Guide</strong>
+      <span data-i18n="related2Desc">Explore practical digital safety and protection steps.</span>
+    </a>
+    <a class="related-card" href="company-distress.html">
+      <strong data-i18n="related3Title">Corporate Distress Tracker</strong>
+      <span data-i18n="related3Desc">Understand financial distress indicators and company risk.</span>
+    </a>
+    <a class="related-card" href="customs-guide.html">
+      <strong data-i18n="related4Title">Travel Restrictions Checker</strong>
+      <span data-i18n="related4Desc">Review common customs and border restriction categories.</span>
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <div>Adawat © 2026</div>
+  <div data-i18n="footerText">Free browser tools. Private, offline, and easy to use.</div>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  const translations = {
+    en: {
+      headerNote: "Free tools for smarter decisions",
+      eyebrow: "MEDIA LITERACY & VERIFICATION",
+      pageTitle: "AI Fact-Check & Media Verifier",
+      heroDescription: "Evaluate suspicious news claims, discover common misinformation signals, and explore practical verification examples. This tool works offline and keeps your text on your device.",
+      adLabel: "Advertisement",
+      adText: "Advertisement placement — reserved space",
+      statOne: "Demo records",
+      statOneSub: "Illustrative examples",
+      statTwo: "High-risk examples",
+      statTwoSub: "Based on demo rules",
+      statThree: "Saved items",
+      statThreeSub: "Stored on this device",
+      statFour: "Last updated",
+      statFourSub: "Local demo dataset",
+      checkerTitle: "News Claim Checker",
+      checkerDescription: "Paste a news report, social media post, or suspicious headline for offline analysis.",
+      offlineTag: "OFFLINE",
+      claimLabel: "News text or claim",
+      claimPlaceholder: "Example: BREAKING! A shocking event has happened everywhere. Experts confirm this unbelievable report. Share immediately!",
+      analyzeButton: "Analyze claim",
+      loadExample: "Load example",
+      clearButton: "Clear",
+      scoreLabel: "SCORE / 100",
+      analysisSummary: "Analysis summary",
+      detectedSignals: "Detected signals",
+      verificationChecklist: "Verification checklist",
+      disclaimer: "Important: This is a rule-based text screening tool, not an AI investigation or a professional fact-checking service. A score is not proof that a story is true or false.",
+      explorerTitle: "Media Verification Explorer",
+      explorerDescription: "Browse illustrative claims and misinformation patterns. These records are fictional educational examples, not current news reports.",
+      searchPlaceholder: "Search claims, categories, or keywords...",
+      allCategories: "All categories",
+      catConflict: "Conflict",
+      catHealth: "Health",
+      catPolitics: "Politics",
+      catTechnology: "Technology",
+      catWeather: "Weather",
+      catEconomy: "Economy",
+      sortRisk: "Highest risk first",
+      sortScore: "Highest score first",
+      sortNewest: "Newest first",
+      sortOldest: "Oldest first",
+      emptyResults: "No matching records found.",
+      savedTitle: "Your saved records",
+      savedDescription: "Your saved items remain on this browser using local storage.",
+      removeAll: "Remove all",
+      howTitle: "How to use",
+      step1: "Copy the suspicious headline, news report, or social media claim you want to evaluate.",
+      step2: "Paste the complete text into the News Claim Checker input field.",
+      step3: "Select Analyze Claim to identify warning signals such as sensational language, missing sources, dates, and suspicious URLs.",
+      step4: "Review the confidence score, individual explanations, and verification checklist.",
+      step5: "Compare the claim with original reporting and independent sources before accepting or sharing it.",
+      step6: "Explore the demo records, search by category, and save useful examples for later reference.",
+      exampleTitle: "Real example",
+      exampleIntro: "A worked numerical example showing how the offline scoring system evaluates a hypothetical viral claim.",
+      exampleClaimLabel: "Example claim:",
+      exampleClaim: "BREAKING! Officials confirm that 50,000 people have been affected by a major incident. Experts say the situation is unbelievable. Share immediately!",
+      exampleCalculation: "Illustrative score calculation:",
+      startingScore: "Starting score",
+      hypePenalty: "Sensational language",
+      sourcePenalty: "No identifiable source",
+      datePenalty: "No specific date",
+      numberPenalty: "Unsupported statistic",
+      finalScore: "Final screening score",
+      exampleConclusion: "Interpretation: Several warning signals are present. This does not establish that the claim is false; it means the claim needs independent verification.",
+      faqTitle: "Frequently asked questions",
+      faqQ1: "Does this tool verify whether a news story is true?",
+      faqA1: "No. It evaluates warning signals in submitted text using offline rules. It does not independently establish whether a claim is true or false.",
+      faqQ2: "How is the confidence score calculated?",
+      faqA2: "The score begins at 100 and is reduced according to signals such as sensational language, missing attribution, unclear dates, suspicious URLs, and unsupported numerical claims.",
+      faqQ3: "Can this tool verify images and videos?",
+      faqA3: "The current version evaluates text only. It cannot perform reverse image searches, inspect video metadata, or authenticate visual media.",
+      faqQ4: "Does the tool send my submitted text anywhere?",
+      faqA4: "No. All analysis happens locally in your browser. Submitted text is not uploaded to an external server.",
+      faqQ5: "Does a high score mean a story is confirmed?",
+      faqA5: "No. A high score means fewer warning signals were detected by the offline rules. Always check original sources and independent reporting before sharing important claims.",
+      relatedTitle: "Related tools",
+      related1Title: "Digital Privacy Checker",
+      related1Desc: "Review basic online privacy and security practices.",
+      related2Title: "Digital Safety Guide",
+      related2Desc: "Explore practical digital safety and protection steps.",
+      related3Title: "Corporate Distress Tracker",
+      related3Desc: "Understand financial distress indicators and company risk.",
+      related4Title: "Travel Restrictions Checker",
+      related4Desc: "Review common customs and border restriction categories.",
+      footerText: "Free browser tools. Private, offline, and easy to use.",
+      savedEmpty: "No saved records yet.",
+      save: "Save",
+      saved: "Saved",
+      remove: "Remove",
+      riskLow: "Fewer warning signals",
+      riskMedium: "Moderate warning signals",
+      riskHigh: "Multiple warning signals",
+      lowDescription: "The text contains relatively few detected warning indicators. This does not confirm its accuracy.",
+      mediumDescription: "Some warning indicators were detected. Check the original source and seek independent confirmation.",
+      highDescription: "Several warning indicators were detected. Do not rely on this claim without independent verification.",
+      noSignals: "No specific warning indicators were detected by the current rules.",
+      shortText: "The submitted text is very short. More context is needed for meaningful screening.",
+      hype: "Sensational or urgent language detected.",
+      noSource: "No clear identifiable news organization, official body, or named source was found.",
+      hasSource: "A possible source attribution was detected. Verify that it is genuine.",
+      noDate: "No recognizable calendar date or year was detected.",
+      dateFound: "A date or year was detected. Confirm that it refers to the event itself.",
+      suspiciousLink: "A potentially suspicious link or URL pattern was detected.",
+      safeLink: "No obvious suspicious URL pattern was detected.",
+      unsupportedNumber: "Numerical claims were detected. No supporting evidence was provided in the text.",
+      urgency: "The text uses pressure to share or act immediately.",
+      sourceCheck: "Find the original source and confirm the quoted statement.",
+      dateCheck: "Confirm the publication date and the actual date of the event.",
+      evidenceCheck: "Look for independent reporting and supporting evidence.",
+      imageCheck: "If an image or video is attached, search for its earliest known appearance.",
+      locationCheck: "Verify the location using independent geographic evidence.",
+      claimEmpty: "Please enter some news text before analyzing.",
+      today: "Today",
+      scoreWord: "Score",
+      categoryWord: "Category",
+      dateWord: "Date",
+      confidenceWord: "Screening score",
+      exampleText: "BREAKING! An unbelievable event has shocked everyone. Officials confirm this major development. Experts say it is absolutely shocking. Share immediately!",
+      exampleTitleCard: "Unverified viral incident claim",
+      footerLocal: "Local demonstration data",
+      fictional: "Fictional example",
+      recordsLabel: "records"
+    },
+
+    ar: {
+      headerNote: "أدوات مجانية لاتخاذ قرارات أكثر ذكاءً",
+      eyebrow: "الثقافة الإعلامية والتحقق",
+      pageTitle: "أداة التحقق من الأخبار والمحتوى الإعلامي",
+      heroDescription: "قيّم الادعاءات الإخبارية المشبوهة، واكتشف مؤشرات التضليل الإعلامي الشائعة، واستكشف أمثلة عملية للتحقق. تعمل الأداة دون اتصال بالإنترنت وتحتفظ بنصوصك على جهازك.",
+      adLabel: "إعلان",
+      adText: "مساحة مخصصة لعرض الإعلانات",
+      statOne: "سجلات تجريبية",
+      statOneSub: "أمثلة توضيحية",
+      statTwo: "أمثلة مرتفعة المخاطر",
+      statTwoSub: "وفق قواعد التحليل التجريبي",
+      statThree: "العناصر المحفوظة",
+      statThreeSub: "مخزنة على هذا الجهاز",
+      statFour: "آخر تحديث",
+      statFourSub: "بيانات تجريبية محلية",
+      checkerTitle: "فاحص الادعاءات الإخبارية",
+      checkerDescription: "الصق خبراً أو منشوراً على مواقع التواصل أو عنواناً مشبوهاً لتحليله دون اتصال بالإنترنت.",
+      offlineTag: "يعمل دون إنترنت",
+      claimLabel: "النص الإخباري أو الادعاء",
+      claimPlaceholder: "مثال: عاجل! حدث صادم في كل مكان. يؤكد الخبراء صحة هذا التقرير المذهل. انشر فوراً!",
+      analyzeButton: "تحليل الادعاء",
+      loadExample: "تحميل مثال",
+      clearButton: "مسح",
+      scoreLabel: "النتيجة / 100",
+      analysisSummary: "ملخص التحليل",
+      detectedSignals: "المؤشرات المكتشفة",
+      verificationChecklist: "قائمة التحقق",
+      disclaimer: "تنبيه مهم: هذه أداة فحص نصوص تعتمد على قواعد برمجية، وليست تحقيقاً بالذكاء الاصطناعي أو خدمة احترافية لتدقيق الحقائق. النتيجة لا تثبت أن الخبر صحيح أو خاطئ.",
+      explorerTitle: "مستكشف التحقق الإعلامي",
+      explorerDescription: "تصفح ادعاءات وأنماط تضليل توضيحية. هذه السجلات أمثلة تعليمية خيالية وليست أخباراً جارية.",
+      searchPlaceholder: "ابحث في الادعاءات أو التصنيفات أو الكلمات...",
+      allCategories: "كل التصنيفات",
+      catConflict: "نزاعات",
+      catHealth: "صحة",
+      catPolitics: "سياسة",
+      catTechnology: "تكنولوجيا",
+      catWeather: "طقس",
+      catEconomy: "اقتصاد",
+      sortRisk: "الأعلى خطورة أولاً",
+      sortScore: "الأعلى تقييماً أولاً",
+      sortNewest: "الأحدث أولاً",
+      sortOldest: "الأقدم أولاً",
+      emptyResults: "لم يتم العثور على سجلات مطابقة.",
+      savedTitle: "السجلات المحفوظة",
+      savedDescription: "تظل العناصر المحفوظة على هذا المتصفح باستخدام التخزين المحلي.",
+      removeAll: "حذف الكل",
+      howTitle: "كيفية الاستخدام",
+      step1: "انسخ العنوان الإخباري أو التقرير أو الادعاء المنشور على مواقع التواصل الذي تريد تقييمه.",
+      step2: "الصق النص كاملاً في حقل فاحص الادعاءات الإخبارية.",
+      step3: "اضغط على تحليل الادعاء لاكتشاف مؤشرات التحذير مثل اللغة المثيرة، وغياب المصادر، والتواريخ، والروابط المشبوهة.",
+      step4: "راجع نتيجة الفحص والتفسيرات الفردية وقائمة التحقق.",
+      step5: "قارن الادعاء بالتقارير الأصلية والمصادر المستقلة قبل تصديقه أو مشاركته.",
+      step6: "استكشف السجلات التجريبية وابحث حسب التصنيف واحفظ الأمثلة المفيدة للرجوع إليها.",
+      exampleTitle: "مثال عملي",
+      exampleIntro: "مثال رقمي يوضح كيفية تقييم نظام الفحص المحلي لادعاء افتراضي واسع الانتشار.",
+      exampleClaimLabel: "الادعاء التجريبي:",
+      exampleClaim: "عاجل! تؤكد الجهات الرسمية تأثر 50,000 شخص بحادث كبير. يقول الخبراء إن الوضع لا يصدق. انشر فوراً!",
+      exampleCalculation: "حساب النتيجة التوضيحي:",
+      startingScore: "النتيجة الأساسية",
+      hypePenalty: "لغة مثيرة ومبالغ فيها",
+      sourcePenalty: "غياب مصدر يمكن تحديده",
+      datePenalty: "غياب تاريخ محدد",
+      numberPenalty: "إحصائية دون أدلة",
+      finalScore: "النتيجة النهائية للفحص",
+      exampleConclusion: "التفسير: توجد عدة مؤشرات تحذيرية. هذا لا يثبت أن الادعاء خاطئ، بل يعني ضرورة التحقق منه باستخدام مصادر مستقلة.",
+      faqTitle: "الأسئلة الشائعة",
+      faqQ1: "هل تتحقق الأداة من صحة الخبر بشكل نهائي؟",
+      faqA1: "لا. تفحص الأداة مؤشرات التحذير في النصوص باستخدام قواعد محلية. ولا تستطيع إثبات صحة الادعاء أو خطئه بشكل مستقل.",
+      faqQ2: "كيف يتم حساب نتيجة الفحص؟",
+      faqA2: "تبدأ النتيجة من 100 ثم تنخفض وفقاً لمؤشرات مثل اللغة المثيرة، وغياب المصادر، والتواريخ غير الواضحة، والروابط المشبوهة، والأرقام التي لا تدعمها أدلة.",
+      faqQ3: "هل تستطيع الأداة التحقق من الصور ومقاطع الفيديو؟",
+      faqA3: "الإصدار الحالي يفحص النصوص فقط. ولا يستطيع إجراء بحث عكسي عن الصور أو فحص بيانات الفيديو أو إثبات أصالة المحتوى المرئي.",
+      faqQ4: "هل ترسل الأداة النص الذي أدخله إلى أي جهة؟",
+      faqA4: "لا. تتم جميع عمليات التحليل محلياً داخل المتصفح، ولا يتم رفع النص المدخل إلى خادم خارجي.",
+      faqQ5: "هل تعني النتيجة المرتفعة أن الخبر مؤكد؟",
+      faqA5: "لا. تعني النتيجة المرتفعة أن القواعد المحلية لم تكتشف مؤشرات تحذير كثيرة. تحقق دائماً من المصادر الأصلية والتقارير المستقلة قبل مشاركة الادعاءات المهمة.",
+      relatedTitle: "أدوات ذات صلة",
+      related1Title: "فاحص الخصوصية الرقمية",
+      related1Desc: "راجع ممارسات الخصوصية والأمان الأساسية على الإنترنت.",
+      related2Title: "دليل السلامة الرقمية",
+      related2Desc: "اكتشف خطوات عملية لحماية نفسك رقمياً.",
+      related3Title: "متتبع التعثر المالي للشركات",
+      related3Desc: "تعرف على مؤشرات الضغوط المالية ومخاطر الشركات.",
+      related4Title: "فاحص قيود السفر",
+      related4Desc: "راجع فئات القيود الجمركية وقيود عبور الحدود.",
+      footerText: "أدوات مجانية تعمل عبر المتصفح. خاصة وتعمل دون اتصال وسهلة الاستخدام.",
+      savedEmpty: "لا توجد سجلات محفوظة حتى الآن.",
+      save: "حفظ",
+      saved: "محفوظ",
+      remove: "إزالة",
+      riskLow: "مؤشرات تحذير قليلة",
+      riskMedium: "مؤشرات تحذير متوسطة",
+      riskHigh: "مؤشرات تحذير متعددة",
+      lowDescription: "يحتوي النص على عدد قليل نسبياً من مؤشرات التحذير المكتشفة. هذا لا يؤكد دقته.",
+      mediumDescription: "تم اكتشاف بعض مؤشرات التحذير. تحقق من المصدر الأصلي وابحث عن تأكيد مستقل.",
+      highDescription: "تم اكتشاف عدة مؤشرات تحذير. لا تعتمد على هذا الادعاء دون تحقق مستقل.",
+      noSignals: "لم يتم اكتشاف مؤشرات تحذير محددة بواسطة القواعد الحالية.",
+      shortText: "النص المدخل قصير جداً. نحتاج إلى مزيد من السياق لإجراء فحص مفيد.",
+      hype: "تم اكتشاف لغة مثيرة أو تتضمن استعجالاً.",
+      noSource: "لم يتم العثور على مؤسسة إخبارية أو جهة رسمية أو مصدر مسمى يمكن تحديده بوضوح.",
+      hasSource: "تم اكتشاف إشارة محتملة إلى مصدر. يجب التأكد من صحتها.",
+      noDate: "لم يتم اكتشاف تاريخ تقويمي أو سنة واضحة.",
+      dateFound: "تم اكتشاف تاريخ أو سنة. تحقق من ارتباطه بوقت وقوع الحدث.",
+      suspiciousLink: "تم اكتشاف رابط أو نمط عنوان إلكتروني قد يكون مشبوهاً.",
+      safeLink: "لم يتم اكتشاف نمط واضح لعنوان إلكتروني مشبوه.",
+      unsupportedNumber: "تم اكتشاف ادعاءات رقمية دون تقديم أدلة داعمة في النص.",
+      urgency: "يستخدم النص الضغط النفسي لدفع القارئ إلى المشاركة أو التصرف فوراً.",
+      sourceCheck: "ابحث عن المصدر الأصلي وتأكد من صحة التصريح المنقول.",
+      dateCheck: "تحقق من تاريخ النشر والتاريخ الفعلي لوقوع الحدث.",
+      evidenceCheck: "ابحث عن تقارير مستقلة وأدلة تؤيد الادعاء.",
+      imageCheck: "إذا كانت هناك صورة أو فيديو مرفق، فابحث عن أقدم ظهور معروف له.",
+      locationCheck: "تحقق من الموقع الجغرافي باستخدام أدلة مستقلة.",
+      claimEmpty: "يرجى إدخال نص إخباري قبل بدء التحليل.",
+      today: "اليوم",
+      scoreWord: "النتيجة",
+      categoryWord: "التصنيف",
+      dateWord: "التاريخ",
+      confidenceWord: "نتيجة الفحص",
+      exampleText: "عاجل! حدث مذهل صدم الجميع. تؤكد الجهات الرسمية هذا التطور الكبير. يقول الخبراء إنه أمر صادم للغاية. انشر فوراً!",
+      exampleTitleCard: "ادعاء حادث متداول غير متحقق منه",
+      footerLocal: "بيانات تجريبية محلية",
+      fictional: "مثال خيالي",
+      recordsLabel: "سجلات"
+    }
+  };
+
+  let language = "en";
+
+  function t(key) {
+    return translations[language][key] || key;
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
+
+  const records = [
+    {
+      id: 1,
+      category: "Conflict",
+      title: "Viral footage allegedly showing a new battlefield incident",
+      description: "An anonymous account shares dramatic footage without an original publication date or verifiable location.",
+      date: "2026-12-10",
+      score: 30,
+      risk: 3,
+      keywords: "video conflict footage battlefield old footage"
+    },
+    {
+      id: 2,
+      category: "Health",
+      title: "Unverified claim about a miracle treatment",
+      description: "A post claims an ordinary household ingredient cures every serious illness without clinical evidence.",
+      date: "2026-12-09",
+      score: 22,
+      risk: 3,
+      keywords: "medicine health cure miracle treatment"
+    },
+    {
+      id: 3,
+      category: "Politics",
+      title: "Anonymous account publishes an alleged official statement",
+      description: "The statement contains no original document, named official, or link to a government source.",
+      date: "2026-12-08",
+      score: 38,
+      risk: 3,
+      keywords: "politics official statement government anonymous"
+    },
+    {
+      id: 4,
+      category: "Technology",
+      title: "Claim that a popular technology service has shut down worldwide",
+      description: "The post includes an urgent warning but does not identify an official announcement.",
+      date: "2026-12-07",
+      score: 42,
+      risk: 2,
+      keywords: "technology service internet shutdown"
+    },
+    {
+      id: 5,
+      category: "Weather",
+      title: "Unconfirmed warning about an extreme weather event",
+      description: "A dramatic forecast circulates without a named meteorological authority or publication time.",
+      date: "2026-12-06",
+      score: 25,
+      risk: 3,
+      keywords: "weather storm warning forecast"
+    },
+    {
+      id: 6,
+      category: "Economy",
+      title: "Viral post claims an entire banking system will close",
+      description: "A financial warning uses alarming language and cites no central bank announcement.",
+      date: "2026-12-05",
+      score: 35,
+      risk: 3,
+      keywords: "economy banking finance central bank"
+    },
+    {
+      id: 7,
+      category: "Conflict",
+      title: "Old photograph presented as a current emergency",
+      description: "The image is described as recent, but the original publication and capture date are not established.",
+      date: "2026-12-04",
+      score: 32,
+      risk: 3,
+      keywords: "old photograph image conflict emergency"
+    },
+    {
+      id: 8,
+      category: "Health",
+      title: "Misleading claim about a newly discovered virus",
+      description: "An anonymous message describes a worldwide emergency without naming a credible public health source.",
+      date: "2026-12-03",
+      score: 27,
+      risk: 3,
+      keywords: "virus health public emergency"
+    },
+    {
+      id: 9,
+      category: "Politics",
+      title: "Unverified election result circulating before official publication",
+      description: "The post offers a precise percentage without explaining its source or methodology.",
+      date: "2026-12-02",
+      score: 45,
+      risk: 2,
+      keywords: "election politics results percentage"
+    },
+    {
+      id: 10,
+      category: "Technology",
+      title: "AI-generated image presented as a real photograph",
+      description: "The image has no traceable original photographer or independent provenance.",
+      date: "2026-12-01",
+      score: 40,
+      risk: 2,
+      keywords: "artificial intelligence generated image photograph"
+    },
+    {
+      id: 11,
+      category: "Economy",
+      title: "Unverified claim about an immediate currency collapse",
+      description: "An alarming prediction is circulated without a financial institution or verifiable market data.",
+      date: "2026-11-30",
+      score: 34,
+      risk: 3,
+      keywords: "currency exchange economy financial markets"
+    },
+    {
+      id: 12,
+      category: "Weather",
+      title: "A historical disaster image shared as breaking news",
+      description: "A repost contains no location, event date, or original source.",
+      date: "2026-11-29",
+      score: 29,
+      risk: 3,
+      keywords: "weather disaster flood historical image"
+    },
+    {
+      id: 13,
+      category: "Conflict",
+      title: "Unconfirmed report of a major evacuation",
+      description: "The message does not provide a verifiable official notice or independent confirmation.",
+      date: "2026-11-28",
+      score: 48,
+      risk: 2,
+      keywords: "conflict evacuation official notice"
+    },
+    {
+      id: 14,
+      category: "Health",
+      title: "Unsupported statistic about a medical emergency",
+      description: "A large numerical claim is presented without a research paper or identifiable institution.",
+      date: "2026-11-27",
+      score: 37,
+      risk: 3,
+      keywords: "health statistics medical research"
+    },
+    {
+      id: 15,
+      category: "Technology",
+      title: "False-looking security alert shared through an unfamiliar domain",
+      description: "The message urges users to click a link and enter account details immediately.",
+      date: "2026-11-26",
+      score: 18,
+      risk: 3,
+      keywords: "technology cybersecurity suspicious link phishing"
+    },
+    {
+      id: 16,
+      category: "Economy",
+      title: "Unverified report about a large company closing",
+      description: "The report has no official corporate announcement or identifiable financial disclosure.",
+      date: "2026-11-25",
+      score: 43,
+      risk: 2,
+      keywords: "economy business company closure bankruptcy"
+    }
+  ];
+
+  const categoryNames = {
+    Conflict: "catConflict",
+    Health: "catHealth",
+    Politics: "catPolitics",
+    Technology: "catTechnology",
+    Weather: "catWeather",
+    Economy: "catEconomy"
+  };
+
+  let saved = [];
+
+  try {
+    saved = JSON.parse(localStorage.getItem("adawat_factcheck_saved") || "[]");
+    if (!Array.isArray(saved)) saved = [];
+  } catch(e) {
+    saved = [];
+  }
+
+  const $ = id => document.getElementById(id);
+
+  function updateStats() {
+    $("totalCount").textContent = records.length;
+    $("highCount").textContent = records.filter(r => r.risk === 3).length;
+    $("savedCount").textContent = saved.length;
+
+    $("lastUpdated").textContent = new Date().toLocaleDateString(
+      language === "ar" ? "ar-EG" : "en-US",
+      { day: "numeric", month: "short", year: "numeric" }
+    );
+  }
+
+  function persistSaved() {
+    try {
+      localStorage.setItem("adawat_factcheck_saved", JSON.stringify(saved));
+    } catch(e) {
+      // Saving remains available for the current session if storage is disabled.
+    }
+    renderSaved();
+    updateStats();
+  }
+
+  function renderSaved() {
+    const container = $("savedList");
+
+    if (!saved.length) {
+      container.innerHTML = '<div class="empty-state">' + escapeHTML(t("savedEmpty")) + '</div>';
+      return;
+    }
+
+    container.innerHTML = saved.map(id => {
+      const item = records.find(r => r.id === id);
+      if (!item) return "";
+
+      return `
+        <div class="saved-item">
+          <span>${escapeHTML(item.title)}</span>
+          <button class="save-button" data-remove="${item.id}">${escapeHTML(t("remove"))}</button>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll("[data-remove]").forEach(button => {
+      button.addEventListener("click", () => {
+        saved = saved.filter(id => id !== Number(button.dataset.remove));
+        persistSaved();
+        renderFeed();
+      });
+    });
+  }
+
+  function renderFeed() {
+    const search = $("searchInput").value.toLowerCase().trim();
+    const category = $("categoryFilter").value;
+    const sort = $("sortFilter").value;
+
+    let filtered = records.filter(item => {
+      const searchable = (item.title + " " + item.description + " " + item.category + " " + item.keywords).toLowerCase();
+      return searchable.includes(search) &&
+        (category === "all" || item.category === category);
+    });
+
+    if (sort === "risk") filtered.sort((a,b) => b.risk - a.risk || a.score - b.score);
+    if (sort === "score") filtered.sort((a,b) => b.score - a.score);
+    if (sort === "newest") filtered.sort((a,b) => b.date.localeCompare(a.date));
+    if (sort === "oldest") filtered.sort((a,b) => a.date.localeCompare(b.date));
+
+    $("emptyState").style.display = filtered.length ? "none" : "block";
+
+    $("feedList").innerHTML = filtered.map(item => {
+      const isSaved = saved.includes(item.id);
+
+      return `
+        <article class="feed-item">
+          <div class="feed-top">
+            <span class="category">${escapeHTML(t(categoryNames[item.category]))}</span>
+            <span class="muted">${escapeHTML(t("fictional"))}</span>
+          </div>
+          <div class="feed-title">${escapeHTML(item.title)}</div>
+          <div class="feed-description">${escapeHTML(item.description)}</div>
+          <div class="feed-meta">
+            <span>${escapeHTML(t("dateWord"))}: ${escapeHTML(item.date)}</span>
+            <span>${escapeHTML(t("scoreWord"))}: ${item.score}/100</span>
+          </div>
+          <div style="margin-top:12px">
+            <button class="save-button" data-save="${item.id}">
+              ${escapeHTML(isSaved ? t("saved") : t("save"))}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    $("feedList").querySelectorAll("[data-save]").forEach(button => {
+      button.addEventListener("click", () => {
+        const id = Number(button.dataset.save);
+        if (saved.includes(id)) {
+          saved = saved.filter(value => value !== id);
+        } else {
+          saved.push(id);
+        }
+        persistSaved();
+        renderFeed();
+      });
+    });
+  }
+
+  function analyzeClaim(text) {
+    const lower = text.toLowerCase();
+    let score = 100;
+    const findings = [];
+    const checklist = [];
+
+    const hypeWords = [
+      "breaking", "shocking", "unbelievable", "urgent",
+      "secret", "exposed", "miracle", "share immediately",
+      "share now", "everyone must", "they don't want you to know",
+      "عاجل", "صادم", "مذهل", "انشر فوراً", "انشر الآن",
+      "كارثة", "فضيحة", "سري", "معجزة", "لن تصدق"
+    ];
+
+    const sourceWords = [
+      "according to", "reported by", "official statement",
+      "ministry", "agency", "united nations", "reuters",
+      "associated press", "bbc", "officials said",
+      "بحسب", "وفقاً", "وزارة", "وكالة", "مصدر رسمي",
+      "الأمم المتحدة", "مسؤولون", "أفاد"
+    ];
+
+    const datePattern = /\b(20\d{2}|19\d{2}|(?:0?[1-9]|[12]\d|3[01])[\/.-](?:0?[1-9]|1[0-2])[\/.-](?:20)?\d{2})\b/;
+
+    const urls = text.match(/https?:\/\/[^\s]+|www\.[^\s]+/gi) || [];
+
+    const suspiciousDomains = [
+      ".tk", ".ml", ".ga", ".cf", ".gq",
+      "bit.ly", "tinyurl", "free-prize", "verify-account",
+      "secure-login", "claim-reward"
+    ];
+
+    const hypeMatches = hypeWords.filter(word => lower.includes(word));
+    if (hypeMatches.length) {
+      score -= Math.min(25, hypeMatches.length * 5);
+      findings.push({type:"negative", text:t("hype") + " (" + hypeMatches.slice(0,3).join(", ") + ")"});
+    }
+
+    const hasSource = sourceWords.some(word => lower.includes(word));
+
+    if (!hasSource) {
+      score -= 20;
+      findings.push({type:"negative", text:t("noSource")});
+      checklist.push(t("sourceCheck"));
+    } else {
+      findings.push({type:"positive", text:t("hasSource")});
+    }
+
+    if (!datePattern.test(text)) {
+      score -= 10;
+      findings.push({type:"warning", text:t("noDate")});
+      checklist.push(t("dateCheck"));
+    } else {
+      findings.push({type:"positive", text:t("dateFound")});
+    }
+
+    if (urls.length) {
+      const suspicious = urls.some(url =>
+        suspiciousDomains.some(domain => url.toLowerCase().includes(domain)) ||
+        /https?:\/\/\d{1,3}(?:\.\d{1,3}){3}/i.test(url)
+      );
+
+      if (suspicious) {
+        score -= 25;
+        findings.push({type:"negative", text:t("suspiciousLink")});
+        checklist.push(t("sourceCheck"));
+      } else {
+        findings.push({type:"positive", text:t("safeLink")});
+      }
+    }
+
+    const numbers = text.match(/\b\d[\d,.]*\s*(?:%|percent|million|billion|thousand)?/gi) || [];
+    if (numbers.length) {
+      score -= 10;
+      findings.push({type:"warning", text:t("unsupportedNumber")});
+      checklist.push(t("evidenceCheck"));
+    }
+
+    const urgencyWords = [
+      "immediately", "right now", "act now", "share now",
+      "before it's deleted", "انشر فوراً", "حالاً", "قبل الحذف"
+    ];
+
+    if (urgencyWords.some(word => lower.includes(word))) {
+      score -= 10;
+      findings.push({type:"warning", text:t("urgency")});
+    }
+
+    if (text.trim().length < 45) {
+      findings.push({type:"warning", text:t("shortText")});
+    }
+
+    score = Math.max(0, Math.min(100, score));
+
+    if (!checklist.length) {
+      checklist.push(t("evidenceCheck"));
+      checklist.push(t("sourceCheck"));
+    }
+
+    checklist.push(t("imageCheck"));
+    checklist.push(t("locationCheck"));
+
+    let level, description, riskClass, color;
+
+    if (score >= 75) {
+      level = t("riskLow");
+      description = t("lowDescription");
+      riskClass = "risk-low";
+      color = "#169b72";
+    } else if (score >= 45) {
+      level = t("riskMedium");
+      description = t("mediumDescription");
+      riskClass = "risk-medium";
+      color = "#d99a25";
+    } else {
+      level = t("riskHigh");
+      description = t("highDescription");
+      riskClass = "risk-high";
+      color = "#dc5555";
+    }
+
+    if (!findings.length) {
+      findings.push({type:"positive", text:t("noSignals")});
+    }
+
+    return {score, findings, checklist, level, description, riskClass, color};
+  }
+
+  function showAnalysis() {
+    const text = $("claimInput").value.trim();
+
+    if (!text) {
+      $("claimInput").focus();
+      alert(t("claimEmpty"));
+      return;
+    }
+
+    const result = analyzeClaim(text);
+
+    $("analysisResult").classList.add("show");
+    $("scoreNumber").textContent = result.score;
+    $("scoreCircle").style.setProperty("--score", result.score + "%");
+    $("scoreCircle").style.background =
+      `conic-gradient(${result.color} ${result.score}%, #e9edf4 0)`;
+
+    $("riskTag").textContent = result.level;
+    $("riskTag").className = "risk-tag " + result.riskClass;
+    $("scoreDescription").textContent = result.description;
+
+    $("analysisList").innerHTML = result.findings.map(item => `
+      <li>
+        <span class="analysis-icon ${item.type}">
+          ${item.type === "positive" ? "✓" : item.type === "warning" ? "!" : "×"}
+        </span>
+        <span>${escapeHTML(item.text)}</span>
+      </li>
+    `).join("");
+
+    $("checklist").innerHTML = result.checklist.map(item => `
+      <li>
+        <span class="analysis-icon positive">✓</span>
+        <span>${escapeHTML(item)}</span>
+      </li>
+    `).join("");
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      if (translations[language][key] !== undefined) {
+        element.textContent = translations[language][key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+      const key = element.dataset.i18nPlaceholder;
+      element.placeholder = t(key);
+    });
+
+    $("languageToggle").textContent = language === "en" ? "العربية" : "English";
+
+    renderFeed();
+    renderSaved();
+    updateStats();
+
+    if ($("analysisResult").classList.contains("show")) {
+      showAnalysis();
+    }
+  }
+
+  $("languageToggle").addEventListener("click", () => {
+    language = language === "en" ? "ar" : "en";
+    applyLanguage();
+  });
+
+  $("analyzeButton").addEventListener("click", showAnalysis);
+
+  $("clearButton").addEventListener("click", () => {
+    $("claimInput").value = "";
+    $("analysisResult").classList.remove("show");
+    $("claimInput").focus();
+  });
+
+  $("exampleButton").addEventListener("click", () => {
+    $("claimInput").value = t("exampleText");
+    showAnalysis();
+  });
+
+  $("searchInput").addEventListener("input", renderFeed);
+  $("categoryFilter").addEventListener("change", renderFeed);
+  $("sortFilter").addEventListener("change", renderFeed);
+
+  $("clearSaved").addEventListener("click", () => {
+    if (!saved.length) return;
+    saved = [];
+    persistSaved();
+    renderFeed();
+  });
+
+  $("claimInput").addEventListener("keydown", event => {
+    if (event.ctrlKey && event.key === "Enter") {
+      showAnalysis();
+    }
+  });
+
+  applyLanguage();
+})();
+</script>
+
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

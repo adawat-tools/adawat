@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تكلفة الطباعة — حاسبات</title>
+<meta name="description" content="حاسبة تكلفة طباعة الكتب والمطبوعات: ورق وحبر وتغليف وهالك، وتكلفة النسخة وسعر البيع.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/print-cost.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صندوق الأدوات">
+<meta property="og:title" content="تكلفة الطباعة — حاسبات">
+<meta property="og:description" content="حاسبة تكلفة طباعة الكتب والمطبوعات: ورق وحبر وتغليف وهالك، وتكلفة النسخة وسعر البيع.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/calculators/print-cost.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "تكلفة الطباعة", "description": "حاسبة تكلفة طباعة الكتب والمطبوعات: ورق وحبر وتغليف وهالك، وتكلفة النسخة وسعر البيع.", "url": "https://adawat-tools.github.io/adawat/calculators/print-cost.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "صندوق الأدوات", "url": "https://adawat-tools.github.io/adawat/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / تكلفة الطباعة</div>
+  <h1>تكلفة الطباعة</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">أدخل عدد الصفحات والنسخ وتكلفة الورق والحبر والتغليف، والأداة تحسب تكلفة النسخة وتكلفة الطبعة كلها وسعر البيع بهامش.</p>
+<div class="grid">
+<div><label>عدد الصفحات</label><input id="pages" type="number" value="40" min="1"></div>
+<div><label>عدد النسخ</label><input id="copies" type="number" value="20" min="1"></div>
+<div><label>سعر الورقة (جنيه)</label><input id="paper" type="number" value="0.6" step="0.01" min="0"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div><label>تكلفة الطباعة للصفحة (حبر)</label><input id="ink" type="number" value="0.9" step="0.01" min="0"></div>
+<div><label>التغليف والتجليد للنسخة</label><input id="bind" type="number" value="8" step="0.01" min="0"></div>
+<div><label>نسبة الهالك (%)</label><input id="waste" type="number" value="5" step="1" min="0" max="50"></div>
+<div><label>هامش البيع (%)</label><input id="mar" type="number" value="30" step="1" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>أدوات قريبة</h2>
+<ul class="hub"><li><a href="currency-converter.html"><b>محوّل عملات بأسعارك</b><span>تحويل بين عملتين بالجنيه بأسعار بتدخلها إنت، مع عمولة التحويل.</span></a></li>
+<li><a href="quote-total.html"><b>جمع بنود عرض السعر</b><span>حاسبة تجمع بنود عرض السعر مع الخصم والضريبة والمقدم والباقي.</span></a></li>
+<li><a href="inflation-erosion.html"><b>تآكل المدخرات بالتضخم</b><span>حاسبة توضح القوة الشرائية الحقيقية لمبلغ بعد عدد سنين عند معدل تضخم معين.</span></a></li></ul>
+</div>
+<p class="note">الأسعار بتدخلها إنت، والهالك بيتحسب كزيادة في عدد النسخ المطبوعة. الطباعة الرقمية والفست بتختلف في التكلفة، فاسأل المطبعة على سعرها للكمية اللي عندك.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+function calc(){
+  const pages=Math.max(1,+$('pages').value||1), copies=Math.max(1,+$('copies').value||1);
+  const paper=+$('paper').value||0, ink=+$('ink').value||0, bind=+$('bind').value||0;
+  const waste=(+$('waste').value||0)/100, mar=(+$('mar').value||0)/100;
+  const printed=Math.ceil(copies*(1+waste));
+  const perCopyPaper=pages*paper, perCopyInk=pages*ink;
+  const totalPerCopy=perCopyPaper+perCopyInk+bind;
+  const total=totalPerCopy*printed;
+  const sell=totalPerCopy*(1+mar);
+  const profit=(sell-totalPerCopy)*printed;
+  $('o').innerHTML=`
+   <div>تكلفة النسخة الواحدة</div>
+   <div class="big">${nf2(totalPerCopy)}</div>
+   <div style="margin-top:6px">تكلفة الطبعة كلها ${nf(total)} جنيه على ${nf(printed)} نسخة (بعد الهالك).</div>
+   <table>
+    <tr><th>البند</th><th>للنسخة</th><th>للطبعة</th></tr>
+    <tr><td>الورق</td><td>${nf2(perCopyPaper)}</td><td>${nf(perCopyPaper*printed)}</td></tr>
+    <tr><td>الحبر/الطباعة</td><td>${nf2(perCopyInk)}</td><td>${nf(perCopyInk*printed)}</td></tr>
+    <tr><td>التغليف</td><td>${nf2(bind)}</td><td>${nf(bind*printed)}</td></tr>
+    <tr><td><b>الإجمالي</b></td><td><b>${nf2(totalPerCopy)}</b></td><td><b>${nf(total)}</b></td></tr>
+   </table>
+   <div style="margin-top:12px">سعر البيع اللي يحقق هامش ${nf2(mar*100)}% = ${nf2(sell)} للنسخة، والمكسب المتوقع ${nf(profit)} جنيه للطبعة.</div>`;
+}
+['pages','copies','paper','ink','bind','waste','mar'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote jobs open to candidates anywhere — Adawat</title>
+<meta name="description" content="A daily list of remote jobs that accept applicants from any country, pulled from open job APIs with the original apply link, salary where published, and a search box.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/remote-jobs.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do the jobs come from?","acceptedAnswer":{"@type":"Answer","text":"Open job APIs, RemoteOK and Remotive. A scheduled job fetches them daily, keeps only postings open to candidates anywhere, and stores the original apply link."}},{"@type":"Question","name":"Do you apply for me?","acceptedAnswer":{"@type":"Answer","text":"No. The card links straight to the employer or the source board, and you apply there."}},{"@type":"Question","name":"Are the listings verified?","acceptedAnswer":{"@type":"Answer","text":"They are aggregated, not checked one by one. Treat any posting you did not see on the employer's own site with care, and never pay to apply."}},{"@type":"Question","name":"Why are some jobs missing a salary?","acceptedAnswer":{"@type":"Answer","text":"Because the source does not publish one. Use the salary filter to see only postings that state a range."}},{"@type":"Question","name":"How current is the list?","acceptedAnswer":{"@type":"Answer","text":"It refreshes once a day. The last refresh time is printed above the list."}}]}</script>
+</head>
+<body data-title-ar="وظائف عن بُعد من أي مكان — صندوق الأدوات" data-title-en="Remote jobs open anywhere — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
+  <h1 data-ar="وظائف عن بُعد من أي مكان" data-en="Remote jobs open to candidates anywhere">Remote jobs open to candidates anywhere</h1>
+  <p class="lead" data-ar="وظايف بتقبل الشغل من أي مكان في العالم — يعني مش مطلوب منك تبقى في بلد معين ولا تأشيرة عمل. الصفحة بتقرا ملف بيتحدث لوحده كل يوم من مصادر مفتوحة، وكل وظيفة جنبها الشركة والراتب لو مكتوب ولينك التقديم الأصلي." data-en="Jobs that accept applicants from any country, so no local work permit and no relocation. The page reads a file that refreshes daily from open sources, with the company, the salary where published, and the original apply link.">Jobs that accept applicants from any country, refreshed daily from open sources.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field"><label for="q" data-ar="دوّر بكلمة" data-en="Search">Search</label><input type="text" id="q" data-testid="q" placeholder="designer, marketing, python"></div>
+      <div class="field sm"><label for="cat" data-ar="التصنيف" data-en="Category">Category</label><select id="cat" data-testid="cat"><option value="" data-ar="الكل" data-en="All">All</option></select></div>
+      <div class="field sm"><label for="pay" data-ar="الراتب" data-en="Salary">Salary</label><select id="pay" data-testid="pay"><option value="" data-ar="الكل" data-en="All">All</option><option value="1" data-ar="اللي مكتوب فيه راتب بس" data-en="Only with a stated salary">Only with a stated salary</option></select></div>
+      <button id="reload" class="ghost" data-ar="حدّث الصفحة" data-en="Reload">Reload</button>
+    </div>
+    <div class="stat" id="stats"></div>
+  </div>
+
+  <div id="list" class="grid"></div>
+  <div id="empty" class="panel" hidden><p class="muted" id="emptyMsg" data-ar="مفيش وظايف متاحة دلوقتي." data-en="No jobs available right now.">No jobs available right now.</p></div>
+
+  <h2 data-ar="طريقة الاستخدام" data-en="How to use it">How to use it</h2>
+  <ol>
+    <li data-ar="اكتب مهارتك في البحث (مثال: python أو designer)." data-en="Type your skill in the search box (for example python or designer).">Type your skill in the search box.</li>
+    <li data-ar="فلتر «فيه راتب» لو عايز تشوف اللي ناشر رقمه بس." data-en="Switch the salary filter on to see only postings that publish a number.">Use the salary filter.</li>
+    <li data-ar="افتح الوظيفة واقرا الشروط على موقع الشركة قبل ما تبعت أي بيانات." data-en="Open the job and read the requirements on the employer's own site before sending any details.">Open the job and read it on the employer's site.</li>
+    <li data-ar="قدّم من اللينك الأصلي — إحنا مش بنستقبل سير ذاتية." data-en="Apply through the original link — we do not collect CVs.">Apply through the original link.</li>
+  </ol>
+
+  <h2 data-ar="مثال حقيقي" data-en="A worked example">A worked example</h2>
+  <p data-ar="آخر تحديث كان فيه ١٩ وظيفة مفتوحة لأي مكان، منها Financial Analyst في Transfr براتب مكتوب، وFreelance Copywriter في Coalition Technologies. البحث بكلمة copywriter بيصفّيهم في ثانية." data-en="A recent refresh carried 19 postings open anywhere, including a Financial Analyst role at Transfr with a stated salary range and a freelance copywriter role at Coalition Technologies. Searching copywriter narrows the list instantly.">A recent refresh carried 19 postings open anywhere, including a salaried analyst role and a freelance copywriting role.</p>
+
+  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
+  <details><summary data-ar="الوظايف جاية منين؟" data-en="Where do the jobs come from?">Where do the jobs come from?</summary><p data-ar="واجهات مفتوحة: RemoteOK وRemotive. وظيفة مجدولة بتسحبهم كل يوم وتحتفظ باللي مفتوح لأي مكان وتحط لينك التقديم الأصلي." data-en="Open APIs: RemoteOK and Remotive. A scheduled job fetches them daily, keeps only postings open to candidates anywhere, and stores the original apply link.">Open job APIs, fetched daily.</p></details>
+  <details><summary data-ar="بتقدموا عني؟" data-en="Do you apply for me?">Do you apply for me?</summary><p data-ar="لأ. الكارت بيوديك للمصدر وانت بتقدم هناك." data-en="No. The card links to the source and you apply there.">No.</p></details>
+  <details><summary data-ar="الوظايف متأكد منها؟" data-en="Are the listings verified?">Are the listings verified?</summary><p data-ar="مجمّعة مش متفحصة واحدة واحدة. راجع أي وظيفة على موقع الشركة، ومتدفعش فلوس عشان تقدم." data-en="Aggregated, not checked one by one. Check a posting on the employer's own site, and never pay to apply.">Aggregated, not individually checked.</p></details>
+  <details><summary data-ar="ليه فيه وظايف من غير راتب؟" data-en="Why are some jobs missing a salary?">Why are some jobs missing a salary?</summary><p data-ar="لأن المصدر مش ناشر رقم. استخدم فلتر الراتب لو عايز اللي فيه أرقام بس." data-en="Because the source does not publish one. Use the salary filter to see only postings with numbers.">The source does not publish one.</p></details>
+  <details><summary data-ar="القايمة محدثة؟" data-en="How current is the list?">How current is the list?</summary><p data-ar="بتتحدث مرة كل يوم، ووقت آخر تحديث مكتوب فوق." data-en="It refreshes once a day; the last refresh time is printed above.">Daily.</p></details>
+
+  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
+  <p><a href="war-economy-jobs.html" data-ar="وظائف ومنح عن بُعد" data-en="Remote jobs and grants">Remote jobs and grants</a> · <a href="ppp-calculator.html" data-ar="حاسبة القوة الشرائية" data-en="Purchasing power calculator">Purchasing power calculator</a> · <a href="temporary-stay-comparison.html" data-ar="مقارنة تكلفة الإقامة" data-en="Temporary stay comparison">Temporary stay comparison</a> · <a href="study-costs.html" data-ar="مقارنة تكاليف الدراسة" data-en="Study cost comparison">Study cost comparison</a></p>
+
+  <div class="note" data-ar="البيانات من RemoteOK وRemotive (واجهات مفتوحة مجانية)، والتحديث آلي مرة كل يوم. راجع أي وظيفة قبل ما تبعت بياناتك — مفيش ضمان إنها لسه متاحة أو إنها جدية." data-en="Data from RemoteOK and Remotive (free open APIs), refreshed automatically once a day. Check any posting before sending your details — nothing guarantees it is still open or genuine.">Aggregated data, checked daily but not verified individually.</div>
+  <p class="mini" id="meta"></p>
+</main>
+<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
+<script>
+(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
+function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
+Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
+var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
+try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
+window.ADW={lang:lang,apply:apply};
+document.addEventListener('DOMContentLoaded',function(){apply(lang());
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
+(function(){
+var listEl=document.getElementById('list'),emptyEl=document.getElementById('empty'),emptyMsg=document.getElementById('emptyMsg'),
+statsEl=document.getElementById('stats'),metaEl=document.getElementById('meta');
+var q=document.getElementById('q'),cat=document.getElementById('cat'),pay=document.getElementById('pay');
+var DATA={jobs:[],updated:''};
+function EN(){return !window.ADW||window.ADW.lang()==='en';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function tags(j){return (j.cat||'').split(',').map(function(t){return t.trim();}).filter(Boolean);}
+function fillCats(){var set={};DATA.jobs.forEach(function(j){tags(j).forEach(function(t){set[t]=1;});});
+var opts=Object.keys(set).sort();cat.innerHTML='<option value="">'+(EN()?'All':'الكل')+'</option>'+opts.map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join('');}
+function render(){var term=(q.value||'').trim().toLowerCase(),c=cat.value,onlyPay=pay.value==='1';
+var out=DATA.jobs.filter(function(j){if(onlyPay&&!j.sal)return false;if(c&&tags(j).indexOf(c)<0)return false;
+if(term){var hay=(j.t+' '+j.co+' '+j.cat+' '+j.x+' '+j.loc).toLowerCase();if(hay.indexOf(term)<0)return false;}return true;});
+listEl.innerHTML=out.map(function(j){return '<a class="card" href="'+esc(j.u)+'" target="_blank" rel="noopener nofollow"><div class="flex" style="justify-content:space-between"><span class="badge">'+esc(j.type||(EN()?'Remote':'عن بُعد'))+'</span><span class="mini">'+esc(j.s||'')+'</span></div><h3 style="margin-top:8px">'+esc(j.t)+'</h3><p><b>'+esc(j.co)+'</b> · '+esc(j.loc)+'</p>'+(j.sal?'<div class="spec">'+(EN()?'Salary: ':'الراتب: ')+esc(j.sal)+'</div>':'')+'<div class="spec">'+tags(j).map(function(t){return esc(t);}).join(' · ')+'</div><div class="spec">'+esc((j.d||'').slice(0,10))+'</div></a>';}).join('');
+emptyEl.hidden=out.length>0;
+if(!out.length)emptyMsg.textContent=DATA.jobs.length?(EN()?'No jobs match these filters.':'مفيش نتايج مطابقة للفلتر.'):(EN()?'The data file has not been generated yet — the daily job fills it.':'ملف البيانات لسه ما اتولّدش — التحديث اليومي هيملاه.');
+statsEl.innerHTML='<span class="b"><b>'+out.length+'</b> '+(EN()?'shown':'وظيفة معروضة')+'</span><span class="b"><b>'+DATA.jobs.length+'</b> '+(EN()?'total':'إجمالي')+'</span><span class="b"><b>'+DATA.jobs.filter(function(j){return !!j.sal;}).length+'</b> '+(EN()?'with salary':'فيها راتب')+'</span>';}
+function load(){fetch('remote-jobs.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+.then(function(j){DATA={jobs:(j.jobs||[]).slice(0,300),updated:j.updated||''};
+metaEl.textContent=DATA.updated?((EN()?'Last refresh: ':'آخر تحديث: ')+DATA.updated+(j.source?' — '+(EN()?'source: ':'المصدر: ')+j.source:'')):'';fillCats();render();})
+.catch(function(e){DATA={jobs:[],updated:''};emptyEl.hidden=false;emptyMsg.textContent=(EN()?'Could not read the data file (':'مش قادر أقرا ملف البيانات (')+e.message+').';render();});}
+q.addEventListener('input',render);cat.addEventListener('change',render);pay.addEventListener('change',render);
+document.getElementById('reload').addEventListener('click',load);
+document.addEventListener('langchange',function(){fillCats();render();});
+load();})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

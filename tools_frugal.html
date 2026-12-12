@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173c35">
+  <meta name="description" content="Discover practical ways to reduce household expenses, save energy, cook economically, repair appliances, and grow food at home. Free interactive savings tools and guides.">
+  <title>Survival & Frugal Living Guides | Adawat</title>
+
+  <!-- Replace the placeholder domain with the real production domain. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/frugal.html">
+
+  <meta property="og:title" content="Survival & Frugal Living Guides | Adawat">
+  <meta property="og:description" content="Practical household savings guides, energy-saving tips, repair advice, and a free savings calculator.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A free browser-based household savings and frugal living tool."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the savings calculator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your monthly spending and an estimated savings percentage. The calculator estimates your monthly and annual savings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the guides free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All guides and interactive features on this page are free to use."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I save my favorite tips?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use the Save button on any guide. Your saved guides remain in your browser using local storage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool work offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The guides and calculator work offline after the page has been downloaded because the content and functionality are included in the HTML file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the suggested savings guaranteed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Savings depend on local prices, household habits, climate, equipment, and implementation. All calculations are estimates."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #20584b;
+      --primary-dark: #173c35;
+      --primary-light: #e8f2ed;
+      --accent: #d4a65b;
+      --bg: #f5f7f5;
+      --surface: #ffffff;
+      --text: #24332d;
+      --muted: #718078;
+      --border: #e4eae5;
+      --danger: #bd5149;
+      --shadow: 0 5px 22px rgba(26, 55, 43, .055);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: var(--primary-dark);
+      color: white;
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.7px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .language-button {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,.4);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(130deg, #173c35, #286b56);
+      color: white;
+      padding: 58px 0 48px;
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .eyebrow {
+      color: #e5c58d;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      line-height: 1.15;
+      margin: 13px 0;
+    }
+
+    .hero p {
+      color: #d9e8df;
+      font-size: 16px;
+      max-width: 650px;
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: -25px;
+      position: relative;
+    }
+
+    .stat {
+      background: white;
+      padding: 17px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--primary);
+      font-size: 25px;
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ad-slot {
+      margin: 30px auto;
+      min-height: 90px;
+      border: 1px dashed #c5cec7;
+      border-radius: 12px;
+      background: #eef1ed;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #87938b;
+      text-align: center;
+      font-size: 12px;
+      gap: 3px;
+    }
+
+    .ad-slot strong {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+
+    main {
+      padding-bottom: 60px;
+    }
+
+    .section {
+      margin: 36px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 0;
+      color: var(--primary-dark);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0 0;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 190px 180px;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 11px 13px;
+      border-radius: 9px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(32,88,75,.09);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 19px;
+    }
+
+    .category-button {
+      background: #f1f4f1;
+      border: 1px solid var(--border);
+      color: #526158;
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+    }
+
+    .category-button.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .guide-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 235px;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .guide-icon {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 10px;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .guide-card h3 {
+      font-size: 16px;
+      line-height: 1.35;
+      margin: 10px 0 7px;
+    }
+
+    .guide-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 15px;
+      flex: 1;
+    }
+
+    .guide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .difficulty {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .save-button {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 0;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .save-button.saved {
+      background: var(--primary);
+      color: white;
+    }
+
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      color: var(--muted);
+      padding: 35px;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      background: #f7f9f7;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .remove-button {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-size: 12px;
+    }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .calculator-fields {
+      display: grid;
+      gap: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    .input-group small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .result-box {
+      background: var(--primary-dark);
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    .result-box p {
+      color: #cbded3;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .result-number {
+      display: block;
+      font-size: 37px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .result-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.2);
+      padding-top: 15px;
+    }
+
+    .result-details strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .result-details span {
+      font-size: 11px;
+      color: #cbded3;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f7f9f7;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .check-item input {
+      accent-color: var(--primary);
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+    }
+
+    .check-progress {
+      background: #e9eee9;
+      height: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 15px 0 7px;
+    }
+
+    .check-progress div {
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      transition: width .2s;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .clear-button {
+      background: white;
+      color: var(--danger);
+      border: 1px solid #edceca;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .article-section {
+      background: white;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 18px 0;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 13px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      background: var(--primary-light);
+      color: var(--primary);
+      min-width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .example-box {
+      background: #f0f5f1;
+      border-left: 4px solid var(--primary);
+      padding: 18px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    [dir="rtl"] .example-box {
+      border-left: 0;
+      border-right: 4px solid var(--primary);
+    }
+
+    .example-total {
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-item h3 {
+      font-size: 15px;
+      margin: 0 0 6px;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .related-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+    }
+
+    .related-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .related-card p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: #d5e3da;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .last-updated {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+      margin-top: 14px;
+    }
+
+    [dir="rtl"] .last-updated {
+      text-align: left;
+    }
+
+    [dir="rtl"] body {
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    [dir="rtl"] .steps li {
+      text-align: right;
+    }
+
+    [dir="rtl"] .guide-footer,
+    [dir="rtl"] .saved-item {
+      flex-direction: row;
+    }
+
+    [dir="rtl"] .example-box {
+      text-align: right;
+    }
+
+    @media(max-width:850px) {
+      .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:600px) {
+      .container {
+        width: calc(100% - 24px);
+      }
+
+      .hero {
+        padding: 42px 0 45px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calculator-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">Adawat<span>.</span></div>
+    <div class="header-right">
+      <span style="font-size:12px;color:#d2e1d8" data-i18n="headerSubtitle">Free browser tools</span>
+      <button class="language-button" id="languageToggle" type="button">العربية</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow" data-i18n="eyebrow">SMARTER HOUSEHOLD MANAGEMENT</div>
+    <h1 data-i18n="heroTitle">Spend Less. Live Better.</h1>
+    <p data-i18n="heroDescription">Practical guides to reducing everyday expenses, saving energy, repairing household items, cooking economically, and growing food at home.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat">
+      <strong id="guideCount">16</strong>
+      <span data-i18n="statGuides">Practical guides</span>
+    </div>
+    <div class="stat">
+      <strong>4</strong>
+      <span data-i18n="statCategories">Categories</span>
+    </div>
+    <div class="stat">
+      <strong>100%</strong>
+      <span data-i18n="statFree">Free to use</span>
+    </div>
+    <div class="stat">
+      <strong id="savedCount">0</strong>
+      <span data-i18n="statSaved">Saved guides</span>
+    </div>
+  </div>
+
+  <div class="ad-slot" aria-label="Advertisement placeholder">
+    <strong data-i18n="adLabel">ADVERTISEMENT</strong>
+    <span data-i18n="adText">Advertisement space — reserved for future placements</span>
+  </div>
+</div>
+
+<main class="container">
+
+  <section class="section" id="guides">
+    <div class="section-heading">
+      <div>
+        <h2 data-i18n="guidesTitle">Practical Savings Guides</h2>
+        <p data-i18n="guidesSubtitle">Explore simple ideas that can make a real difference to your household budget.</p>
+      </div>
+      <span class="progress-text" id="resultsCount">16 guides available</span>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <input class="field" id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search guides, tips, or keywords...">
+        <select class="field" id="sortSelect" aria-label="Sort guides">
+          <option value="default" data-i18n="sortDefault">Recommended order</option>
+          <option value="title" data-i18n="sortTitle">Title A–Z</option>
+          <option value="difficulty" data-i18n="sortDifficulty">Easiest first</option>
+        </select>
+        <select class="field" id="difficultyFilter" aria-label="Filter by difficulty">
+          <option value="all" data-i18n="allDifficulties">All difficulty levels</option>
+          <option value="easy" data-i18n="easy">Easy</option>
+          <option value="medium" data-i18n="medium">Moderate</option>
+        </select>
+      </div>
+
+      <div class="categories" id="categoryButtons">
+        <button class="category-button active" data-category="all" data-i18n="allCategories">All categories</button>
+        <button class="category-button" data-category="heating" data-i18n="heating">Heating</button>
+        <button class="category-button" data-category="cooking" data-i18n="cooking">Cooking</button>
+        <button class="category-button" data-category="repair" data-i18n="repair">Home repair</button>
+        <button class="category-button" data-category="growing" data-i18n="growing">Home growing</button>
+      </div>
+
+      <div class="guide-grid" id="guideGrid"></div>
+
+      <div class="last-updated">
+        <span data-i18n="lastUpdated">Last updated:</span>
+        <span id="updateDate"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="saved">
+    <div class="section-heading">
+      <div>
+        <h2 data-i18n="savedTitle">Your Saved Guides</h2>
+        <p data-i18n="savedSubtitle">Keep your favorite ideas together for quick access.</p>
+      </div>
+      <button class="clear-button" id="clearSaved" data-i18n="clearSaved">Clear saved list</button>
+    </div>
+
+    <div class="panel">
+      <div class="saved-list" id="savedList">
+        <div class="empty-state" data-i18n="emptySaved">You have not saved any guides yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="section-heading">
+      <div>
+        <h2 data-i18n="calculatorTitle">Household Savings Calculator</h2>
+        <p data-i18n="calculatorSubtitle">Estimate how much you could save by reducing your monthly expenses.</p>
+      </div>
+    </div>
+
+    <div class="panel calculator-grid">
+      <div class="calculator-fields">
+        <div class="input-group">
+          <label for="monthlySpend" data-i18n="monthlyLabel">Current monthly spending</label>
+          <input class="field" type="number" id="monthlySpend" min="0" step="0.01" value="5000">
+          <small data-i18n="monthlyHint">Enter your current monthly household expense.</small>
+        </div>
+
+        <div class="input-group">
+          <label for="discountRate" data-i18n="discountLabel">Expected savings percentage</label>
+          <input class="field" type="number" id="discountRate" min="0" max="100" step="1" value="15">
+          <small data-i18n="discountHint">Choose a realistic reduction between 0% and 100%.</small>
+        </div>
+
+        <div class="input-group">
+          <label for="currency" data-i18n="currencyLabel">Currency</label>
+          <select class="field" id="currency">
+            <option value="EGP">EGP — Egyptian Pound</option>
+            <option value="USD">USD — US Dollar</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="SAR">SAR — Saudi Riyal</option>
+            <option value="AED">AED — UAE Dirham</option>
+            <option value="GBP">GBP — British Pound</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <p data-i18n="monthlySavings">Estimated monthly savings</p>
+        <span class="result-number" id="monthlyResult">750 EGP</span>
+        <p data-i18n="resultDescription">Potential savings if you maintain this reduction.</p>
+
+        <div class="result-details">
+          <div>
+            <strong id="annualResult">9,000 EGP</strong>
+            <span data-i18n="annualSavings">Annual savings</span>
+          </div>
+          <div>
+            <strong id="newSpend">4,250 EGP</strong>
+            <span data-i18n="newSpending">New monthly spending</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="checklist">
+    <div class="section-heading">
+      <div>
+        <h2 data-i18n="checklistTitle">Household Savings Checklist</h2>
+        <p data-i18n="checklistSubtitle">Small actions, repeated consistently, can create meaningful savings.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="checklist" id="checklistItems"></div>
+
+      <div class="check-progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="progress-text" id="progressText">0 of 10 tasks completed</div>
+
+      <div style="margin-top:15px">
+        <button class="clear-button" id="resetChecklist" data-i18n="resetChecklist">Reset checklist</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. HOW TO USE -->
+  <section class="section article-section" id="how-to-use">
+    <h2 data-i18n="howTitle">How to Use This Tool</h2>
+    <p data-i18n="howIntro" style="color:var(--muted);font-size:14px">Follow these simple steps to start improving your household budget.</p>
+
+    <ol class="steps">
+      <li data-i18n="step1">Browse the practical guides and select a category such as heating, cooking, repair, or home growing.</li>
+      <li data-i18n="step2">Use the search field to find a specific problem or savings idea.</li>
+      <li data-i18n="step3">Save useful guides using the Save button so you can find them later.</li>
+      <li data-i18n="step4">Enter your monthly expenses and estimated savings percentage in the calculator.</li>
+      <li data-i18n="step5">Work through the household checklist and track your completed actions.</li>
+      <li data-i18n="step6">Review your progress regularly and adjust your habits as your household needs change.</li>
+    </ol>
+  </section>
+
+  <!-- 2. REAL EXAMPLE -->
+  <section class="section article-section" id="real-example">
+    <h2 data-i18n="exampleTitle">Real Example: Reducing a Monthly Household Budget</h2>
+    <p data-i18n="exampleIntro" style="color:var(--muted);font-size:14px">Here is a practical example of how small changes can add up.</p>
+
+    <div class="example-box">
+      <p data-i18n="exampleDescription">Imagine a household spending 5,000 EGP every month on everyday expenses. The family identifies several opportunities to reduce costs:</p>
+
+      <ul>
+        <li data-i18n="exampleHeating">Heating and electricity improvements: 200 EGP saved.</li>
+        <li data-i18n="exampleCooking">Meal planning and economical cooking: 250 EGP saved.</li>
+        <li data-i18n="exampleRepair">Repairing instead of replacing household items: 150 EGP saved.</li>
+        <li data-i18n="exampleGrowing">Growing a few herbs and vegetables at home: 100 EGP saved.</li>
+      </ul>
+
+      <p data-i18n="exampleTotalLabel">Total estimated monthly savings:</p>
+      <div class="example-total">700 EGP</div>
+      <p data-i18n="exampleConclusion">This represents a 14% reduction in monthly expenses, or 8,400 EGP over a full year, assuming the savings remain consistent.</p>
+    </div>
+  </section>
+
+  <!-- 3. FAQ -->
+  <section class="section article-section" id="faq">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ1">1. How does the savings calculator work?</h3>
+      <p data-i18n="faqA1">Enter your monthly spending and an estimated savings percentage. The calculator estimates your monthly and annual savings.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ2">2. Are the guides free?</h3>
+      <p data-i18n="faqA2">Yes. All guides and interactive features on this page are free to use.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ3">3. Can I save my favorite tips?</h3>
+      <p data-i18n="faqA3">Yes. Use the Save button on any guide. Your saved guides remain in your browser using local storage.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ4">4. Does this tool work offline?</h3>
+      <p data-i18n="faqA4">Yes. The guides and calculator work offline after the page has been downloaded because the content and functionality are included in the HTML file.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3 data-i18n="faqQ5">5. Are the suggested savings guaranteed?</h3>
+      <p data-i18n="faqA5">No. Savings depend on local prices, household habits, climate, equipment, and implementation. All calculations are estimates.</p>
+    </div>
+  </section>
+
+  <!-- 4. RELATED TOOLS -->
+  <section class="section" id="related">
+    <div class="section-heading">
+      <div>
+        <h2 data-i18n="relatedTitle">Related Tools</h2>
+        <p data-i18n="relatedSubtitle">Explore other useful free tools.</p>
+      </div>
+    </div>
+
+    <div class="related-grid">
+      <a class="related-card" href="gold-currency-monitor.html">
+        <strong data-i18n="related1Title">Gold & Currency Tracker</strong>
+        <p data-i18n="related1Desc">Follow precious metal and currency prices.</p>
+      </a>
+
+      <a class="related-card" href="preparedness-planner.html">
+        <strong data-i18n="related2Title">Emergency Planning</strong>
+        <p data-i18n="related2Desc">Prepare household emergency plans and essential supplies.</p>
+      </a>
+
+      <a class="related-card" href="temporary-stay-comparison.html">
+        <strong data-i18n="related3Title">Travel Cost Comparison</strong>
+        <p data-i18n="related3Desc">Compare travel and accommodation costs.</p>
+      </a>
+
+      <a class="related-card" href="document-organizer.html">
+        <strong data-i18n="related4Title">Document Analyzer</strong>
+        <p data-i18n="related4Desc">Understand important documents and their contents.</p>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">Adawat<span>.</span></div>
+    <p data-i18n="footerText">Free practical tools for everyday decisions.</p>
+    <span>© <span id="year"></span> Adawat</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* Translation dictionary: every interface key has English and Arabic text. */
+
+const translations = {
+  en: {
+    headerSubtitle:"Free browser tools",
+    eyebrow:"SMARTER HOUSEHOLD MANAGEMENT",
+    heroTitle:"Spend Less. Live Better.",
+    heroDescription:"Practical guides to reducing everyday expenses, saving energy, repairing household items, cooking economically, and growing food at home.",
+    statGuides:"Practical guides",
+    statCategories:"Categories",
+    statFree:"Free to use",
+    statSaved:"Saved guides",
+    adLabel:"ADVERTISEMENT",
+    adText:"Advertisement space — reserved for future placements",
+    guidesTitle:"Practical Savings Guides",
+    guidesSubtitle:"Explore simple ideas that can make a real difference to your household budget.",
+    searchPlaceholder:"Search guides, tips, or keywords...",
+    sortDefault:"Recommended order",
+    sortTitle:"Title A–Z",
+    sortDifficulty:"Easiest first",
+    allDifficulties:"All difficulty levels",
+    easy:"Easy",
+    medium:"Moderate",
+    allCategories:"All categories",
+    heating:"Heating",
+    cooking:"Cooking",
+    repair:"Home repair",
+    growing:"Home growing",
+    lastUpdated:"Last updated:",
+    savedTitle:"Your Saved Guides",
+    savedSubtitle:"Keep your favorite ideas together for quick access.",
+    clearSaved:"Clear saved list",
+    emptySaved:"You have not saved any guides yet.",
+    calculatorTitle:"Household Savings Calculator",
+    calculatorSubtitle:"Estimate how much you could save by reducing your monthly expenses.",
+    monthlyLabel:"Current monthly spending",
+    monthlyHint:"Enter your current monthly household expense.",
+    discountLabel:"Expected savings percentage",
+    discountHint:"Choose a realistic reduction between 0% and 100%.",
+    currencyLabel:"Currency",
+    monthlySavings:"Estimated monthly savings",
+    resultDescription:"Potential savings if you maintain this reduction.",
+    annualSavings:"Annual savings",
+    newSpending:"New monthly spending",
+    checklistTitle:"Household Savings Checklist",
+    checklistSubtitle:"Small actions, repeated consistently, can create meaningful savings.",
+    resetChecklist:"Reset checklist",
+    howTitle:"How to Use This Tool",
+    howIntro:"Follow these simple steps to start improving your household budget.",
+    step1:"Browse the practical guides and select a category such as heating, cooking, repair, or home growing.",
+    step2:"Use the search field to find a specific problem or savings idea.",
+    step3:"Save useful guides using the Save button so you can find them later.",
+    step4:"Enter your monthly expenses and estimated savings percentage in the calculator.",
+    step5:"Work through the household checklist and track your completed actions.",
+    step6:"Review your progress regularly and adjust your habits as your household needs change.",
+    exampleTitle:"Real Example: Reducing a Monthly Household Budget",
+    exampleIntro:"Here is a practical example of how small changes can add up.",
+    exampleDescription:"Imagine a household spending 5,000 EGP every month on everyday expenses. The family identifies several opportunities to reduce costs:",
+    exampleHeating:"Heating and electricity improvements: 200 EGP saved.",
+    exampleCooking:"Meal planning and economical cooking: 250 EGP saved.",
+    exampleRepair:"Repairing instead of replacing household items: 150 EGP saved.",
+    exampleGrowing:"Growing a few herbs and vegetables at home: 100 EGP saved.",
+    exampleTotalLabel:"Total estimated monthly savings:",
+    exampleConclusion:"This represents a 14% reduction in monthly expenses, or 8,400 EGP over a full year, assuming the savings remain consistent.",
+    faqTitle:"Frequently Asked Questions",
+    faqQ1:"1. How does the savings calculator work?",
+    faqA1:"Enter your monthly spending and an estimated savings percentage. The calculator estimates your monthly and annual savings.",
+    faqQ2:"2. Are the guides free?",
+    faqA2:"Yes. All guides and interactive features on this page are free to use.",
+    faqQ3:"3. Can I save my favorite tips?",
+    faqA3:"Yes. Use the Save button on any guide. Your saved guides remain in your browser using local storage.",
+    faqQ4:"4. Does this tool work offline?",
+    faqA4:"Yes. The guides and calculator work offline after the page has been downloaded because the content and functionality are included in the HTML file.",
+    faqQ5:"5. Are the suggested savings guaranteed?",
+    faqA5:"No. Savings depend on local prices, household habits, climate, equipment, and implementation. All calculations are estimates.",
+    relatedTitle:"Related Tools",
+    relatedSubtitle:"Explore other useful free tools.",
+    related1Title:"Gold & Currency Tracker",
+    related1Desc:"Follow precious metal and currency prices.",
+    related2Title:"Emergency Planning",
+    related2Desc:"Prepare household emergency plans and essential supplies.",
+    related3Title:"Travel Cost Comparison",
+    related3Desc:"Compare travel and accommodation costs.",
+    related4Title:"Document Analyzer",
+    related4Desc:"Understand important documents and their contents.",
+    footerText:"Free practical tools for everyday decisions.",
+    save:"Save",
+    saved:"Saved",
+    remove:"Remove",
+    noResults:"No guides match your search. Try another keyword or category.",
+    guidesAvailable:"guides available",
+    completed:"completed",
+    tasks:"tasks",
+    resetConfirm:"Reset all checklist progress?",
+    clearConfirm:"Remove all saved guides?",
+    invalidNumber:"Please enter a valid non-negative amount.",
+    categoryNames:{
+      heating:"Heating",
+      cooking:"Cooking",
+      repair:"Home repair",
+      growing:"Home growing"
+    },
+    difficultyNames:{
+      easy:"Easy",
+      medium:"Moderate"
+    }
+  },
+
+  ar: {
+    headerSubtitle:"أدوات مجانية تعمل عبر المتصفح",
+    eyebrow:"إدارة منزلية أكثر ذكاءً",
+    heroTitle:"أنفق أقل. عش بشكل أفضل.",
+    heroDescription:"أدلة عملية لتقليل المصروفات اليومية وتوفير الطاقة وإصلاح الأدوات المنزلية والطهي الاقتصادي وزراعة الطعام في المنزل.",
+    statGuides:"دليل عملي",
+    statCategories:"أقسام",
+    statFree:"مجاني للاستخدام",
+    statSaved:"أدلة محفوظة",
+    adLabel:"مساحة إعلانية",
+    adText:"مساحة مخصصة للإعلانات المستقبلية",
+    guidesTitle:"أدلة التوفير العملية",
+    guidesSubtitle:"اكتشف أفكاراً بسيطة يمكن أن تحدث فرقاً حقيقياً في ميزانية منزلك.",
+    searchPlaceholder:"ابحث عن دليل أو نصيحة أو كلمة...",
+    sortDefault:"الترتيب المقترح",
+    sortTitle:"الترتيب الأبجدي",
+    sortDifficulty:"الأسهل أولاً",
+    allDifficulties:"كل مستويات الصعوبة",
+    easy:"سهل",
+    medium:"متوسط",
+    allCategories:"كل الأقسام",
+    heating:"التدفئة",
+    cooking:"الطهي",
+    repair:"إصلاح المنزل",
+    growing:"الزراعة المنزلية",
+    lastUpdated:"آخر تحديث:",
+    savedTitle:"الأدلة المحفوظة",
+    savedSubtitle:"اجمع أفكارك المفضلة في مكان واحد للرجوع إليها بسهولة.",
+    clearSaved:"مسح القائمة",
+    emptySaved:"لم تحفظ أي أدلة حتى الآن.",
+    calculatorTitle:"حاسبة التوفير المنزلي",
+    calculatorSubtitle:"احسب المبلغ الذي يمكنك توفيره عند تقليل مصروفاتك الشهرية.",
+    monthlyLabel:"الإنفاق الشهري الحالي",
+    monthlyHint:"أدخل إجمالي مصروفات المنزل الشهرية الحالية.",
+    discountLabel:"نسبة التوفير المتوقعة",
+    discountHint:"اختر نسبة تخفيض واقعية بين صفر و100 بالمئة.",
+    currencyLabel:"العملة",
+    monthlySavings:"التوفير الشهري المتوقع",
+    resultDescription:"المبلغ المتوقع توفيره عند استمرار هذا التخفيض.",
+    annualSavings:"التوفير السنوي",
+    newSpending:"الإنفاق الشهري الجديد",
+    checklistTitle:"قائمة متابعة توفير المنزل",
+    checklistSubtitle:"الخطوات الصغيرة المتكررة يمكن أن تحقق وفراً ملموساً.",
+    resetChecklist:"إعادة ضبط القائمة",
+    howTitle:"كيفية استخدام الأداة",
+    howIntro:"اتبع هذه الخطوات البسيطة للبدء في تحسين ميزانية منزلك.",
+    step1:"تصفح الأدلة العملية واختر قسماً مثل التدفئة أو الطهي أو الإصلاح أو الزراعة المنزلية.",
+    step2:"استخدم خانة البحث للوصول إلى مشكلة محددة أو فكرة للتوفير.",
+    step3:"احفظ الأدلة المفيدة باستخدام زر الحفظ حتى تتمكن من الرجوع إليها لاحقاً.",
+    step4:"أدخل مصروفاتك الشهرية ونسبة التوفير المتوقعة في الحاسبة.",
+    step5:"نفذ المهام الموجودة في قائمة متابعة المنزل وسجل ما أنجزته.",
+    step6:"راجع تقدمك بانتظام وعدّل عاداتك وفقاً لاحتياجات منزلك المتغيرة.",
+    exampleTitle:"مثال عملي: تقليل ميزانية المنزل الشهرية",
+    exampleIntro:"إليك مثالاً عملياً يوضح كيف يمكن للتغييرات الصغيرة أن تتراكم وتحقق وفراً.",
+    exampleDescription:"لنفترض أن أسرة تنفق 5000 جنيه شهرياً على المصروفات اليومية. وجدت الأسرة عدة فرص لتقليل النفقات:",
+    exampleHeating:"تحسين التدفئة واستهلاك الكهرباء: توفير 200 جنيه.",
+    exampleCooking:"تخطيط الوجبات والطهي الاقتصادي: توفير 250 جنيهاً.",
+    exampleRepair:"إصلاح الأدوات المنزلية بدلاً من استبدالها: توفير 150 جنيهاً.",
+    exampleGrowing:"زراعة بعض الأعشاب والخضروات في المنزل: توفير 100 جنيه.",
+    exampleTotalLabel:"إجمالي التوفير الشهري المتوقع:",
+    exampleConclusion:"يمثل ذلك تخفيضاً بنسبة 14% من المصروفات الشهرية، أي 8400 جنيه خلال سنة كاملة إذا استمر التوفير بالمعدل نفسه.",
+    faqTitle:"الأسئلة الشائعة",
+    faqQ1:"1. كيف تعمل حاسبة التوفير؟",
+    faqA1:"أدخل مصروفاتك الشهرية ونسبة التوفير المتوقعة. تحسب الأداة قيمة التوفير الشهري والسنوي.",
+    faqQ2:"2. هل الأدلة مجانية؟",
+    faqA2:"نعم. جميع الأدلة والوظائف التفاعلية في هذه الصفحة مجانية للاستخدام.",
+    faqQ3:"3. هل يمكنني حفظ النصائح المفضلة؟",
+    faqA3:"نعم. استخدم زر الحفظ الموجود في أي دليل. ستظل الأدلة المحفوظة موجودة في متصفحك باستخدام التخزين المحلي.",
+    faqQ4:"4. هل تعمل الأداة دون اتصال بالإنترنت؟",
+    faqA4:"نعم. تعمل الأدلة والحاسبة دون اتصال بعد تنزيل الصفحة لأن المحتوى والوظائف مضمنة داخل ملف HTML نفسه.",
+    faqQ5:"5. هل التوفير المقترح مضمون؟",
+    faqA5:"لا. يعتمد التوفير على الأسعار المحلية وعادات الأسرة والمناخ والأجهزة وطريقة التنفيذ. جميع الحسابات تقديرية.",
+    relatedTitle:"أدوات ذات صلة",
+    relatedSubtitle:"اكتشف أدوات مجانية أخرى قد تفيدك.",
+    related1Title:"متتبع الذهب والعملات",
+    related1Desc:"تابع أسعار المعادن الثمينة والعملات.",
+    related2Title:"التخطيط للطوارئ",
+    related2Desc:"جهز خطط الطوارئ المنزلية والاحتياجات الأساسية.",
+    related3Title:"مقارنة تكاليف السفر",
+    related3Desc:"قارن تكاليف السفر والإقامة.",
+    related4Title:"محلل الوثائق",
+    related4Desc:"افهم المستندات المهمة ومحتوياتها.",
+    footerText:"أدوات عملية مجانية تساعدك في قراراتك اليومية.",
+    save:"حفظ",
+    saved:"تم الحفظ",
+    remove:"إزالة",
+    noResults:"لا توجد أدلة تطابق بحثك. جرب كلمة أو قسماً آخر.",
+    guidesAvailable:"دليل متاح",
+    completed:"مكتملة",
+    tasks:"مهام",
+    resetConfirm:"هل تريد إعادة ضبط جميع المهام؟",
+    clearConfirm:"هل تريد إزالة جميع الأدلة المحفوظة؟",
+    invalidNumber:"يرجى إدخال مبلغ صحيح لا يقل عن صفر.",
+    categoryNames:{
+      heating:"التدفئة",
+      cooking:"الطهي",
+      repair:"إصلاح المنزل",
+      growing:"الزراعة المنزلية"
+    },
+    difficultyNames:{
+      easy:"سهل",
+      medium:"متوسط"
+    }
+  }
+};
+
+const guides = [
+  {
+    id:1, category:"heating", difficulty:"easy", icon:"☀",
+    title:{en:"Improve Natural Home Insulation",ar:"تحسين العزل الطبيعي للمنزل"},
+    description:{en:"Reduce heat loss by sealing window gaps, using curtains, and blocking unwanted drafts.",ar:"قلل فقدان الحرارة بسد الفجوات حول النوافذ واستخدام الستائر ومنع تسرب الهواء البارد."}
+  },
+  {
+    id:2, category:"heating", difficulty:"easy", icon:"♨",
+    title:{en:"Heat Only the Rooms You Use",ar:"دفّئ الغرف التي تستخدمها فقط"},
+    description:{en:"Save energy by focusing heating on occupied spaces rather than the entire house.",ar:"وفر الطاقة بالتركيز على تدفئة الغرف المستخدمة بدلاً من تدفئة المنزل بالكامل."}
+  },
+  {
+    id:3, category:"heating", difficulty:"easy", icon:"☀",
+    title:{en:"Use Sunlight for Passive Heating",ar:"استفد من ضوء الشمس للتدفئة الطبيعية"},
+    description:{en:"Open curtains during sunny hours and close them after sunset to retain warmth.",ar:"افتح الستائر خلال ساعات سطوع الشمس وأغلقها بعد الغروب للاحتفاظ بالدفء."}
+  },
+  {
+    id:4, category:"heating", difficulty:"medium", icon:"⚡",
+    title:{en:"Understand Heater Energy Costs",ar:"افهم تكلفة استهلاك أجهزة التدفئة"},
+    description:{en:"Learn how wattage, operating hours, and electricity prices affect heating bills.",ar:"تعرف على تأثير قدرة الجهاز وساعات تشغيله وسعر الكهرباء على فاتورة التدفئة."}
+  },
+  {
+    id:5, category:"cooking", difficulty:"easy", icon:"🍲",
+    title:{en:"Plan Affordable Weekly Meals",ar:"خطط لوجبات أسبوعية اقتصادية"},
+    description:{en:"Build a weekly meal plan around affordable seasonal ingredients and pantry staples.",ar:"ضع خطة أسبوعية للوجبات تعتمد على المكونات الموسمية الاقتصادية ومخزون المطبخ."}
+  },
+  {
+    id:6, category:"cooking", difficulty:"easy", icon:"🥘",
+    title:{en:"Cook Larger Portions Efficiently",ar:"اطبخ كميات أكبر بكفاءة"},
+    description:{en:"Prepare suitable meals in batches to reduce repeated energy use and food waste.",ar:"حضّر الوجبات المناسبة بكميات تكفي أكثر من وجبة لتقليل استهلاك الطاقة وهدر الطعام."}
+  },
+  {
+    id:7, category:"cooking", difficulty:"easy", icon:"🥕",
+    title:{en:"Store Food to Prevent Waste",ar:"احفظ الطعام لتقليل الهدر"},
+    description:{en:"Use proper storage methods and organize food by expiry date to avoid unnecessary purchases.",ar:"استخدم طرق التخزين الصحيحة ورتب الأطعمة حسب تاريخ الصلاحية لتجنب المشتريات غير الضرورية."}
+  },
+  {
+    id:8, category:"cooking", difficulty:"medium", icon:"🔥",
+    title:{en:"Reduce Cooking Energy Consumption",ar:"قلل استهلاك الطاقة أثناء الطهي"},
+    description:{en:"Use matching pot sizes, lids, and suitable cooking methods to improve efficiency.",ar:"استخدم أواني مناسبة لحجم مصدر الحرارة وأغطية مناسبة وطرق طهي أكثر كفاءة."}
+  },
+  {
+    id:9, category:"repair", difficulty:"easy", icon:"🔧",
+    title:{en:"Fix Small Household Leaks",ar:"أصلح تسربات المياه المنزلية البسيطة"},
+    description:{en:"Identify dripping taps and visible leaks early to reduce water waste and repair costs.",ar:"اكتشف الصنابير التي تقطر والتسربات الظاهرة مبكراً لتقليل هدر المياه وتكاليف الإصلاح."}
+  },
+  {
+    id:10, category:"repair", difficulty:"medium", icon:"🧰",
+    title:{en:"Maintain Appliances Regularly",ar:"حافظ على الأجهزة المنزلية بانتظام"},
+    description:{en:"Clean accessible filters and vents according to manufacturer instructions to maintain performance.",ar:"نظف الفلاتر وفتحات التهوية التي يمكن الوصول إليها وفق تعليمات الشركة المصنعة للحفاظ على كفاءة الأجهزة."}
+  },
+  {
+    id:11, category:"repair", difficulty:"easy", icon:"🪛",
+    title:{en:"Repair Before Replacing",ar:"أصلح الجهاز قبل التفكير في استبداله"},
+    description:{en:"Check basic causes such as loose connections or clogged filters before purchasing replacements.",ar:"افحص الأسباب البسيطة مثل التوصيلات المرتخية أو الفلاتر المسدودة قبل شراء جهاز بديل."}
+  },
+  {
+    id:12, category:"repair", difficulty:"medium", icon:"💡",
+    title:{en:"Find and Reduce Standby Power",ar:"اكتشف استهلاك الأجهزة أثناء وضع الاستعداد"},
+    description:{en:"Identify devices that draw power when idle and switch them off safely when not needed.",ar:"حدد الأجهزة التي تستهلك الكهرباء أثناء عدم استخدامها وافصلها بأمان عندما لا تحتاج إليها."}
+  },
+  {
+    id:13, category:"growing", difficulty:"easy", icon:"🌱",
+    title:{en:"Grow Fresh Herbs at Home",ar:"ازرع الأعشاب الطازجة في المنزل"},
+    description:{en:"Start with easy herbs such as mint, parsley, and basil in small containers.",ar:"ابدأ بأعشاب سهلة الزراعة مثل النعناع والبقدونس والريحان داخل أوعية صغيرة."}
+  },
+  {
+    id:14, category:"growing", difficulty:"medium", icon:"🪴",
+    title:{en:"Start a Small Balcony Vegetable Garden",ar:"أنشئ حديقة خضروات صغيرة في الشرفة"},
+    description:{en:"Grow suitable vegetables in containers with enough sunlight, drainage, and regular watering.",ar:"ازرع الخضروات المناسبة في أوعية تتوفر لها أشعة الشمس والصرف الجيد والري المنتظم."}
+  },
+  {
+    id:15, category:"growing", difficulty:"easy", icon:"♻",
+    title:{en:"Reuse Containers for Seedlings",ar:"أعد استخدام العبوات لزراعة الشتلات"},
+    description:{en:"Reuse suitable clean containers as seed-starting pots, making sure excess water can drain.",ar:"أعد استخدام العبوات النظيفة والآمنة كأوعية للشتلات مع توفير فتحات مناسبة لتصريف المياه."}
+  },
+  {
+    id:16, category:"growing", difficulty:"medium", icon:"🌿",
+    title:{en:"Make Compost from Suitable Kitchen Scraps",ar:"اصنع سماداً من بقايا المطبخ المناسبة"},
+    description:{en:"Turn appropriate vegetable scraps into compost while avoiding meat, dairy, and oily waste in basic systems.",ar:"حوّل بقايا الخضروات المناسبة إلى سماد مع تجنب اللحوم ومنتجات الألبان والمخلفات الدهنية في أنظمة التسميد البسيطة."}
+  }
+];
+
+const checklist = [
+  {id:1,en:"Check windows and doors for air leaks",ar:"افحص النوافذ والأبواب بحثاً عن تسرب الهواء"},
+  {id:2,en:"Switch off unused lights",ar:"أطفئ المصابيح غير المستخدمة"},
+  {id:3,en:"Plan meals before shopping",ar:"خطط للوجبات قبل التسوق"},
+  {id:4,en:"Check food expiry dates",ar:"راجع تواريخ صلاحية الأطعمة"},
+  {id:5,en:"Inspect taps for water leaks",ar:"افحص الصنابير بحثاً عن تسرب المياه"},
+  {id:6,en:"Clean accessible appliance filters",ar:"نظف فلاتر الأجهزة التي يمكن الوصول إليها"},
+  {id:7,en:"Review unnecessary subscriptions",ar:"راجع الاشتراكات والخدمات غير الضرورية"},
+  {id:8,en:"Prepare a weekly shopping list",ar:"جهز قائمة مشتريات أسبوعية"},
+  {id:9,en:"Check which herbs can grow at home",ar:"حدد الأعشاب التي يمكن زراعتها في المنزل"},
+  {id:10,en:"Record monthly household expenses",ar:"سجل المصروفات المنزلية الشهرية"}
+];
+
+const STORAGE_SAVED = "adawat_frugal_saved_v1";
+const STORAGE_CHECKLIST = "adawat_frugal_checklist_v1";
+
+let language = "en";
+let activeCategory = "all";
+
+function storageGet(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function storageSet(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    // The page remains usable if browser storage is unavailable.
+  }
+}
+
+function getSaved() {
+  return storageGet(STORAGE_SAVED, []);
+}
+
+function getChecked() {
+  return storageGet(STORAGE_CHECKLIST, []);
+}
+
+function t(key) {
+  return translations[language][key];
+}
+
+function localized(object) {
+  return object[language] || object.en;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function renderGuides() {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const difficulty = document.getElementById("difficultyFilter").value;
+  const sort = document.getElementById("sortSelect").value;
+
+  let filtered = guides.filter(guide => {
+    const searchable = [
+      guide.title.en,
+      guide.title.ar,
+      guide.description.en,
+      guide.description.ar,
+      guide.category
+    ].join(" ").toLowerCase();
+
+    return (activeCategory === "all" || guide.category === activeCategory)
+      && (difficulty === "all" || guide.difficulty === difficulty)
+      && (!query || searchable.includes(query));
+  });
+
+  if (sort === "title") {
+    filtered.sort((a,b) => localized(a.title).localeCompare(localized(b.title), language));
+  } else if (sort === "difficulty") {
+    filtered.sort((a,b) => {
+      const order = {easy:0, medium:1};
+      return order[a.difficulty] - order[b.difficulty];
+    });
+  }
+
+  const grid = document.getElementById("guideGrid");
+
+  document.getElementById("resultsCount").textContent =
+    filtered.length + " " + t("guidesAvailable");
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state">${escapeHTML(t("noResults"))}</div>`;
+    return;
+  }
+
+  const saved = getSaved();
+
+  grid.innerHTML = filtered.map(guide => {
+    const isSaved = saved.includes(guide.id);
+
+    return `
+      <article class="guide-card">
+        <div class="guide-icon">${guide.icon}</div>
+        <span class="tag">${escapeHTML(t("categoryNames")[guide.category])}</span>
+        <h3>${escapeHTML(localized(guide.title))}</h3>
+        <p>${escapeHTML(localized(guide.description))}</p>
+        <div class="guide-footer">
+          <span class="difficulty">${escapeHTML(t("difficultyNames")[guide.difficulty])}</span>
+          <button
+            class="save-button ${isSaved ? "saved" : ""}"
+            data-save-id="${guide.id}"
+            type="button"
+          >${isSaved ? escapeHTML(t("saved")) : escapeHTML(t("save"))}</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-save-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      toggleSaved(Number(button.dataset.saveId));
+    });
+  });
+}
+
+function renderSaved() {
+  const saved = getSaved();
+  const list = document.getElementById("savedList");
+
+  document.getElementById("savedCount").textContent = saved.length;
+
+  if (!saved.length) {
+    list.innerHTML = `<div class="empty-state">${escapeHTML(t("emptySaved"))}</div>`;
+    return;
+  }
+
+  list.innerHTML = saved.map(id => {
+    const guide = guides.find(item => item.id === id);
+    if (!guide) return "";
+
+    return `
+      <div class="saved-item">
+        <span>${guide.icon} ${escapeHTML(localized(guide.title))}</span>
+        <button class="remove-button" type="button" data-remove-id="${id}">
+          ${escapeHTML(t("remove"))}
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  list.querySelectorAll("[data-remove-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      const updated = getSaved().filter(id => id !== Number(button.dataset.removeId));
+      storageSet(STORAGE_SAVED, updated);
+      renderSaved();
+      renderGuides();
+    });
+  });
+}
+
+function toggleSaved(id) {
+  let saved = getSaved();
+
+  if (saved.includes(id)) {
+    saved = saved.filter(item => item !== id);
+  } else {
+    saved.push(id);
+  }
+
+  storageSet(STORAGE_SAVED, saved);
+  renderSaved();
+  renderGuides();
+}
+
+function renderChecklist() {
+  const checked = getChecked();
+  const container = document.getElementById("checklistItems");
+
+  container.innerHTML = checklist.map(item => `
+    <label class="check-item">
+      <input type="checkbox" data-check-id="${item.id}" ${checked.includes(item.id) ? "checked" : ""}>
+      <span>${escapeHTML(language === "ar" ? item.ar : item.en)}</span>
+    </label>
+  `).join("");
+
+  container.querySelectorAll("[data-check-id]").forEach(input => {
+    input.addEventListener("change", () => {
+      let values = getChecked();
+      const id = Number(input.dataset.checkId);
+
+      if (input.checked && !values.includes(id)) {
+        values.push(id);
+      } else {
+        values = values.filter(item => item !== id);
+      }
+
+      storageSet(STORAGE_CHECKLIST, values);
+      updateProgress();
+    });
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = getChecked().length;
+  const total = checklist.length;
+  const percent = (count / total) * 100;
+
+  document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    count + " / " + total + " " + t("completed") + " " + t("tasks");
+}
+
+function calculateSavings() {
+  const spendInput = document.getElementById("monthlySpend");
+  const rateInput = document.getElementById("discountRate");
+
+  const spend = Math.max(0, Number(spendInput.value) || 0);
+  const rate = Math.min(100, Math.max(0, Number(rateInput.value) || 0));
+
+  rateInput.value = rate;
+
+  const currency = document.getElementById("currency").value;
+  const monthlySavings = spend * rate / 100;
+  const annualSavings = monthlySavings * 12;
+  const remaining = spend - monthlySavings;
+
+  const format = value => new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : "en-US",
+    {maximumFractionDigits:2}
+  ).format(value) + " " + currency;
+
+  document.getElementById("monthlyResult").textContent = format(monthlySavings);
+  document.getElementById("annualResult").textContent = format(annualSavings);
+  document.getElementById("newSpend").textContent = format(remaining);
+}
+
+function applyTranslations() {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (t(key) !== undefined) {
+      element.textContent = t(key);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    const key = element.dataset.i18nPlaceholder;
+    if (t(key) !== undefined) {
+      element.placeholder = t(key);
+    }
+  });
+
+  document.getElementById("languageToggle").textContent =
+    language === "en" ? "العربية" : "English";
+
+  renderGuides();
+  renderSaved();
+  renderChecklist();
+  calculateSavings();
+}
+
+document.getElementById("languageToggle").addEventListener("click", () => {
+  language = language === "en" ? "ar" : "en";
+  applyTranslations();
+});
+
+document.getElementById("categoryButtons").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+
+  activeCategory = button.dataset.category;
+
+  document.querySelectorAll(".category-button").forEach(item => {
+    item.classList.toggle("active", item === button);
+  });
+
+  renderGuides();
+});
+
+document.getElementById("searchInput").addEventListener("input", renderGuides);
+document.getElementById("sortSelect").addEventListener("change", renderGuides);
+document.getElementById("difficultyFilter").addEventListener("change", renderGuides);
+
+["monthlySpend","discountRate","currency"].forEach(id => {
+  document.getElementById(id).addEventListener("input", calculateSavings);
+  document.getElementById(id).addEventListener("change", calculateSavings);
+});
+
+document.getElementById("clearSaved").addEventListener("click", () => {
+  if (!confirm(t("clearConfirm"))) return;
+
+  storageSet(STORAGE_SAVED, []);
+  renderSaved();
+  renderGuides();
+});
+
+document.getElementById("resetChecklist").addEventListener("click", () => {
+  if (!confirm(t("resetConfirm"))) return;
+
+  storageSet(STORAGE_CHECKLIST, []);
+  renderChecklist();
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("updateDate").textContent =
+  new Intl.DateTimeFormat(language === "ar" ? "ar-EG" : "en-US", {
+    year:"numeric",
+    month:"short",
+    day:"numeric"
+  }).format(new Date());
+
+document.getElementById("guideCount").textContent = guides.length;
+
+applyTranslations();
+</script>
+
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

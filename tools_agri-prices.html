@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرصد أسعار الزراعة والأسمدة — لقطة بيانات مؤرخة</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6f4ee;color:#1a1915;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:1140px;margin:0 auto;padding:26px 18px 60px}
+.hero{background:linear-gradient(155deg,#123c2f 0%,#0b241c 100%);color:#f5f2e7;border-radius:18px;padding:26px 24px 24px}
+.kicker{font-size:13px;color:#b8cdc0;letter-spacing:.01em}
+h1{font-size:29px;margin:6px 0 8px;line-height:1.4;font-weight:800}
+.lede{margin:0 0 16px;color:#dfe7dd;max-width:74ch;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip--warn{background:#f2c469;color:#3a2900;border-color:#f2c469;font-weight:800}
+.panel{background:#fff;border:1px solid #e3ddce;border-radius:16px;padding:20px 22px;margin-top:18px}
+.panel--note{background:#fffaf0;border-color:#ecd9ae}
+.panel--warn{background:#fff5f1;border-color:#efcfc2}
+h2{font-size:19px;margin:0 0 10px;font-weight:800}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-inline-start:22px}
+li{margin:0 0 6px}
+.muted{color:#6d685e;font-size:14px}
+.small{font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid #ddd6c5;border-radius:10px;overflow:hidden;background:#fbf9f3}
+.seg button{border:0;background:transparent;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:#4a463d}
+.seg button+button{border-inline-start:1px solid #e6e0d0}
+.seg button.on{background:#123c2f;color:#fff;font-weight:700}
+.tablewrap{overflow:auto;max-height:none;border:1px solid #ece6d7;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px;border-bottom:1px solid #f0ebdd;text-align:start;vertical-align:middle}
+thead th{background:#faf7ee;font-weight:800;color:#3c3a32;position:sticky;top:0;z-index:2;white-space:nowrap}
+tbody tr:hover{background:#fcfaf3}
+tbody tr.sel{background:#eef5f0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.up{color:#a5330a;font-weight:700}
+.down{color:#0b6b46;font-weight:700}
+.flat{color:#6d685e}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;background:#eef2ec;color:#2c5545;border:1px solid #d9e4dc}
+.tag--us{background:#eef1f8;color:#2b3f6b;border-color:#d6dcee}
+a{color:#0f5f45}
+a:hover{color:#0a4230}
+.chart{margin-top:14px;border:1px solid #ece6d7;border-radius:12px;padding:12px;background:#fdfcf8;min-height:60px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap{font-size:13px;color:#6d685e;margin-top:6px}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;margin:6px 0 14px}
+label{display:block;font-size:13px;color:#4c483f;margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:8px 10px;border:1px solid #d9d2c1;border-radius:9px;font:inherit;font-size:14.5px;background:#fff;color:#1a1915}
+input:focus,select:focus{outline:2px solid #9dc4b2;outline-offset:1px}
+button.btn{font:inherit;font-size:14.5px;padding:9px 16px;border-radius:9px;border:1px solid #123c2f;background:#123c2f;color:#fff;cursor:pointer;font-weight:700}
+button.btn:hover{background:#0d2b22}
+button.ghost{background:#fff;color:#123c2f;border:1px solid #bccfc4;font-weight:600}
+button.ghost:hover{background:#f3f7f4}
+button.del{background:#fff;border:1px solid #e2cdc4;color:#8a3a1c;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.empty{color:#6d685e;font-size:14px;padding:14px 4px}
+footer{margin-top:22px;color:#5d594f;font-size:13.5px}
+footer h2{font-size:16px;color:#2f2d27}
+.srcs{list-style:none;padding:0;margin:0}
+.srcs li{padding:10px 0;border-bottom:1px dashed #e6e0d0}
+.srcs li:last-child{border:0}
+.srcs b{display:block;font-size:14.5px;color:#26241f}
+.srcs span{font-size:13px;color:#6d685e}
+.attr{background:#f3f7f4;border:1px solid #d7e5dc;border-radius:10px;padding:10px 12px;font-size:13px;color:#2c4a3d;margin-top:10px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 0}
+.kv div{background:#faf7ee;border:1px solid #ece5d4;border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:13px;color:#6d685e;font-weight:600}
+.kv span{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+#selftest{display:none}
+@media print{.hero{background:#fff;color:#000}.seg,.actions,button{display:none}body{background:#fff}}
+@media (max-width:700px){.col-spark,.col-act,.col-src,.col-link{display:none}th,td{padding:8px 6px;font-size:13.5px}h1{font-size:23px}.wrap{padding:14px 12px 40px}.panel{padding:16px}.lede{font-size:14.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">أداة مستقلة · ملف واحد · تشتغل من غير إنترنت ومن غير أي مكتبة خارجية</div>
+  <h1>مرصد أسعار الزراعة والأسمدة</h1>
+  <p class="lede">أسعار مرجعية شهرية لمحاصيل وأسمدة، منقولة من نشرة رسمية مؤرخة، ومعاها سجل محلي تسجّل فيه الأسعار اللي تشوفها بنفسك وتتابع تغيّرها.</p>
+  <div class="chips">
+    <span class="chip chip--warn">بيانات ثابتة، مش مراقبة حية</span>
+    <span class="chip">تحديث النشرة: <span class="ltr">2026-12-02</span></span>
+    <span class="chip">آخر شهر بيانات: <span class="ltr">2026-11</span></span>
+    <span class="chip">13 شهر (<span class="ltr">2025-11 → 2026-11</span>)</span>
+    <span class="chip">المصدر: World Bank Commodity Markets (Pink Sheet)</span>
+  </div>
+</header>
+
+<section class="panel panel--note">
+  <h2>اقرأ ده الأول</h2>
+  <ul>
+    <li><strong>اللي في الصفحة:</strong> 10 سلاسل أسعار مرجعية عالمية شهرية (6 محاصيل و4 أسمدة)، 13 شهر لكل سلسلة، والتغيّر الشهري والسنوي محسوب في المتصفح من الأرقام المنشورة.</li>
+    <li><strong>اللي مش في الصفحة:</strong> مفيش توقع محصول، ولا توقع أسعار، ولا أي استنتاج عن الموسم الجاي. الصفحة مابتتصلش بالإنترنت ومابتتحدّثش لوحدها؛ الأرقام دي لقطة وقت تحديث النشرة المكتوب فوق.</li>
+    <li><strong>الوحدات:</strong> الأسعار بالدولار الأمريكي للطن المتري (أو للكيلو في السكر)، وهي أسعار مرجعية عالمية، مش أسعار تجزئة ولا أسعار باب المزرعة في مصر.</li>
+    <li><strong>مفيش أي رقم توقعات:</strong> آخر عمود في النشرة هو متوسط نوفمبر 2026 المنشور، مش توقع. تقرير توقعات السلع (Commodity Markets Outlook) مش مستخدم في الصفحة، ومفيش ولا رقم منه هنا.</li>
+    <li><strong>الأسعار المصرية:</strong> مصادرها الرسمية محفوظة الحقوق (تفاصيلها في آخر الصفحة)، فمفيش أرقام منقولة منها هنا. اللي عايز يسجّلها يسجّلها بنفسه في السجل المحلي.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <div class="toolbar">
+    <h2 style="margin:0">الأسعار المرجعية</h2>
+    <div class="seg" id="seg">
+      <button data-g="all" class="on">الكل</button>
+      <button data-g="محاصيل">محاصيل</button>
+      <button data-g="أسمدة">أسمدة</button>
+    </div>
+  </div>
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>البند</th>
+          <th>الوحدة</th>
+          <th class="num"><span class="ltr">2026-11</span></th>
+          <th class="num">التغيّر الشهري</th>
+          <th class="num">التغيّر السنوي</th>
+          <th class="col-spark">آخر 13 شهر</th>
+          <th class="col-act"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="muted small" style="margin-top:10px">الأحمر = السعر زاد، الأخضر = السعر قل، مقارنة بالفترة السابقة. اضغط على الصف لعرض السلسلة كاملة.</p>
+  <div class="chart" id="chart"><div class="empty">اضغط على أي بند لعرض سلسلته الشهرية كاملة.</div></div>
+</section>
+
+<section class="panel">
+  <h2>سجل الأسعار المحلية</h2>
+  <p class="muted">سجّل أي سعر تشوفه بنفسك (من نشرة، أو سوق، أو عرض مورد). السجل بيتخزّن في المتصفح على جهازك بس، مفيش حاجة بتتبعت لحد. التغيّر بيتحسب بين كل سجل والسجل اللي قبله لنفس البند.</p>
+  <form class="grid" id="logform" autocomplete="off">
+    <div>
+      <label for="f-item">البند</label>
+      <select id="f-item"></select>
+    </div>
+    <div>
+      <label for="f-price">السعر</label>
+      <input id="f-price" type="number" step="0.001" min="0" placeholder="مثال: 14500" required>
+    </div>
+    <div>
+      <label for="f-unit">الوحدة</label>
+      <input id="f-unit" type="text" placeholder="مثال: جنيه/طن">
+    </div>
+    <div>
+      <label for="f-date">تاريخ السعر</label>
+      <input id="f-date" type="date" required>
+    </div>
+    <div>
+      <label for="f-src">المصدر أو الملاحظة</label>
+      <input id="f-src" type="text" placeholder="مثال: نشرة وزارة الزراعة 2026-12-10">
+    </div>
+    <div>
+      <button class="btn" type="submit">أضف للسجل</button>
+    </div>
+  </form>
+  <div class="tablewrap">
+    <table id="logtbl">
+      <thead>
+        <tr>
+          <th>البند</th>
+          <th class="num">السعر</th>
+          <th class="col-src">الوحدة</th>
+          <th class="num">التاريخ</th>
+          <th class="col-src">المصدر / الملاحظة</th>
+          <th class="num">التغيّر عن السجل السابق</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="logbody"></tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="csv" type="button">تنزيل السجل CSV</button>
+    <button class="btn ghost" id="clear" type="button">مسح السجل</button>
+  </div>
+  <p class="muted small" id="logcount"></p>
+</section>
+
+<footer>
+  <section class="panel">
+    <h2>المصادر وشروط إعادة الاستخدام</h2>
+    <ul class="srcs">
+      <li>
+        <b>World Bank Commodity Markets — “Pink Sheet” (CMO-Historical-Data-Monthly.xlsx)</b>
+        <span>صفحة المصدر: <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">worldbank.org/en/research/commodity-markets</a> · الملف منشور بتاريخ 2026-12-02 · آخر شهر فيه 2026-11 · اتقرأ 2026-12-11.</span>
+        <span>الترخيص: CC BY 4.0 مع شروط البنك الدولي الإضافية (<a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" target="_blank" rel="noopener">Terms of Use for Datasets</a>). مسموح الاستخدام التجاري مع الإسناد.</span>
+      </li>
+      <li>
+        <b>نفس الإصدار بصيغة PDF — تحقّق مستقل من الأرقام</b>
+        <span><a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf" target="_blank" rel="noopener">CMO-Pink-Sheet-December-2026.pdf</a> (منشور 2026-12-02). قارنّا متوسط نوفمبر 2026 للسلاسل العشر في الـPDF مع الأرقام في الملف: مطابقة في العشرة.</span>
+        <span>ملاحظة على العلامات: ورقة الوصف في ملف الإكسل فيها سطر «* denotes forecast series»، والعلامة دي موجودة جانب معظم أوصاف السلاسل؛ وفي نسخة الـPDF نفس الإصدار العلامات المستخدمة هي a/ وb/ (ضمن مؤشر الطاقة/غير الطاقة) و** (إحالة لصفحة «التغييرات في الإصدارات الأخيرة»). الأرقام المنقولة هنا هي متوسطات شهرية منشورة، ومفيش فيها أي قيمة توقع أو تقدير للسلاسل العشر.</span>
+      </li>
+      <li>
+        <b>مصادر مصرية رسمية — روابط فقط، بدون نسخ أرقام</b>
+        <span>وزارة الزراعة، «الأسعار اليومية»: <a href="https://www.agri.gov.eg/databases/83" target="_blank" rel="noopener">agri.gov.eg/databases/83</a> · الصفحة مكتوب فيها «حقوق محفوظة لقطاع الشئون الاقتصادية» فمفيش أرقام منقولة منها.</span>
+        <span>الجهاز المركزي للتعبئة العامة والإحصاء، نشرة «أسعار المواد والمنتجات الغذائية والخدمات» (إصدار مارس 2026): <a href="https://www.capmas.gov.eg/publications/60" target="_blank" rel="noopener">capmas.gov.eg/publications/60</a> · شروط إعادة الاستخدام غير متحققة، فمفيش أرقام منقولة.</span>
+        <span>بوابة الأسعار المحلية والعالمية: agriprice.gov.eg/local-prices · «جميع الحقوق محفوظة»، فمفيش أرقام منقولة.</span>
+      </li>
+    </ul>
+    <div class="attr">
+      الإسناد المطلوب عند مشاركة الصفحة أو الأرقام: «Source: The World Bank, Commodity Markets (Pink Sheet), بيانات منشورة 2026-12-02، مستخدمة بموجب رخصة CC BY 4.0». الصفحة دي أداة عرض وليست نشرًا للأرقام الأصلية بكميات كبيرة؛ الأرقام المذكورة ١٠ سلاسل × ١٣ شهر، وكل سلسلة ليها رابط لمصدرها.
+    </div>
+    <p class="muted small" style="margin-top:10px">آخر فحص للروابط والشروط: 2026-12-11. لو حمّلت نسخة أحدث من النشرة، الأرقام لازم تتحدّث في الملف نفسه؛ الصفحة مش بتجيب بيانات من الإنترنت وقت الفتح.</p>
+  </section>
+</footer>
+
+</div>
+<script>
+var DATA = {"source": "World Bank Commodity Markets (Pink Sheet)", "updated": "2026-12-02", "file": "CMO-Historical-Data-Monthly.xlsx", "license": "CC BY 4.0", "last_month": "2026-11", "series": [{"key": "wheat_srw", "name_ar": "قمح أمريكي SRW", "group": "محاصيل", "series_en": "Wheat, US SRW", "unit": "($/mt)", "points": [["2025-11", 225.2], ["2025-12", 223.2], ["2026-01", 217.7], ["2026-02", 232.4], ["2026-03", 247.4], ["2026-04", 246.5], ["2026-05", 259.5], ["2026-06", 237.5], ["2026-07", 258.1], ["2026-08", 263.2], ["2026-09", 278.6], ["2026-10", 260.3], ["2026-11", 239.4]]}, {"key": "wheat_hrw", "name_ar": "قمح أمريكي HRW", "group": "محاصيل", "series_en": "Wheat, US HRW", "unit": "($/mt)", "points": [["2025-11", 245.9], ["2025-12", 242.8], ["2026-01", 249.9], ["2026-02", 257.6], ["2026-03", 276], ["2026-04", 282], ["2026-05", 303], ["2026-06", 286], ["2026-07", 310], ["2026-08", 330], ["2026-09", 347], ["2026-10", 317], ["2026-11", 281]]}, {"key": "maize", "name_ar": "ذرة صفراء", "group": "محاصيل", "series_en": "Maize", "unit": "($/mt)", "points": [["2025-11", 202], ["2025-12", 205.7], ["2026-01", 204.5], ["2026-02", 209.6], ["2026-03", 212.7], ["2026-04", 214], ["2026-05", 216.2], ["2026-06", 197.1], ["2026-07", 213.4], ["2026-08", 224], ["2026-09", 239.6], ["2026-10", 220.3], ["2026-11", 211.8]]}, {"key": "rice_thai5", "name_ar": "أرز تايلاندي 5%", "group": "محاصيل", "series_en": "Rice, Thai 5%", "unit": "($/mt)", "points": [["2025-11", 368], ["2025-12", 424], ["2026-01", 408], ["2026-02", 409], ["2026-03", 381], ["2026-04", 403], ["2026-05", 440], ["2026-06", 494], ["2026-07", 467], ["2026-08", 471], ["2026-09", 482], ["2026-10", 489], ["2026-11", 512]]}, {"key": "soybeans", "name_ar": "فول صويا", "group": "محاصيل", "series_en": "Soybeans", "unit": "($/mt)", "points": [["2025-11", 446], ["2025-12", 440], ["2026-01", 425], ["2026-02", 459], ["2026-03", 473], ["2026-04", 463], ["2026-05", 473], ["2026-06", 464], ["2026-07", 478], ["2026-08", 482], ["2026-09", 524], ["2026-10", 515], ["2026-11", 508]]}, {"key": "sugar_world", "name_ar": "سكر (السوق العالمي)", "group": "محاصيل", "series_en": "Sugar, world", "unit": "($/kg)", "points": [["2025-11", 0.32], ["2025-12", 0.32], ["2026-01", 0.32], ["2026-02", 0.31], ["2026-03", 0.33], ["2026-04", 0.32], ["2026-05", 0.34], ["2026-06", 0.32], ["2026-07", 0.34], ["2026-08", 0.38], ["2026-09", 0.41], ["2026-10", 0.43], ["2026-11", 0.39]]}, {"key": "phosphate_rock", "name_ar": "صخر فوسفات", "group": "أسمدة", "series_en": "Phosphate rock", "unit": "($/mt)", "points": [["2025-11", 152.5], ["2025-12", 152.5], ["2026-01", 152.5], ["2026-02", 152.5], ["2026-03", 152.5], ["2026-04", 152.5], ["2026-05", 152.5], ["2026-06", 156.9], ["2026-07", 170], ["2026-08", 170], ["2026-09", 170], ["2026-10", 170], ["2026-11", 130]]}, {"key": "dap", "name_ar": "سماد DAP", "group": "أسمدة", "series_en": "DAP", "unit": "($/mt)", "points": [["2025-11", 708.3], ["2025-12", 627.5], ["2026-01", 619.2], ["2026-02", 626.5], ["2026-03", 658.3], ["2026-04", 725.3], ["2026-05", 769.5], ["2026-06", 783.8], ["2026-07", 781.3], ["2026-08", 793.5], ["2026-09", 800.6], ["2026-10", 803.1], ["2026-11", 779.8]]}, {"key": "urea", "name_ar": "يوريا", "group": "أسمدة", "series_en": "Urea", "unit": "($/mt)", "points": [["2025-11", 409.3], ["2025-12", 392.5], ["2026-01", 415.4], ["2026-02", 472], ["2026-03", 725.6], ["2026-04", 856.9], ["2026-05", 770.5], ["2026-06", 453.1], ["2026-07", 400], ["2026-08", 390], ["2026-09", 407.5], ["2026-10", 420], ["2026-11", 414.4]]}, {"key": "kcl", "name_ar": "كلوريد بوتاسيوم (MOP)", "group": "أسمدة", "series_en": "Potassium chloride **", "unit": "($/mt)", "points": [["2025-11", 353.8], ["2025-12", 358.3], ["2026-01", 366], ["2026-02", 372.5], ["2026-03", 380.6], ["2026-04", 401.3], ["2026-05", 405], ["2026-06", 402.5], ["2026-07", 396.5], ["2026-08", 386.9], ["2026-09", 367.5], ["2026-10", 357.5], ["2026-11", 354.3]]}]};
+
+var store=(function(){try{var k='__probe__';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage;}catch(e){var m={};return {getItem:function(k){return m[k]===undefined?null:m[k];},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];}};}})();
+function fmt(n,d){if(n===null||n===undefined||isNaN(n))return '—';var dd=(d===undefined)?(Math.abs(n)<10?3:2):d;return Number(n).toFixed(dd);}
+function pct(a,b){if(a===null||b===null||a===undefined||b===undefined||isNaN(a)||isNaN(b)||b===0)return null;return (a-b)/b*100;}
+function pctTxt(x){if(x===null)return '<span class="flat">—</span>';var cls=x>0?'up':(x<0?'down':'flat');var s=(x>0?'+':'')+x.toFixed(2)+'%';return '<span class="'+cls+' ltr">'+s+'</span>';}
+function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function download(name,text){var blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8;'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function csvCell(v){var s=String(v===null||v===undefined?'':v);if(/[",\n;]/.test(s))return '"'+s.replace(/"/g,'""')+'"';return s;}
+
+var curGroup='all';
+var selected=null;
+
+function seriesRows(){return DATA.series;}
+
+function spark(points){
+  var vals=points.map(function(p){return p[1];}).filter(function(v){return v!==null;});
+  if(vals.length<2)return '';
+  var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),w=120,h=26;
+  var step=w/(vals.length-1);
+  var d=vals.map(function(v,i){var y=max===min?h/2:h-(v-min)/(max-min)*(h-4)-2;return (i?'L':'M')+(i*step).toFixed(1)+' '+y.toFixed(1);}).join(' ');
+  var lastY=max===min?h/2:h-(vals[vals.length-1]-min)/(max-min)*(h-4)-2;
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#2c6b52" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+w+'" cy="'+lastY.toFixed(1)+'" r="2.6" fill="#123c2f"/></svg>';
+}
+
+function renderTable(){
+  var tb=document.getElementById('tbody');
+  var rows=seriesRows().filter(function(s){return curGroup==='all'||s.group===curGroup;});
+  var last=DATA.last_month, prev=null;
+  tb.innerHTML=rows.map(function(s){
+    var pts=s.points.filter(function(p){return p[1]!==null;});
+    var cur=pts[pts.length-1][1];
+    var mom=pct(cur,pts[pts.length-2]?pts[pts.length-2][1]:null);
+    var yoy=pct(cur,pts.length>=13?pts[0][1]:null);
+    return '<tr data-key="'+esc(s.key)+'">'+
+      '<td><b>'+esc(s.name_ar)+'</b><div class="muted small">'+esc(s.series_en)+'</div></td>'+
+      '<td class="muted small"><span class="ltr">'+esc(s.unit)+'</span></td>'+
+      '<td class="num"><b>'+fmt(cur)+'</b></td>'+
+      '<td class="num">'+pctTxt(mom)+'</td>'+
+      '<td class="num">'+pctTxt(yoy)+'</td>'+
+      '<td class="col-spark">'+spark(s.points)+'</td>'+
+      '<td class="col-act"><button class="del" type="button" data-show="'+esc(s.key)+'">السلسلة</button></td>'+
+    '</tr>';
+  }).join('');
+  Array.prototype.forEach.call(tb.querySelectorAll('tr'),function(tr){
+    tr.addEventListener('click',function(){showSeries(tr.getAttribute('data-key'));});
+  });
+  return rows.length;
+}
+
+function showSeries(key){
+  var s=DATA.series.filter(function(x){return x.key===key;})[0];
+  if(!s)return;
+  selected=key;
+  Array.prototype.forEach.call(document.querySelectorAll('#tbody tr'),function(tr){tr.classList.toggle('sel',tr.getAttribute('data-key')===key);});
+  var pts=s.points.filter(function(p){return p[1]!==null;});
+  var vals=pts.map(function(p){return p[1];});
+  var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);
+  var W=720,H=260,padL=58,padR=40,padT=18,padB=34;
+  var iw=W-padL-padR,ih=H-padT-padB;
+  var span=(max-min)||1;
+  function X(i){return padL+iw*(i/(pts.length-1));}
+  function Y(v){return padT+ih-(v-min)/span*ih;}
+  var line=pts.map(function(p,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1);}).join(' ');
+  var grid='';
+  for(var g=0;g<=4;g++){
+    var v=min+span*g/4,y=Y(v);
+    grid+='<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="#e8e2d3" stroke-width="1"/>'+
+          '<text x="'+(padL-8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#6d685e">'+fmt(v,0)+'</text>';
+  }
+  var labels='';
+  [0,Math.floor((pts.length-1)/2),pts.length-1].forEach(function(i){
+    labels+='<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#6d685e">'+esc(pts[i][0])+'</text>';
+  });
+  var dots=pts.map(function(p,i){return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="2.4" fill="#123c2f"/>';}).join('');
+  var hi=pts[vals.indexOf(max)],lo=pts[vals.indexOf(min)];
+  document.getElementById('chart').innerHTML=
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">'+
+      '<b>'+esc(s.name_ar)+' — <span class="ltr">'+esc(s.unit)+'</span></b>'+
+      '<span class="muted small">أعلى: '+fmt(max)+' (<span class="ltr">'+esc(hi[0])+'</span>) · أدنى: '+fmt(min)+' (<span class="ltr">'+esc(lo[0])+'</span>)</span>'+
+    '</div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="سلسلة '+esc(s.name_ar)+'">'+grid+
+      '<path d="'+line+'" fill="none" stroke="#2c6b52" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'+dots+labels+
+    '</svg>'+
+    '<div class="cap">من <span class="ltr">2025-11</span> إلى <span class="ltr">2026-11</span>. الاتجاه من الشمال (أقدم) لليمين (أحدث). الأرقام من نشرة البنك الدولي المنشورة <span class="ltr">2026-12-02</span>.</div>';
+}
+
+/* ---------- local log ---------- */
+var LOGKEY='mia_agri_local_prices_v1';
+function loadLog(){try{return JSON.parse(store.getItem(LOGKEY)||'[]');}catch(e){return [];}}
+function saveLog(rows){store.setItem(LOGKEY,JSON.stringify(rows));}
+function sortLog(rows){return rows.slice().sort(function(a,b){return a.date===b.date?a.id-b.id:(a.date<b.date?-1:1);});}
+function logChange(rows,i){
+  var cur=rows[i];
+  for(var j=i-1;j>=0;j--){if(rows[j].item===cur.item){var p=pct(Number(cur.price),Number(rows[j].price));return p;}}
+  return null;
+}
+function renderLog(){
+  var rows=sortLog(loadLog());
+  var tb=document.getElementById('logbody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="7" class="empty">السجل فاضي. أضف أول سعر من الفورم فوق.</td></tr>';}
+  else{
+    tb.innerHTML=rows.map(function(r,i){
+      var ch=logChange(rows,i);
+      return '<tr><td>'+esc(r.item)+'</td><td class="num"><span class="ltr">'+fmt(Number(r.price),3)+'</span></td><td class="muted small col-src">'+esc(r.unit||'—')+'</td>'+
+        '<td class="num"><span class="ltr">'+esc(r.date)+'</span></td><td class="muted small col-src">'+esc(r.src||'—')+'</td>'+
+        '<td class="num">'+pctTxt(ch)+'</td>'+
+        '<td><button class="del" type="button" data-del="'+r.id+'">حذف</button></td></tr>';
+    }).join('');
+    Array.prototype.forEach.call(tb.querySelectorAll('button[data-del]'),function(b){
+      b.addEventListener('click',function(){
+        var id=Number(b.getAttribute('data-del'));
+        saveLog(loadLog().filter(function(r){return r.id!==id;}));
+        renderLog();
+      });
+    });
+  }
+  document.getElementById('logcount').textContent='عدد السجلات: '+rows.length;
+  return rows.length;
+}
+function addEntry(item,price,unit,date,src){
+  var rows=loadLog();
+  var id=rows.reduce(function(m,r){return Math.max(m,r.id||0);},0)+1;
+  rows.push({id:id,item:item,price:price,unit:unit,date:date,src:src,added:new Date().toISOString()});
+  saveLog(rows);renderLog();
+  return id;
+}
+function logCsv(){
+  var rows=sortLog(loadLog());
+  var out=['البند,السعر,الوحدة,التاريخ,المصدر'];
+  rows.forEach(function(r){out.push([r.item,r.price,r.unit||'',r.date,r.src||''].map(csvCell).join(','));});
+  return out.join('\n');
+}
+
+/* ---------- wiring ---------- */
+(function(){
+  var sel=document.getElementById('f-item');
+  DATA.series.forEach(function(s){
+    var o=document.createElement('option');o.value=s.name_ar;o.textContent=s.name_ar+' — '+s.unit.replace('$','USD ').replace('USD /','USD/');sel.appendChild(o);
+  });
+  var other=document.createElement('option');other.value='__other__';other.textContent='بند آخر (اكتب الاسم في الملاحظة)';sel.appendChild(other);
+
+  document.getElementById('seg').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-g]');if(!b)return;
+    curGroup=b.getAttribute('data-g');
+    Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+    renderTable();
+  });
+  document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('logform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var item=document.getElementById('f-item').value;
+    var price=parseFloat(document.getElementById('f-price').value);
+    var unit=document.getElementById('f-unit').value.trim();
+    var date=document.getElementById('f-date').value;
+    var src=document.getElementById('f-src').value.trim();
+    if(!item||isNaN(price)||!date)return;
+    if(item==='__other__'){item=src||'بند آخر';}
+    addEntry(item,price,unit,date,src);
+    this.reset();
+    document.getElementById('f-date').value=new Date().toISOString().slice(0,10);
+  });
+  document.getElementById('csv').addEventListener('click',function(){
+    if(!loadLog().length){alert('السجل فاضي.');return;}
+    download('local-prices-'+new Date().toISOString().slice(0,10)+'.csv',logCsv());
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!loadLog().length)return;
+    if(confirm('تمسح كل السجلات المحلية؟')){saveLog([]);renderLog();}
+  });
+  renderTable();renderLog();
+})();
+
+/* ---------- self test (only with ?selftest=1) ---------- */
+(function(){
+  if(!/[?&]selftest=1/.test(location.search))return;
+  var res=[];
+  function t(name,ok,info){res.push({name:name,ok:!!ok,info:info===undefined?'':String(info)});}
+  t('10 series', DATA.series.length===10, DATA.series.length);
+  t('13 points each', DATA.series.every(function(s){return s.points.length===13;}), DATA.series.map(function(s){return s.points.length;}).join(','));
+  t('no nulls', DATA.series.every(function(s){return s.points.every(function(p){return p[1]!==null;});}));
+  t('last month 2026-11', DATA.series.every(function(s){return s.points[12][0]==='2026-11';}));
+  t('pct wheat srw mom', Math.abs(pct(239.4,260.3)+8.0284)<0.01, pct(239.4,260.3).toFixed(4));
+  t('pct div by zero null', pct(5,0)===null);
+  t('table rows 10', document.querySelectorAll('#tbody tr').length===10);
+  document.querySelector('#seg button[data-g="أسمدة"]').click();
+  t('filter fertiliser 4', document.querySelectorAll('#tbody tr').length===4, document.querySelectorAll('#tbody tr').length);
+  document.querySelector('#seg button[data-g="محاصيل"]').click();
+  t('filter crops 6', document.querySelectorAll('#tbody tr').length===6, document.querySelectorAll('#tbody tr').length);
+  document.querySelector('#seg button[data-g="all"]').click();
+  showSeries('dap');
+  t('chart svg drawn', !!document.querySelector('#chart svg path'));
+  t('chart has 13 dots', document.querySelectorAll('#chart svg circle').length===13, document.querySelectorAll('#chart svg circle').length);
+  saveLog([]);
+  addEntry('قمح محلي',14500,'جنيه/طن','2026-12-01','نشرة تجريبية');
+  addEntry('قمح محلي',15200,'جنيه/طن','2026-12-08','نشرة تجريبية');
+  addEntry('يوريا',21000,'جنيه/طن','2026-12-08','سوق');
+  var rows=sortLog(loadLog());
+  t('log stored 3', rows.length===3, rows.length);
+  var ch=logChange(rows,1);
+  t('log change +4.83%', Math.abs(ch-4.8276)<0.01, ch&&ch.toFixed(4));
+  t('log change first null', logChange(rows,0)===null);
+  var csv=logCsv();
+  t('csv header+3 rows', csv.split('\n').length===4, csv.split('\n').length);
+  t('dir rtl', document.documentElement.getAttribute('dir')==='rtl');
+  t('lang ar', document.documentElement.getAttribute('lang')==='ar');
+  t('no external resources', performance.getEntriesByType('resource').length===0, performance.getEntriesByType('resource').length);
+  t('snapshot date in dom', document.body.innerHTML.indexOf('2026-12-02')>-1);
+  t('no live-monitor claim', document.body.innerHTML.indexOf('مراقبة حية')>-1 && document.querySelector('.chip--warn').textContent.indexOf('مش مراقبة حية')>-1);
+  t('no-forecast note present', document.body.innerHTML.indexOf('مفيش أي رقم توقعات')>-1);
+  t('pdf provenance link', document.querySelectorAll('a[href$="CMO-Pink-Sheet-December-2026.pdf"]').length===1);
+  saveLog([]);renderLog();
+  var pass=res.filter(function(r){return r.ok;}).length;
+  document.title='SELFTEST '+pass+'/'+res.length;
+  var pre=document.createElement('pre');pre.id='selftest';
+  pre.textContent=res.map(function(r){return (r.ok?'PASS':'FAIL')+' | '+r.name+' | '+r.info;}).join('\n')+'\nTOTAL '+pass+'/'+res.length;
+  document.body.appendChild(pre);
+})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

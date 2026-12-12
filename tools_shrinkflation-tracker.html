@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Shrinkflation Tracker – Compare Product Sizes and Real Unit Prices | Adawat</title>
+  <meta name="description" content="Discover shrinkflation, compare old and new product sizes, calculate real unit-price increases, and find out which products offer the best value for money.">
+  <!-- Replace the placeholder domain with the real domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/shrinkflation-tracker.html">
+  <meta property="og:title" content="Shrinkflation Tracker | Adawat">
+  <meta property="og:description" content="Track shrinking product sizes, compare unit prices, and uncover hidden price increases.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat Shrinkflation Tracker",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A free browser tool for tracking shrinkflation, comparing product sizes and calculating real unit-price increases."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is shrinkflation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shrinkflation happens when manufacturers reduce the quantity, weight or volume of a product while keeping its price unchanged or increasing it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the real price increase calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The tool compares the old and new unit prices. It divides each product price by its corresponding weight or volume and calculates the percentage difference."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compare different product brands?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can search, filter and sort products from different brands and categories to compare their unit prices."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool automatically collect store prices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The included records are illustrative demonstration data. Automatic price collection requires a separate data source, permission and an online service."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my saved product list private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Saved products are stored locally in your browser using localStorage and are not uploaded to a server."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface2: #f0f3f8;
+      --text: #172033;
+      --muted: #758096;
+      --border: #e3e8f0;
+      --primary: #3565e9;
+      --primary-dark: #244cc0;
+      --danger: #dc5353;
+      --warning: #e59b35;
+      --success: #198b68;
+      --shadow: 0 8px 30px rgba(25, 39, 70, .055);
+      --radius: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      background: #101827;
+      color: white;
+      padding: 17px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+
+    .logo span {
+      color: #76a0ff;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .header-label {
+      color: #aeb9cc;
+      font-size: 13px;
+    }
+
+    .lang-btn {
+      border: 1px solid #526078;
+      color: white;
+      background: #1c2940;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 43px 0 25px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    h1 {
+      font-size: clamp(29px, 4vw, 43px);
+      line-height: 1.2;
+      letter-spacing: -1.3px;
+      margin: 10px 0;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: var(--muted);
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .ad-slot {
+      border: 1px dashed #bdc7d7;
+      background: #edf0f6;
+      color: #8490a4;
+      min-height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 12px;
+      margin: 23px 0;
+      font-size: 12px;
+      letter-spacing: .6px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 23px 0;
+    }
+
+    .stat {
+      background: var(--surface);
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 27px;
+      font-weight: 800;
+      margin-top: 5px;
+      letter-spacing: -.8px;
+    }
+
+    .stat-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .red {
+      color: var(--danger);
+    }
+
+    .green {
+      color: var(--success);
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin: 19px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 19px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 0;
+      letter-spacing: -.4px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 0 0 9px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 19px;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 11px 13px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(53, 101, 233, .1);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 15px;
+      font-weight: 700;
+      background: var(--primary);
+      color: white;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e4e9f2;
+    }
+
+    .btn-danger {
+      background: #fff0f0;
+      color: var(--danger);
+      border: 1px solid #f4d5d5;
+    }
+
+    .btn-danger:hover {
+      background: #ffe4e4;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .product {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      min-width: 0;
+      background: white;
+      transition: border-color .2s;
+    }
+
+    .product:hover {
+      border-color: #b4c5f5;
+    }
+
+    .product-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-name {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .category {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .shrink-badge {
+      background: #fff0ec;
+      color: #c64b35;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .product-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 17px 0;
+    }
+
+    .detail {
+      background: var(--surface2);
+      border-radius: 9px;
+      padding: 10px;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      font-size: 10px;
+      display: block;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .price-comparison {
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unit-price {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .unit-price strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .increase {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--danger);
+      text-align: right;
+    }
+
+    .increase small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .product-actions button {
+      flex: 1;
+      font-size: 12px;
+      padding: 8px;
+    }
+
+    .empty {
+      padding: 35px 10px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+      font-size: 14px;
+    }
+
+    .saved-section {
+      margin-top: 22px;
+    }
+
+    .saved-count {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .updated {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 15px;
+    }
+
+    .content-section {
+      margin: 45px 0;
+    }
+
+    .content-section h2 {
+      margin-bottom: 17px;
+      font-size: 24px;
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 14px;
+      margin: 15px 0;
+      align-items: flex-start;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      background: #e9efff;
+      color: var(--primary);
+      font-weight: 800;
+      border-radius: 9px;
+      min-width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+    }
+
+    .example-box {
+      background: #edf2ff;
+      border: 1px solid #d9e3ff;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .calculation {
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .faq-item {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-item h3 {
+      font-size: 15px;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 5px 0 0;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .related {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+      background: white;
+      text-decoration: none;
+      color: var(--text);
+      transition: .2s;
+    }
+
+    .related:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .related strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .related span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer {
+      background: #101827;
+      color: #aab6c9;
+      padding: 27px 0;
+      margin-top: 55px;
+      font-size: 12px;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    [dir="rtl"] {
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    [dir="rtl"] .increase {
+      text-align: left;
+    }
+
+    [dir="rtl"] .steps li {
+      text-align: right;
+    }
+
+    [dir="rtl"] .product-top {
+      flex-direction: row;
+    }
+
+    [dir="rtl"] .price-comparison {
+      flex-direction: row;
+    }
+
+    [dir="rtl"] .header-inner {
+      flex-direction: row;
+    }
+
+    [dir="rtl"] .faq-item {
+      text-align: right;
+    }
+
+    @media(max-width: 800px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 600px) {
+      .container {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .header-label {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 30px;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-card {
+        padding: 16px;
+      }
+
+      .stat {
+        padding: 14px;
+      }
+
+      .stat-value {
+        font-size: 23px;
+      }
+
+      .related-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">Adawat<span>.</span></div>
+    <div class="header-right">
+      <span class="header-label" data-i18n="headerLabel">Free browser tools</span>
+      <button class="lang-btn" id="langToggle" type="button">AR العربية</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">Consumer price intelligence</div>
+    <h1 data-i18n="heroTitle">Shrinkflation Tracker</h1>
+    <p data-i18n="heroDesc">Are you getting less for the same money? Compare product sizes, uncover hidden price increases, and discover the real cost of everyday essentials.</p>
+  </section>
+
+  <div class="ad-slot" aria-label="Advertisement">
+    <span data-i18n="adLabel">ADVERTISEMENT SPACE · 728 × 90 / RESPONSIVE DISPLAY</span>
+  </div>
+
+  <section class="stats" aria-label="Overview statistics">
+    <div class="stat">
+      <div class="stat-label" data-i18n="statProducts">Products tracked</div>
+      <div class="stat-value" id="totalProducts">16</div>
+      <div class="stat-note" data-i18n="statProductsNote">Across all categories</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label" data-i18n="statShrink">Average size reduction</div>
+      <div class="stat-value red" id="averageShrink">8.2%</div>
+      <div class="stat-note" data-i18n="statShrinkNote">Compared with previous sizes</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label" data-i18n="statIncrease">Average unit-price increase</div>
+      <div class="stat-value red" id="averageIncrease">15.4%</div>
+      <div class="stat-note" data-i18n="statIncreaseNote">Real cost increase</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label" data-i18n="statSaved">Saved products</div>
+      <div class="stat-value" id="savedTotal">0</div>
+      <div class="stat-note" data-i18n="statSavedNote">Your personal watchlist</div>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <div class="section-heading">
+      <div>
+        <h2 data-i18n="trackerTitle">Product comparison</h2>
+        <div class="muted" data-i18n="trackerDesc">Explore products and compare their previous and current sizes.</div>
+      </div>
+      <button class="btn btn-secondary" id="resetFilters" data-i18n="resetBtn">Reset filters</button>
+    </div>
+
+    <div class="toolbar">
+      <input class="field" type="search" id="searchInput" placeholder="Search products or brands..." data-i18n-placeholder="searchPlaceholder" aria-label="Search products">
+      <select class="field" id="categoryFilter" aria-label="Filter category">
+        <option value="all" data-i18n="allCategories">All categories</option>
+        <option value="Coffee" data-i18n="coffee">Coffee</option>
+        <option value="Cooking Oil" data-i18n="oil">Cooking Oil</option>
+        <option value="Dairy" data-i18n="dairy">Dairy</option>
+        <option value="Cleaning" data-i18n="cleaning">Cleaning</option>
+        <option value="Food" data-i18n="food">Food</option>
+        <option value="Personal Care" data-i18n="personalCare">Personal Care</option>
+        <option value="Snacks" data-i18n="snacks">Snacks</option>
+        <option value="Beverages" data-i18n="beverages">Beverages</option>
+      </select>
+      <select class="field" id="sortFilter" aria-label="Sort products">
+        <option value="worst" data-i18n="sortWorst">Worst increase first</option>
+        <option value="shrink" data-i18n="sortShrink">Largest size reduction</option>
+        <option value="price" data-i18n="sortPrice">Highest new unit price</option>
+        <option value="name" data-i18n="sortName">Product name A–Z</option>
+        <option value="increaseLow" data-i18n="sortLow">Lowest increase first</option>
+      </select>
+    </div>
+
+    <div class="section-heading">
+      <div class="muted" id="resultsCount">Showing 16 products</div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="updated">
+      <span data-i18n="updatedLabel">Last updated:</span>
+      <span id="lastUpdated"></span>
+      <span> · </span>
+      <span data-i18n="demoNotice">Illustrative demo dataset. Not live store prices.</span>
+    </div>
+  </section>
+
+  <section class="section-card saved-section">
+    <div class="section-heading">
+      <div>
+        <h2 data-i18n="savedTitle">Your saved products</h2>
+        <div class="muted" data-i18n="savedDesc">Keep an eye on products you want to compare later.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="saved-count" id="savedCount">0 saved</span>
+        <button class="btn btn-danger" id="clearSaved" data-i18n="clearBtn">Clear all</button>
+      </div>
+    </div>
+    <div class="product-grid" id="savedGrid">
+      <div class="empty" data-i18n="emptySaved">You haven't saved any products yet.</div>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 1 -->
+  <section class="content-section">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <div class="section-card">
+      <ol class="steps">
+        <li><div><strong data-i18n="step1Title">Search for a product.</strong><br><span class="muted" data-i18n="step1Desc">Enter a product name or brand to find its comparison record.</span></div></li>
+        <li><div><strong data-i18n="step2Title">Filter by category.</strong><br><span class="muted" data-i18n="step2Desc">Narrow your results to coffee, food, cleaning supplies and other categories.</span></div></li>
+        <li><div><strong data-i18n="step3Title">Compare old and new sizes.</strong><br><span class="muted" data-i18n="step3Desc">Check the previous quantity against the current quantity and examine the size reduction.</span></div></li>
+        <li><div><strong data-i18n="step4Title">Review the real price increase.</strong><br><span class="muted" data-i18n="step4Desc">Compare the cost per kilogram, gram, litre or millilitre to understand the actual increase.</span></div></li>
+        <li><div><strong data-i18n="step5Title">Save products for later.</strong><br><span class="muted" data-i18n="step5Desc">Add products to your personal list, remove individual records, or clear the entire list.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 2 -->
+  <section class="content-section">
+    <h2 data-i18n="exampleTitle">Real example</h2>
+    <div class="example-box">
+      <h3 data-i18n="exampleProduct">Example: A coffee package</h3>
+      <p class="muted" data-i18n="exampleIntro">Imagine a coffee product that keeps the same price but contains less coffee.</p>
+
+      <div class="calculation">
+        <div><strong data-i18n="oldPackage">Previous package:</strong> 500 g for $10.00</div>
+        <div><strong data-i18n="newPackage">Current package:</strong> 400 g for $10.00</div>
+        <div><strong data-i18n="oldUnit">Previous unit price:</strong> $10 ÷ 500 = $0.020 per gram</div>
+        <div><strong data-i18n="newUnit">Current unit price:</strong> $10 ÷ 400 = $0.025 per gram</div>
+        <div><strong data-i18n="sizeReduction">Size reduction:</strong> (500 − 400) ÷ 500 × 100 = 20%</div>
+        <div><strong data-i18n="priceIncrease">Real unit-price increase:</strong> (0.025 − 0.020) ÷ 0.020 × 100 = 25%</div>
+      </div>
+
+      <p style="font-weight:800;color:#244cc0;margin-bottom:0" data-i18n="exampleConclusion">You now pay 25% more per gram, even though the package price has not changed.</p>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 3 -->
+  <section class="content-section">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <div class="section-card">
+
+      <div class="faq-item">
+        <h3 data-i18n="faq1Q">1. What is shrinkflation?</h3>
+        <p data-i18n="faq1A">Shrinkflation happens when manufacturers reduce the quantity, weight or volume of a product while keeping its price unchanged or increasing it.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 data-i18n="faq2Q">2. How is the real price increase calculated?</h3>
+        <p data-i18n="faq2A">The tool compares the old and new unit prices. It divides each product price by its corresponding weight or volume and calculates the percentage difference.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 data-i18n="faq3Q">3. Can I compare different product brands?</h3>
+        <p data-i18n="faq3A">Yes. You can search, filter and sort products from different brands and categories to compare their unit prices.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 data-i18n="faq4Q">4. Does this tool automatically collect store prices?</h3>
+        <p data-i18n="faq4A">No. The included records are illustrative demonstration data. Automatic price collection requires a separate data source, permission and an online service.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 data-i18n="faq5Q">5. Is my saved product list private?</h3>
+        <p data-i18n="faq5A">Yes. Saved products are stored locally in your browser using localStorage and are not uploaded to a server.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION 4 -->
+  <section class="content-section">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <div class="related-grid">
+      <a class="related" href="gold-currency-monitor.html">
+        <strong data-i18n="related1Title">Price Comparison</strong>
+        <span data-i18n="related1Desc">Compare product prices and identify better deals.</span>
+      </a>
+      <a class="related" href="inflation-history.html">
+        <strong data-i18n="related2Title">Inflation History</strong>
+        <span data-i18n="related2Desc">Explore historical inflation and purchasing power.</span>
+      </a>
+      <a class="related" href="../index.html">
+        <strong data-i18n="related3Title">Import Cost Calculator</strong>
+        <span data-i18n="related3Desc">Estimate shipping fees, customs and taxes.</span>
+      </a>
+      <a class="related" href="document-organizer.html">
+        <strong data-i18n="related4Title">Document Analyzer</strong>
+        <span data-i18n="related4Desc">Understand important documents and their details.</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div><strong style="color:white">Adawat.</strong> <span data-i18n="footerText">Free tools for smarter everyday decisions.</span></div>
+    <div data-i18n="footerDisclaimer">Demonstration data is illustrative and should be independently verified.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const products = [
+    {id:1,name:"Premium Ground Coffee",brand:"Coffee Co.",category:"Coffee",oldSize:500,newSize:400,unit:"g",oldPrice:10,newPrice:10},
+    {id:2,name:"Extra Virgin Olive Oil",brand:"Golden Harvest",category:"Cooking Oil",oldSize:1000,newSize:900,unit:"ml",oldPrice:8.50,newPrice:8.50},
+    {id:3,name:"Sunflower Cooking Oil",brand:"Daily Kitchen",category:"Cooking Oil",oldSize:1500,newSize:1350,unit:"ml",oldPrice:4.20,newPrice:4.50},
+    {id:4,name:"Laundry Detergent",brand:"Clean Home",category:"Cleaning",oldSize:2000,newSize:1800,unit:"g",oldPrice:12,newPrice:12},
+    {id:5,name:"Dishwashing Liquid",brand:"Sparkle",category:"Cleaning",oldSize:750,newSize:650,unit:"ml",oldPrice:3.50,newPrice:3.50},
+    {id:6,name:"Chocolate Bar",brand:"Sweet Treats",category:"Snacks",oldSize:100,newSize:85,unit:"g",oldPrice:2,newPrice:2},
+    {id:7,name:"Potato Chips",brand:"Crunch",category:"Snacks",oldSize:150,newSize:130,unit:"g",oldPrice:2.50,newPrice:2.50},
+    {id:8,name:"Greek Yogurt",brand:"Fresh Dairy",category:"Dairy",oldSize:500,newSize:450,unit:"g",oldPrice:4,newPrice:4.20},
+    {id:9,name:"Milk Powder",brand:"Family Nutrition",category:"Dairy",oldSize:900,newSize:800,unit:"g",oldPrice:14,newPrice:14},
+    {id:10,name:"Tomato Sauce",brand:"Red Kitchen",category:"Food",oldSize:500,newSize:450,unit:"g",oldPrice:3,newPrice:3},
+    {id:11,name:"Breakfast Cereal",brand:"Morning Bowl",category:"Food",oldSize:750,newSize:650,unit:"g",oldPrice:6,newPrice:6.50},
+    {id:12,name:"Orange Juice",brand:"Fruit Valley",category:"Beverages",oldSize:1000,newSize:900,unit:"ml",oldPrice:3.50,newPrice:3.50},
+    {id:13,name:"Shampoo",brand:"Care Plus",category:"Personal Care",oldSize:500,newSize:400,unit:"ml",oldPrice:7,newPrice:7},
+    {id:14,name:"Body Wash",brand:"Pure Skin",category:"Personal Care",oldSize:400,newSize:350,unit:"ml",oldPrice:5,newPrice:5.25},
+    {id:15,name:"Instant Noodles",brand:"Quick Meal",category:"Food",oldSize:85,newSize:75,unit:"g",oldPrice:1.20,newPrice:1.20},
+    {id:16,name:"Ground Black Pepper",brand:"Spice Market",category:"Food",oldSize:100,newSize:80,unit:"g",oldPrice:3,newPrice:3}
+  ];
+
+  const translations = {
+    en: {
+      headerLabel:"Free browser tools",
+      eyebrow:"Consumer price intelligence",
+      heroTitle:"Shrinkflation Tracker",
+      heroDesc:"Are you getting less for the same money? Compare product sizes, uncover hidden price increases, and discover the real cost of everyday essentials.",
+      adLabel:"ADVERTISEMENT SPACE · 728 × 90 / RESPONSIVE DISPLAY",
+      statProducts:"Products tracked",
+      statProductsNote:"Across all categories",
+      statShrink:"Average size reduction",
+      statShrinkNote:"Compared with previous sizes",
+      statIncrease:"Average unit-price increase",
+      statIncreaseNote:"Real cost increase",
+      statSaved:"Saved products",
+      statSavedNote:"Your personal watchlist",
+      trackerTitle:"Product comparison",
+      trackerDesc:"Explore products and compare their previous and current sizes.",
+      resetBtn:"Reset filters",
+      searchPlaceholder:"Search products or brands...",
+      allCategories:"All categories",
+      coffee:"Coffee",
+      oil:"Cooking Oil",
+      dairy:"Dairy",
+      cleaning:"Cleaning",
+      food:"Food",
+      personalCare:"Personal Care",
+      snacks:"Snacks",
+      beverages:"Beverages",
+      sortWorst:"Worst increase first",
+      sortShrink:"Largest size reduction",
+      sortPrice:"Highest new unit price",
+      sortName:"Product name A–Z",
+      sortLow:"Lowest increase first",
+      results:"Showing",
+      products:"products",
+      oldSize:"Previous size",
+      newSize:"Current size",
+      oldUnit:"Old unit price",
+      newUnit:"New unit price",
+      sizeDown:"size reduction",
+      increase:"unit-price increase",
+      saveBtn:"Save product",
+      removeBtn:"Remove",
+      savedBtn:"Saved",
+      updatedLabel:"Last updated:",
+      demoNotice:"Illustrative demo dataset. Not live store prices.",
+      savedTitle:"Your saved products",
+      savedDesc:"Keep an eye on products you want to compare later.",
+      clearBtn:"Clear all",
+      emptySaved:"You haven't saved any products yet.",
+      howTitle:"How to use",
+      step1Title:"Search for a product.",
+      step1Desc:"Enter a product name or brand to find its comparison record.",
+      step2Title:"Filter by category.",
+      step2Desc:"Narrow your results to coffee, food, cleaning supplies and other categories.",
+      step3Title:"Compare old and new sizes.",
+      step3Desc:"Check the previous quantity against the current quantity and examine the size reduction.",
+      step4Title:"Review the real price increase.",
+      step4Desc:"Compare the cost per kilogram, gram, litre or millilitre to understand the actual increase.",
+      step5Title:"Save products for later.",
+      step5Desc:"Add products to your personal list, remove individual records, or clear the entire list.",
+      exampleTitle:"Real example",
+      exampleProduct:"Example: A coffee package",
+      exampleIntro:"Imagine a coffee product that keeps the same price but contains less coffee.",
+      oldPackage:"Previous package:",
+      newPackage:"Current package:",
+      newUnit:"Current unit price:",
+      sizeReduction:"Size reduction:",
+      priceIncrease:"Real unit-price increase:",
+      exampleConclusion:"You now pay 25% more per gram, even though the package price has not changed.",
+      faqTitle:"Frequently asked questions",
+      faq1Q:"1. What is shrinkflation?",
+      faq1A:"Shrinkflation happens when manufacturers reduce the quantity, weight or volume of a product while keeping its price unchanged or increasing it.",
+      faq2Q:"2. How is the real price increase calculated?",
+      faq2A:"The tool compares the old and new unit prices. It divides each product price by its corresponding weight or volume and calculates the percentage difference.",
+      faq3Q:"3. Can I compare different product brands?",
+      faq3A:"Yes. You can search, filter and sort products from different brands and categories to compare their unit prices.",
+      faq4Q:"4. Does this tool automatically collect store prices?",
+      faq4A:"No. The included records are illustrative demonstration data. Automatic price collection requires a separate data source, permission and an online service.",
+      faq5Q:"5. Is my saved product list private?",
+      faq5A:"Yes. Saved products are stored locally in your browser using localStorage and are not uploaded to a server.",
+      relatedTitle:"Related tools",
+      related1Title:"Price Comparison",
+      related1Desc:"Compare product prices and identify better deals.",
+      related2Title:"Inflation History",
+      related2Desc:"Explore historical inflation and purchasing power.",
+      related3Title:"Import Cost Calculator",
+      related3Desc:"Estimate shipping fees, customs and taxes.",
+      related4Title:"Document Analyzer",
+      related4Desc:"Understand important documents and their details.",
+      footerText:"Free tools for smarter everyday decisions.",
+      footerDisclaimer:"Demonstration data is illustrative and should be independently verified.",
+      emptyResults:"No matching products found. Try another search.",
+      savedCount:"saved",
+      confirmClear:"Remove all saved products?",
+      saveError:"Your browser does not support local storage.",
+      currency:"$"
+    },
+
+    ar: {
+      headerLabel:"أدوات مجانية للمتصفح",
+      eyebrow:"ذكاء أسعار المستهلك",
+      heroTitle:"كاشف التضخم الخفي وتقليص الأحجام",
+      heroDesc:"هل تحصل على كمية أقل مقابل نفس المبلغ؟ قارن أحجام المنتجات واكتشف الزيادات السعرية المخفية وتكلفة السلع الاستهلاكية الحقيقية.",
+      adLabel:"مساحة إعلانية · إعلان متجاوب",
+      statProducts:"المنتجات المتابعة",
+      statProductsNote:"في جميع الفئات",
+      statShrink:"متوسط تقليص الحجم",
+      statShrinkNote:"مقارنة بالأحجام السابقة",
+      statIncrease:"متوسط زيادة سعر الوحدة",
+      statIncreaseNote:"الزيادة الحقيقية في التكلفة",
+      statSaved:"المنتجات المحفوظة",
+      statSavedNote:"قائمتك الشخصية للمتابعة",
+      trackerTitle:"مقارنة المنتجات",
+      trackerDesc:"استكشف المنتجات وقارن أحجامها السابقة والحالية.",
+      resetBtn:"إعادة ضبط الفلاتر",
+      searchPlaceholder:"ابحث عن منتج أو علامة تجارية...",
+      allCategories:"جميع الفئات",
+      coffee:"القهوة",
+      oil:"زيوت الطهي",
+      dairy:"منتجات الألبان",
+      cleaning:"مواد التنظيف",
+      food:"الأغذية",
+      personalCare:"العناية الشخصية",
+      snacks:"الوجبات الخفيفة",
+      beverages:"المشروبات",
+      sortWorst:"أعلى زيادة أولاً",
+      sortShrink:"أكبر تقليص للحجم",
+      sortPrice:"أعلى سعر وحدة حالي",
+      sortName:"اسم المنتج أبجدياً",
+      sortLow:"أقل زيادة أولاً",
+      results:"عرض",
+      products:"منتج",
+      oldSize:"الحجم السابق",
+      newSize:"الحجم الحالي",
+      oldUnit:"سعر الوحدة السابق",
+      newUnit:"سعر الوحدة الحالي",
+      sizeDown:"نسبة تقليص الحجم",
+      increase:"زيادة سعر الوحدة",
+      saveBtn:"حفظ المنتج",
+      removeBtn:"إزالة",
+      savedBtn:"محفوظ",
+      updatedLabel:"آخر تحديث:",
+      demoNotice:"بيانات تجريبية توضيحية وليست أسعار متاجر مباشرة.",
+      savedTitle:"المنتجات المحفوظة",
+      savedDesc:"احتفظ بالمنتجات التي تريد مقارنتها ومتابعتها لاحقاً.",
+      clearBtn:"مسح الكل",
+      emptySaved:"لم تحفظ أي منتجات حتى الآن.",
+      howTitle:"كيفية الاستخدام",
+      step1Title:"ابحث عن منتج.",
+      step1Desc:"أدخل اسم المنتج أو العلامة التجارية للعثور على بيانات المقارنة.",
+      step2Title:"صفِّ النتائج حسب الفئة.",
+      step2Desc:"حدد النتائج لتشمل القهوة أو الأغذية أو المنظفات أو غيرها.",
+      step3Title:"قارن الأحجام القديمة والجديدة.",
+      step3Desc:"قارن الكمية السابقة بالكمية الحالية وتعرّف على نسبة تقليص الحجم.",
+      step4Title:"راجع الزيادة الحقيقية في السعر.",
+      step4Desc:"قارن تكلفة الكيلوجرام أو الجرام أو اللتر أو الملليلتر لمعرفة الزيادة الفعلية.",
+      step5Title:"احفظ المنتجات للرجوع إليها.",
+      step5Desc:"أضف المنتجات إلى قائمتك الشخصية أو احذف سجلاً منفرداً أو امسح القائمة بالكامل.",
+      exampleTitle:"مثال عملي",
+      exampleProduct:"مثال: عبوة قهوة",
+      exampleIntro:"افترض أن منتج القهوة حافظ على نفس السعر رغم احتوائه على كمية أقل.",
+      oldPackage:"العبوة السابقة:",
+      newPackage:"العبوة الحالية:",
+      oldUnit:"سعر الجرام السابق:",
+      newUnit:"سعر الجرام الحالي:",
+      sizeReduction:"نسبة تقليص الحجم:",
+      priceIncrease:"الزيادة الحقيقية في سعر الوحدة:",
+      exampleConclusion:"أصبحت تدفع 25% إضافية مقابل كل جرام رغم عدم تغير سعر العبوة.",
+      faqTitle:"الأسئلة الشائعة",
+      faq1Q:"1. ما المقصود بالتضخم الخفي؟",
+      faq1A:"يحدث التضخم الخفي عندما تقلل الشركات كمية أو وزن أو حجم المنتج مع الإبقاء على السعر نفسه أو زيادته.",
+      faq2Q:"2. كيف تُحسب الزيادة الحقيقية في السعر؟",
+      faq2A:"تقارن الأداة سعر الوحدة القديم والجديد، وذلك بقسمة سعر المنتج على وزنه أو حجمه ثم حساب نسبة الفرق.",
+      faq3Q:"3. هل يمكن مقارنة علامات تجارية مختلفة؟",
+      faq3A:"نعم. يمكنك البحث عن المنتجات وتصفيتها وترتيبها حسب العلامة التجارية والفئة ومقارنة أسعار وحداتها.",
+      faq4Q:"4. هل تجمع الأداة أسعار المتاجر تلقائياً؟",
+      faq4A:"لا. السجلات الموجودة بيانات تجريبية توضيحية. يتطلب جمع الأسعار تلقائياً مصدراً منفصلاً للبيانات وتصريحاً مناسباً وخدمة تعمل عبر الإنترنت.",
+      faq5Q:"5. هل قائمة المنتجات المحفوظة خاصة؟",
+      faq5A:"نعم. يتم تخزين المنتجات المحفوظة محلياً في متصفحك باستخدام التخزين المحلي ولا يتم رفعها إلى خادم.",
+      relatedTitle:"أدوات ذات صلة",
+      related1Title:"مقارنة الأسعار",
+      related1Desc:"قارن أسعار المنتجات واكتشف العروض الأفضل.",
+      related2Title:"أرشيف التضخم",
+      related2Desc:"استكشف التضخم التاريخي والقوة الشرائية.",
+      related3Title:"حاسبة تكاليف الاستيراد",
+      related3Desc:"قدّر تكاليف الشحن والجمارك والضرائب.",
+      related4Title:"محلل الوثائق",
+      related4Desc:"افهم المستندات المهمة وتفاصيلها.",
+      footerText:"أدوات مجانية لاتخاذ قرارات يومية أكثر ذكاءً.",
+      footerDisclaimer:"البيانات التجريبية توضيحية ويجب التحقق منها بشكل مستقل.",
+      emptyResults:"لم يتم العثور على منتجات مطابقة. جرّب بحثاً آخر.",
+      savedCount:"محفوظ",
+      confirmClear:"هل تريد حذف جميع المنتجات المحفوظة؟",
+      saveError:"متصفحك لا يدعم التخزين المحلي.",
+      currency:"$"
+    }
+  };
+
+  let lang = "en";
+  let savedIds = loadSaved();
+
+  const $ = id => document.getElementById(id);
+
+  function loadSaved() {
+    try {
+      const value = JSON.parse(localStorage.getItem("adawat_shrink_saved") || "[]");
+      return Array.isArray(value) ? value.filter(id => Number.isInteger(id)) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function persistSaved() {
+    try {
+      localStorage.setItem("adawat_shrink_saved", JSON.stringify(savedIds));
+      return true;
+    } catch (e) {
+      alert(translations[lang].saveError);
+      return false;
+    }
+  }
+
+  function metrics(p) {
+    const oldUnit = p.oldPrice / p.oldSize;
+    const newUnit = p.newPrice / p.newSize;
+
+    return {
+      oldUnit,
+      newUnit,
+      shrink: ((p.oldSize - p.newSize) / p.oldSize) * 100,
+      increase: ((newUnit - oldUnit) / oldUnit) * 100
+    };
+  }
+
+  function money(value) {
+    return translations[lang].currency + value.toFixed(3);
+  }
+
+  function unitLabel(p) {
+    return p.unit === "g" ? "1000 g" : "1000 ml";
+  }
+
+  function formatUnitPrice(value) {
+    return money(value * 1000);
+  }
+
+  function formatNumber(n) {
+    return Number(n.toFixed(1)) + "%";
+  }
+
+  function categoryName(category) {
+    const keys = {
+      "Coffee":"coffee",
+      "Cooking Oil":"oil",
+      "Dairy":"dairy",
+      "Cleaning":"cleaning",
+      "Food":"food",
+      "Personal Care":"personalCare",
+      "Snacks":"snacks",
+      "Beverages":"beverages"
+    };
+    return translations[lang][keys[category]] || category;
+  }
+
+  function updateStats() {
+    const avgShrink = products.reduce((s,p) => s + metrics(p).shrink, 0) / products.length;
+    const avgIncrease = products.reduce((s,p) => s + metrics(p).increase, 0) / products.length;
+
+    $("totalProducts").textContent = products.length;
+    $("averageShrink").textContent = formatNumber(avgShrink);
+    $("averageIncrease").textContent = formatNumber(avgIncrease);
+    $("savedTotal").textContent = savedIds.length;
+    $("savedCount").textContent = savedIds.length + " " + translations[lang].savedCount;
+  }
+
+  function productCard(p, isSavedList) {
+    const m = metrics(p);
+    const saved = savedIds.includes(p.id);
+
+    const article = document.createElement("article");
+    article.className = "product";
+
+    const top = document.createElement("div");
+    top.className = "product-top";
+
+    const titleBox = document.createElement("div");
+
+    const title = document.createElement("div");
+    title.className = "product-name";
+    title.textContent = p.name;
+
+    const brand = document.createElement("div");
+    brand.className = "category";
+    brand.textContent = p.brand + " · " + categoryName(p.category);
+
+    titleBox.append(title, brand);
+
+    const badge = document.createElement("span");
+    badge.className = "shrink-badge";
+    badge.textContent = "-" + formatNumber(m.shrink);
+
+    top.append(titleBox, badge);
+
+    const details = document.createElement("div");
+    details.className = "product-details";
+
+    function detail(label, value) {
+      const box = document.createElement("div");
+      box.className = "detail";
+
+      const l = document.createElement("span");
+      l.className = "detail-label";
+      l.textContent = label;
+
+      const v = document.createElement("div");
+      v.className = "detail-value";
+      v.textContent = value;
+
+      box.append(l, v);
+      return box;
+    }
+
+    details.append(
+      detail(translations[lang].oldSize, p.oldSize + " " + p.unit),
+      detail(translations[lang].newSize, p.newSize + " " + p.unit)
+    );
+
+    const comparison = document.createElement("div");
+    comparison.className = "price-comparison";
+
+    const prices = document.createElement("div");
+
+    const oldPrice = document.createElement("div");
+    oldPrice.className = "unit-price";
+    oldPrice.textContent = translations[lang].oldUnit;
+
+    const oldValue = document.createElement("strong");
+    oldValue.textContent = formatUnitPrice(m.oldUnit) + " / " + unitLabel(p);
+    oldPrice.appendChild(oldValue);
+
+    const newPrice = document.createElement("div");
+    newPrice.className = "unit-price";
+    newPrice.style.marginTop = "8px";
+    newPrice.textContent = translations[lang].newUnit;
+
+    const newValue = document.createElement("strong");
+    newValue.textContent = formatUnitPrice(m.newUnit) + " / " + unitLabel(p);
+    newPrice.appendChild(newValue);
+
+    prices.append(oldPrice, newPrice);
+
+    const increase = document.createElement("div");
+    increase.className = "increase";
+    increase.textContent = "+" + formatNumber(m.increase);
+
+    const increaseLabel = document.createElement("small");
+    increaseLabel.textContent = translations[lang].increase;
+    increase.appendChild(increaseLabel);
+
+    comparison.append(prices, increase);
+
+    const actions = document.createElement("div");
+    actions.className = "product-actions";
+
+    const save = document.createElement("button");
+    save.className = "btn " + (saved ? "btn-secondary" : "");
+    save.textContent = saved ? translations[lang].savedBtn : translations[lang].saveBtn;
+    save.disabled = saved && !isSavedList;
+    save.addEventListener("click", function () {
+      if (!savedIds.includes(p.id)) {
+        savedIds.push(p.id);
+        if (persistSaved()) render();
+      }
+    });
+
+    actions.appendChild(save);
+
+    if (isSavedList) {
+      const remove = document.createElement("button");
+      remove.className = "btn btn-danger";
+      remove.textContent = translations[lang].removeBtn;
+      remove.addEventListener("click", function () {
+        savedIds = savedIds.filter(id => id !== p.id);
+        persistSaved();
+        render();
+      });
+      actions.appendChild(remove);
+    }
+
+    article.append(top, details, comparison, actions);
+    return article;
+  }
+
+  function getFilteredProducts() {
+    const query = $("searchInput").value.trim().toLowerCase();
+    const category = $("categoryFilter").value;
+    const sort = $("sortFilter").value;
+
+    let list = products.filter(p => {
+      const matchesText = (p.name + " " + p.brand + " " + p.category).toLowerCase().includes(query);
+      const matchesCategory = category === "all" || p.category === category;
+      return matchesText && matchesCategory;
+    });
+
+    list.sort((a,b) => {
+      const ma = metrics(a);
+      const mb = metrics(b);
+
+      switch (sort) {
+        case "shrink": return mb.shrink - ma.shrink;
+        case "price": return mb.newUnit - ma.newUnit;
+        case "name": return a.name.localeCompare(b.name);
+        case "increaseLow": return ma.increase - mb.increase;
+        default: return mb.increase - ma.increase;
+      }
+    });
+
+    return list;
+  }
+
+  function render() {
+    updateStats();
+
+    const list = getFilteredProducts();
+    const grid = $("productGrid");
+    grid.replaceChildren();
+
+    $("resultsCount").textContent =
+      translations[lang].results + " " + list.length + " " + translations[lang].products;
+
+    if (!list.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = translations[lang].emptyResults;
+      grid.appendChild(empty);
+    } else {
+      list.forEach(p => grid.appendChild(productCard(p, false)));
+    }
+
+    const savedGrid = $("savedGrid");
+    savedGrid.replaceChildren();
+
+    const savedProducts = products.filter(p => savedIds.includes(p.id));
+
+    if (!savedProducts.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = translations[lang].emptySaved;
+      savedGrid.appendChild(empty);
+    } else {
+      savedProducts.forEach(p => savedGrid.appendChild(productCard(p, true)));
+    }
+
+    $("savedCount").textContent = savedIds.length + " " + translations[lang].savedCount;
+  }
+
+  function applyLanguage() {
+    const dictionary = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      if (dictionary[key] !== undefined) {
+        element.textContent = dictionary[key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+      const key = element.dataset.i18nPlaceholder;
+      if (dictionary[key] !== undefined) {
+        element.placeholder = dictionary[key];
+      }
+    });
+
+    $("langToggle").textContent = lang === "en" ? "AR العربية" : "EN English";
+
+    render();
+  }
+
+  $("langToggle").addEventListener("click", function () {
+    lang = lang === "en" ? "ar" : "en";
+    applyLanguage();
+  });
+
+  $("searchInput").addEventListener("input", render);
+  $("categoryFilter").addEventListener("change", render);
+  $("sortFilter").addEventListener("change", render);
+
+  $("resetFilters").addEventListener("click", function () {
+    $("searchInput").value = "";
+    $("categoryFilter").value = "all";
+    $("sortFilter").value = "worst";
+    render();
+  });
+
+  $("clearSaved").addEventListener("click", function () {
+    if (!savedIds.length) return;
+
+    if (confirm(translations[lang].confirmClear)) {
+      savedIds = [];
+      persistSaved();
+      render();
+    }
+  });
+
+  const now = new Date();
+  $("lastUpdated").textContent = now.toLocaleString(lang === "ar" ? "ar-EG" : "en-US", {
+    dateStyle:"medium",
+    timeStyle:"short"
+  });
+
+  applyLanguage();
+})();
+</script>
+
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

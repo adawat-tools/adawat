@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط استعداد الأسرة للطعام والمياه — يشتغل من غير إنترنت</title>
+<!--
+  Offline planning tool. No network requests at runtime: no scripts, fonts, images, CSS or
+  data are loaded from anywhere. Guidance figures come from the civilian sources cited in
+  the Sources section and are quoted with the date they were read.
+  Localization seam: lang/dir on the root; dynamic strings in the L object.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
+    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
+    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin-inline:auto;padding:20px}
+  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
+  header.top .wrap{padding-block:16px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
+  section.card > h2{font-size:15px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
+  .banner strong{color:var(--warn)}
+  .banner.alert{border:2px solid var(--bad);background:var(--bad-bg);color:var(--bad);font-size:14.5px}
+  .banner.alert strong{color:var(--bad)}
+  .banner.info{border-color:#c6d6f5;background:#eef4ff;color:#20468c}
+  .banner.info strong{color:#20468c}
+  input,select,button{font:inherit;color:inherit}
+  input[type=text],input[type=number],select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+  input:focus,select:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
+  button:hover{background:#f3f5f8}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
+  button.danger{color:var(--bad);border-color:#efc2c5}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .fld{flex:1 1 140px;min-width:110px}
+  .fld.wide{flex:2 1 220px}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
+  .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .stat{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fbfcfd}
+  .stat .n{font-size:24px;font-weight:700;font-family:var(--mono);line-height:1.1}
+  .stat .k{font-size:12.5px;color:var(--muted);margin-block-start:2px}
+  .stat .s{font-size:11.5px;color:var(--muted);margin-block-start:6px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:7px 8px;border-block-end:1px solid var(--line);text-align:start}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:#fafbfc}
+  .mono{font-family:var(--mono)}
+  .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}
+  .b-warn{background:var(--warn-bg);color:var(--warn)}
+  .b-bad{background:var(--bad-bg);color:var(--bad)}
+  .b-neutral{background:#eef1f4;color:var(--muted)}
+  .check{display:grid;gap:6px}
+  .check label{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+  .check label:hover{background:#fbfcfd}
+  .check input{margin-block-start:3px;flex:0 0 auto}
+  .check .why{color:var(--muted);font-size:12px;display:block}
+  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+  .src{font-size:13px;color:var(--muted)}
+  .src li{margin-block:7px}
+  .src a{color:var(--accent)}
+  .age-note{font-size:11.5px;color:var(--muted);display:block}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
+  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
+  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} }
+</style>
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/preparedness-planner.html">
+<link rel="alternate" hreflang="en" href="https://adawat-tools.github.io/adawat/tools/preparedness-planner.html">
+<link rel="alternate" hreflang="ar" href="https://adawat-tools.github.io/adawat/calculators/preparedness-planner.html">
+<link rel="alternate" hreflang="x-default" href="https://adawat-tools.github.io/adawat/tools/preparedness-planner.html">
+<meta name="description" content="احسب مياه وطعام بيتك لكام يوم، من إرشادات مدنية منشورة، مع قائمة شنطة طوارئ. يشتغل من غير إنترنت ومن غير حسابات.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"مخطط استعداد الأسرة للطعام والمياه","description":"حاسبة مياه وطعام للأسرة لكام يوم، من إرشادات مدنية منشورة، مع قائمة شنطة طوارئ.","url":"https://adawat-tools.github.io/adawat/calculators/preparedness-planner.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"publisher":{"@type":"Organization","name":"صندوق الأدوات","url":"https://adawat-tools.github.io/adawat/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>مخطط استعداد الأسرة للطعام والمياه</h1>
+    <p class="sub">احسب بيتك محتاج إيه لكام يوم قعدة في البيت، من إرشادات مدنية منشورة، وخلّي معاك قائمة تجهيز.</p>
+    <p class="sub"><a href="../tools/preparedness-planner.html" hreflang="en" lang="en">English version</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner alert" role="alert">
+    <strong>دي خطة لِما قبل الطوارئ، مش مساعدة أثناءها.</strong>لو فيه طارئة بتحصل دلوقتي، أو حد في خطر، اتصل برقم الطوارئ المحلي واتبع تعليمات السلطات المحلية. متستخدمش الصفحة دي عشان تقرر تعمل إيه في طارئة شغالة، ومتأخرش الاتصال بالمساعدة عشان تستخدمها.</div>
+
+  <div class="banner" role="note">
+    <strong>الأرقام دي جاية منين.</strong>رقم المياه منقول من إرشاد فيدرالي أمريكي (FEMA / Ready.gov، اتقرأ 2026-12-11): «خزّن على الأقل جالون مياه للفرد في اليوم لعدة أيام، للشرب والنظافة». نفس الإرشاد مبيحددش رقم للطعام، بيقول بس «مخزون عدة أيام من طعام غير قابل للتلف»، فالصفحة دي مبتخترعش رقم: انت بتكتب اللي عندك وهي بتحسبه. سلطتك المحلية ممكن تنشر أرقام مختلفة؛ لو حصل، استخدم أرقامهم.</div>
+
+  <section class="card no-print">
+    <h2>١. بيتك</h2>
+    <div class="row">
+      <div class="fld">
+        <label class="f" for="adults">بالغين</label>
+        <input id="adults" type="number" min="0" step="1" value="2">
+      </div>
+      <div class="fld">
+        <label class="f" for="children">أطفال</label>
+        <input id="children" type="number" min="0" step="1" value="0">
+      </div>
+      <div class="fld">
+        <label class="f" for="pets">حيوانات أليفة</label>
+        <input id="pets" type="number" min="0" step="1" value="0">
+      </div>
+      <div class="fld">
+        <label class="f" for="days">عدد الأيام اللي عايز تغطيها</label>
+        <select id="days">
+          <option value="3" selected>٣ أيام</option>
+          <option value="7">٧ أيام</option>
+          <option value="14">١٤ يوم</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label class="f" for="gal">جالون مياه للفرد في اليوم</label>
+        <input id="gal" type="number" min="0" step="0.1" value="1">
+      </div>
+      <div class="fld">
+        <label class="f" for="petGal">جالون لكل حيوان أليف في اليوم</label>
+        <input id="petGal" type="number" min="0" step="0.1" value="0">
+      </div>
+    </div>
+    <p class="hint" style="margin-block:8px 0">الرقم المنشور هو «جالون واحد على الأقل للفرد في اليوم لعدة أيام»، عشان كده القيمة ١. غيّرها لو ظروفك محتاجة أكتر؛ المخطط هيمشي على رقمك. Ready.gov بيذكر إن الشخص العادي النشيط محتاج حوالي تلاتة أرباع جالون سوائل في اليوم من كل المشروبات، وإن الاحتياج بيتغير بالسن والصحة والنشاط والأكل والجو. رقم كل حيوان أليف مفيش له رقم منشور في المصادر المذكورة هنا، فبيبدأ من ٠ وهو بتاعك انت.</p>
+  </section>
+
+  <section class="card">
+    <h2>٢. الإجمالي بيطلع كام</h2>
+    <div class="big" id="out"></div>
+    <p class="hint" style="margin-block-start:12px" id="calcNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>٣. الأكل اللي عندك فعلاً</h2>
+    <p class="hint">الإرشاد الرسمي بيدي مدة بس، مش عدد حصص ولا سعرات، فالجدول ده جرد بتاعك انت. الحصة معناها اللي مكتوب على العلبة. المخطط بيقسم اللي كتبته على عدد الأفراد، وبيعرض الناتج بـ«يوم-فرد».</p>
+    <form id="ff">
+      <div class="row">
+        <div class="fld wide">
+          <label class="f" for="iName">الصنف</label>
+          <input id="iName" type="text" maxlength="60" placeholder="مثال: فول معلب، رز، زبدة فول سوداني" required>
+        </div>
+        <div class="fld">
+          <label class="f" for="iServ">حصص</label>
+          <input id="iServ" type="number" min="0" step="1" placeholder="12" required>
+        </div>
+        <div class="fld">
+          <label class="f" for="iNote">ملاحظة</label>
+          <input id="iNote" type="text" maxlength="60" placeholder="مش محتاج طبخ، ينتهي 2027">
+        </div>
+        <div class="fld" style="flex:0 1 auto">
+          <button class="primary" type="submit">ضيف صنف</button>
+        </div>
+      </div>
+    </form>
+    <div style="margin-block-start:12px">
+      <table id="tbl">
+        <thead><tr><th>الصنف</th><th style="width:100px">حصص</th><th style="width:140px">يوم-فرد</th><th>ملاحظة</th><th style="width:70px"></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="fEmpty" class="empty">مفيش أصناف مسجلة لسه.</div>
+    </div>
+    <div id="foodOut" style="margin-block-start:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. قائمة شنطة الطوارئ</h2>
+    <p class="hint">دي الأصناف اللي في قائمة «Build a Kit» على Ready.gov اللي قريتها 2026-12-11، وبنفس الصياغة لما الصياغة تفرق. علّم على اللي بيتك عنده بالفعل.</p>
+    <div class="check" id="kit"></div>
+    <div id="kitOut" style="margin-block-start:12px"></div>
+    <div class="toolbar no-print">
+      <button id="btnPrint" type="button">طباعة / حفظ PDF</button>
+      <button id="btnReset" type="button" class="danger">مسح الخطة</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>المصادر</h2>
+    <p class="hint">إرشادات رسمية مدنية بس. فتحت كل صفحة في 2026-12-11 وتأكدت إنها بتحمّل؛ والصياغة المنقولة فوق من الصفحات دي زي ما كانت بتقرأ يومها. الصفحات بتتغير، وإرشاد بلدك ممكن يختلف.</p>
+    <ul class="src">
+      <li><a href="https://www.ready.gov/water" target="_blank" rel="noopener noreferrer">Ready.gov — المياه</a><span class="age-note">موقع إدارة الطوارئ الأمريكية (FEMA) العام للاستعداد. مصدر رقم الجالون للفرد في اليوم وملاحظة التلاتة أرباع جالون. اتفحص 2026-12-11.</span></li>
+      <li><a href="https://www.ready.gov/food" target="_blank" rel="noopener noreferrer">Ready.gov — الطعام</a><span class="age-note">مصدر «مخزون عدة أيام من طعام غير قابل للتلف» ونصايح التخزين. اتفحص 2026-12-11.</span></li>
+      <li><a href="https://www.ready.gov/kit" target="_blank" rel="noopener noreferrer">Ready.gov — جهّز شنطة</a><span class="age-note">مصدر أصناف قائمة التجهيز. اتفحص 2026-12-11.</span></li>
+      <li><a href="https://www.ready.gov/plan" target="_blank" rel="noopener noreferrer">Ready.gov — اعمل خطة</a><span class="age-note">إرشاد تخطيط الأسرة. اتفحص 2026-12-11.</span></li>
+      <li><a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html" target="_blank" rel="noopener noreferrer">الصليب الأحمر الأمريكي — مستلزمات شنطة النجاة</a><span class="age-note">منظمة إنسانية غير حكومية؛ قائمة مدنية تانية للمقارنة. اتفحصت 2026-12-11.</span></li>
+      <li><a href="https://www.gov.uk/government/publications/preparing-for-emergencies/preparing-for-emergencies" target="_blank" rel="noopener noreferrer">الحكومة البريطانية — الاستعداد للطوارئ</a><span class="age-note">إرشاد أسري رسمي بريطاني. اتفحص 2026-12-11.</span></li>
+      <li><a href="https://getready.govt.nz/" target="_blank" rel="noopener noreferrer">Get Ready — الدفاع المدني النيوزيلندي</a><span class="age-note">موقع رسمي نيوزيلندي للاستعداد للطوارئ. اتفحص 2026-12-11.</span></li>
+      <li><a href="https://www.getprepared.gc.ca/index-en.aspx" target="_blank" rel="noopener noreferrer">Get Prepared — كندا</a><span class="age-note">إرشاد استعداد فيدرالي كندي. اتفحص 2026-12-11.</span></li>
+      <li><a href="https://civil-protection-humanitarian-aid.ec.europa.eu/what/civil-protection_en" target="_blank" rel="noopener noreferrer">المفوضية الأوروبية — الحماية المدنية</a><span class="age-note">نظرة عامة على الحماية المدنية في الاتحاد الأوروبي. اتفحصت 2026-12-11.</span></li>
+    </ul>
+    <p class="hint" style="margin-block-start:10px">لو وكالة الحماية المدنية أو إدارة الطوارئ في بلدك بتنشر أرقام للأسر، استخدمها بدل الأرقام المنقولة هنا.</p>
+  </section>
+
+  <section class="card">
+    <h2>أسئلة متكررة</h2>
+    <p class="hint"><strong>أخزّن مياه قد إيه؟</strong><br>الإرشاد الفيدرالي الأمريكي المنقول فوق بيقول: على الأقل جالون للفرد في اليوم لعدة أيام، للشرب والنظافة. المخطط بيبدأ من الرقم ده وبعدين يمشي على اللي انت بتكتبه.</p>
+    <p class="hint"><strong>ليه مفيش رقم للطعام؟</strong><br>لأن الإرشاد المنقول مبيحددش رقم: بيقول «مخزون عدة أيام من طعام غير قابل للتلف». فالصفحة بتعدّ الحصص اللي عندك بدل ما تخترع هدف.</p>
+    <p class="hint"><strong>محتاجة إنترنت أو حساب؟</strong><br>لأ. كل حاجة بتشتغل جوه التاب، ومفيش أي حاجة بتتبعت، وأرقام بيتك وتعليماتك بتتخزن في المتصفح ده بس.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">بيشتغل كله جوه التاب ده. مفيش طلبات شبكة، ولا تحليلات، ولا حسابات، ولا رسوم. أرقام بيتك وقائمة التجهيز بتتخزن في المتصفح ده بس.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var L = {
+    waterFor: "مياه مطلوب تخزينها",
+    litres: "لتر",
+    perPerson: "للفرد في اليوم",
+    food: "الأكل المسجل",
+    personDays: "يوم-فرد",
+    kitDone: "أصناف متعلَّم عليها",
+    daysCovered: "أيام",
+    needMore: "يوم ناقص عن هدفك",
+    enough: "يوم ناقص عن هدفك",
+    noPeople: "اكتب فرد واحد على الأقل.",
+    bottles: "للمقارنة، ده حوالي",
+    fiveLitre: "عبوة ٥ لتر",
+    calc: "الحساب: (بالغين + أطفال) × جالون للفرد × أيام، زائد حيوانات × جالون للحيوان × أيام.",
+    noItems: "مفيش أصناف مسجلة لسه.",
+    removed: "احذف"
+  };
+
+  var KEY = "prep.v1";
+  var GAL_TO_L = 3.785411784;
+
+  var KIT = [
+    { id:"water", t:"مياه: جالون للفرد في اليوم لعدة أيام، للشرب والنظافة" },
+    { id:"food", t:"طعام: مخزون عدة أيام من طعام غير قابل للتلف على الأقل" },
+    { id:"radio", t:"راديو بالبطارية أو بالدينامو، ومعاه راديو طقس بتنبيه صوتي لو الخدمة دي موجودة" },
+    { id:"flash", t:"كشاف" },
+    { id:"firstaid", t:"شنطة إسعافات أولية" },
+    { id:"whistle", t:"صفارة، للتنبيه وطلب المساعدة" },
+    { id:"mask", t:"كمامة ترابية، تساعد في فلترة الهوا الملوث" },
+    { id:"sheet", t:"مشمع بلاستيك ومقص ولاصق قوي، للاحتماء في المكان" },
+    { id:"can", t:"فتاحة معلبات يدوية" },
+    { id:"rx", t:"أدوية بوصفة، مرتبة ومحمية" },
+    { id:"otc", t:"أدوية بدون وصفة زي مسكنات وأدوية إسهال ومضادات حموضة" },
+    { id:"pet", t:"أكل ومياه زيادة لحيوانك الأليف" },
+    { id:"docs", t:"صور من وثائق الأسرة المهمة، جافة وسهلة الحمل" },
+    { id:"matches", t:"ولاعات كبريت في علبة ضد المياه" }
+  ];
+
+  var state = { adults:2, children:0, pets:0, days:3, gal:1, petGal:0, items:[], kit:{} };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
+    });
+  };
+  var n = function(v){ var x = parseFloat(v); return isFinite(x) && x >= 0 ? x : 0; };
+  var fmt = function(v, d){ return new Intl.NumberFormat(undefined, { maximumFractionDigits: d == null ? 1 : d }).format(v); };
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && typeof d === "object"){
+        ["adults","children","pets","أيام","gal","petGal"].forEach(function(k){ if(d[k] != null) state[k] = d[k]; });
+        state.items = Array.isArray(d.items) ? d.items : [];
+        state.kit = d.kit && typeof d.kit === "object" ? d.kit : {};
+      }
+    } catch(e){}
+  }
+
+  function people(){ return n($("#adults").value) + n($("#children").value); }
+
+  function renderOut(){
+    var p = people(), pets = n($("#pets").value), days = n($("#days").value), gal = n($("#gal").value), petGal = n($("#petGal").value);
+    var galTotal = p * gal * days + pets * petGal * days;
+    var litres = galTotal * GAL_TO_L;
+    var bottles = Math.ceil(litres / 5);
+    $("#out").innerHTML =
+      '<div class="stat"><div class="n">' + fmt(galTotal, 1) + '</div><div class="k">' + esc(L.waterFor) + " (جالون أمريكي)</div>" +
+        '<div class="s">' + fmt(litres, 0) + " " + esc(L.litres) + " &middot; حوالي " + bottles + " × " + esc(L.fiveLitre) + "</div></div>" +
+      '<div class="stat"><div class="n">' + fmt(p, 0) + '</div><div class="k">عدد الأفراد</div><div class="s">' + fmt(days, 0) + " " + esc(L.daysCovered) + " هدف</div></div>" +
+      '<div class="stat"><div class="n">' + fmt(gal, 1) + '</div><div class="k">' + esc(L.perPerson) + '</div><div class="s">' + (gal === 1 ? "الرقم المنشور من Ready.gov" : "رقمك انت، مش الرقم المنشور") + "</div></div>";
+    $("#calcNote").textContent = L.calc + (p === 0 ? " " + L.noPeople : "");
+  }
+
+  function renderFood(){
+    var p = people(), days = n($("#days").value);
+    var total = state.items.reduce(function(s, i){ return s + n(i.serv); }, 0);
+    var personDays = p > 0 ? total / p : 0;
+    $("#tbody").innerHTML = state.items.map(function(i, idx){
+      var pd = p > 0 ? n(i.serv) / p : 0;
+      return "<tr>" +
+        "<td>" + esc(i.name) + "</td>" +
+        '<td class="mono">' + fmt(n(i.serv), 0) + "</td>" +
+        '<td class="mono">' + fmt(pd, 1) + "</td>" +
+        "<td>" + esc(i.note || "") + "</td>" +
+        '<td><button class="tiny danger" type="button" data-del="' + idx + '">' + esc(L.removed) + "</button></td>" +
+      "</tr>";
+    }).join("");
+    $("#tbl").hidden = state.items.length === 0;
+    $("#fEmpty").hidden = state.items.length > 0;
+    var gap = days - personDays;
+    $("#foodOut").innerHTML =
+      '<div class="big">' +
+        '<div class="stat"><div class="n">' + fmt(personDays, 1) + '</div><div class="k">' + esc(L.food) + " (" + esc(L.personDays) + ")</div>" +
+          '<div class="s">' + fmt(total, 0) + " حصة مقسومة على " + fmt(p, 0) + " people</div></div>" +
+        '<div class="stat"><div class="n">' + fmt(days, 0) + '</div><div class="k">هدفك، بالأيام</div></div>' +
+        '<div class="stat"><div class="n">' + (gap > 0 ? fmt(gap, 1) : "0") + '</div><div class="k">' + esc(L.needMore) + "</div>" +
+          '<div class="s">' + (gap > 0 ? "ده عدّ لحصصك انت، مش تقييم سعرات." : "حصصك بتغطي الهدف. ده مش مقياس رسمي.") + "</div></div>" +
+      "</div>";
+  }
+
+  function renderKit(){
+    var done = KIT.filter(function(k){ return state.kit[k.id]; }).length;
+    $("#kit").innerHTML = KIT.map(function(k){
+      return '<label><input type="checkbox" data-kit="' + k.id + '"' + (state.kit[k.id] ? " checked" : "") + "><span>" + esc(k.t) + "</span></label>";
+    }).join("");
+    $("#kitOut").innerHTML = '<div class="big"><div class="stat"><div class="n">' + done + " / " + KIT.length + '</div><div class="k">' + esc(L.kitDone) +
+      '</div><div class="s">' + Math.round((done / KIT.length) * 100) + "٪ من القائمة المنشورة</div></div></div>";
+  }
+
+  function sync(){
+    state.adults = n($("#adults").value);
+    state.children = n($("#children").value);
+    state.pets = n($("#pets").value);
+    state.days = n($("#days").value);
+    state.gal = n($("#gal").value);
+    state.petGal = n($("#petGal").value);
+    save();
+  }
+
+  function renderAll(){ renderOut(); renderFood(); renderKit(); }
+
+  ["#adults","#children","#pets","#days","#gal","#petGal"].forEach(function(sel){
+    $(sel).addEventListener("input", function(){ sync(); renderOut(); renderFood(); });
+    $(sel).addEventListener("change", function(){ sync(); renderOut(); renderFood(); });
+  });
+
+  $("#ff").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("#iName").value.trim();
+    var serv = n($("#iServ").value);
+    if(!name) return;
+    state.items.push({ name: name, serv: serv, note: $("#iNote").value.trim() });
+    save();
+    $("#iName").value = ""; $("#iServ").value = ""; $("#iNote").value = "";
+    renderFood();
+  });
+
+  $("#tbody").addEventListener("click", function(e){
+    var b = e.target.closest("[data-del]");
+    if(!b) return;
+    state.items.splice(parseInt(b.getAttribute("data-del"), 10), 1);
+    save(); renderFood();
+  });
+
+  $("#kit").addEventListener("change", function(e){
+    var t = e.target;
+    if(!t.getAttribute || !t.getAttribute("data-kit")) return;
+    state.kit[t.getAttribute("data-kit")] = t.checked;
+    save(); renderKit();
+  });
+
+  $("#btnPrint").addEventListener("click", function(){ window.print(); });
+  $("#btnReset").addEventListener("click", function(){
+    state = { adults:2, children:0, pets:0, days:3, gal:1, petGal:0, items:[], kit:{} };
+    $("#adults").value = 2; $("#children").value = 0; $("#pets").value = 0; $("#days").value = "3"; $("#gal").value = 1; $("#petGal").value = 0;
+    save(); renderAll();
+  });
+
+  load();
+  $("#adults").value = state.adults; $("#children").value = state.children; $("#pets").value = state.pets;
+  $("#days").value = String(state.days); $("#gal").value = state.gal; $("#petGal").value = state.petGal;
+  renderAll();
+})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

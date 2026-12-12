@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Explore historical inflation crises, compare currencies, gold and property values, and discover how savings performed across 15 economic crises. Free offline historical comparison tool.">
+  <meta property="og:title" content="Historical Inflation Archive & Savings Comparison | Adawat">
+  <meta property="og:description" content="Compare historical inflation crises, currencies, gold and property performance with interactive historical data.">
+  <meta property="og:type" content="website">
+  <!-- Replace the placeholder domain with the real domain before publishing. -->
+  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/inflation-history.html">
+  <title>Historical Inflation Archive & Savings Comparison | Adawat</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Adawat",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "A free browser-based historical inflation and savings comparison tool.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <script type="application/ld+json" id="faqSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does this historical inflation calculator show?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It compares historical economic crises, inflation rates, currency depreciation, and illustrative gold and property performance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the historical figures official market prices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The embedded figures are illustrative educational estimates, not verified official investment price series."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I compare savings across different crises?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Select a crisis, enter an initial savings amount, choose an asset and review its estimated purchasing power change."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does historical performance guarantee future returns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Historical performance does not predict future results. Every crisis has different economic and political conditions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I save comparisons and use this tool offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The tool includes embedded demonstration data, works offline and stores selected comparisons in your browser."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface2: #f7f9fc;
+      --text: #172235;
+      --muted: #748096;
+      --border: #e4e9f1;
+      --primary: #2563eb;
+      --primary-dark: #1949b1;
+      --green: #13865b;
+      --red: #d34d55;
+      --gold: #c58d25;
+      --navy: #101827;
+      --radius: 15px;
+      --shadow: 0 5px 22px rgba(20,36,60,.045);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 15px 0;
+    }
+
+    .top-inner, .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .top-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -.5px;
+    }
+
+    .brand-mark {
+      width: 37px;
+      height: 37px;
+      border-radius: 11px;
+      background: #2563eb;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .language-btn {
+      background: #26344a;
+      color: white;
+      border: 1px solid #40506a;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(120deg,#111d32,#1c3152);
+      color: white;
+      padding: 39px 0 36px;
+    }
+
+    .eyebrow {
+      color: #8eb6ff;
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(27px,4vw,39px);
+      line-height: 1.2;
+      margin: 12px 0;
+      max-width: 760px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: #bdc9dc;
+      max-width: 720px;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 13px;
+      margin: -21px auto 25px;
+      position: relative;
+    }
+
+    .stat {
+      background: white;
+      padding: 17px 19px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .stat-value {
+      font-size: 25px;
+      font-weight: 800;
+      margin-top: 3px;
+      letter-spacing: -.5px;
+    }
+
+    .stat-sub {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .ad-slot {
+      border: 1px dashed #c5cedb;
+      border-radius: 12px;
+      background: #edf1f7;
+      min-height: 83px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 23px 0;
+      padding: 12px;
+      color: #8692a5;
+    }
+
+    .ad-slot strong {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 5px;
+      letter-spacing: -.35px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #4e5b70;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      outline: none;
+      color: var(--text);
+      background: white;
+      min-height: 43px;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 750px;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: start;
+      background: #f5f7fb;
+      color: #6e7a90;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      padding: 12px 13px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 13px;
+      border-bottom: 1px solid #edf0f5;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover { background: #fafcff; }
+
+    .country {
+      font-weight: 800;
+    }
+
+    .period {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .inflation {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .positive {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .negative {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .save-btn {
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .save-btn.saved {
+      background: #eaf1ff;
+      border-color: #bfd1ff;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+    }
+
+    .saved-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .saved-chip {
+      background: #eef3fc;
+      border: 1px solid #dbe5f6;
+      padding: 7px 9px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+    }
+
+    .remove-btn {
+      color: var(--red);
+      border: 0;
+      background: transparent;
+      font-weight: 800;
+      padding: 0 3px;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 15px;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+    }
+
+    .button:hover { background: var(--primary-dark); }
+
+    .button.secondary {
+      color: #4b5a70;
+      background: #edf1f7;
+    }
+
+    .button.danger {
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    .saved-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .calculator-result {
+      background: #f1f5fc;
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .result-number {
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin: 5px 0;
+    }
+
+    .result-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .asset-comparison {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    .asset-card {
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .asset-name {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .asset-value {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 5px;
+    }
+
+    .chart-area {
+      height: 185px;
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      padding: 17px 5px 0;
+      border-bottom: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .chart-column {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .chart-bar {
+      width: min(48px,80%);
+      border-radius: 5px 5px 0 0;
+      background: #3779eb;
+      min-height: 4px;
+      position: relative;
+    }
+
+    .chart-bar.gold { background: #d3a23d; }
+    .chart-bar.property { background: #269b78; }
+
+    .chart-label {
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .chart-value {
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .notice {
+      background: #fff9eb;
+      border: 1px solid #f0dfb4;
+      color: #806222;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 12px;
+      margin-top: 16px;
+    }
+
+    .content-section {
+      margin: 30px 0;
+    }
+
+    .content-section h2 {
+      font-size: 22px;
+      letter-spacing: -.4px;
+      margin-bottom: 13px;
+    }
+
+    .content-section p { color: #59677b; }
+
+    .steps {
+      counter-reset: steps;
+      list-style: none;
+      padding: 0;
+    }
+
+    .steps li {
+      counter-increment: steps;
+      padding: 12px 12px 12px 48px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps li:before {
+      content: counter(steps);
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      width: 27px;
+      height: 27px;
+      background: #e9f0ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    [dir="rtl"] .steps li { padding: 12px 48px 12px 12px; }
+    [dir="rtl"] .steps li:before { right: 5px; left: auto; }
+
+    .example-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .example-numbers {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .example-number {
+      background: #f4f7fb;
+      padding: 13px;
+      border-radius: 9px;
+    }
+
+    .example-number strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    .faq-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child { border: 0; }
+
+    .faq-item h3 {
+      font-size: 15px;
+      margin: 0 0 7px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+    }
+
+    .related-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--text);
+      transition: .2s;
+    }
+
+    .related-card:hover {
+      border-color: #9ab8f7;
+      transform: translateY(-2px);
+    }
+
+    .related-card strong { display: block; margin-bottom: 5px; }
+    .related-card span { font-size: 12px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width:760px) {
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar .field:first-child { grid-column: 1/-1; }
+      .calculator-grid { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: repeat(2,1fr); }
+      .asset-comparison { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width:460px) {
+      .top-inner, .container { width: min(100% - 24px,1160px); }
+      .hero { padding: 30px 0; }
+      .stats { gap: 8px; }
+      .stat { padding: 13px; }
+      .stat-value { font-size: 21px; }
+      .panel { padding: 16px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .toolbar .field:first-child { grid-column: auto; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+      .example-numbers { grid-template-columns: 1fr; }
+      .brand { font-size: 19px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <span>Adawat</span>
+    </div>
+    <div class="header-actions">
+      <button class="language-btn" id="languageToggle" type="button">العربية</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow" data-i18n="eyebrow">Historical economic research</div>
+    <h1 data-i18n="heroTitle">Inflation History & Savings Survival Archive</h1>
+    <p data-i18n="heroDescription">Explore past economic crises, compare how currencies lost purchasing power, and examine how gold and property performed across different periods.</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="stats" aria-label="Archive statistics">
+    <div class="stat">
+      <div class="stat-label" data-i18n="statCrises">Historical cases</div>
+      <div class="stat-value" id="statCount">15</div>
+      <div class="stat-sub" data-i18n="statCrisesSub">Economic crisis records</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statCountries">Countries</div>
+      <div class="stat-value" id="countryCount">12</div>
+      <div class="stat-sub" data-i18n="statCountriesSub">Across different regions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statPeak">Highest inflation</div>
+      <div class="stat-value" id="peakInflation">1,000,000%</div>
+      <div class="stat-sub" data-i18n="statPeakSub">Approximate annual peak</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label" data-i18n="statSaved">Saved comparisons</div>
+      <div class="stat-value" id="savedCount">0</div>
+      <div class="stat-sub" data-i18n="statSavedSub">Stored in this browser</div>
+    </div>
+  </section>
+
+  <div class="ad-slot" aria-label="Advertisement placement">
+    <div>
+      <strong data-i18n="adLabel">ADVERTISEMENT</strong>
+      <span data-i18n="adText">Reserved advertising space</span>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-heading" data-i18n="archiveTitle">Historical Crisis Database</h2>
+    <p class="section-desc" data-i18n="archiveDescription">Search and filter historical inflation episodes. Select a record to save it for later comparison.</p>
+
+    <div class="toolbar">
+      <div class="field">
+        <label data-i18n="searchLabel" for="searchInput">Search countries or crises</label>
+        <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Try Germany, Argentina, Lebanon...">
+      </div>
+      <div class="field">
+        <label data-i18n="regionLabel" for="regionFilter">Region</label>
+        <select id="regionFilter">
+          <option value="all" data-i18n="allRegions">All regions</option>
+          <option value="Europe" data-i18n="europe">Europe</option>
+          <option value="South America" data-i18n="southAmerica">South America</option>
+          <option value="Middle East" data-i18n="middleEast">Middle East</option>
+          <option value="Africa" data-i18n="africa">Africa</option>
+          <option value="Asia" data-i18n="asia">Asia</option>
+        </select>
+      </div>
+      <div class="field">
+        <label data-i18n="sortLabel" for="sortFilter">Sort by</label>
+        <select id="sortFilter">
+          <option value="inflation" data-i18n="sortInflation">Highest inflation</option>
+          <option value="year" data-i18n="sortYear">Most recent period</option>
+          <option value="name" data-i18n="sortName">Country name</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="thCountry">Country</th>
+            <th data-i18n="thPeriod">Crisis period</th>
+            <th data-i18n="thInflation">Peak annual inflation</th>
+            <th data-i18n="thCurrency">Currency</th>
+            <th data-i18n="thGold">Gold performance*</th>
+            <th data-i18n="thProperty">Property performance*</th>
+            <th data-i18n="thAction">Action</th>
+          </tr>
+        </thead>
+        <tbody id="crisisTable"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyMessage" hidden data-i18n="noResults">No matching records found.</div>
+    <p class="result-note" data-i18n="tableNote">*Illustrative estimated performance over the selected crisis period, not audited investment returns.</p>
+  </section>
+
+  <section class="panel">
+    <div class="saved-header">
+      <div>
+        <h2 class="section-heading" data-i18n="savedTitle">Your Saved Comparisons</h2>
+        <p class="section-desc" data-i18n="savedDescription">Your selected historical cases are stored locally in this browser.</p>
+      </div>
+      <button class="button danger" id="clearSaved" type="button" data-i18n="clearButton">Clear all</button>
+    </div>
+    <div id="savedList" class="saved-list">
+      <span class="result-note" data-i18n="nothingSaved">No saved comparisons yet.</span>
+    </div>
+  </section>
+
+  <section class="panel" id="calculator">
+    <h2 class="section-heading" data-i18n="calculatorTitle">Historical Savings Comparison Calculator</h2>
+    <p class="section-desc" data-i18n="calculatorDescription">Explore what different asset classes might have meant for purchasing power during a historical crisis.</p>
+
+    <div class="calculator-grid">
+      <div>
+        <div class="field" style="margin-bottom:14px">
+          <label data-i18n="crisisLabel" for="crisisSelect">Choose historical crisis</label>
+          <select id="crisisSelect"></select>
+        </div>
+        <div class="field" style="margin-bottom:14px">
+          <label data-i18n="amountLabel" for="amountInput">Initial savings amount (USD equivalent)</label>
+          <input id="amountInput" type="number" min="1" max="1000000000" value="10000">
+        </div>
+        <div class="field" style="margin-bottom:14px">
+          <label data-i18n="assetLabel" for="assetSelect">Asset to examine</label>
+          <select id="assetSelect">
+            <option value="gold" data-i18n="goldOption">Gold</option>
+            <option value="property" data-i18n="propertyOption">Property</option>
+            <option value="cash" data-i18n="cashOption">Cash in local currency</option>
+          </select>
+        </div>
+        <button class="button" id="calculateButton" type="button" data-i18n="calculateButton">Calculate comparison</button>
+      </div>
+
+      <div class="calculator-result" aria-live="polite">
+        <div class="stat-label" data-i18n="estimatedValue">Estimated equivalent value</div>
+        <div class="result-number" id="resultAmount">$12,000</div>
+        <div id="resultChange" class="positive">+20.0%</div>
+        <div class="result-note" id="resultDescription" data-i18n="resultDescription">Illustrative change across the selected period.</div>
+      </div>
+    </div>
+
+    <div class="asset-comparison">
+      <div class="asset-card">
+        <div class="asset-name" data-i18n="cashAsset">Local currency cash</div>
+        <div class="asset-value" id="cashValue">$500</div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-name" data-i18n="goldAsset">Gold</div>
+        <div class="asset-value" id="goldValue">$12,000</div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-name" data-i18n="propertyAsset">Property</div>
+        <div class="asset-value" id="propertyValue">$11,000</div>
+      </div>
+    </div>
+
+    <div class="notice" data-i18n="disclaimer">Educational research only. Historical estimates are illustrative, use simplified assumptions and must not be interpreted as investment recommendations or guaranteed returns.</div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-heading" data-i18n="chartTitle">Asset Performance Comparison</h2>
+    <p class="section-desc" data-i18n="chartDescription">Illustrative index comparison. The starting value for each asset is 100.</p>
+    <div class="chart-area" id="performanceChart" aria-label="Asset performance chart"></div>
+    <div class="result-note" data-i18n="chartNote">Higher values indicate better preservation of the original index value in this simplified historical illustration.</div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <div class="panel">
+      <ol class="steps">
+        <li data-i18n="step1">Search the archive by country, currency, or historical crisis name.</li>
+        <li data-i18n="step2">Use the region filter and sorting options to narrow your research.</li>
+        <li data-i18n="step3">Save interesting crisis records using the Save button.</li>
+        <li data-i18n="step4">Select a crisis and enter your starting savings amount in the calculator.</li>
+        <li data-i18n="step5">Compare cash, gold, and property estimates, then review the performance chart.</li>
+        <li data-i18n="step6">Remove individual saved records or clear your saved list whenever needed.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="exampleTitle">Real example</h2>
+    <div class="example-box">
+      <p data-i18n="exampleIntro">Consider a simplified historical illustration of hyperinflation in Weimar Germany during the early 1920s.</p>
+      <div class="example-numbers">
+        <div class="example-number">
+          <span class="result-note" data-i18n="exampleInitial">Starting amount</span>
+          <strong>$10,000</strong>
+        </div>
+        <div class="example-number">
+          <span class="result-note" data-i18n="exampleGold">Illustrative gold index</span>
+          <strong>100 → 180</strong>
+        </div>
+        <div class="example-number">
+          <span class="result-note" data-i18n="exampleCash">Illustrative cash index</span>
+          <strong>100 → 2</strong>
+        </div>
+      </div>
+      <p data-i18n="exampleExplanation">Under these hypothetical index assumptions, $10,000 allocated to gold would correspond to $18,000 in indexed value, while holding the equivalent local cash exposure would correspond to only $200. These figures are simplified examples, not reconstructed historical transaction prices.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+    <div class="panel">
+      <div class="faq-item">
+        <h3 data-i18n="faq1q">1. What does this historical inflation calculator show?</h3>
+        <p data-i18n="faq1a">It compares historical economic crises, inflation rates, currency depreciation, and illustrative gold and property performance.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="faq2q">2. Are the historical figures official market prices?</h3>
+        <p data-i18n="faq2a">No. The embedded figures are illustrative educational estimates, not verified official investment price series.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="faq3q">3. How do I compare savings across different crises?</h3>
+        <p data-i18n="faq3a">Select a crisis, enter an initial savings amount, choose an asset and review its estimated purchasing power change.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="faq4q">4. Does historical performance guarantee future returns?</h3>
+        <p data-i18n="faq4a">No. Historical performance does not predict future results. Every crisis has different economic and political conditions.</p>
+      </div>
+      <div class="faq-item">
+        <h3 data-i18n="faq5q">5. Can I save comparisons and use this tool offline?</h3>
+        <p data-i18n="faq5a">Yes. The tool includes embedded demonstration data, works offline and stores selected comparisons in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <div class="related-grid">
+      <a class="related-card" href="gold-currency-monitor.html">
+        <strong data-i18n="related1Title">Gold & Currency Tracker</strong>
+        <span data-i18n="related1Desc">Explore gold prices and currency movements.</span>
+      </a>
+      <a class="related-card" href="frugal.html">
+        <strong data-i18n="related2Title">Economic Survival Guide</strong>
+        <span data-i18n="related2Desc">Discover practical ways to reduce household expenses.</span>
+      </a>
+      <a class="related-card" href="aid-grants.html">
+        <strong data-i18n="related3Title">Emergency Aid Directory</strong>
+        <span data-i18n="related3Desc">Explore emergency financial assistance resources.</span>
+      </a>
+      <a class="related-card" href="temporary-stay-comparison.html">
+        <strong data-i18n="related4Title">Travel Cost Comparison</strong>
+        <span data-i18n="related4Desc">Compare temporary accommodation and travel expenses.</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="currentYear">2026</span> Adawat</span>
+      <span data-i18n="footerText">Free browser tools for research and everyday decisions.</span>
+      <span><span data-i18n="updatedLabel">Last updated:</span> <time id="lastUpdated">December 11, 2026</time></span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+"use strict";
+
+/* Embedded educational dataset: 15 historical economic crisis records.
+   Asset performance figures are illustrative indexes, not audited returns. */
+
+const crises = [
+  {id:1,country:"Germany",ar:"ألمانيا",period:"1921–1923",year:1923,region:"Europe",inflation:32200,currency:"Papiermark",gold:180,property:125,cash:2},
+  {id:2,country:"Argentina",ar:"الأرجنتين",period:"1989–1990",year:1990,region:"South America",inflation:2314,currency:"Austral",gold:165,property:115,cash:28},
+  {id:3,country:"Lebanon",ar:"لبنان",period:"2019–2023",year:2023,region:"Middle East",inflation:221, currency:"Lebanese pound",gold:155,property:90,cash:12},
+  {id:4,country:"Zimbabwe",ar:"زيمبابوي",period:"2007–2009",year:2008,region:"Africa",inflation:1000000,currency:"Zimbabwe dollar",gold:170,property:80,cash:1},
+  {id:5,country:"Venezuela",ar:"فنزويلا",period:"2016–2019",year:2018,region:"South America",inflation:130000,currency:"Bolívar",gold:190,property:105,cash:3},
+  {id:6,country:"Turkey",ar:"تركيا",period:"2018–2024",year:2024,region:"Europe",inflation:85,currency:"Turkish lira",gold:175,property:145,cash:40},
+  {id:7,country:"Hungary",ar:"المجر",period:"1945–1946",year:1946,region:"Europe",inflation:41000000000000000,currency:"Pengő",gold:190,property:120,cash:1},
+  {id:8,country:"Brazil",ar:"البرازيل",period:"1989–1994",year:1994,region:"South America",inflation:2477,currency:"Cruzeiro",gold:160,property:135,cash:18},
+  {id:9,country:"Russia",ar:"روسيا",period:"1992–1994",year:1993,region:"Europe",inflation:2508,currency:"Ruble",gold:150,property:125,cash:25},
+  {id:10,country:"Serbia",ar:"صربيا",period:"1992–1994",year:1993,region:"Europe",inflation:313000000,currency:"Yugoslav dinar",gold:175,property:105,cash:1},
+  {id:11,country:"Ukraine",ar:"أوكرانيا",period:"1992–1995",year:1993,region:"Europe",inflation:10256,currency:"Karbovanets",gold:145,property:100,cash:8},
+  {id:12,country:"Angola",ar:"أنغولا",period:"1995–1997",year:1996,region:"Africa",inflation:4145,currency:"Kwanza",gold:160,property:110,cash:14},
+  {id:13,country:"Indonesia",ar:"إندونيسيا",period:"1997–1999",year:1998,region:"Asia",inflation:77.6,currency:"Rupiah",gold:135,property:80,cash:50},
+  {id:14,country:"Egypt",ar:"مصر",period:"2016–2017",year:2017,region:"Africa",inflation:33,currency:"Egyptian pound",gold:145,property:125,cash:65},
+  {id:15,country:"Ghana",ar:"غانا",period:"2022–2023",year:2023,region:"Africa",inflation:54.1,currency:"Cedi",gold:155,property:110,cash:65}
+];
+
+const translations = {
+  en: {
+    eyebrow:"Historical economic research",
+    heroTitle:"Inflation History & Savings Survival Archive",
+    heroDescription:"Explore past economic crises, compare how currencies lost purchasing power, and examine how gold and property performed across different periods.",
+    statCrises:"Historical cases",statCrisesSub:"Economic crisis records",
+    statCountries:"Countries",statCountriesSub:"Across different regions",
+    statPeak:"Highest inflation",statPeakSub:"Approximate annual peak",
+    statSaved:"Saved comparisons",statSavedSub:"Stored in this browser",
+    adLabel:"ADVERTISEMENT",adText:"Reserved advertising space",
+    archiveTitle:"Historical Crisis Database",
+    archiveDescription:"Search and filter historical inflation episodes. Select a record to save it for later comparison.",
+    searchLabel:"Search countries or crises",searchPlaceholder:"Try Germany, Argentina, Lebanon...",
+    regionLabel:"Region",allRegions:"All regions",europe:"Europe",
+    southAmerica:"South America",middleEast:"Middle East",africa:"Africa",asia:"Asia",
+    sortLabel:"Sort by",sortInflation:"Highest inflation",sortYear:"Most recent period",sortName:"Country name",
+    thCountry:"Country",thPeriod:"Crisis period",thInflation:"Peak annual inflation",
+    thCurrency:"Currency",thGold:"Gold performance*",thProperty:"Property performance*",thAction:"Action",
+    tableNote:"*Illustrative estimated performance over the selected crisis period, not audited investment returns.",
+    noResults:"No matching records found.",save:"Save",saved:"Saved",
+    savedTitle:"Your Saved Comparisons",
+    savedDescription:"Your selected historical cases are stored locally in this browser.",
+    clearButton:"Clear all",nothingSaved:"No saved comparisons yet.",remove:"Remove",
+    calculatorTitle:"Historical Savings Comparison Calculator",
+    calculatorDescription:"Explore what different asset classes might have meant for purchasing power during a historical crisis.",
+    crisisLabel:"Choose historical crisis",amountLabel:"Initial savings amount (USD equivalent)",
+    assetLabel:"Asset to examine",goldOption:"Gold",propertyOption:"Property",
+    cashOption:"Cash in local currency",calculateButton:"Calculate comparison",
+    estimatedValue:"Estimated equivalent value",resultDescription:"Illustrative change across the selected period.",
+    cashAsset:"Local currency cash",goldAsset:"Gold",propertyAsset:"Property",
+    disclaimer:"Educational research only. Historical estimates are illustrative, use simplified assumptions and must not be interpreted as investment recommendations or guaranteed returns.",
+    chartTitle:"Asset Performance Comparison",
+    chartDescription:"Illustrative index comparison. The starting value for each asset is 100.",
+    chartNote:"Higher values indicate better preservation of the original index value in this simplified historical illustration.",
+    howTitle:"How to use",
+    step1:"Search the archive by country, currency, or historical crisis name.",
+    step2:"Use the region filter and sorting options to narrow your research.",
+    step3:"Save interesting crisis records using the Save button.",
+    step4:"Select a crisis and enter your starting savings amount in the calculator.",
+    step5:"Compare cash, gold, and property estimates, then review the performance chart.",
+    step6:"Remove individual saved records or clear your saved list whenever needed.",
+    exampleTitle:"Real example",
+    exampleIntro:"Consider a simplified historical illustration of hyperinflation in Weimar Germany during the early 1920s.",
+    exampleInitial:"Starting amount",exampleGold:"Illustrative gold index",exampleCash:"Illustrative cash index",
+    exampleExplanation:"Under these hypothetical index assumptions, $10,000 allocated to gold would correspond to $18,000 in indexed value, while holding the equivalent local cash exposure would correspond to only $200. These figures are simplified examples, not reconstructed historical transaction prices.",
+    faqTitle:"Frequently Asked Questions",
+    faq1q:"1. What does this historical inflation calculator show?",
+    faq1a:"It compares historical economic crises, inflation rates, currency depreciation, and illustrative gold and property performance.",
+    faq2q:"2. Are the historical figures official market prices?",
+    faq2a:"No. The embedded figures are illustrative educational estimates, not verified official investment price series.",
+    faq3q:"3. How do I compare savings across different crises?",
+    faq3a:"Select a crisis, enter an initial savings amount, choose an asset and review its estimated purchasing power change.",
+    faq4q:"4. Does historical performance guarantee future returns?",
+    faq4a:"No. Historical performance does not predict future results. Every crisis has different economic and political conditions.",
+    faq5q:"5. Can I save comparisons and use this tool offline?",
+    faq5a:"Yes. The tool includes embedded demonstration data, works offline and stores selected comparisons in your browser.",
+    relatedTitle:"Related tools",
+    related1Title:"Gold & Currency Tracker",related1Desc:"Explore gold prices and currency movements.",
+    related2Title:"Economic Survival Guide",related2Desc:"Discover practical ways to reduce household expenses.",
+    related3Title:"Emergency Aid Directory",related3Desc:"Explore emergency financial assistance resources.",
+    related4Title:"Travel Cost Comparison",related4Desc:"Compare temporary accommodation and travel expenses.",
+    footerText:"Free browser tools for research and everyday decisions.",
+    updatedLabel:"Last updated:",regionUnknown:"Unknown",
+    invalidAmount:"Please enter a valid amount greater than zero.",
+    emptyChart:"Select a crisis to display its comparison.",
+    currencySuffix:"USD",
+    crisisPrefix:"Crisis:",
+    performance:"Estimated index",
+    savedAlert:"Saved comparisons cleared."
+  },
+
+  ar: {
+    eyebrow:"أبحاث اقتصادية تاريخية",
+    heroTitle:"أرشيف تاريخ التضخم ونجاة المدخرات",
+    heroDescription:"استكشف الأزمات الاقتصادية السابقة، وقارن فقدان العملات لقوتها الشرائية، وتابع أداء الذهب والعقارات خلال فترات مختلفة.",
+    statCrises:"الحالات التاريخية",statCrisesSub:"سجلات الأزمات الاقتصادية",
+    statCountries:"الدول",statCountriesSub:"من مناطق جغرافية مختلفة",
+    statPeak:"أعلى تضخم",statPeakSub:"الذروة السنوية التقريبية",
+    statSaved:"المقارنات المحفوظة",statSavedSub:"مخزنة في هذا المتصفح",
+    adLabel:"مساحة إعلانية",adText:"مساحة مخصصة للإعلانات",
+    archiveTitle:"قاعدة بيانات الأزمات التاريخية",
+    archiveDescription:"ابحث في حالات التضخم التاريخية وصنّفها. اختر أي سجل لحفظه ومقارنته لاحقاً.",
+    searchLabel:"البحث عن الدول أو الأزمات",searchPlaceholder:"جرّب ألمانيا أو الأرجنتين أو لبنان...",
+    regionLabel:"المنطقة",allRegions:"كل المناطق",europe:"أوروبا",
+    southAmerica:"أمريكا الجنوبية",middleEast:"الشرق الأوسط",africa:"أفريقيا",asia:"آسيا",
+    sortLabel:"ترتيب حسب",sortInflation:"أعلى معدل تضخم",sortYear:"أحدث فترة",sortName:"اسم الدولة",
+    thCountry:"الدولة",thPeriod:"فترة الأزمة",thInflation:"ذروة التضخم السنوي",
+    thCurrency:"العملة",thGold:"أداء الذهب*",thProperty:"أداء العقارات*",thAction:"الإجراء",
+    tableNote:"*أداء تقديري توضيحي خلال فترة الأزمة المحددة، وليس عائداً استثمارياً موثقاً.",
+    noResults:"لم يتم العثور على سجلات مطابقة.",save:"حفظ",saved:"محفوظ",
+    savedTitle:"المقارنات المحفوظة",
+    savedDescription:"يتم تخزين الحالات التاريخية التي تختارها محلياً في هذا المتصفح.",
+    clearButton:"مسح الكل",nothingSaved:"لا توجد مقارنات محفوظة حتى الآن.",remove:"إزالة",
+    calculatorTitle:"حاسبة مقارنة المدخرات التاريخية",
+    calculatorDescription:"اكتشف كيف يمكن أن تؤثر فئات الأصول المختلفة في القوة الشرائية خلال أزمة تاريخية.",
+    crisisLabel:"اختر الأزمة التاريخية",amountLabel:"قيمة المدخرات الأولية (ما يعادل الدولار)",
+    assetLabel:"الأصل المراد دراسته",goldOption:"الذهب",propertyOption:"العقارات",
+    cashOption:"النقد بالعملة المحلية",calculateButton:"احسب المقارنة",
+    estimatedValue:"القيمة التقديرية المعادلة",resultDescription:"تغير توضيحي خلال الفترة المحددة.",
+    cashAsset:"النقد بالعملة المحلية",goldAsset:"الذهب",propertyAsset:"العقارات",
+    disclaimer:"للبحث والتثقيف فقط. الأرقام التاريخية تقديرية وتعتمد على افتراضات مبسطة، ولا تمثل توصيات استثمارية أو ضماناً للعوائد.",
+    chartTitle:"مقارنة أداء الأصول",
+    chartDescription:"مقارنة توضيحية للمؤشرات. قيمة البداية لكل أصل تساوي 100.",
+    chartNote:"القيم الأعلى تعني الحفاظ على نسبة أكبر من قيمة المؤشر الأصلية في هذا المثال التاريخي المبسط.",
+    howTitle:"كيفية الاستخدام",
+    step1:"ابحث في الأرشيف باستخدام اسم الدولة أو العملة أو الأزمة التاريخية.",
+    step2:"استخدم فلتر المنطقة وخيارات الترتيب لتضييق نطاق البحث.",
+    step3:"احفظ سجلات الأزمات المهمة باستخدام زر الحفظ.",
+    step4:"اختر أزمة وأدخل قيمة مدخراتك الأولية في الحاسبة.",
+    step5:"قارن التقديرات الخاصة بالنقد والذهب والعقارات، ثم راجع الرسم البياني.",
+    step6:"يمكنك إزالة أي سجل محفوظ منفرداً أو مسح القائمة بالكامل.",
+    exampleTitle:"مثال عملي",
+    exampleIntro:"تأمل مثالاً تاريخياً مبسطاً للتضخم المفرط في ألمانيا خلال أوائل عشرينيات القرن الماضي.",
+    exampleInitial:"المبلغ الابتدائي",exampleGold:"مؤشر الذهب التوضيحي",exampleCash:"مؤشر النقد التوضيحي",
+    exampleExplanation:"وفقاً لهذه الافتراضات التوضيحية، فإن تخصيص 10,000 دولار للذهب يعادل قيمة مؤشرية قدرها 18,000 دولار، بينما الاحتفاظ بما يعادلها من النقد المحلي لا يعادل سوى 200 دولار. هذه أرقام افتراضية مبسطة وليست أسعار معاملات تاريخية معاد بناؤها.",
+    faqTitle:"الأسئلة الشائعة",
+    faq1q:"1. ماذا تعرض حاسبة التضخم التاريخي؟",
+    faq1a:"تقارن الأزمات الاقتصادية التاريخية ومعدلات التضخم وتراجع قيمة العملات والأداء التوضيحي للذهب والعقارات.",
+    faq2q:"2. هل الأرقام التاريخية أسعار سوق رسمية؟",
+    faq2a:"لا. الأرقام المدمجة تقديرات توضيحية تعليمية وليست سلاسل أسعار استثمارية رسمية تم التحقق منها.",
+    faq3q:"3. كيف أقارن المدخرات بين الأزمات المختلفة؟",
+    faq3a:"اختر أزمة، وأدخل مبلغ المدخرات الأولي، وحدد الأصل، ثم راجع التغير التقديري في القوة الشرائية.",
+    faq4q:"4. هل يضمن الأداء التاريخي عوائد مستقبلية؟",
+    faq4a:"لا. الأداء التاريخي لا يتنبأ بالنتائج المستقبلية. لكل أزمة ظروف اقتصادية وسياسية مختلفة.",
+    faq5q:"5. هل يمكنني حفظ المقارنات واستخدام الأداة دون إنترنت؟",
+    faq5a:"نعم. تحتوي الأداة على بيانات تجريبية مدمجة وتعمل دون إنترنت، كما تخزن المقارنات المختارة في متصفحك.",
+    relatedTitle:"أدوات ذات صلة",
+    related1Title:"متتبع الذهب والعملات",related1Desc:"استكشف أسعار الذهب وتحركات العملات.",
+    related2Title:"دليل النجاة الاقتصادية",related2Desc:"اكتشف طرقاً عملية لتقليل نفقات الأسرة.",
+    related3Title:"دليل المساعدات الطارئة",related3Desc:"استكشف موارد المساعدة المالية في حالات الطوارئ.",
+    related4Title:"مقارنة تكاليف السفر",related4Desc:"قارن تكاليف الإقامة المؤقتة والسفر.",
+    footerText:"أدوات مجانية عبر المتصفح للبحث والقرارات اليومية.",
+    updatedLabel:"آخر تحديث:",regionUnknown:"غير معروف",
+    invalidAmount:"يرجى إدخال مبلغ صحيح أكبر من صفر.",
+    emptyChart:"اختر أزمة لعرض المقارنة.",
+    currencySuffix:"دولار",
+    crisisPrefix:"الأزمة:",
+    performance:"المؤشر التقديري",
+    savedAlert:"تم مسح المقارنات المحفوظة."
+  }
+};
+
+let currentLanguage = "en";
+let savedIds = [];
+
+const STORAGE_KEY = "adawat_idea15_saved_v1";
+
+const $ = id => document.getElementById(id);
+
+function t(key) {
+  return translations[currentLanguage][key] || key;
+}
+
+function formatNumber(value, decimals = 0) {
+  return new Intl.NumberFormat(currentLanguage === "ar" ? "ar-EG" : "en-US", {
+    maximumFractionDigits:decimals,
+    minimumFractionDigits:decimals
+  }).format(value);
+}
+
+function formatMoney(value) {
+  return "$" + formatNumber(value,2);
+}
+
+function getCountry(item) {
+  return currentLanguage === "ar" ? item.ar : item.country;
+}
+
+function getRegion(item) {
+  const map = {
+    "Europe":"europe",
+    "South America":"southAmerica",
+    "Middle East":"middleEast",
+    "Africa":"africa",
+    "Asia":"asia"
+  };
+  return t(map[item.region] || "regionUnknown");
+}
+
+function getSaved() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data.filter(id => crises.some(c => c.id === id)) : [];
+  } catch(e) {
+    return [];
+  }
+}
+
+function persistSaved() {
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(savedIds));
+  } catch(e) {
+    // The tool continues working for the current session if storage is unavailable.
+  }
+}
+
+function updateStats() {
+  $("statCount").textContent = crises.length;
+  $("countryCount").textContent = new Set(crises.map(c => c.country)).size;
+  const peak = Math.max(...crises.map(c => c.inflation));
+  $("peakInflation").textContent = peak >= 1e12
+    ? formatNumber(peak/1e12,1) + "T%"
+    : peak >= 1e6
+      ? formatNumber(peak/1e6,1) + "M%"
+      : formatNumber(peak) + "%";
+  $("savedCount").textContent = savedIds.length;
+}
+
+function renderTable() {
+  const search = $("searchInput").value.trim().toLowerCase();
+  const region = $("regionFilter").value;
+  const sort = $("sortFilter").value;
+
+  let results = crises.filter(c => {
+    const matchesSearch = [
+      c.country,c.ar,c.currency,c.period,c.region
+    ].join(" ").toLowerCase().includes(search);
+
+    return matchesSearch && (region === "all" || c.region === region);
+  });
+
+  if(sort === "inflation") results.sort((a,b) => b.inflation-a.inflation);
+  if(sort === "year") results.sort((a,b) => b.year-a.year);
+  if(sort === "name") results.sort((a,b) => a.country.localeCompare(b.country));
+
+  $("crisisTable").innerHTML = "";
+
+  results.forEach(c => {
+    const tr = document.createElement("tr");
+
+    const country = document.createElement("td");
+    country.innerHTML = '<div class="country"></div><div class="period"></div>';
+    country.children[0].textContent = getCountry(c);
+    country.children[1].textContent = getRegion(c);
+    tr.appendChild(country);
+
+    const period = document.createElement("td");
+    period.textContent = c.period;
+    tr.appendChild(period);
+
+    const inflation = document.createElement("td");
+    inflation.className = "inflation";
+    inflation.textContent = formatNumber(c.inflation) + "%";
+    tr.appendChild(inflation);
+
+    const currency = document.createElement("td");
+    currency.textContent = c.currency;
+    tr.appendChild(currency);
+
+    const gold = document.createElement("td");
+    gold.className = c.gold >= 100 ? "positive" : "negative";
+    gold.textContent = "+" + (c.gold-100) + "%";
+    tr.appendChild(gold);
+
+    const property = document.createElement("td");
+    property.className = c.property >= 100 ? "positive" : "negative";
+    property.textContent = (c.property >= 100 ? "+" : "") + (c.property-100) + "%";
+    tr.appendChild(property);
+
+    const action = document.createElement("td");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "save-btn" + (savedIds.includes(c.id) ? " saved" : "");
+    btn.textContent = savedIds.includes(c.id) ? "✓ " + t("saved") : "+ " + t("save");
+    btn.addEventListener("click",() => toggleSaved(c.id));
+    action.appendChild(btn);
+    tr.appendChild(action);
+
+    $("crisisTable").appendChild(tr);
+  });
+
+  $("emptyMessage").hidden = results.length !== 0;
+}
+
+function toggleSaved(id) {
+  if(savedIds.includes(id)) {
+    savedIds = savedIds.filter(x => x !== id);
+  } else {
+    savedIds.push(id);
+  }
+  persistSaved();
+  renderTable();
+  renderSaved();
+  updateStats();
+}
+
+function removeSaved(id) {
+  savedIds = savedIds.filter(x => x !== id);
+  persistSaved();
+  renderTable();
+  renderSaved();
+  updateStats();
+}
+
+function renderSaved() {
+  const list = $("savedList");
+  list.innerHTML = "";
+
+  if(savedIds.length === 0) {
+    const empty = document.createElement("span");
+    empty.className = "result-note";
+    empty.textContent = t("nothingSaved");
+    list.appendChild(empty);
+    return;
+  }
+
+  savedIds.forEach(id => {
+    const item = crises.find(c => c.id === id);
+    if(!item) return;
+
+    const chip = document.createElement("div");
+    chip.className = "saved-chip";
+
+    const name = document.createElement("span");
+    name.textContent = getCountry(item) + " (" + item.period + ")";
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-btn";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label",t("remove"));
+    remove.addEventListener("click",() => removeSaved(id));
+
+    chip.append(name,remove);
+    list.appendChild(chip);
+  });
+}
+
+function populateCrisisSelect() {
+  const select = $("crisisSelect");
+  const previous = Number(select.value);
+  select.innerHTML = "";
+
+  crises.forEach(c => {
+    const option = document.createElement("option");
+    option.value = c.id;
+    option.textContent = getCountry(c) + " — " + c.period;
+    select.appendChild(option);
+  });
+
+  if(crises.some(c => c.id === previous)) select.value = previous;
+}
+
+function calculate() {
+  const id = Number($("crisisSelect").value);
+  const item = crises.find(c => c.id === id);
+  const amount = Number($("amountInput").value);
+  const asset = $("assetSelect").value;
+
+  if(!Number.isFinite(amount) || amount <= 0 || amount > 1e9) {
+    $("resultAmount").textContent = "—";
+    $("resultChange").textContent = t("invalidAmount");
+    $("resultChange").className = "negative";
+    return;
+  }
+
+  const multiplier = item[asset] / 100;
+  const value = amount * multiplier;
+  const change = item[asset] - 100;
+
+  $("resultAmount").textContent = formatMoney(value);
+  $("resultChange").textContent = (change >= 0 ? "+" : "") + formatNumber(change,1) + "%";
+  $("resultChange").className = change >= 0 ? "positive" : "negative";
+  $("resultDescription").textContent = t("crisisPrefix") + " " + getCountry(item) + " (" + item.period + ")";
+
+  $("cashValue").textContent = formatMoney(amount*item.cash/100);
+  $("goldValue").textContent = formatMoney(amount*item.gold/100);
+  $("propertyValue").textContent = formatMoney(amount*item.property/100);
+
+  renderChart(item);
+}
+
+function renderChart(item) {
+  const chart = $("performanceChart");
+  chart.innerHTML = "";
+
+  const series = [
+    {name:t("cashAsset"),value:item.cash,type:"cash"},
+    {name:t("goldAsset"),value:item.gold,type:"gold"},
+    {name:t("propertyAsset"),value:item.property,type:"property"}
+  ];
+
+  const max = Math.max(200,...series.map(x => x.value));
+
+  series.forEach(s => {
+    const col = document.createElement("div");
+    col.className = "chart-column";
+
+    const value = document.createElement("div");
+    value.className = "chart-value";
+    value.textContent = formatNumber(s.value);
+
+    const bar = document.createElement("div");
+    bar.className = "chart-bar " + s.type;
+    bar.style.height = Math.max(4,(s.value/max)*115) + "px";
+    bar.title = s.name + ": " + s.value;
+
+    const label = document.createElement("div");
+    label.className = "chart-label";
+    label.textContent = s.name;
+
+    col.append(value,bar,label);
+    chart.appendChild(col);
+  });
+}
+
+function applyLanguage() {
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+  $("languageToggle").textContent = currentLanguage === "en" ? "العربية" : "English";
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if(translations[currentLanguage][key] !== undefined) {
+      el.textContent = t(key);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+
+  document.title = currentLanguage === "en"
+    ? "Historical Inflation Archive & Savings Comparison | Adawat"
+    : "أرشيف التضخم التاريخي ومقارنة المدخرات | Adawat";
+
+  populateCrisisSelect();
+  updateStats();
+  renderTable();
+  renderSaved();
+  calculate();
+}
+
+function initialize() {
+  savedIds = getSaved();
+
+  updateStats();
+  populateCrisisSelect();
+  renderTable();
+  renderSaved();
+  calculate();
+
+  $("searchInput").addEventListener("input",renderTable);
+  $("regionFilter").addEventListener("change",renderTable);
+  $("sortFilter").addEventListener("change",renderTable);
+
+  $("crisisSelect").addEventListener("change",calculate);
+  $("assetSelect").addEventListener("change",calculate);
+
+  $("calculateButton").addEventListener("click",calculate);
+  $("amountInput").addEventListener("input",calculate);
+
+  $("languageToggle").addEventListener("click",() => {
+    currentLanguage = currentLanguage === "en" ? "ar" : "en";
+    applyLanguage();
+  });
+
+  $("clearSaved").addEventListener("click",() => {
+    if(savedIds.length === 0) return;
+    savedIds = [];
+    persistSaved();
+    renderTable();
+    renderSaved();
+    updateStats();
+  });
+
+  $("currentYear").textContent = new Date().getFullYear();
+
+  const date = new Date("2026-12-11T00:00:00");
+  $("lastUpdated").textContent = new Intl.DateTimeFormat(
+    currentLanguage === "ar" ? "ar-EG" : "en-US",
+    {year:"numeric",month:"long",day:"numeric"}
+  ).format(date);
+}
+
+initialize();
+</script>
+
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

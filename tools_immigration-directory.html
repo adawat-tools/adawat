@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Official Immigration &amp; Visa Directory - offline, dated government links</title>
+<!--
+  Offline directory. No network requests at runtime: no scripts, fonts, images, CSS or
+  data are loaded from anywhere. Links open only when the reader clicks them.
+  Localization seam: lang/dir on the root; dynamic strings in the L object; static strings
+  in the markup. No personal data is requested, scored or stored.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
+    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
+    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1120px;margin-inline:auto;padding:20px}
+  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
+  header.top .wrap{padding-block:16px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
+  section.card > h2{font-size:15px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
+  .banner strong{color:var(--warn)}
+  .banner.bad{border-color:#efb6b9;background:var(--bad-bg);color:var(--bad)}
+  .banner.bad strong{color:var(--bad)}
+  .banner.info{border-color:#c6d6f5;background:#eef4ff;color:#20468c}
+  .banner.info strong{color:#20468c}
+  .banner ul{margin:8px 0 0;padding-inline-start:18px}
+  .banner li{margin-block:3px}
+  input,select,button,textarea{font:inherit;color:inherit}
+  input[type=text],input[type=search],select,textarea{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
+  button:hover{background:#f3f5f8}
+  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .fld{flex:1 1 200px;min-width:150px}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+  .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .list{display:grid;gap:10px}
+  .item{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fff}
+  .item .hd{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:baseline}
+  .item h3{font-size:14.5px;margin:0}
+  .item .meta{color:var(--muted);font-size:12.5px;margin-block-start:3px}
+  .item a{color:var(--accent);word-break:break-all;font-size:13px}
+  .tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;background:#eef1f4;color:var(--muted);margin-inline-end:5px}
+  .tag.asylum{background:#fdeced;color:var(--bad)}
+  .tag.family{background:#eef4ff;color:#20468c}
+  .tag.work{background:var(--ok-bg);color:var(--ok)}
+  .tag.general{background:#eef1f4;color:var(--muted)}
+  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+  .note{margin-block-start:8px;display:none}
+  .note.open{display:block}
+  .count{color:var(--muted);font-size:13px;margin-block:8px}
+  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
+  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} }
+</style>
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/immigration-directory.html">
+<link rel="alternate" hreflang="en" href="https://adawat-tools.github.io/adawat/tools/immigration-directory.html">
+<link rel="alternate" hreflang="ar" href="https://adawat-tools.github.io/adawat/calculators/immigration-directory.html">
+<link rel="alternate" hreflang="x-default" href="https://adawat-tools.github.io/adawat/tools/immigration-directory.html">
+<meta name="description" content="Directory of official government pages on asylum, family reunification and work visas, each with the date it was checked. Runs offline.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Official Immigration & Visa Directory","description":"Directory of official government pages on asylum, family reunification and work visas, each with the date it was checked.","url":"https://adawat-tools.github.io/adawat/tools/immigration-directory.html","applicationCategory":"ReferenceApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"publisher":{"@type":"Organization","name":"Adawat","url":"https://adawat-tools.github.io/adawat/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Official Immigration &amp; Visa Directory</h1>
+    <p class="sub">Government pages on asylum, family reunification and work visas. Every row carries its domain and the date I opened it.</p>
+    <p class="sub"><a href="../calculators/immigration-directory.html" hreflang="ar" lang="ar">النسخة العربية</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="banner bad" role="note">
+    <strong>This is a directory, not an assessment.</strong> It does not decide or predict whether anyone qualifies for anything.
+    There is no scoring, no eligibility quiz and no ranking of countries or routes. Immigration rules change without notice and differ by
+    nationality, purpose and personal circumstances, so the only thing that counts is what the government page itself says today.
+    For advice about a specific case, talk to a licensed adviser or the government office itself.
+  </div>
+
+  <div class="banner info">
+    <strong>How the links were checked.</strong> I opened every link below on 2026-12-11 and confirmed the page loaded and covered the subject
+    in the row. That is a check of the link, not of the rules: nothing here is kept up to date automatically, because this page has no network access.
+    Only government domains are listed. No accounts, no forms, no personal details are collected here.
+  </div>
+
+  <section class="card">
+    <h2>Find a page</h2>
+    <div class="row">
+      <div class="fld" style="flex:2 1 260px">
+        <label class="f" for="q">Search</label>
+        <input id="q" type="search" placeholder="Country, topic or page name (e.g. Canada family, asylum, work permit)">
+      </div>
+      <div class="fld" style="flex:0 1 220px">
+        <label class="f" for="country">Country or region</label>
+        <select id="country"><option value="">All</option></select>
+      </div>
+      <div class="fld" style="flex:0 1 auto">
+        <button id="btnClear" type="button">Clear filters</button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Topic filter"></div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>Your notes and links you have read</h2>
+    <p class="hint">Notes stay in this tab's memory only. They are not saved to disk, not stored in the browser and not sent anywhere. Closing the tab clears them, so export before you close if you want to keep them.</p>
+    <div id="noteList"><div class="empty">No notes yet. Use "Add a note" on any row above.</div></div>
+    <div class="toolbar no-print">
+      <button id="btnExport" type="button">Export notes to a file</button>
+      <button id="btnPrint" type="button">Print / save as PDF</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What this page will not do</h2>
+    <ul class="hint" style="padding-inline-start:18px">
+      <li>It will not tell you whether you or anyone else qualifies for a visa, asylum or family reunification.</li>
+      <li>It will not score, rank or predict an outcome, and it holds no processing times or quotas of its own.</li>
+      <li>It will not fill in or submit a government form, and it does not contact any office.</li>
+      <li>It does not translate anything: the official page is in the language the government published it in.</li>
+      <li>It is not a complete list. Countries add and retire pages, and a page that loads today can move tomorrow.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>FAQ</h2>
+    <p class="hint"><strong>Is this legal advice?</strong><br>No. It is a list of government pages with the date each one was opened. It does not assess eligibility, score or predict outcomes. For a specific case, speak to a licensed adviser or the government office itself.</p>
+    <p class="hint"><strong>Does it work offline?</strong><br>Yes. There is no network access at runtime. Links open only when you click them, and your notes stay in this tab's memory and disappear when you close it, so export them first if you want to keep them.</p>
+    <p class="hint"><strong>Why only government domains?</strong><br>Because the official wording is the only thing that counts. Rules change without notice and differ by nationality, purpose and personal circumstances.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Runs entirely in this browser tab. No network requests, no analytics, no accounts, no fees. Links open only when you click them.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var L = {
+    checked: "checked",
+    addNote: "Add a note",
+    hideNote: "Hide note",
+    notePh: "What you read, what it said, what you still need to confirm",
+    removeNote: "Remove note",
+    noResults: "No page matches those filters.",
+    shown: "pages shown",
+    noteSaved: "Note kept in this tab",
+    topicAll: "All topics",
+    topicAsylum: "Asylum and refugees",
+    topicFamily: "Family reunification",
+    topicWork: "Work visas",
+    topicGeneral: "General visa information",
+    noteHeader: "Your notes",
+    nothing: "No notes yet."
+  };
+
+  /* Directory. Each entry: country, topic, page label (my description of the page's subject),
+     domain, url. All were opened on CHECKED. */
+  var CHECKED = "2026-12-11";
+  var DATA = [
+    { country:"United Kingdom", topic:"general", label:"Index of visa and immigration pages", domain:"gov.uk", url:"https://www.gov.uk/browse/visas-immigration" },
+    { country:"United Kingdom", topic:"family", label:"Family visas: joining or staying with family", domain:"gov.uk", url:"https://www.gov.uk/uk-family-visa" },
+    { country:"United Kingdom", topic:"work", label:"Skilled Worker visa", domain:"gov.uk", url:"https://www.gov.uk/skilled-worker-visa" },
+    { country:"United Kingdom", topic:"asylum", label:"How to claim asylum in the UK", domain:"gov.uk", url:"https://www.gov.uk/claim-asylum" },
+    { country:"Canada", topic:"general", label:"Immigration, Refugees and Citizenship Canada - main site", domain:"canada.ca", url:"https://www.canada.ca/en/immigration-refugees-citizenship.html" },
+    { country:"Canada", topic:"family", label:"Sponsor your family members to immigrate to Canada", domain:"canada.ca", url:"https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship.html" },
+    { country:"Canada", topic:"work", label:"Work in Canada", domain:"canada.ca", url:"https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html" },
+    { country:"Canada", topic:"asylum", label:"Refugees and asylum in Canada", domain:"canada.ca", url:"https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees.html" },
+    { country:"United States", topic:"family", label:"Family-based immigration petitions (USCIS)", domain:"uscis.gov", url:"https://www.uscis.gov/family" },
+    { country:"United States", topic:"asylum", label:"Asylum in the United States (USCIS)", domain:"uscis.gov", url:"https://www.uscis.gov/humanitarian/refugees-and-asylum/asylum" },
+    { country:"United States", topic:"general", label:"US visas: categories and how to apply (State Department)", domain:"travel.state.gov", url:"https://travel.state.gov/content/travel/en/us-visas.html" },
+    { country:"Australia", topic:"general", label:"Visa list: every Australian visa by name", domain:"immi.homeaffairs.gov.au", url:"https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing" },
+    { country:"Australia", topic:"asylum", label:"Refugee and humanitarian program", domain:"immi.homeaffairs.gov.au", url:"https://immi.homeaffairs.gov.au/what-we-do/refugee-and-humanitarian-program" },
+    { country:"Germany", topic:"work", label:"Working and living in Germany for skilled workers", domain:"make-it-in-germany.com", url:"https://www.make-it-in-germany.com/en/" },
+    { country:"Netherlands", topic:"general", label:"Immigration and naturalisation service: residence and visas", domain:"ind.nl", url:"https://ind.nl/en" },
+    { country:"European Union", topic:"general", label:"EU migration and asylum policy overview and country pages", domain:"home-affairs.ec.europa.eu", url:"https://home-affairs.ec.europa.eu/policies/migration-and-asylum_en" },
+    { country:"Sweden", topic:"general", label:"Swedish Migration Agency: permits, asylum, citizenship", domain:"migrationsverket.se", url:"https://www.migrationsverket.se/en" },
+    { country:"Norway", topic:"general", label:"Immigration to Norway: visas and permits", domain:"udi.no", url:"https://www.udi.no/en/" },
+    { country:"Denmark", topic:"general", label:"New to Denmark: residence permits and asylum", domain:"nyidanmark.dk", url:"https://www.nyidanmark.dk/en-GB" },
+    { country:"Ireland", topic:"general", label:"Irish Immigration Service: visas and permission to remain", domain:"irishimmigration.ie", url:"https://www.irishimmigration.ie/" },
+    { country:"New Zealand", topic:"general", label:"Immigration New Zealand: visas, work, family, refugees", domain:"immigration.govt.nz", url:"https://www.immigration.govt.nz/" },
+    { country:"France", topic:"general", label:"France-Visas: official visa application portal", domain:"france-visas.gouv.fr", url:"https://france-visas.gouv.fr/en/" },
+    { country:"France", topic:"asylum", label:"OFPRA: French office for the protection of refugees", domain:"ofpra.gouv.fr", url:"https://www.ofpra.gouv.fr/" },
+    { country:"Poland", topic:"general", label:"Office for Foreigners: permits, asylum, returns", domain:"gov.pl", url:"https://www.gov.pl/web/udsc-en" },
+    { country:"Portugal", topic:"general", label:"AIMA: integration, migration and asylum agency", domain:"aima.gov.pt", url:"https://aima.gov.pt/en" },
+    { country:"United Arab Emirates", topic:"general", label:"Visa and Emirates ID services on the UAE government portal", domain:"u.ae", url:"https://u.ae/en/information-and-services/visa-and-emirates-id" }
+  ];
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
+    });
+  };
+
+  var state = { topic: "", q: "", country: "" };
+  var notes = {};           /* url -> note text, memory only */
+
+  function topicName(t){
+    return t === "asylum" ? L.topicAsylum : t === "family" ? L.topicFamily : t === "work" ? L.topicWork : L.topicGeneral;
+  }
+
+  function buildFilters(){
+    var countries = [];
+    DATA.forEach(function(d){ if(countries.indexOf(d.country) < 0) countries.push(d.country); });
+    countries.sort();
+    $("#country").innerHTML = '<option value="">All</option>' + countries.map(function(c){
+      return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
+    }).join("");
+    var topics = [ ["", L.topicAll], ["asylum", L.topicAsylum], ["family", L.topicFamily], ["work", L.topicWork], ["general", L.topicGeneral] ];
+    $("#chips").innerHTML = topics.map(function(t){
+      return '<button class="chip" type="button" data-topic="' + esc(t[0]) + '" aria-pressed="' + (state.topic === t[0]) + '">' + esc(t[1]) + "</button>";
+    }).join("");
+  }
+
+  function matches(d){
+    if(state.topic && d.topic !== state.topic) return false;
+    if(state.country && d.country !== state.country) return false;
+    if(state.q){
+      var hay = (d.country + " " + d.label + " " + d.domain + " " + topicName(d.topic)).toLowerCase();
+      if(hay.indexOf(state.q) < 0) return false;
+    }
+    return true;
+  }
+
+  function renderList(){
+    var rows = DATA.filter(matches);
+    $("#count").textContent = rows.length + " " + L.shown + " (of " + DATA.length + ")";
+    if(!rows.length){ $("#list").innerHTML = '<div class="empty">' + esc(L.noResults) + "</div>"; return; }
+    $("#list").innerHTML = rows.map(function(d, i){
+      var key = d.url;
+      var hasNote = !!notes[key];
+      return '<div class="item" data-url="' + esc(key) + '">' +
+        '<div class="hd"><h3>' + esc(d.country) + " &middot; " + esc(d.label) + '</h3>' +
+        '<span class="tag ' + esc(d.topic) + '">' + esc(topicName(d.topic)) + "</span></div>" +
+        '<div class="meta">' + esc(d.domain) + " &middot; " + esc(L.checked) + " " + esc(CHECKED) + '</div>' +
+        '<a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.url) + "</a>" +
+        '<div style="margin-block-start:8px"><button class="tiny" type="button" data-toggle="' + esc(key) + '">' + esc(hasNote ? L.hideNote : L.addNote) + "</button></div>" +
+        '<div class="note' + (hasNote ? " open" : "") + '" id="n-' + i + '">' +
+          '<textarea rows="2" placeholder="' + esc(L.notePh) + '" data-note="' + esc(key) + '">' + esc(notes[key] || "") + "</textarea>" +
+        "</div></div>";
+    }).join("");
+  }
+
+  function renderNotes(){
+    var keys = Object.keys(notes).filter(function(k){ return (notes[k] || "").trim(); });
+    if(!keys.length){ $("#noteList").innerHTML = '<div class="empty">' + esc(L.nothing) + " Use \"Add a note\" on any row above.</div>"; return; }
+    $("#noteList").innerHTML = keys.map(function(k){
+      var d = DATA.find(function(x){ return x.url === k; });
+      return '<div class="item"><div class="hd"><h3>' + esc(d ? d.country + " - " + d.label : k) + '</h3><button class="tiny" type="button" data-rmnote="' + esc(k) + '">Remove</button></div>' +
+        '<div class="meta">' + esc(k) + "</div><p style=\"margin:6px 0 0\">" + esc(notes[k]) + "</p></div>";
+    }).join("");
+  }
+
+  function render(){ renderList(); renderNotes(); }
+
+  $("#q").addEventListener("input", function(){ state.q = this.value.trim().toLowerCase(); renderList(); });
+  $("#country").addEventListener("change", function(){ state.country = this.value; renderList(); });
+  $("#chips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-topic]");
+    if(!b) return;
+    state.topic = b.getAttribute("data-topic");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-topic]"), function(c){
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-topic") === state.topic));
+    });
+    renderList();
+  });
+  $("#btnClear").addEventListener("click", function(){
+    state = { topic:"", q:"", country:"" };
+    $("#q").value = ""; $("#country").value = "";
+    buildFilters(); renderList();
+  });
+
+  $("#list").addEventListener("click", function(e){
+    var t = e.target.closest("[data-toggle]");
+    if(t){
+      var box = t.parentElement.parentElement.querySelector(".note");
+      box.classList.toggle("open");
+      t.textContent = box.classList.contains("open") ? L.hideNote : L.addNote;
+      return;
+    }
+  });
+  $("#list").addEventListener("input", function(e){
+    var t = e.target;
+    if(!t.getAttribute || !t.getAttribute("data-note")) return;
+    notes[t.getAttribute("data-note")] = t.value;
+    renderNotes();
+  });
+  $("#noteList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-rmnote]");
+    if(!b) return;
+    delete notes[b.getAttribute("data-rmnote")];
+    render();
+  });
+
+  $("#btnExport").addEventListener("click", function(){
+    var payload = {
+      tool: "immigration-directory",
+      exported_at: new Date().toISOString(),
+      directory_checked: CHECKED,
+      notes: Object.keys(notes).filter(function(k){ return (notes[k] || "").trim(); }).map(function(k){
+        var d = DATA.find(function(x){ return x.url === k; });
+        return { url: k, country: d ? d.country : "", page: d ? d.label : "", note: notes[k] };
+      })
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "immigration-notes-" + CHECKED + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $("#btnPrint").addEventListener("click", function(){ window.print(); });
+
+  buildFilters();
+  render();
+})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

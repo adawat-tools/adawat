@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قايمة فحص قبل الشحن — حاسبات</title>
+<meta name="description" content="قايمة أسئلة جاهزة قبل شحن أو استيراد أي حاجة، على حسب نوع الشحنة.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/calculators/ship-checklist.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صندوق الأدوات">
+<meta property="og:title" content="قايمة فحص قبل الشحن — حاسبات">
+<meta property="og:description" content="قايمة أسئلة جاهزة قبل شحن أو استيراد أي حاجة، على حسب نوع الشحنة.">
+<meta property="og:url" content="https://adawat-tools.github.io/adawat/calculators/ship-checklist.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "قايمة فحص قبل الشحن", "description": "قايمة أسئلة جاهزة قبل شحن أو استيراد أي حاجة، على حسب نوع الشحنة.", "url": "https://adawat-tools.github.io/adawat/calculators/ship-checklist.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@type": "Organization", "name": "صندوق الأدوات", "url": "https://adawat-tools.github.io/adawat/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / قايمة فحص قبل الشحن</div>
+  <h1>قايمة فحص قبل الشحن</h1>
+</header>
+<main>
+<div class="card">
+<p class="hint">اختار نوع الشحنة وبلد الشحن والقيمة، والأداة تجمّعلك كل النقاط اللي لازم تراجعها قبل ما تدفع لشركة الشحن.</p>
+<div class="grid">
+<div><label>نوع الشحنة</label><select id="kind">
+<option value="personal">أغراض شخصية</option>
+<option value="resell">بضاعة للبيع</option>
+<option value="samples">عينات</option>
+<option value="digital">جهاز إلكتروني</option>
+</select></div>
+<div><label>بلد الشحن</label><input id="from" type="text" value="الصين"></div>
+<div><label>قيمة الشحنة (جنيه)</label><input id="val" type="number" value="10000" min="0"></div>
+</div>
+<div class="out" id="o"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>أدوات قريبة</h2>
+<ul class="hub"><li><a href="price-discount.html"><b>سعر البيع والخصم</b><span>حاسبة تحدد السعر قبل الخصم اللي يحافظ على هامش ربحك، وأقصى خصم ممكن من غير خسارة.</span></a></li>
+<li><a href="volumetric-weight.html"><b>الوزن الحجمي للشحن</b><span>حاسبة الوزن الحجمي للكرتونة والوزن اللي شركة الشحن هتحاسبك عليه، وتكلفة تقديرية.</span></a></li>
+<li><a href="installments-vs-cash.html"><b>التقسيط مقابل الكاش</b><span>حاسبة تكلفة التقسيط: الإجمالي المدفوع، الزيادة عن الكاش، والنسبة السنوية التقريبية.</span></a></li></ul>
+</div>
+<p class="note">دي قايمة تنظيمية مش نص قانوني. قواعد الشحن والجمارك بتختلف بحسب البلد ونوع السلعة وشركة الشحن، والمرجع النهائي هو شركة الشحن والمخلص الجمركي.</p>
+</main>
+<footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
+const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+const BASE=[
+ "فاتورة تجارية بالبنود والأسعار، ومطابقة للقيمة اللي هتتصرح بيها.",
+ "بوليصة شحن أو رقم تتبع، واسم المرسل والمستلم زي ما هما في الأوراق.",
+ "وصف دقيق للسلعة: المادة، الاستخدام، الموديل، وبلد الصنع.",
+ "الوزن الحقيقي والوزن الحجمي، ومقارنة سعر الشحن بين اتنين على الأقل.",
+ "تأمين على الشحنة لو قيمتها تستاهل، وسؤال شركة الشحن عن حد التعويض.",
+ "مراجعة قايمة الممنوعات والمقيّدات على موقع شركة الشحن نفسها قبل الدفع.",
+ "الاحتفاظ بنسخة إلكترونية من كل ورقة في فولدر واحد."
+];
+const BY={personal:[
+  "لو فيه أدوية أو مستحضرات تجميل: شوف شرط الشحن والكمية المسموحة قبل ما تشتري.",
+  "لو فيه أجهزة فيها بطاريات: بطاريات الليثيوم لها شروط تعبئة ونقل خاصة.",
+  "حدد إن الشحنة شخصية وليست تجارية في الوصف، واطلب ده مكتوب في الفاتورة."
+],resell:[
+  "حساب سعر البيع بعد الجمارك والضريبة والمصاريف، مش على سعر الشراء بس.",
+  "شوف إن كان نشاطك محتاج سجل تجاري أو بطاقة ضريبية للاستيراد باسمك.",
+  "اعرف هل الصنف له جهة موافقة قبل الإفراج (صحة، اتصالات، هيئة مواصفات).",
+  "خطة لتخزين الكمية، وتكلفة التخزين في السعر."
+],samples:[
+  "اتفاق مكتوب إن العينات مش للبيع، ووصف واضح على الفاتورة.",
+  "الكمية صغيرة بجد، لأن الكميات الكبيرة بتتعامل كشحنة تجارية.",
+  "سؤال المخلص عن إعفاء العينات إن وجد، وتوثيق الرد."
+],digital:[
+  "الموديل والرقم التسلسلي على الفاتورة، ومطابقته على الجهاز.",
+  "الفاتورة بتوضح إن الجهاز جديد ومش مستعمل.",
+  "شاحن مناسب للجهد المحلي أو محول، وتأكد من الضمان الدولي.",
+  "لو الجهاز فيه خدمات مدفوعة أو قفل شبكة، اسأل قبل الشراء."
+]};
+function calc(){
+  const k=$('kind').value, from=$('from').value||'—', val=+$('val').value||0;
+  const list=BASE.concat(BY[k]||[]);
+  $('o').innerHTML=`<div>شحنة من ${from} بقيمة ${nf(val)} جنيه</div>
+   <div class="big">${nf(list.length)} نقطة</div>
+   <div style="margin-top:6px">راجعها كلها قبل الدفع، واللي مش فاهمه اسأل عليه المخلص أو شركة الشحن.</div>
+   <table><tr><th>#</th><th>النقطة</th></tr>
+   ${list.map((t,i)=>`<tr><td>${nf(i+1)}</td><td>${t}</td></tr>`).join('')}
+   </table>`;
+}
+['kind','from','val'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>

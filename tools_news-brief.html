@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>60-second audio brief of the latest headlines — Adawat</title>
+<meta name="description" content="Turn the latest price and supply headlines into a spoken brief in under a minute, using your browser's own voice. No server, no API key, no account.">
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/news-brief.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text y='70' x='50' font-size='54' text-anchor='middle' fill='white'>T</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does the audio come from?","acceptedAnswer":{"@type":"Answer","text":"From the speech engine built into your browser. Nothing is uploaded and no audio file is created."}},{"@type":"Question","name":"Why does the voice sound robotic or wrong?","acceptedAnswer":{"@type":"Answer","text":"If your device has no voice for the page language, the browser falls back to another one. Use the copy button and read the text instead."}},{"@type":"Question","name":"Is the summary written by AI?","acceptedAnswer":{"@type":"Answer","text":"No. It is a straight read of the headlines in the data file, with an optional one-line excerpt, plus a fixed opening and closing line."}},{"@type":"Question","name":"Can I use it offline?","acceptedAnswer":{"@type":"Answer","text":"The speech runs locally, but the headlines need one request to load the data file first."}},{"@type":"Question","name":"Does it work on phones?","acceptedAnswer":{"@type":"Answer","text":"Yes on modern mobile browsers, though some phones stop speech when the screen locks."}}]}</script>
+</head>
+<body data-title-ar="ملخص صوتي ٦٠ ثانية — صندوق الأدوات" data-title-en="60-second audio brief — Adawat">
+<header class="site"><div class="wrap"><div class="brand"><span class="dot"></span> <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div><nav><a href="../index.html" data-ar="كل الأدوات" data-en="All tools">All tools</a> · <span class="langsw"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></span></nav></div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">→ <span data-ar="كل الأدوات" data-en="All tools">All tools</span></a>
+  <h1 data-ar="ملخص صوتي ٦٠ ثانية" data-en="60-second audio brief">60-second audio brief</h1>
+  <p class="lead" data-ar="بيجيب آخر العناوين من بيانات مرصد الأزمات، يلخّصها في نص قصير، ويقراه عليك بصوت المتصفح — من غير أي سيرفر ولا مفتاح API ولا حساب." data-en="Pulls the latest headlines from the crisis-watch data, turns them into a short script and reads it aloud with your browser's own voice. No server, no API key, no account.">Pulls the latest headlines and reads them aloud with your browser's voice.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field sm"><label for="count" data-ar="عدد العناوين" data-en="Headlines">Headlines</label><select id="count"><option>5</option><option selected>8</option><option>12</option></select></div>
+      <div class="field sm"><label for="rate" data-ar="السرعة" data-en="Speed">Speed</label><select id="rate"><option value="0.85" data-ar="هادية" data-en="Slow">Slow</option><option value="1" selected data-ar="عادية" data-en="Normal">Normal</option><option value="1.2" data-ar="سريعة" data-en="Fast">Fast</option><option value="1.4" data-ar="سريعة جداً" data-en="Fastest">Fastest</option></select></div>
+      <div class="field sm"><label for="withDesc" data-ar="التفاصيل" data-en="Detail">Detail</label><select id="withDesc"><option value="0" selected data-ar="العناوين بس" data-en="Headlines only">Headlines only</option><option value="1" data-ar="مع سطر شرح" data-en="With one line">With one line</option></select></div>
+      <button id="build" data-ar="جهّز الملخص" data-en="Build the brief">Build the brief</button>
+      <button id="play" class="ghost" disabled data-ar="شغّل الصوت" data-en="Play">Play</button>
+      <button id="pause" class="ghost" disabled data-ar="إيقاف مؤقت" data-en="Pause">Pause</button>
+      <button id="stop" class="ghost" disabled data-ar="إيقاف" data-en="Stop">Stop</button>
+      <button id="copy" class="ghost" disabled data-ar="انسخ النص" data-en="Copy text">Copy text</button>
+    </div>
+    <div class="stat" id="stats"></div>
+    <p class="mini" id="voiceNote"></p>
+  </div>
+
+  <div class="panel"><label data-ar="النص اللي هيتقرا" data-en="The script">The script</label><div class="result" id="script" data-testid="script" data-ar="لسه ما اتجهّزش. اضغط «جهّز الملخص»." data-en="Not built yet. Press Build the brief.">Not built yet.</div></div>
+
+  <h2 data-ar="طريقة الاستخدام" data-en="How to use it">How to use it</h2>
+  <ol>
+    <li data-ar="اختار عدد العناوين والسرعة." data-en="Pick how many headlines and the speaking speed.">Pick the number of headlines and the speed.</li>
+    <li data-ar="دوس «جهّز الملخص» — النص بيتبني من بيانات اليوم." data-en="Press Build the brief — the script is built from today's data.">Press Build the brief.</li>
+    <li data-ar="دوس «شغّل الصوت» واتابع من غير ما تبص على الشاشة." data-en="Press Play and listen without watching the screen.">Press Play.</li>
+    <li data-ar="لو الصوت مش عاجبك، «انسخ النص» واقراه بنفسك." data-en="If the voice is not usable, copy the text and read it yourself.">Copy the text if the voice is unusable.</li>
+  </ol>
+
+  <h2 data-ar="مثال حقيقي" data-en="A worked example">A worked example</h2>
+  <p data-ar="٨ عناوين مع سطر شرح = حوالي ١٨٠ كلمة، يعني دقيقة تقريبًا بالسرعة العادية. الأداة بتقولك عدد الكلمات والمدة المتوقعة قبل ما تشغّل الصوت." data-en="Eight headlines with one line each comes to roughly 180 words, about a minute at normal speed. The page shows the word count and estimated duration before you play.">Eight headlines with one line each is about 180 words, roughly a minute.</p>
+
+  <h2 data-ar="أسئلة شائعة" data-en="FAQ">FAQ</h2>
+  <details><summary data-ar="الصوت جاي منين؟" data-en="Where does the audio come from?">Where does the audio come from?</summary><p data-ar="من محرك النطق المدمج في متصفحك. مفيش رفع ولا ملف صوتي بيتحفظ." data-en="From the speech engine built into your browser. Nothing is uploaded and no audio file is saved.">Your browser's speech engine.</p></details>
+  <details><summary data-ar="الصوت طالع غريب ليه؟" data-en="Why does the voice sound wrong?">Why does the voice sound wrong?</summary><p data-ar="لو مفيش صوت للغة الصفحة، المتصفح بيستخدم أقرب صوت متاح. استخدم «انسخ النص» بدل الصوت." data-en="If there is no voice for the page language, the browser falls back to another one. Use the copy button instead.">Because the browser falls back to another voice.</p></details>
+  <details><summary data-ar="الملخص مكتوب بالذكاء الاصطناعي؟" data-en="Is the summary written by AI?">Is the summary written by AI?</summary><p data-ar="لأ. قراءة مباشرة للعناوين مع سطر شرح اختياري وجملة بداية ونهاية ثابتة." data-en="No. It is a straight read of the headlines with an optional excerpt and a fixed opening and closing line.">No.</p></details>
+  <details><summary data-ar="بيشتغل من غير إنترنت؟" data-en="Does it work offline?">Does it work offline?</summary><p data-ar="الصوت محلي، بس العناوين محتاجة طلب واحد لتحميل ملف البيانات." data-en="The speech is local, but the headlines need one request to load the data file.">Speech yes, headlines no.</p></details>
+  <details><summary data-ar="بيشتغل على الموبايل؟" data-en="Does it work on phones?">Does it work on phones?</summary><p data-ar="أيوه على المتصفحات الحديثة، بس بعض الموبايلات بتوقف الصوت لما الشاشة تقفل." data-en="Yes on modern mobile browsers, though some phones stop speech when the screen locks.">Yes, mostly.</p></details>
+
+  <h2 data-ar="أدوات قريبة" data-en="Related tools">Related tools</h2>
+  <p><a href="crisis-watch.html" data-ar="مرصد الأزمات والإمداد" data-en="Prices and supply headlines">Prices and supply headlines</a> · <a href="news-audio.html" data-ar="خلاصة ٦٠ ثانية" data-en="60-second news digest">60-second news digest</a> · <a href="war-economy-jobs.html" data-ar="وظائف ومنح عن بُعد" data-en="Remote jobs and grants">Remote jobs and grants</a></p>
+
+  <div class="note" data-ar="الصوت من محرك النطق المدمج في المتصفح. الملخص تجميع لعناوين من خلاصات عامة، مش تحرير بشري ولا تأكيد لصحة الخبر." data-en="The audio comes from the browser's built-in speech engine. The brief is a collection of headlines from public feeds, not human editing and not verification of the stories.">A collection of headlines, not verification.</div>
+</main>
+<footer class="site"><div class="wrap"><a href="../about.html" data-ar="عن الموقع" data-en="About">About</a> · <a href="../privacy-policy.html" data-ar="سياسة الخصوصية" data-en="Privacy">Privacy</a> · <span data-ar="صندوق الأدوات" data-en="Adawat">Adawat</span></div></footer>
+<script>
+(function(){var K='adawat.lang';function lang(){try{var v=localStorage.getItem(K);if(v==='en'||v==='ar')return v;}catch(e){}return 'en';}
+function apply(l){document.documentElement.lang=l;document.documentElement.dir=(l==='en')?'ltr':'rtl';
+Array.prototype.forEach.call(document.querySelectorAll('[data-ar]'),function(el){var v=(l==='en')?el.getAttribute('data-en'):el.getAttribute('data-ar');if(v!==null)el.textContent=v;});
+var b=document.body;if(b.hasAttribute('data-title-ar'))document.title=(l==='en')?b.getAttribute('data-title-en'):b.getAttribute('data-title-ar');
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.classList.toggle('on',x.getAttribute('data-lang')===l);});
+try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}}
+window.ADW={lang:lang,apply:apply};
+document.addEventListener('DOMContentLoaded',function(){apply(lang());
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){try{localStorage.setItem(K,b.getAttribute('data-lang'));}catch(e){}apply(b.getAttribute('data-lang'));});});});})();
+(function(){
+var scriptEl=document.getElementById('script'),statsEl=document.getElementById('stats'),noteEl=document.getElementById('voiceNote');
+var btnBuild=document.getElementById('build'),btnPlay=document.getElementById('play'),btnPause=document.getElementById('pause'),
+btnStop=document.getElementById('stop'),btnCopy=document.getElementById('copy');
+var count=document.getElementById('count'),rate=document.getElementById('rate'),withDesc=document.getElementById('withDesc');
+var items=[],text='',voice=null;
+var synth=window.speechSynthesis||null;
+function EN(){return !window.ADW||window.ADW.lang()==='en';}
+function pickVoice(){if(!synth)return;var vs=synth.getVoices()||[];
+var want=EN()?'en':'ar';var cand=vs.filter(function(v){return new RegExp('^'+want,'i').test(v.lang);});
+voice=cand[0]||null;
+noteEl.textContent=voice?(EN()?'Voice: ':'الصوت: ')+voice.name+' ('+voice.lang+')':(synth?(EN()?'No voice for this language on this browser — the nearest one is used.':'مفيش صوت للغة دي على المتصفح — هيستخدم أقرب صوت.'):(EN()?'This browser has no speech support; use Copy text.':'المتصفح مش بيدعم النطق، استخدم «انسخ النص».'));
+if(!synth)btnPlay.disabled=true;}
+if(synth){pickVoice();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=pickVoice;}else pickVoice();
+function build(){fetch('crisis-data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+.then(function(j){items=(j.items||[]).slice(0,Number(count.value)||8);
+if(!items.length){scriptEl.textContent=EN()?'The data file is empty right now — the daily job fills it.':'ملف البيانات فاضي دلوقتي — التحديث اليومي هيملاه.';return;}
+var parts=[EN()?'Brief of the latest economic headlines.':'ملخص آخر الأخبار الاقتصادية.'];
+items.forEach(function(it,i){parts.push((i+1)+'. '+it.t+'.');if(withDesc.value==='1'&&it.x)parts.push(it.x);});
+parts.push(EN()?'End of the brief. Sources are listed on the headlines page.':'انتهى الملخص. المصادر مكتوبة في صفحة مرصد الأزمات.');
+text=parts.join(' ');scriptEl.textContent=text;
+var words=text.split(/\s+/).filter(Boolean).length;var secs=Math.round(words/2.6);
+statsEl.innerHTML='<span class="b"><b>'+items.length+'</b> '+(EN()?'headlines':'عنوان')+'</span><span class="b"><b>'+words+'</b> '+(EN()?'words':'كلمة')+'</span><span class="b"><b>~'+secs+'</b> '+(EN()?'sec':'ثانية')+'</span>';
+btnPlay.disabled=!synth;btnCopy.disabled=false;btnStop.disabled=false;})
+.catch(function(e){scriptEl.textContent=(EN()?'Could not read the data (':'مش قادر أقرا البيانات (')+e.message+').';});}
+function speak(){if(!synth||!text)return;synth.cancel();
+var u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:(EN()?'en-US':'ar-EG');u.rate=Number(rate.value)||1;
+u.onend=function(){btnPause.disabled=true;};u.onerror=function(){btnPause.disabled=true;};
+btnPause.disabled=false;synth.speak(u);}
+btnBuild.addEventListener('click',build);btnPlay.addEventListener('click',speak);
+btnPause.addEventListener('click',function(){if(!synth)return;if(synth.paused){synth.resume();btnPause.textContent=EN()?'Pause':'إيقاف مؤقت';}else{synth.pause();btnPause.textContent=EN()?'Resume':'استكمال';}});
+btnStop.addEventListener('click',function(){if(synth)synth.cancel();btnPause.disabled=true;btnPause.textContent=EN()?'Pause':'إيقاف مؤقت';});
+btnCopy.addEventListener('click',function(){navigator.clipboard.writeText(text).then(function(){btnCopy.textContent=EN()?'Copied':'اتنسخ';setTimeout(function(){btnCopy.textContent=EN()?'Copy text':'انسخ النص';},1500);},function(){btnCopy.textContent=EN()?'Copy blocked':'النسخ محتاج إذن';});});
+document.addEventListener('langchange',function(){pickVoice();build();});
+build();})();
+</script>
+<div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ فريق ميا ستوديو — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio team — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a></p>
+<p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
+</div>
+</body>
+</html>
