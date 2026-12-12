@@ -1,1718 +1,337 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b30">
-  <meta name="description" content="Explore immigration, asylum, family reunification, job seeker and digital nomad visa pathways. Compare eligibility, requirements, costs and official government resources.">
-  <meta name="keywords" content="immigration guide, asylum information, work visas, family reunification, digital nomad visa, Germany Opportunity Card, visa eligibility">
-  <meta property="og:title" content="Immigration & Visa Pathway Guide | Adawat">
-  <meta property="og:description" content="Explore legal immigration pathways, work visas, family reunification and digital nomad options with practical eligibility information and official resources.">
-  <meta property="og:type" content="website">
-  <!-- Replace the placeholder domain with the real Adawat domain before publishing. -->
-  <link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/immigration-directory.html">
-  <title>Immigration & Visa Pathway Guide | Adawat</title>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Adawat",
-    "applicationCategory": "TravelApplication",
-    "operatingSystem": "Any",
-    "description": "A free browser tool for exploring immigration, asylum, family reunification, work and digital nomad visa pathways.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Official Immigration &amp; Visa Directory - offline, dated government links</title>
+<!--
+  Offline directory. No network requests at runtime: no scripts, fonts, images, CSS or
+  data are loaded from anywhere. Links open only when the reader clicks them.
+  Localization seam: lang/dir on the root; dynamic strings in the L object; static strings
+  in the markup. No personal data is requested, scored or stored.
+-->
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#fff; --ink:#161b22; --muted:#5a6472; --line:#dde1e6;
+    --accent:#1f5fd0; --warn:#8a4b00; --warn-bg:#fff4e2; --bad:#a02026; --bad-bg:#fdeced;
+    --ok:#166b3c; --ok-bg:#e8f6ee; --radius:10px;
   }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Does this tool guarantee visa approval?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. This tool provides general information and starting points. Only the relevant government authority can determine eligibility and approve a visa."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are the visa requirements always up to date?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The included examples are demonstration data. Immigration laws change frequently, so always verify current requirements through official government sources."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use this tool to find asylum options?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. You can explore general asylum and international protection information. Asylum eligibility depends on individual circumstances and applicable law."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is this tool free and does it store my information?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. The tool works in your browser without paid subscriptions or accounts. Saved pathways are stored locally on your device."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What documents are usually needed for immigration?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Common documents include a valid passport, photographs, financial evidence, educational or employment records, insurance and supporting civil documents. Requirements vary by visa category."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg: #f4f6fa;
-      --surface: #ffffff;
-      --surface2: #f8fafc;
-      --text: #17243a;
-      --muted: #718096;
-      --primary: #2855d9;
-      --primary-dark: #1d43b5;
-      --border: #e4e9f1;
-      --green: #13835c;
-      --green-bg: #e9f7f0;
-      --orange: #a76512;
-      --orange-bg: #fff4df;
-      --red: #b64242;
-      --red-bg: #fff0f0;
-      --shadow: 0 8px 30px rgba(25, 43, 75, .055);
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    button, input, select { font: inherit; }
-
-    button { cursor: pointer; }
-
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container {
-      max-width: 1180px;
-      margin: auto;
-      padding: 0 24px;
-    }
-
-    header {
-      background: #101b30;
-      color: white;
-      padding: 17px 0;
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -.7px;
-      color: white;
-    }
-
-    .brand span { color: #7fa5ff; }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header-caption {
-      font-size: 12px;
-      color: #aebbd0;
-    }
-
-    .lang-btn {
-      background: #263751;
-      border: 1px solid #43536c;
-      color: white;
-      padding: 8px 15px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-
-    .hero {
-      background: linear-gradient(125deg, #152743, #243f70);
-      color: white;
-      padding: 45px 0 42px;
-    }
-
-    .eyebrow {
-      color: #9dbbff;
-      text-transform: uppercase;
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-    }
-
-    .hero h1 {
-      font-size: clamp(27px, 4vw, 39px);
-      line-height: 1.2;
-      margin: 12px 0;
-      max-width: 750px;
-      letter-spacing: -.8px;
-    }
-
-    .hero p {
-      color: #d1dced;
-      max-width: 720px;
-      font-size: 15px;
-      margin: 0;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: -22px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .stat {
-      background: white;
-      padding: 17px 20px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 24px;
-      color: var(--primary);
-      line-height: 1.3;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .ad-slot {
-      margin: 27px 0 20px;
-      min-height: 75px;
-      border: 1px dashed #c5cedd;
-      background: #edf1f7;
-      border-radius: 10px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 15px;
-      color: #8b97a8;
-      font-size: 12px;
-    }
-
-    .ad-slot strong {
-      display: block;
-      color: #68768b;
-      font-size: 10px;
-      letter-spacing: 1px;
-      margin-bottom: 3px;
-    }
-
-    main { padding-bottom: 60px; }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 15px;
-      margin: 32px 0 17px;
-    }
-
-    h2 {
-      font-size: 22px;
-      margin: 0;
-      letter-spacing: -.4px;
-    }
-
-    .section-heading p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .updated {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .notice {
-      padding: 13px 16px;
-      border-radius: 9px;
-      background: #fff8e9;
-      border: 1px solid #f1dfb6;
-      color: #795820;
-      margin-bottom: 19px;
-      font-size: 12px;
-    }
-
-    .notice strong { display: block; margin-bottom: 3px; }
-
-    .toolbar {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
-      gap: 11px;
-      margin-bottom: 16px;
-    }
-
-    .field {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      padding: 11px 12px;
-      border-radius: 8px;
-      color: var(--text);
-      outline: none;
-      min-width: 0;
-    }
-
-    .field:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(40,85,217,.09);
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 15px;
-      font-weight: 700;
-      transition: .15s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-light {
-      background: #eef2f8;
-      color: #35445c;
-      border: 1px solid var(--border);
-    }
-
-    .btn-light:hover { background: #e3eaf4; }
-
-    .btn-danger {
-      background: var(--red-bg);
-      color: var(--red);
-    }
-
-    .results-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 16px 0 12px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .visa-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-    }
-
-    .visa-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 19px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .country {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .7px;
-    }
-
-    .visa-card h3 {
-      font-size: 17px;
-      line-height: 1.35;
-      margin: 5px 0 9px;
-    }
-
-    .type-tag {
-      display: inline-block;
-      border-radius: 20px;
-      padding: 4px 9px;
-      background: #edf2ff;
-      color: #3658a9;
-      font-size: 10px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .status {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .status.info { background: #edf2ff; color: #3658a9; }
-    .status.caution { background: var(--orange-bg); color: var(--orange); }
-    .status.protection { background: var(--green-bg); color: var(--green); }
-
-    .description {
-      color: #637188;
-      font-size: 12px;
-      margin: 6px 0 14px;
-      flex: 1;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      background: var(--surface2);
-      padding: 12px;
-      border-radius: 9px;
-      margin-bottom: 14px;
-    }
-
-    .meta-item span {
-      display: block;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .meta-item strong {
-      font-size: 12px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-
-    .requirements {
-      border-top: 1px solid var(--border);
-      padding-top: 11px;
-      margin-bottom: 14px;
-    }
-
-    .requirements strong {
-      font-size: 11px;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .requirements ul {
-      margin: 0;
-      padding-left: 17px;
-      color: #68768b;
-      font-size: 11px;
-    }
-
-    [dir="rtl"] .requirements ul { padding-left: 0; padding-right: 17px; }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .card-actions .btn { font-size: 11px; padding: 8px 11px; }
-
-    .card-actions a {
-      font-size: 11px;
-      font-weight: 700;
-      margin-left: auto;
-    }
-
-    [dir="rtl"] .card-actions a { margin-left: 0; margin-right: auto; }
-
-    .empty {
-      text-align: center;
-      padding: 45px 20px;
-      background: white;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      color: var(--muted);
-      grid-column: 1 / -1;
-    }
-
-    .empty strong { display: block; color: var(--text); margin-bottom: 5px; }
-
-    .saved-section {
-      margin-top: 35px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      background: white;
-      border-radius: 13px;
-    }
-
-    .saved-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 13px;
-    }
-
-    .saved-heading h2 { font-size: 19px; }
-
-    .saved-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .saved-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 13px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .saved-item strong { font-size: 12px; }
-    .saved-item small { display: block; color: var(--muted); font-size: 10px; }
-
-    .saved-item button {
-      border: 0;
-      background: transparent;
-      color: var(--red);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .empty-saved {
-      color: var(--muted);
-      font-size: 12px;
-      padding: 12px 0;
-    }
-
-    .content-section {
-      margin-top: 39px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    .content-section h2 { margin-bottom: 17px; }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      counter-reset: steps;
-    }
-
-    .step {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      gap: 12px;
-    }
-
-    .step-number {
-      width: 30px;
-      height: 30px;
-      background: #edf2ff;
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      flex-shrink: 0;
-      font-weight: 800;
-    }
-
-    .step strong { font-size: 13px; }
-    .step p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
-
-    .example {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .example h3 { margin: 0 0 8px; font-size: 16px; }
-    .example p { color: #65738a; font-size: 13px; }
-
-    .calculation {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .calc-item {
-      padding: 14px;
-      border-radius: 9px;
-      background: var(--surface2);
-    }
-
-    .calc-item span { display: block; color: var(--muted); font-size: 11px; }
-    .calc-item strong { font-size: 20px; color: var(--primary); }
-
-    .faq-list { display: flex; flex-direction: column; gap: 9px; }
-
-    details {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 14px 16px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    details p {
-      color: var(--muted);
-      font-size: 12px;
-      margin: 10px 0 2px;
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .related-card {
-      display: block;
-      background: white;
-      padding: 15px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      transition: .15s;
-    }
-
-    .related-card:hover {
-      border-color: var(--primary);
-      text-decoration: none;
-      transform: translateY(-2px);
-    }
-
-    .related-card strong { display: block; font-size: 12px; margin-bottom: 5px; }
-    .related-card span { font-size: 11px; color: var(--muted); }
-
-    footer {
-      background: #101b30;
-      color: #aebbd0;
-      padding: 25px 0;
-      font-size: 11px;
-      text-align: center;
-    }
-
-    footer strong { color: white; }
-
-    [dir="rtl"] body { font-family: Tahoma, Arial, sans-serif; }
-    [dir="rtl"] .header-inner,
-    [dir="rtl"] .header-right { direction: rtl; }
-    [dir="rtl"] .hero,
-    [dir="rtl"] .stat,
-    [dir="rtl"] .notice,
-    [dir="rtl"] .visa-card,
-    [dir="rtl"] .content-section,
-    [dir="rtl"] .saved-section { text-align: right; }
-    [dir="rtl"] .card-top { flex-direction: row; }
-    [dir="rtl"] .steps { direction: rtl; }
-
-    @media (max-width: 800px) {
-      .toolbar { grid-template-columns: 1fr 1fr; }
-      .visa-grid { grid-template-columns: 1fr; }
-      .related-grid { grid-template-columns: repeat(2, 1fr); }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 540px) {
-      .container { padding: 0 15px; }
-      .header-caption { display: none; }
-      .hero { padding: 35px 0; }
-      .hero h1 { font-size: 28px; }
-      .toolbar { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr; }
-      .calculation { grid-template-columns: 1fr; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
-      .related-grid { grid-template-columns: 1fr 1fr; }
-      .saved-section { padding: 15px; }
-      .stat { padding: 13px; }
-      .stat strong { font-size: 21px; }
-    }
-  </style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1120px;margin-inline:auto;padding:20px}
+  header.top{border-block-end:1px solid var(--line);background:var(--panel)}
+  header.top .wrap{padding-block:16px}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-block:14px}
+  section.card > h2{font-size:15px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .banner{border:1px solid #f0c98a;background:var(--warn-bg);color:var(--warn);border-radius:var(--radius);padding:12px 14px;margin-block:14px;font-size:13.5px}
+  .banner strong{color:var(--warn)}
+  .banner.bad{border-color:#efb6b9;background:var(--bad-bg);color:var(--bad)}
+  .banner.bad strong{color:var(--bad)}
+  .banner.info{border-color:#c6d6f5;background:#eef4ff;color:#20468c}
+  .banner.info strong{color:#20468c}
+  .banner ul{margin:8px 0 0;padding-inline-start:18px}
+  .banner li{margin-block:3px}
+  input,select,button,textarea{font:inherit;color:inherit}
+  input[type=text],input[type=search],select,textarea{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid #c9d9f7;border-color:var(--accent)}
+  button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
+  button:hover{background:#f3f5f8}
+  button.tiny{padding:3px 8px;font-size:12px;border-radius:6px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .fld{flex:1 1 200px;min-width:150px}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-block-end:4px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+  .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .list{display:grid;gap:10px}
+  .item{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fff}
+  .item .hd{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:baseline}
+  .item h3{font-size:14.5px;margin:0}
+  .item .meta{color:var(--muted);font-size:12.5px;margin-block-start:3px}
+  .item a{color:var(--accent);word-break:break-all;font-size:13px}
+  .tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;background:#eef1f4;color:var(--muted);margin-inline-end:5px}
+  .tag.asylum{background:#fdeced;color:var(--bad)}
+  .tag.family{background:#eef4ff;color:#20468c}
+  .tag.work{background:var(--ok-bg);color:var(--ok)}
+  .tag.general{background:#eef1f4;color:var(--muted)}
+  .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+  .note{margin-block-start:8px;display:none}
+  .note.open{display:block}
+  .count{color:var(--muted);font-size:13px;margin-block:8px}
+  footer{color:var(--muted);font-size:12.5px;padding:18px 0 40px;text-align:center}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px}
+  @media print{ body{background:#fff} .no-print{display:none!important} section.card{border:0;padding:0} header.top{background:#fff} }
+</style>
+<link rel="canonical" href="https://adawat-tools.github.io/adawat/tools/immigration-directory.html">
+<link rel="alternate" hreflang="en" href="https://adawat-tools.github.io/adawat/tools/immigration-directory.html">
+<link rel="alternate" hreflang="ar" href="https://adawat-tools.github.io/adawat/calculators/immigration-directory.html">
+<link rel="alternate" hreflang="x-default" href="https://adawat-tools.github.io/adawat/tools/immigration-directory.html">
+<meta name="description" content="Directory of official government pages on asylum, family reunification and work visas, each with the date it was checked. Runs offline.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Official Immigration & Visa Directory","description":"Directory of official government pages on asylum, family reunification and work visas, each with the date it was checked.","url":"https://adawat-tools.github.io/adawat/tools/immigration-directory.html","applicationCategory":"ReferenceApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"publisher":{"@type":"Organization","name":"Adawat","url":"https://adawat-tools.github.io/adawat/"}}</script>
 </head>
-
 <body>
-
-<header>
-  <div class="container header-inner">
-    <a href="#" class="brand" aria-label="Adawat home">Adawat<span>.</span></a>
-    <div class="header-right">
-      <span class="header-caption" data-i18n="headerCaption">Free immigration research tool</span>
-      <button class="lang-btn" id="languageToggle" type="button">العربية AR</button>
-    </div>
+<header class="top">
+  <div class="wrap">
+    <h1>Official Immigration &amp; Visa Directory</h1>
+    <p class="sub">Government pages on asylum, family reunification and work visas. Every row carries its domain and the date I opened it.</p>
+    <p class="sub"><a href="../calculators/immigration-directory.html" hreflang="ar" lang="ar">النسخة العربية</a></p>
   </div>
 </header>
 
-<section class="hero">
-  <div class="container">
-    <div class="eyebrow" data-i18n="eyebrow">IMMIGRATION & LEGAL MOBILITY</div>
-    <h1 data-i18n="heroTitle">Explore Your Legal Immigration Pathways</h1>
-    <p data-i18n="heroDescription">Compare work visas, family reunification, study opportunities, asylum information and digital nomad pathways. Find useful starting points and official government resources.</p>
-  </div>
-</section>
+<main class="wrap">
 
-<div class="container">
-  <div class="stats">
-    <div class="stat">
-      <strong id="totalCount">16</strong>
-      <span data-i18n="statTotal">Available pathways</span>
-    </div>
-    <div class="stat">
-      <strong id="countryCount">12</strong>
-      <span data-i18n="statCountries">Countries represented</span>
-    </div>
-    <div class="stat">
-      <strong id="savedCount">0</strong>
-      <span data-i18n="statSaved">Your saved pathways</span>
-    </div>
-    <div class="stat">
-      <strong data-i18n="freeValue">100%</strong>
-      <span data-i18n="statFree">Free browser access</span>
-    </div>
+  <div class="banner bad" role="note">
+    <strong>This is a directory, not an assessment.</strong> It does not decide or predict whether anyone qualifies for anything.
+    There is no scoring, no eligibility quiz and no ranking of countries or routes. Immigration rules change without notice and differ by
+    nationality, purpose and personal circumstances, so the only thing that counts is what the government page itself says today.
+    For advice about a specific case, talk to a licensed adviser or the government office itself.
   </div>
 
-  <div class="ad-slot">
-    <div>
-      <strong data-i18n="adLabel">ADVERTISEMENT</strong>
-      <span data-i18n="adText">Advertisement space — travel insurance, language learning or relocation services.</span>
-    </div>
-  </div>
-</div>
-
-<main class="container">
-
-  <div class="section-heading">
-    <div>
-      <h2 data-i18n="directoryTitle">Immigration Pathway Directory</h2>
-      <p data-i18n="directoryDescription">Browse example pathways and discover where to verify their official requirements.</p>
-    </div>
-    <div class="updated">
-      <span data-i18n="lastUpdated">Last updated:</span>
-      <strong id="lastUpdatedValue">11 December 2026</strong>
-    </div>
+  <div class="banner info">
+    <strong>How the links were checked.</strong> I opened every link below on 2026-12-11 and confirmed the page loaded and covered the subject
+    in the row. That is a check of the link, not of the rules: nothing here is kept up to date automatically, because this page has no network access.
+    Only government domains are listed. No accounts, no forms, no personal details are collected here.
   </div>
 
-  <div class="notice">
-    <strong data-i18n="noticeTitle">Important information — demonstration data</strong>
-    <span data-i18n="noticeText">This offline directory contains illustrative information, not live immigration updates. Visa rules, fees, availability and eligibility can change. Always consult the official government website before making decisions or paying fees.</span>
-  </div>
-
-  <div class="toolbar">
-    <input type="search" class="field" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search country, visa or requirement...">
-
-    <select class="field" id="categoryFilter" aria-label="Filter by category">
-      <option value="all" data-i18n="allCategories">All categories</option>
-      <option value="work" data-i18n="work">Work visas</option>
-      <option value="family" data-i18n="family">Family reunification</option>
-      <option value="study" data-i18n="study">Study</option>
-      <option value="digital" data-i18n="digital">Digital nomad</option>
-      <option value="asylum" data-i18n="asylum">Asylum & protection</option>
-      <option value="residence" data-i18n="residence">Residence & skilled migration</option>
-    </select>
-
-    <select class="field" id="sortFilter" aria-label="Sort pathways">
-      <option value="country" data-i18n="sortCountry">Sort by country</option>
-      <option value="name" data-i18n="sortName">Sort by pathway</option>
-      <option value="category" data-i18n="sortCategory">Sort by category</option>
-    </select>
-
-    <button class="btn btn-light" id="clearFilters" data-i18n="clearFilters">Clear filters</button>
-  </div>
-
-  <div class="results-line">
-    <span><strong id="resultsCount">16</strong> <span data-i18n="resultsLabel">pathways found</span></span>
-    <span data-i18n="localLabel">Offline demo directory</span>
-  </div>
-
-  <div class="visa-grid" id="visaGrid"></div>
-
-  <section class="saved-section">
-    <div class="saved-heading">
-      <div>
-        <h2 data-i18n="savedTitle">Saved Pathways</h2>
-        <p style="margin:3px 0 0;color:var(--muted);font-size:11px" data-i18n="savedDescription">Your personal shortlist, stored on this device.</p>
+  <section class="card">
+    <h2>Find a page</h2>
+    <div class="row">
+      <div class="fld" style="flex:2 1 260px">
+        <label class="f" for="q">Search</label>
+        <input id="q" type="search" placeholder="Country, topic or page name (e.g. Canada family, asylum, work permit)">
       </div>
-      <button class="btn btn-danger" id="clearSaved" data-i18n="clearSaved">Clear saved list</button>
+      <div class="fld" style="flex:0 1 220px">
+        <label class="f" for="country">Country or region</label>
+        <select id="country"><option value="">All</option></select>
+      </div>
+      <div class="fld" style="flex:0 1 auto">
+        <button id="btnClear" type="button">Clear filters</button>
+      </div>
     </div>
-    <div class="saved-list" id="savedList"></div>
+    <div class="chips" id="chips" role="group" aria-label="Topic filter"></div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
   </section>
 
-  <section class="content-section">
-    <h2 data-i18n="howTitle">How to use</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">1</div>
-        <div>
-          <strong data-i18n="step1Title">Search available pathways</strong>
-          <p data-i18n="step1Text">Enter a country, visa type, profession or keyword to find relevant options.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-number">2</div>
-        <div>
-          <strong data-i18n="step2Title">Filter by immigration category</strong>
-          <p data-i18n="step2Text">Choose work, family, study, digital nomad, asylum or residence pathways.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-number">3</div>
-        <div>
-          <strong data-i18n="step3Title">Review requirements</strong>
-          <p data-i18n="step3Text">Check the indicative documents, financial requirements and official information links.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-number">4</div>
-        <div>
-          <strong data-i18n="step4Title">Save your preferred options</strong>
-          <p data-i18n="step4Text">Add promising pathways to your shortlist and remove them whenever necessary.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-number">5</div>
-        <div>
-          <strong data-i18n="step5Title">Verify before applying</strong>
-          <p data-i18n="step5Text">Visit the relevant official government website to confirm current rules, eligibility and fees.</p>
-        </div>
-      </div>
+  <section class="card">
+    <h2>Your notes and links you have read</h2>
+    <p class="hint">Notes stay in this tab's memory only. They are not saved to disk, not stored in the browser and not sent anywhere. Closing the tab clears them, so export before you close if you want to keep them.</p>
+    <div id="noteList"><div class="empty">No notes yet. Use "Add a note" on any row above.</div></div>
+    <div class="toolbar no-print">
+      <button id="btnExport" type="button">Export notes to a file</button>
+      <button id="btnPrint" type="button">Print / save as PDF</button>
     </div>
   </section>
 
-  <section class="content-section">
-    <h2 data-i18n="exampleTitle">Real example</h2>
-    <div class="example">
-      <h3 data-i18n="exampleHeading">Germany Opportunity Card — Illustrative budget</h3>
-      <p data-i18n="exampleDescription">Consider an applicant exploring the German Opportunity Card (Chancenkarte). The following figures demonstrate how to organize a potential budget. They are planning assumptions, not confirmed current fees or official financial thresholds.</p>
-
-      <div class="calculation">
-        <div class="calc-item">
-          <span data-i18n="exampleMonths">Planning period</span>
-          <strong>6 months</strong>
-        </div>
-        <div class="calc-item">
-          <span data-i18n="exampleMonthly">Estimated monthly budget</span>
-          <strong>€1,091</strong>
-        </div>
-        <div class="calc-item">
-          <span data-i18n="exampleTotal">Illustrative living budget</span>
-          <strong>€6,546</strong>
-        </div>
-      </div>
-
-      <p data-i18n="exampleNote">Calculation: €1,091 × 6 months = €6,546. Actual proof-of-funds requirements depend on the applicable rules and official guidance at the time of application. Additional expenses may include application fees, travel, accommodation deposits and health insurance.</p>
-
-      <a href="https://www.make-it-in-germany.com/en/visa-residence/types/opportunity-card" target="_blank" rel="noopener noreferrer" data-i18n="officialExample">Visit Germany's official Opportunity Card information →</a>
-    </div>
+  <section class="card">
+    <h2>What this page will not do</h2>
+    <ul class="hint" style="padding-inline-start:18px">
+      <li>It will not tell you whether you or anyone else qualifies for a visa, asylum or family reunification.</li>
+      <li>It will not score, rank or predict an outcome, and it holds no processing times or quotas of its own.</li>
+      <li>It will not fill in or submit a government form, and it does not contact any office.</li>
+      <li>It does not translate anything: the official page is in the language the government published it in.</li>
+      <li>It is not a complete list. Countries add and retire pages, and a page that loads today can move tomorrow.</li>
+    </ul>
   </section>
 
-  <section class="content-section">
-    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
-    <div class="faq-list">
-      <details>
-        <summary data-i18n="faq1Q">Does this tool guarantee visa approval?</summary>
-        <p data-i18n="faq1A">No. This tool provides general information and starting points. Only the relevant government authority can determine eligibility and approve a visa.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq2Q">Are the visa requirements always up to date?</summary>
-        <p data-i18n="faq2A">The included examples are demonstration data. Immigration laws change frequently, so always verify current requirements through official government sources.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq3Q">Can I use this tool to find asylum options?</summary>
-        <p data-i18n="faq3A">Yes. You can explore general asylum and international protection information. Asylum eligibility depends on individual circumstances and applicable law.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq4Q">Is this tool free and does it store my information?</summary>
-        <p data-i18n="faq4A">Yes. The tool works in your browser without paid subscriptions or accounts. Saved pathways are stored locally on your device.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq5Q">What documents are usually needed for immigration?</summary>
-        <p data-i18n="faq5A">Common documents include a valid passport, photographs, financial evidence, educational or employment records, insurance and supporting civil documents. Requirements vary by visa category.</p>
-      </details>
-    </div>
+  <section class="card">
+    <h2>FAQ</h2>
+    <p class="hint"><strong>Is this legal advice?</strong><br>No. It is a list of government pages with the date each one was opened. It does not assess eligibility, score or predict outcomes. For a specific case, speak to a licensed adviser or the government office itself.</p>
+    <p class="hint"><strong>Does it work offline?</strong><br>Yes. There is no network access at runtime. Links open only when you click them, and your notes stay in this tab's memory and disappear when you close it, so export them first if you want to keep them.</p>
+    <p class="hint"><strong>Why only government domains?</strong><br>Because the official wording is the only thing that counts. Rules change without notice and differ by nationality, purpose and personal circumstances.</p>
   </section>
-
-  <section class="content-section">
-    <h2 data-i18n="relatedTitle">Related tools</h2>
-    <div class="related-grid">
-      <a href="gold-currency-monitor.html" class="related-card">
-        <strong data-i18n="related1Title">International Shipping & Customs Calculator</strong>
-        <span data-i18n="related1Text">Estimate customs duties, taxes and cross-border shipping expenses.</span>
-      </a>
-      <a href="shipping-disruption-tracker.html" class="related-card">
-        <strong data-i18n="related2Title">Travel Risk Index</strong>
-        <span data-i18n="related2Text">Explore travel safety considerations and destination risk factors.</span>
-      </a>
-      <a href="document-organizer.html" class="related-card">
-        <strong data-i18n="related3Title">Official Document Translator</strong>
-        <span data-i18n="related3Text">Understand foreign-language documents and important clauses.</span>
-      </a>
-      <a href="aid-grants.html" class="related-card">
-        <strong data-i18n="related4Title">Humanitarian Aid & Emergency Grants</strong>
-        <span data-i18n="related4Text">Explore potential humanitarian assistance and emergency support.</span>
-      </a>
-    </div>
-  </section>
-
 </main>
-
 <footer>
-  <div class="container">
-    <strong>Adawat</strong>
-    <p data-i18n="footerText">Free browser tools for better everyday decisions.</p>
-    <p data-i18n="footerDisclaimer">Information is educational only and is not legal, immigration or financial advice. Always consult official authorities or qualified legal professionals.</p>
-    <p>© <span id="year"></span> Adawat.</p>
-  </div>
+  <div class="wrap">Runs entirely in this browser tab. No network requests, no analytics, no accounts, no fees. Links open only when you click them.</div>
 </footer>
 
 <script>
-(function () {
+(function(){
   "use strict";
 
-  const translations = {
-    en: {
-      headerCaption: "Free immigration research tool",
-      eyebrow: "IMMIGRATION & LEGAL MOBILITY",
-      heroTitle: "Explore Your Legal Immigration Pathways",
-      heroDescription: "Compare work visas, family reunification, study opportunities, asylum information and digital nomad pathways. Find useful starting points and official government resources.",
-      statTotal: "Available pathways",
-      statCountries: "Countries represented",
-      statSaved: "Your saved pathways",
-      freeValue: "100%",
-      statFree: "Free browser access",
-      adLabel: "ADVERTISEMENT",
-      adText: "Advertisement space — travel insurance, language learning or relocation services.",
-      directoryTitle: "Immigration Pathway Directory",
-      directoryDescription: "Browse example pathways and discover where to verify their official requirements.",
-      lastUpdated: "Last updated:",
-      noticeTitle: "Important information — demonstration data",
-      noticeText: "This offline directory contains illustrative information, not live immigration updates. Visa rules, fees, availability and eligibility can change. Always consult the official government website before making decisions or paying fees.",
-      searchPlaceholder: "Search country, visa or requirement...",
-      allCategories: "All categories",
-      work: "Work visas",
-      family: "Family reunification",
-      study: "Study",
-      digital: "Digital nomad",
-      asylum: "Asylum & protection",
-      residence: "Residence & skilled migration",
-      sortCountry: "Sort by country",
-      sortName: "Sort by pathway",
-      sortCategory: "Sort by category",
-      clearFilters: "Clear filters",
-      resultsLabel: "pathways found",
-      localLabel: "Offline demo directory",
-      savedTitle: "Saved Pathways",
-      savedDescription: "Your personal shortlist, stored on this device.",
-      clearSaved: "Clear saved list",
-      howTitle: "How to use",
-      step1Title: "Search available pathways",
-      step1Text: "Enter a country, visa type, profession or keyword to find relevant options.",
-      step2Title: "Filter by immigration category",
-      step2Text: "Choose work, family, study, digital nomad, asylum or residence pathways.",
-      step3Title: "Review requirements",
-      step3Text: "Check the indicative documents, financial requirements and official information links.",
-      step4Title: "Save your preferred options",
-      step4Text: "Add promising pathways to your shortlist and remove them whenever necessary.",
-      step5Title: "Verify before applying",
-      step5Text: "Visit the relevant official government website to confirm current rules, eligibility and fees.",
-      exampleTitle: "Real example",
-      exampleHeading: "Germany Opportunity Card — Illustrative budget",
-      exampleDescription: "Consider an applicant exploring the German Opportunity Card (Chancenkarte). The following figures demonstrate how to organize a potential budget. They are planning assumptions, not confirmed current fees or official financial thresholds.",
-      exampleMonths: "Planning period",
-      exampleMonthly: "Estimated monthly budget",
-      exampleTotal: "Illustrative living budget",
-      exampleNote: "Calculation: €1,091 × 6 months = €6,546. Actual proof-of-funds requirements depend on the applicable rules and official guidance at the time of application. Additional expenses may include application fees, travel, accommodation deposits and health insurance.",
-      officialExample: "Visit Germany's official Opportunity Card information →",
-      faqTitle: "Frequently Asked Questions",
-      faq1Q: "Does this tool guarantee visa approval?",
-      faq1A: "No. This tool provides general information and starting points. Only the relevant government authority can determine eligibility and approve a visa.",
-      faq2Q: "Are the visa requirements always up to date?",
-      faq2A: "The included examples are demonstration data. Immigration laws change frequently, so always verify current requirements through official government sources.",
-      faq3Q: "Can I use this tool to find asylum options?",
-      faq3A: "Yes. You can explore general asylum and international protection information. Asylum eligibility depends on individual circumstances and applicable law.",
-      faq4Q: "Is this tool free and does it store my information?",
-      faq4A: "Yes. The tool works in your browser without paid subscriptions or accounts. Saved pathways are stored locally on your device.",
-      faq5Q: "What documents are usually needed for immigration?",
-      faq5A: "Common documents include a valid passport, photographs, financial evidence, educational or employment records, insurance and supporting civil documents. Requirements vary by visa category.",
-      relatedTitle: "Related tools",
-      related1Title: "International Shipping & Customs Calculator",
-      related1Text: "Estimate customs duties, taxes and cross-border shipping expenses.",
-      related2Title: "Travel Risk Index",
-      related2Text: "Explore travel safety considerations and destination risk factors.",
-      related3Title: "Official Document Translator",
-      related3Text: "Understand foreign-language documents and important clauses.",
-      related4Title: "Humanitarian Aid & Emergency Grants",
-      related4Text: "Explore potential humanitarian assistance and emergency support.",
-      footerText: "Free browser tools for better everyday decisions.",
-      footerDisclaimer: "Information is educational only and is not legal, immigration or financial advice. Always consult official authorities or qualified legal professionals.",
-      save: "Save",
-      remove: "Remove",
-      saved: "Saved",
-      emptyResults: "No matching pathways found",
-      emptyResultsText: "Try a different keyword or remove some filters.",
-      emptySaved: "You have not saved any pathways yet.",
-      confirmClear: "Remove all saved pathways?",
-      savedMessage: "Pathway saved.",
-      removedMessage: "Pathway removed.",
-      clearDone: "All saved pathways removed.",
-      typeWork: "Work visa",
-      typeFamily: "Family reunification",
-      typeStudy: "Study visa",
-      typeDigital: "Digital nomad",
-      typeAsylum: "Protection information",
-      typeResidence: "Residence",
-      typeSkilled: "Skilled migration",
-      typeJob: "Job seeker",
-      typeResearch: "Research visa",
-      typeEntrepreneur: "Entrepreneur",
-      typeTalent: "Talent visa",
-      duration: "Duration",
-      cost: "Indicative fees",
-      eligibility: "General eligibility",
-      requirements: "Typical documents",
-      statusLabel: "Information status",
-      official: "Official website",
-      category: "Category",
-      notSpecified: "Varies; verify officially",
-      statusDemo: "Demo information",
-      statusCheck: "Verify current rules",
-      statusProtection: "Official protection resource",
-      requirement1: "Valid passport",
-      requirement2: "Proof of funds",
-      requirement3: "Education or work records",
-      requirement4: "Health insurance",
-      requirement5: "Application documents",
-      requirement6: "Family relationship evidence",
-      requirement7: "Admission letter",
-      requirement8: "Accommodation details",
-      requirement9: "Relevant supporting evidence",
-      eligibilityGeneral: "Must meet current government eligibility criteria",
-      durationVaries: "Depends on visa category and individual circumstances",
-      countryGermany: "Germany",
-      countryCanada: "Canada",
-      countryAustralia: "Australia",
-      countryPortugal: "Portugal",
-      countrySpain: "Spain",
-      countryUAE: "United Arab Emirates",
-      countryNewZealand: "New Zealand",
-      countryFrance: "France",
-      countryUK: "United Kingdom",
-      countrySweden: "Sweden",
-      countryUS: "United States",
-      countryNetherlands: "Netherlands",
-      visaGermanyOpportunity: "Opportunity Card (Chancenkarte)",
-      visaGermanyWork: "Skilled Worker Visa",
-      visaGermanyFamily: "Family Reunification",
-      visaGermanyStudy: "Student Visa",
-      visaCanadaExpress: "Express Entry",
-      visaCanadaFamily: "Family Sponsorship",
-      visaAustraliaSkilled: "Skilled Independent Visa",
-      visaPortugalDigital: "Digital Nomad Visa",
-      visaSpainDigital: "International Telework Visa",
-      visaUAEWork: "Employment Residence Visa",
-      visaNZSkilled: "Skilled Migrant Category",
-      visaFranceTalent: "Talent Passport",
-      visaUKSkilled: "Skilled Worker Visa",
-      visaSwedenAsylum: "Asylum Application",
-      visaUSFamily: "Family-Based Immigration",
-      visaNetherlandsStartup: "Startup Residence Permit",
-      descGermanyOpportunity: "A pathway for eligible qualified individuals seeking to find employment in Germany, subject to the applicable points or qualification criteria.",
-      descGermanyWork: "For qualified professionals with an eligible job offer and the required professional or academic qualifications.",
-      descGermanyFamily: "A route for eligible family members to join relatives legally residing in Germany, subject to relationship and other requirements.",
-      descGermanyStudy: "For international students admitted to a recognized German educational institution.",
-      descCanadaExpress: "A points-based selection system for certain skilled workers seeking permanent residence through eligible economic immigration programs.",
-      descCanadaFamily: "A program allowing eligible Canadian citizens and permanent residents to sponsor specified family members.",
-      descAustraliaSkilled: "A points-tested permanent migration pathway for eligible skilled workers who meet occupation and invitation requirements.",
-      descPortugalDigital: "A residence route for qualifying remote workers earning eligible income from outside Portugal.",
-      descSpainDigital: "A route for qualifying remote employees and professionals working internationally under Spanish immigration rules.",
-      descUAEWork: "An employer-sponsored route for eligible foreign workers to obtain residence and work authorization.",
-      descNZSkilled: "A residence pathway for skilled applicants who meet New Zealand's applicable points, employment and eligibility criteria.",
-      descFranceTalent: "A multi-year residence permit for certain highly qualified professionals, entrepreneurs and other eligible talent categories.",
-      descUKSkilled: "For eligible workers with a qualifying job offer from an approved sponsor and the required salary and skill level.",
-      descSwedenAsylum: "Information for people seeking international protection in Sweden. Individual claims are assessed by the competent authorities.",
-      descUSFamily: "Immigration routes for eligible relatives of US citizens and lawful permanent residents, subject to category-specific rules.",
-      descNetherlandsStartup: "A residence route for eligible entrepreneurs establishing an innovative business with an approved facilitator.",
-      eligibilityGermanyOpportunity: "Recognized qualifications or points-based eligibility; financial support requirements may apply.",
-      eligibilityGermanyWork: "Recognized qualification and qualifying employment offer, subject to applicable rules.",
-      eligibilityGermanyFamily: "Qualifying family relationship and applicable residence, income and accommodation conditions.",
-      eligibilityGermanyStudy: "Admission to a recognized institution and adequate financial resources.",
-      eligibilityCanadaExpress: "Eligible skilled work experience, language results and competitive selection score.",
-      eligibilityCanadaFamily: "An eligible sponsor and a qualifying family relationship.",
-      eligibilityAustraliaSkilled: "Eligible occupation, skills assessment, points and invitation requirements.",
-      eligibilityPortugalDigital: "Qualifying remote employment or freelance income and required financial evidence.",
-      eligibilitySpainDigital: "Qualifying remote work and compliance with applicable professional and financial conditions.",
-      eligibilityUAEWork: "Eligible employment offer and employer sponsorship under UAE rules.",
-      eligibilityNZSkilled: "Eligible skilled employment and satisfaction of the applicable residence criteria.",
-      eligibilityFranceTalent: "Professional or business qualifications meeting the selected talent category.",
-      eligibilityUKSkilled: "Approved sponsor, eligible occupation and applicable salary threshold.",
-      eligibilitySwedenAsylum: "A well-founded individual claim meeting the legal requirements for international protection.",
-      eligibilityUSFamily: "Qualifying relationship and compliance with the relevant immigration category.",
-      eligibilityNetherlandsStartup: "Innovative business concept, approved facilitator and sufficient financial means.",
-      savedOn: "Saved on this device",
-      years: "Varies",
-      months: "Varies",
-      currency: "Varies",
-      countryCountText: "Countries"
-    },
-
-    ar: {
-      headerCaption: "أداة مجانية للبحث عن الهجرة",
-      eyebrow: "الهجرة والتنقل القانوني",
-      heroTitle: "اكتشف مسارات الهجرة القانونية المتاحة",
-      heroDescription: "قارن بين تأشيرات العمل ولمّ شمل الأسرة والدراسة ومعلومات اللجوء وتأشيرات الرحل الرقميين. اكتشف المسارات المناسبة ومصادر المعلومات الحكومية الرسمية.",
-      statTotal: "مسارات متاحة",
-      statCountries: "دول ممثلة",
-      statSaved: "المسارات المحفوظة",
-      freeValue: "١٠٠٪",
-      statFree: "استخدام مجاني عبر المتصفح",
-      adLabel: "إعلان",
-      adText: "مساحة إعلانية — للتأمين على السفر أو تعلم اللغات أو خدمات الانتقال.",
-      directoryTitle: "دليل مسارات الهجرة",
-      directoryDescription: "تصفح المسارات الاسترشادية وتعرّف على المواقع الرسمية للتحقق من شروطها.",
-      lastUpdated: "آخر تحديث:",
-      noticeTitle: "معلومات مهمة — بيانات تجريبية",
-      noticeText: "يحتوي هذا الدليل الذي يعمل دون اتصال على معلومات توضيحية وليست تحديثات مباشرة لقوانين الهجرة. قد تتغير القوانين والرسوم والتوافر وشروط الأهلية. راجع دائماً الموقع الحكومي الرسمي قبل اتخاذ أي قرار أو دفع أي رسوم.",
-      searchPlaceholder: "ابحث عن دولة أو تأشيرة أو شرط...",
-      allCategories: "كل الفئات",
-      work: "تأشيرات العمل",
-      family: "لمّ شمل الأسرة",
-      study: "الدراسة",
-      digital: "الرحل الرقميون",
-      asylum: "اللجوء والحماية",
-      residence: "الإقامة وهجرة الكفاءات",
-      sortCountry: "الترتيب حسب الدولة",
-      sortName: "الترتيب حسب المسار",
-      sortCategory: "الترتيب حسب الفئة",
-      clearFilters: "مسح الفلاتر",
-      resultsLabel: "مسار متاح",
-      localLabel: "دليل تجريبي يعمل دون اتصال",
-      savedTitle: "المسارات المحفوظة",
-      savedDescription: "قائمتك الشخصية المحفوظة على هذا الجهاز.",
-      clearSaved: "مسح القائمة المحفوظة",
-      howTitle: "كيفية الاستخدام",
-      step1Title: "ابحث عن مسارات الهجرة",
-      step1Text: "أدخل اسم دولة أو نوع تأشيرة أو مهنة أو كلمة مفتاحية للعثور على الخيارات المناسبة.",
-      step2Title: "حدد فئة الهجرة",
-      step2Text: "اختر العمل أو الأسرة أو الدراسة أو الرحل الرقميين أو اللجوء أو الإقامة.",
-      step3Title: "راجع الشروط والمستندات",
-      step3Text: "تحقق من المستندات المطلوبة بصورة استرشادية والشروط المالية وروابط المعلومات الرسمية.",
-      step4Title: "احفظ الخيارات المناسبة",
-      step4Text: "أضف المسارات الواعدة إلى قائمتك واحذفها متى شئت.",
-      step5Title: "تحقق قبل التقديم",
-      step5Text: "ادخل إلى الموقع الحكومي الرسمي المختص للتأكد من القواعد الحالية والأهلية والرسوم.",
-      exampleTitle: "مثال عملي",
-      exampleHeading: "بطاقة الفرصة الألمانية — ميزانية توضيحية",
-      exampleDescription: "لنفترض أن متقدماً يدرس خيار بطاقة الفرصة الألمانية (Chancenkarte). توضح الأرقام التالية طريقة إعداد ميزانية محتملة، وهي افتراضات للتخطيط وليست رسوماً حالية مؤكدة أو حداً مالياً رسمياً.",
-      exampleMonths: "فترة التخطيط",
-      exampleMonthly: "الميزانية الشهرية المقدرة",
-      exampleTotal: "ميزانية المعيشة التوضيحية",
-      exampleNote: "الحساب: ١٬٠٩١ يورو × ٦ أشهر = ٦٬٥٤٦ يورو. تعتمد متطلبات إثبات الموارد المالية الفعلية على القواعد والإرشادات الرسمية وقت التقديم. وقد تشمل النفقات الإضافية رسوم الطلب والسفر وتأمين السكن والتأمين الصحي.",
-      officialExample: "زيارة المعلومات الرسمية لبطاقة الفرصة الألمانية ←",
-      faqTitle: "الأسئلة الشائعة",
-      faq1Q: "هل تضمن هذه الأداة الحصول على التأشيرة؟",
-      faq1A: "لا. تقدم هذه الأداة معلومات عامة ونقاط بداية للبحث فقط. الجهة الحكومية المختصة وحدها هي التي تحدد الأهلية وتوافق على التأشيرة.",
-      faq2Q: "هل شروط التأشيرات محدثة دائماً؟",
-      faq2A: "الأمثلة الموجودة بيانات توضيحية. تتغير قوانين الهجرة باستمرار، لذلك يجب التحقق دائماً من الشروط الحالية عبر المصادر الحكومية الرسمية.",
-      faq3Q: "هل يمكن استخدام الأداة للبحث عن خيارات اللجوء؟",
-      faq3A: "نعم. يمكنك استكشاف معلومات عامة عن اللجوء والحماية الدولية. وتعتمد أهلية اللجوء على الظروف الفردية والقانون المعمول به.",
-      faq4Q: "هل الأداة مجانية وهل تحفظ بياناتي؟",
-      faq4A: "نعم. تعمل الأداة داخل المتصفح دون اشتراكات مدفوعة أو حسابات. وتُحفظ المسارات التي تختارها محلياً على جهازك.",
-      faq5Q: "ما المستندات المطلوبة عادة للهجرة؟",
-      faq5A: "تشمل المستندات الشائعة جواز سفر ساري المفعول وصوراً شخصية وإثبات الموارد المالية والسجلات التعليمية أو المهنية والتأمين والمستندات المدنية الداعمة. وتختلف المتطلبات حسب فئة التأشيرة.",
-      relatedTitle: "أدوات ذات صلة",
-      related1Title: "حاسبة الشحن الدولي والجمارك",
-      related1Text: "قدّر الرسوم الجمركية والضرائب وتكاليف الشحن عبر الحدود.",
-      related2Title: "مؤشر مخاطر السفر",
-      related2Text: "استكشف اعتبارات السلامة أثناء السفر وعوامل مخاطر الوجهات.",
-      related3Title: "مترجم الوثائق الرسمية",
-      related3Text: "افهم الوثائق المكتوبة بلغات أجنبية والبنود المهمة.",
-      related4Title: "المساعدات الإنسانية والمنح الطارئة",
-      related4Text: "استكشف فرص المساعدة الإنسانية والدعم في حالات الطوارئ.",
-      footerText: "أدوات مجانية عبر المتصفح لاتخاذ قرارات يومية أفضل.",
-      footerDisclaimer: "المعلومات للتثقيف العام فقط ولا تمثل استشارة قانونية أو استشارة هجرة أو استشارة مالية. راجع الجهات الرسمية أو المتخصصين القانونيين المؤهلين.",
-      save: "حفظ",
-      remove: "حذف",
-      saved: "تم الحفظ",
-      emptyResults: "لم يتم العثور على مسارات مطابقة",
-      emptyResultsText: "جرّب كلمة بحث أخرى أو أزل بعض الفلاتر.",
-      emptySaved: "لم تحفظ أي مسارات حتى الآن.",
-      confirmClear: "هل تريد حذف جميع المسارات المحفوظة؟",
-      savedMessage: "تم حفظ المسار.",
-      removedMessage: "تم حذف المسار.",
-      clearDone: "تم حذف جميع المسارات المحفوظة.",
-      typeWork: "تأشيرة عمل",
-      typeFamily: "لمّ شمل الأسرة",
-      typeStudy: "تأشيرة دراسة",
-      typeDigital: "الرحل الرقميون",
-      typeAsylum: "معلومات الحماية",
-      typeResidence: "إقامة",
-      typeSkilled: "هجرة الكفاءات",
-      typeJob: "باحث عن عمل",
-      typeResearch: "تأشيرة بحث",
-      typeEntrepreneur: "رائد أعمال",
-      typeTalent: "تأشيرة المواهب",
-      duration: "المدة",
-      cost: "الرسوم الاسترشادية",
-      eligibility: "الأهلية العامة",
-      requirements: "المستندات المعتادة",
-      statusLabel: "حالة المعلومات",
-      official: "الموقع الرسمي",
-      category: "الفئة",
-      notSpecified: "تختلف؛ تحقق من المصادر الرسمية",
-      statusDemo: "معلومات تجريبية",
-      statusCheck: "تحقق من الشروط الحالية",
-      statusProtection: "مصدر رسمي للحماية",
-      requirement1: "جواز سفر ساري المفعول",
-      requirement2: "إثبات الموارد المالية",
-      requirement3: "سجلات تعليمية أو مهنية",
-      requirement4: "تأمين صحي",
-      requirement5: "مستندات التقديم",
-      requirement6: "إثبات صلة القرابة",
-      requirement7: "خطاب قبول دراسي",
-      requirement8: "تفاصيل الإقامة والسكن",
-      requirement9: "مستندات داعمة ذات صلة",
-      eligibilityGeneral: "يجب استيفاء معايير الأهلية الحكومية الحالية",
-      durationVaries: "تختلف حسب فئة التأشيرة والظروف الفردية",
-      countryGermany: "ألمانيا",
-      countryCanada: "كندا",
-      countryAustralia: "أستراليا",
-      countryPortugal: "البرتغال",
-      countrySpain: "إسبانيا",
-      countryUAE: "الإمارات العربية المتحدة",
-      countryNewZealand: "نيوزيلندا",
-      countryFrance: "فرنسا",
-      countryUK: "المملكة المتحدة",
-      countrySweden: "السويد",
-      countryUS: "الولايات المتحدة",
-      countryNetherlands: "هولندا",
-      visaGermanyOpportunity: "بطاقة الفرصة الألمانية",
-      visaGermanyWork: "تأشيرة العمالة الماهرة",
-      visaGermanyFamily: "لمّ شمل الأسرة",
-      visaGermanyStudy: "تأشيرة الدراسة",
-      visaCanadaExpress: "نظام الدخول السريع",
-      visaCanadaFamily: "كفالة أفراد الأسرة",
-      visaAustraliaSkilled: "تأشيرة الهجرة المستقلة للكفاءات",
-      visaPortugalDigital: "تأشيرة الرحل الرقميين",
-      visaSpainDigital: "تأشيرة العمل عن بُعد الدولية",
-      visaUAEWork: "إقامة العمل",
-      visaNZSkilled: "فئة هجرة الكفاءات",
-      visaFranceTalent: "جواز المواهب الفرنسي",
-      visaUKSkilled: "تأشيرة العمالة الماهرة",
-      visaSwedenAsylum: "طلب اللجوء",
-      visaUSFamily: "الهجرة القائمة على الأسرة",
-      visaNetherlandsStartup: "إقامة الشركات الناشئة",
-      descGermanyOpportunity: "مسار للأشخاص المؤهلين الذين يرغبون في البحث عن عمل في ألمانيا، وفقاً لمعايير النقاط أو المؤهلات المعمول بها.",
-      descGermanyWork: "للمهنيين المؤهلين الذين لديهم عرض عمل مستوفٍ للشروط والمؤهلات المهنية أو الأكاديمية المطلوبة.",
-      descGermanyFamily: "مسار لأفراد الأسرة المؤهلين للانضمام إلى أقارب يقيمون بصورة قانونية في ألمانيا، وفقاً لشروط القرابة وغيرها.",
-      descGermanyStudy: "للطلاب الدوليين الحاصلين على قبول من مؤسسة تعليمية ألمانية معترف بها.",
-      descCanadaExpress: "نظام اختيار قائم على النقاط لبعض العمالة الماهرة الراغبة في الحصول على الإقامة الدائمة عبر برامج الهجرة الاقتصادية المؤهلة.",
-      descCanadaFamily: "برنامج يسمح للمواطنين الكنديين والمقيمين الدائمين المؤهلين بكفالة بعض أفراد الأسرة المحددين.",
-      descAustraliaSkilled: "مسار هجرة دائمة يعتمد على النقاط للعمالة الماهرة المستوفية لشروط المهنة والدعوة.",
-      descPortugalDigital: "مسار إقامة للعاملين عن بُعد الذين يحصلون على دخل مؤهل من خارج البرتغال.",
-      descSpainDigital: "مسار للموظفين والعاملين المستقلين المؤهلين الذين يعملون عن بُعد لصالح جهات دولية وفق قوانين الهجرة الإسبانية.",
-      descUAEWork: "مسار برعاية صاحب العمل للعمالة الأجنبية المؤهلة للحصول على الإقامة وتصريح العمل.",
-      descNZSkilled: "مسار إقامة للمتقدمين المهرة الذين يستوفون معايير النقاط والعمل والأهلية المعمول بها في نيوزيلندا.",
-      descFranceTalent: "تصريح إقامة متعدد السنوات لبعض المهنيين ذوي المؤهلات العالية ورواد الأعمال وفئات المواهب المؤهلة الأخرى.",
-      descUKSkilled: "للعاملين المؤهلين الذين لديهم عرض عمل مستوفٍ للشروط من جهة راعية معتمدة ومستوى المهارة والراتب المطلوب.",
-      descSwedenAsylum: "معلومات للأشخاص الذين يطلبون الحماية الدولية في السويد. وتقوم السلطات المختصة بتقييم كل طلب بصورة فردية.",
-      descUSFamily: "مسارات هجرة لأقارب مؤهلين لمواطنين أمريكيين أو مقيمين دائمين قانونيين وفق شروط كل فئة.",
-      descNetherlandsStartup: "مسار إقامة لرواد الأعمال المؤهلين الراغبين في إنشاء مشروع مبتكر بمساعدة جهة معتمدة.",
-      eligibilityGermanyOpportunity: "مؤهلات معترف بها أو استيفاء شروط النقاط؛ وقد تطبق متطلبات إثبات الموارد المالية.",
-      eligibilityGermanyWork: "مؤهل معترف به وعرض عمل مستوفٍ للشروط وفق القواعد المعمول بها.",
-      eligibilityGermanyFamily: "صلة قرابة مؤهلة واستيفاء شروط الإقامة والدخل والسكن المعمول بها.",
-      eligibilityGermanyStudy: "قبول من مؤسسة معترف بها وموارد مالية كافية.",
-      eligibilityCanadaExpress: "خبرة عمل ماهرة مؤهلة ونتائج لغوية ودرجة تنافسية في نظام الاختيار.",
-      eligibilityCanadaFamily: "كفيل مستوفٍ للشروط وصلة قرابة مؤهلة.",
-      eligibilityAustraliaSkilled: "مهنة مؤهلة وتقييم مهارات ونقاط واستيفاء متطلبات الدعوة.",
-      eligibilityPortugalDigital: "عمل عن بُعد أو دخل من عمل مستقل مستوفٍ للشروط وإثبات الموارد المالية المطلوبة.",
-      eligibilitySpainDigital: "عمل عن بُعد مستوفٍ للشروط والامتثال للمتطلبات المهنية والمالية المعمول بها.",
-      eligibilityUAEWork: "عرض عمل مؤهل وكفالة صاحب العمل وفق قوانين الإمارات.",
-      eligibilityNZSkilled: "عمل ماهر مؤهل واستيفاء معايير الإقامة المعمول بها.",
-      eligibilityFranceTalent: "مؤهلات مهنية أو تجارية تستوفي فئة المواهب المختارة.",
-      eligibilityUKSkilled: "جهة راعية معتمدة ومهنة مؤهلة وحد الراتب المعمول به.",
-      eligibilitySwedenAsylum: "طلب فردي يستوفي الشروط القانونية للحماية الدولية.",
-      eligibilityUSFamily: "صلة قرابة مؤهلة والامتثال لفئة الهجرة المعنية.",
-      eligibilityNetherlandsStartup: "فكرة مشروع مبتكرة وجهة معتمدة لتسهيل المشروع وموارد مالية كافية.",
-      savedOn: "محفوظ على هذا الجهاز",
-      years: "تختلف",
-      months: "تختلف",
-      currency: "تختلف",
-      countryCountText: "دولة"
-    }
+  var L = {
+    checked: "checked",
+    addNote: "Add a note",
+    hideNote: "Hide note",
+    notePh: "What you read, what it said, what you still need to confirm",
+    removeNote: "Remove note",
+    noResults: "No page matches those filters.",
+    shown: "pages shown",
+    noteSaved: "Note kept in this tab",
+    topicAll: "All topics",
+    topicAsylum: "Asylum and refugees",
+    topicFamily: "Family reunification",
+    topicWork: "Work visas",
+    topicGeneral: "General visa information",
+    noteHeader: "Your notes",
+    nothing: "No notes yet."
   };
 
-  const data = [
-    {
-      id: 1, country: "Germany", countryKey: "countryGermany",
-      nameKey: "visaGermanyOpportunity", category: "work", typeKey: "typeJob",
-      descriptionKey: "descGermanyOpportunity", eligibilityKey: "eligibilityGermanyOpportunity",
-      duration: "Up to 12 months", cost: "Varies",
-      requirements: [1, 2, 3, 4, 5],
-      url: "https://www.make-it-in-germany.com/en/visa-residence/types/opportunity-card",
-      status: "caution"
-    },
-    {
-      id: 2, country: "Germany", countryKey: "countryGermany",
-      nameKey: "visaGermanyWork", category: "work", typeKey: "typeWork",
-      descriptionKey: "descGermanyWork", eligibilityKey: "eligibilityGermanyWork",
-      duration: "Varies", cost: "Varies",
-      requirements: [1, 3, 4, 5],
-      url: "https://www.make-it-in-germany.com/en/visa-residence/types/work-qualified-professionals",
-      status: "caution"
-    },
-    {
-      id: 3, country: "Germany", countryKey: "countryGermany",
-      nameKey: "visaGermanyFamily", category: "family", typeKey: "typeFamily",
-      descriptionKey: "descGermanyFamily", eligibilityKey: "eligibilityGermanyFamily",
-      duration: "Varies", cost: "Varies",
-      requirements: [1, 6, 5],
-      url: "https://www.make-it-in-germany.com/en/visa-residence/family-reunification",
-      status: "caution"
-    },
-    {
-      id: 4, country: "Germany", countryKey: "countryGermany",
-      nameKey: "visaGermanyStudy", category: "study", typeKey: "typeStudy",
-      descriptionKey: "descGermanyStudy", eligibilityKey: "eligibilityGermanyStudy",
-      duration: "Study period", cost: "Varies",
-      requirements: [1, 2, 7, 4],
-      url: "https://www.study-in-germany.com/en/",
-      status: "caution"
-    },
-    {
-      id: 5, country: "Canada", countryKey: "countryCanada",
-      nameKey: "visaCanadaExpress", category: "residence", typeKey: "typeSkilled",
-      descriptionKey: "descCanadaExpress", eligibilityKey: "eligibilityCanadaExpress",
-      duration: "Permanent residence", cost: "Varies",
-      requirements: [1, 2, 3, 5],
-      url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html",
-      status: "caution"
-    },
-    {
-      id: 6, country: "Canada", countryKey: "countryCanada",
-      nameKey: "visaCanadaFamily", category: "family", typeKey: "typeFamily",
-      descriptionKey: "descCanadaFamily", eligibilityKey: "eligibilityCanadaFamily",
-      duration: "Varies", cost: "Varies",
-      requirements: [1, 6, 5],
-      url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship.html",
-      status: "caution"
-    },
-    {
-      id: 7, country: "Australia", countryKey: "countryAustralia",
-      nameKey: "visaAustraliaSkilled", category: "residence", typeKey: "typeSkilled",
-      descriptionKey: "descAustraliaSkilled", eligibilityKey: "eligibilityAustraliaSkilled",
-      duration: "Permanent residence", cost: "Varies",
-      requirements: [1, 2, 3, 5],
-      url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189",
-      status: "caution"
-    },
-    {
-      id: 8, country: "Portugal", countryKey: "countryPortugal",
-      nameKey: "visaPortugalDigital", category: "digital", typeKey: "typeDigital",
-      descriptionKey: "descPortugalDigital", eligibilityKey: "eligibilityPortugalDigital",
-      duration: "Varies", cost: "Varies",
-      requirements: [1, 2, 4, 5],
-      url: "https://vistos.mne.gov.pt/en/",
-      status: "caution"
-    },
-    {
-      id: 9, country: "Spain", countryKey: "countrySpain",
-      nameKey: "visaSpainDigital", category: "digital", typeKey: "typeDigital",
-      descriptionKey: "descSpainDigital", eligibilityKey: "eligibilitySpainDigital",
-      duration: "Varies", cost: "Varies",
-      requirements: [1, 2, 3, 4],
-      url: "https://www.exteriores.gob.es/en/",
-      status: "caution"
-    },
-    {
-      id: 10, country: "United Arab Emirates", countryKey: "countryUAE",
-      nameKey: "visaUAEWork", category: "work", typeKey: "typeWork",
-      descriptionKey: "descUAEWork", eligibilityKey: "eligibilityUAEWork",
-      duration: "Varies", cost: "Varies",
-      requirements: [1, 3, 4, 5],
-      url: "https://u.ae/en/information-and-services/jobs",
-      status: "caution"
-    },
-    {
-      id: 11, country: "New Zealand", countryKey: "countryNewZealand",
-      nameKey: "visaNZSkilled", category: "residence", typeKey: "typeSkilled",
-      descriptionKey: "descNZSkilled", eligibilityKey: "eligibilityNZSkilled",
-      duration: "Residence", cost: "Varies",
-      requirements: [1, 2, 3, 5],
-      url: "https://www.immigration.govt.nz/",
-      status: "caution"
-    },
-    {
-      id: 12, country: "France", countryKey: "countryFrance",
-      nameKey: "visaFranceTalent", category: "work", typeKey: "typeTalent",
-      descriptionKey: "descFranceTalent", eligibilityKey: "eligibilityFranceTalent",
-      duration: "Up to 4 years in eligible cases", cost: "Varies",
-      requirements: [1, 3, 2, 5],
-      url: "https://france-visas.gouv.fr/en/",
-      status: "caution"
-    },
-    {
-      id: 13, country: "United Kingdom", countryKey: "countryUK",
-      nameKey: "visaUKSkilled", category: "work", typeKey: "typeWork",
-      descriptionKey: "descUKSkilled", eligibilityKey: "eligibilityUKSkilled",
-      duration: "Varies", cost: "Varies",
-      requirements: [1, 3, 2, 4],
-      url: "https://www.gov.uk/skilled-worker-visa",
-      status: "caution"
-    },
-    {
-      id: 14, country: "Sweden", countryKey: "countrySweden",
-      nameKey: "visaSwedenAsylum", category: "asylum", typeKey: "typeAsylum",
-      descriptionKey: "descSwedenAsylum", eligibilityKey: "eligibilitySwedenAsylum",
-      duration: "Individual assessment", cost: "Varies",
-      requirements: [1, 9, 5],
-      url: "https://www.migrationsverket.se/en.html",
-      status: "protection"
-    },
-    {
-      id: 15, country: "United States", countryKey: "countryUS",
-      nameKey: "visaUSFamily", category: "family", typeKey: "typeFamily",
-      descriptionKey: "descUSFamily", eligibilityKey: "eligibilityUSFamily",
-      duration: "Varies", cost: "Varies",
-      requirements: [1, 6, 5],
-      url: "https://www.uscis.gov/family",
-      status: "caution"
-    },
-    {
-      id: 16, country: "Netherlands", countryKey: "countryNetherlands",
-      nameKey: "visaNetherlandsStartup", category: "residence", typeKey: "typeEntrepreneur",
-      descriptionKey: "descNetherlandsStartup", eligibilityKey: "eligibilityNetherlandsStartup",
-      duration: "Up to 1 year for startup permit", cost: "Varies",
-      requirements: [1, 2, 8, 9],
-      url: "https://ind.nl/en/residence-permits/work/start-up",
-      status: "caution"
-    }
+  /* Directory. Each entry: country, topic, page label (my description of the page's subject),
+     domain, url. All were opened on CHECKED. */
+  var CHECKED = "2026-12-11";
+  var DATA = [
+    { country:"United Kingdom", topic:"general", label:"Index of visa and immigration pages", domain:"gov.uk", url:"https://www.gov.uk/browse/visas-immigration" },
+    { country:"United Kingdom", topic:"family", label:"Family visas: joining or staying with family", domain:"gov.uk", url:"https://www.gov.uk/uk-family-visa" },
+    { country:"United Kingdom", topic:"work", label:"Skilled Worker visa", domain:"gov.uk", url:"https://www.gov.uk/skilled-worker-visa" },
+    { country:"United Kingdom", topic:"asylum", label:"How to claim asylum in the UK", domain:"gov.uk", url:"https://www.gov.uk/claim-asylum" },
+    { country:"Canada", topic:"general", label:"Immigration, Refugees and Citizenship Canada - main site", domain:"canada.ca", url:"https://www.canada.ca/en/immigration-refugees-citizenship.html" },
+    { country:"Canada", topic:"family", label:"Sponsor your family members to immigrate to Canada", domain:"canada.ca", url:"https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship.html" },
+    { country:"Canada", topic:"work", label:"Work in Canada", domain:"canada.ca", url:"https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html" },
+    { country:"Canada", topic:"asylum", label:"Refugees and asylum in Canada", domain:"canada.ca", url:"https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees.html" },
+    { country:"United States", topic:"family", label:"Family-based immigration petitions (USCIS)", domain:"uscis.gov", url:"https://www.uscis.gov/family" },
+    { country:"United States", topic:"asylum", label:"Asylum in the United States (USCIS)", domain:"uscis.gov", url:"https://www.uscis.gov/humanitarian/refugees-and-asylum/asylum" },
+    { country:"United States", topic:"general", label:"US visas: categories and how to apply (State Department)", domain:"travel.state.gov", url:"https://travel.state.gov/content/travel/en/us-visas.html" },
+    { country:"Australia", topic:"general", label:"Visa list: every Australian visa by name", domain:"immi.homeaffairs.gov.au", url:"https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing" },
+    { country:"Australia", topic:"asylum", label:"Refugee and humanitarian program", domain:"immi.homeaffairs.gov.au", url:"https://immi.homeaffairs.gov.au/what-we-do/refugee-and-humanitarian-program" },
+    { country:"Germany", topic:"work", label:"Working and living in Germany for skilled workers", domain:"make-it-in-germany.com", url:"https://www.make-it-in-germany.com/en/" },
+    { country:"Netherlands", topic:"general", label:"Immigration and naturalisation service: residence and visas", domain:"ind.nl", url:"https://ind.nl/en" },
+    { country:"European Union", topic:"general", label:"EU migration and asylum policy overview and country pages", domain:"home-affairs.ec.europa.eu", url:"https://home-affairs.ec.europa.eu/policies/migration-and-asylum_en" },
+    { country:"Sweden", topic:"general", label:"Swedish Migration Agency: permits, asylum, citizenship", domain:"migrationsverket.se", url:"https://www.migrationsverket.se/en" },
+    { country:"Norway", topic:"general", label:"Immigration to Norway: visas and permits", domain:"udi.no", url:"https://www.udi.no/en/" },
+    { country:"Denmark", topic:"general", label:"New to Denmark: residence permits and asylum", domain:"nyidanmark.dk", url:"https://www.nyidanmark.dk/en-GB" },
+    { country:"Ireland", topic:"general", label:"Irish Immigration Service: visas and permission to remain", domain:"irishimmigration.ie", url:"https://www.irishimmigration.ie/" },
+    { country:"New Zealand", topic:"general", label:"Immigration New Zealand: visas, work, family, refugees", domain:"immigration.govt.nz", url:"https://www.immigration.govt.nz/" },
+    { country:"France", topic:"general", label:"France-Visas: official visa application portal", domain:"france-visas.gouv.fr", url:"https://france-visas.gouv.fr/en/" },
+    { country:"France", topic:"asylum", label:"OFPRA: French office for the protection of refugees", domain:"ofpra.gouv.fr", url:"https://www.ofpra.gouv.fr/" },
+    { country:"Poland", topic:"general", label:"Office for Foreigners: permits, asylum, returns", domain:"gov.pl", url:"https://www.gov.pl/web/udsc-en" },
+    { country:"Portugal", topic:"general", label:"AIMA: integration, migration and asylum agency", domain:"aima.gov.pt", url:"https://aima.gov.pt/en" },
+    { country:"United Arab Emirates", topic:"general", label:"Visa and Emirates ID services on the UAE government portal", domain:"u.ae", url:"https://u.ae/en/information-and-services/visa-and-emirates-id" }
   ];
 
-  const categoryKeys = {
-    work: "work",
-    family: "family",
-    study: "study",
-    digital: "digital",
-    asylum: "asylum",
-    residence: "residence"
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
+    });
   };
 
-  let language = "en";
-  let saved = loadSaved();
+  var state = { topic: "", q: "", country: "" };
+  var notes = {};           /* url -> note text, memory only */
 
-  const $ = id => document.getElementById(id);
-
-  function t(key) {
-    return translations[language][key] || translations.en[key] || key;
+  function topicName(t){
+    return t === "asylum" ? L.topicAsylum : t === "family" ? L.topicFamily : t === "work" ? L.topicWork : L.topicGeneral;
   }
 
-  function loadSaved() {
-    try {
-      const value = JSON.parse(localStorage.getItem("adawat_immigration_saved") || "[]");
-      return Array.isArray(value) ? value.filter(Number.isInteger) : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function storeSaved() {
-    try {
-      localStorage.setItem("adawat_immigration_saved", JSON.stringify(saved));
-    } catch (e) {
-      // The tool remains usable when local storage is unavailable.
-    }
-  }
-
-  function applyLanguage() {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-    document.querySelectorAll("[data-i18n]").forEach(element => {
-      const key = element.dataset.i18n;
-      if (translations[language][key]) {
-        element.textContent = translations[language][key];
-      }
-    });
-
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-      const key = element.dataset.i18nPlaceholder;
-      if (translations[language][key]) {
-        element.placeholder = translations[language][key];
-      }
-    });
-
-    $("languageToggle").textContent = language === "en" ? "العربية AR" : "English EN";
-
-    render();
-  }
-
-  function categoryName(category) {
-    return t(categoryKeys[category] || "residence");
-  }
-
-  function statusName(item) {
-    if (item.status === "protection") return t("statusProtection");
-    return t("statusCheck");
-  }
-
-  function renderCard(item) {
-    const isSaved = saved.includes(item.id);
-    const requirements = item.requirements.map(number =>
-      `<li>${escapeHTML(t("requirement" + number))}</li>`
-    ).join("");
-
-    const name = t(item.nameKey);
-    const country = t(item.countryKey);
-
-    return `
-      <article class="visa-card">
-        <div class="card-top">
-          <div>
-            <div class="country">${escapeHTML(country)}</div>
-            <h3>${escapeHTML(name)}</h3>
-            <span class="type-tag">${escapeHTML(t(item.typeKey))}</span>
-          </div>
-          <span class="status ${item.status}">${escapeHTML(statusName(item))}</span>
-        </div>
-
-        <p class="description">${escapeHTML(t(item.descriptionKey))}</p>
-
-        <div class="meta-grid">
-          <div class="meta-item">
-            <span>${escapeHTML(t("duration"))}</span>
-            <strong>${escapeHTML(item.duration)}</strong>
-          </div>
-          <div class="meta-item">
-            <span>${escapeHTML(t("cost"))}</span>
-            <strong>${escapeHTML(item.cost)}</strong>
-          </div>
-          <div class="meta-item" style="grid-column:1/-1">
-            <span>${escapeHTML(t("eligibility"))}</span>
-            <strong>${escapeHTML(t(item.eligibilityKey))}</strong>
-          </div>
-        </div>
-
-        <div class="requirements">
-          <strong>${escapeHTML(t("requirements"))}</strong>
-          <ul>${requirements}</ul>
-        </div>
-
-        <div class="card-actions">
-          <button class="btn ${isSaved ? "btn-light" : "btn-primary"}" data-action="save" data-id="${item.id}">
-            ${isSaved ? "✓ " + escapeHTML(t("saved")) : "+ " + escapeHTML(t("save"))}
-          </button>
-          <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t("official"))} ↗</a>
-        </div>
-      </article>
-    `;
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[char]);
-  }
-
-  function renderSaved() {
-    $("savedCount").textContent = saved.length;
-
-    if (!saved.length) {
-      $("savedList").innerHTML = `<div class="empty-saved">${escapeHTML(t("emptySaved"))}</div>`;
-      return;
-    }
-
-    $("savedList").innerHTML = saved.map(id => {
-      const item = data.find(entry => entry.id === id);
-      if (!item) return "";
-
-      return `
-        <div class="saved-item">
-          <div>
-            <strong>${escapeHTML(t(item.nameKey))}</strong>
-            <small>${escapeHTML(t(item.countryKey))} · ${escapeHTML(t("savedOn"))}</small>
-          </div>
-          <button data-action="remove" data-id="${item.id}">${escapeHTML(t("remove"))} ×</button>
-        </div>
-      `;
+  function buildFilters(){
+    var countries = [];
+    DATA.forEach(function(d){ if(countries.indexOf(d.country) < 0) countries.push(d.country); });
+    countries.sort();
+    $("#country").innerHTML = '<option value="">All</option>' + countries.map(function(c){
+      return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
+    }).join("");
+    var topics = [ ["", L.topicAll], ["asylum", L.topicAsylum], ["family", L.topicFamily], ["work", L.topicWork], ["general", L.topicGeneral] ];
+    $("#chips").innerHTML = topics.map(function(t){
+      return '<button class="chip" type="button" data-topic="' + esc(t[0]) + '" aria-pressed="' + (state.topic === t[0]) + '">' + esc(t[1]) + "</button>";
     }).join("");
   }
 
-  function render() {
-    const search = $("searchInput").value.trim().toLowerCase();
-    const category = $("categoryFilter").value;
-    const sort = $("sortFilter").value;
-
-    let results = data.filter(item => {
-      const searchable = [
-        t(item.nameKey),
-        t(item.countryKey),
-        t(item.descriptionKey),
-        t(item.eligibilityKey),
-        t(item.typeKey),
-        ...item.requirements.map(n => t("requirement" + n))
-      ].join(" ").toLowerCase();
-
-      const matchesSearch = !search || searchable.includes(search);
-      const matchesCategory = category === "all" || item.category === category;
-
-      return matchesSearch && matchesCategory;
-    });
-
-    results.sort((a, b) => {
-      if (sort === "name") {
-        return t(a.nameKey).localeCompare(t(b.nameKey), language);
-      }
-      if (sort === "category") {
-        return categoryName(a.category).localeCompare(categoryName(b.category), language);
-      }
-      return t(a.countryKey).localeCompare(t(b.countryKey), language);
-    });
-
-    $("resultsCount").textContent = results.length;
-
-    if (!results.length) {
-      $("visaGrid").innerHTML = `
-        <div class="empty">
-          <strong>${escapeHTML(t("emptyResults"))}</strong>
-          ${escapeHTML(t("emptyResultsText"))}
-        </div>
-      `;
-    } else {
-      $("visaGrid").innerHTML = results.map(renderCard).join("");
+  function matches(d){
+    if(state.topic && d.topic !== state.topic) return false;
+    if(state.country && d.country !== state.country) return false;
+    if(state.q){
+      var hay = (d.country + " " + d.label + " " + d.domain + " " + topicName(d.topic)).toLowerCase();
+      if(hay.indexOf(state.q) < 0) return false;
     }
-
-    renderSaved();
+    return true;
   }
 
-  function toggleSaved(id) {
-    if (saved.includes(id)) {
-      saved = saved.filter(item => item !== id);
-    } else {
-      saved.push(id);
-    }
-
-    storeSaved();
-    render();
+  function renderList(){
+    var rows = DATA.filter(matches);
+    $("#count").textContent = rows.length + " " + L.shown + " (of " + DATA.length + ")";
+    if(!rows.length){ $("#list").innerHTML = '<div class="empty">' + esc(L.noResults) + "</div>"; return; }
+    $("#list").innerHTML = rows.map(function(d, i){
+      var key = d.url;
+      var hasNote = !!notes[key];
+      return '<div class="item" data-url="' + esc(key) + '">' +
+        '<div class="hd"><h3>' + esc(d.country) + " &middot; " + esc(d.label) + '</h3>' +
+        '<span class="tag ' + esc(d.topic) + '">' + esc(topicName(d.topic)) + "</span></div>" +
+        '<div class="meta">' + esc(d.domain) + " &middot; " + esc(L.checked) + " " + esc(CHECKED) + '</div>' +
+        '<a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.url) + "</a>" +
+        '<div style="margin-block-start:8px"><button class="tiny" type="button" data-toggle="' + esc(key) + '">' + esc(hasNote ? L.hideNote : L.addNote) + "</button></div>" +
+        '<div class="note' + (hasNote ? " open" : "") + '" id="n-' + i + '">' +
+          '<textarea rows="2" placeholder="' + esc(L.notePh) + '" data-note="' + esc(key) + '">' + esc(notes[key] || "") + "</textarea>" +
+        "</div></div>";
+    }).join("");
   }
 
-  $("languageToggle").addEventListener("click", () => {
-    language = language === "en" ? "ar" : "en";
-    applyLanguage();
+  function renderNotes(){
+    var keys = Object.keys(notes).filter(function(k){ return (notes[k] || "").trim(); });
+    if(!keys.length){ $("#noteList").innerHTML = '<div class="empty">' + esc(L.nothing) + " Use \"Add a note\" on any row above.</div>"; return; }
+    $("#noteList").innerHTML = keys.map(function(k){
+      var d = DATA.find(function(x){ return x.url === k; });
+      return '<div class="item"><div class="hd"><h3>' + esc(d ? d.country + " - " + d.label : k) + '</h3><button class="tiny" type="button" data-rmnote="' + esc(k) + '">Remove</button></div>' +
+        '<div class="meta">' + esc(k) + "</div><p style=\"margin:6px 0 0\">" + esc(notes[k]) + "</p></div>";
+    }).join("");
+  }
+
+  function render(){ renderList(); renderNotes(); }
+
+  $("#q").addEventListener("input", function(){ state.q = this.value.trim().toLowerCase(); renderList(); });
+  $("#country").addEventListener("change", function(){ state.country = this.value; renderList(); });
+  $("#chips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-topic]");
+    if(!b) return;
+    state.topic = b.getAttribute("data-topic");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-topic]"), function(c){
+      c.setAttribute("aria-pressed", String(c.getAttribute("data-topic") === state.topic));
+    });
+    renderList();
+  });
+  $("#btnClear").addEventListener("click", function(){
+    state = { topic:"", q:"", country:"" };
+    $("#q").value = ""; $("#country").value = "";
+    buildFilters(); renderList();
   });
 
-  $("searchInput").addEventListener("input", render);
-  $("categoryFilter").addEventListener("change", render);
-  $("sortFilter").addEventListener("change", render);
-
-  $("clearFilters").addEventListener("click", () => {
-    $("searchInput").value = "";
-    $("categoryFilter").value = "all";
-    $("sortFilter").value = "country";
+  $("#list").addEventListener("click", function(e){
+    var t = e.target.closest("[data-toggle]");
+    if(t){
+      var box = t.parentElement.parentElement.querySelector(".note");
+      box.classList.toggle("open");
+      t.textContent = box.classList.contains("open") ? L.hideNote : L.addNote;
+      return;
+    }
+  });
+  $("#list").addEventListener("input", function(e){
+    var t = e.target;
+    if(!t.getAttribute || !t.getAttribute("data-note")) return;
+    notes[t.getAttribute("data-note")] = t.value;
+    renderNotes();
+  });
+  $("#noteList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-rmnote]");
+    if(!b) return;
+    delete notes[b.getAttribute("data-rmnote")];
     render();
   });
 
-  $("visaGrid").addEventListener("click", event => {
-    const button = event.target.closest("[data-action='save']");
-    if (!button) return;
-    toggleSaved(Number(button.dataset.id));
+  $("#btnExport").addEventListener("click", function(){
+    var payload = {
+      tool: "immigration-directory",
+      exported_at: new Date().toISOString(),
+      directory_checked: CHECKED,
+      notes: Object.keys(notes).filter(function(k){ return (notes[k] || "").trim(); }).map(function(k){
+        var d = DATA.find(function(x){ return x.url === k; });
+        return { url: k, country: d ? d.country : "", page: d ? d.label : "", note: notes[k] };
+      })
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "immigration-notes-" + CHECKED + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   });
+  $("#btnPrint").addEventListener("click", function(){ window.print(); });
 
-  $("savedList").addEventListener("click", event => {
-    const button = event.target.closest("[data-action='remove']");
-    if (!button) return;
-    toggleSaved(Number(button.dataset.id));
-  });
-
-  $("clearSaved").addEventListener("click", () => {
-    if (!saved.length) return;
-
-    if (window.confirm(t("confirmClear"))) {
-      saved = [];
-      storeSaved();
-      render();
-    }
-  });
-
-  $("year").textContent = new Date().getFullYear();
-
-  $("lastUpdatedValue").textContent = new Intl.DateTimeFormat(
-    language === "ar" ? "ar-EG" : "en-GB",
-    { day: "numeric", month: "long", year: "numeric" }
-  ).format(new Date("2026-12-11T12:00:00"));
-
-  applyLanguage();
+  buildFilters();
+  render();
 })();
 </script>
-
 </body>
 </html>
