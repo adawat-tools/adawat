@@ -285,7 +285,7 @@
     $("#out").innerHTML =
       '<div class="stat"><div class="n">' + fmt(galTotal, 1) + '</div><div class="k">' + esc(L.waterFor) + " (جالون أمريكي)</div>" +
         '<div class="s">' + fmt(litres, 0) + " " + esc(L.litres) + " &middot; حوالي " + bottles + " × " + esc(L.fiveLitre) + "</div></div>" +
-      '<div class="stat"><div class="n">' + fmt(p, 0) + '</div><div class="k">عدد الأفراد</div><div class="s">' + fmt(days, 0) + " " + esc(L.daysCovered) + " target</div></div>" +
+      '<div class="stat"><div class="n">' + fmt(p, 0) + '</div><div class="k">عدد الأفراد</div><div class="s">' + fmt(days, 0) + " " + esc(L.daysCovered) + " هدف</div></div>" +
       '<div class="stat"><div class="n">' + fmt(gal, 1) + '</div><div class="k">' + esc(L.perPerson) + '</div><div class="s">' + (gal === 1 ? "الرقم المنشور من Ready.gov" : "رقمك انت، مش الرقم المنشور") + "</div></div>";
     $("#calcNote").textContent = L.calc + (p === 0 ? " " + L.noPeople : "");
   }
