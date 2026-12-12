@@ -1,50 +1,66 @@
 {
- "updated": "2026-12-11 19:01 (توقيت القاهرة)",
+ "updated": "2026-12-12 06:54 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 19
+  "items": 21
  },
  "items": [
   {
-   "t": "Jim Cramer unpacks why he feels market 'negativity is at a strangely high level'",
-   "u": "https://www.cnbc.com/investingclub/2026/12/11/jim-cramer-unpacks-why-he-feels-market-negativity-is-at-a-strangely-high-level.html",
-   "s": "CNBC Markets",
-   "x": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
-   "d": "2026-12-11T16:39:10+00:00",
+   "t": "مودي في كندا.. زيارة لتعزيز الاقتصاد تثير استياء السيخ",
+   "u": "https://www.aljazeera.net/news/2026/12/12/%d9%85%d9%88%d8%af%d9%8a-%d9%81%d9%8a-%d9%83%d9%86%d8%af%d8%a7-%d8%b2%d9%8a%d8%a7%d8%b1%d8%a9-%d9%84%d8%aa%d8%b9%d8%b2%d9%8a%d8%b2-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "تتصدر الأجندة الاقتصادية زيارة رئيس وزراء الهند ناريندرا مودي لكندا بحثا عن أسواق تؤمن لبلاده الطاقة والمعادن، بينما يسعى نظيره الكندي لتوثيق علاقات بلاده الخارجية بعد أزمة الرسوم الجمركية مع واشنطن.",
+   "d": "2026-12-12T04:39:21+03:00",
    "c": "money"
   },
   {
-   "t": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+   "t": "انخفاض أسعار النفط إلى أدنى مستوياتها منذ أغسطس، وسط آمال بانتهاء حرب إيران",
+   "u": "https://www.bbc.com/arabic/articles/c893r574vy9wo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "هبط سعر خام برنت بنسبة 6 في المئة عند نقطة ما خلال يوم الجمعة، لينزل عن مستوى 85 دولاراً للبرميل، وذلك عقب تصويت في الكونغرس الأمريكي يهدف إلى كبح جماح الصراع في الشرق الأوسط، وبالتزامن مع الإطاحة ببنيامين نتنياهو من منص…",
+   "d": "2026-12-11T22:33:50+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "النفط يقود خسائر الأسبوع وسوقا الأسهم والذهب يتراجعان",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/12/%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%8a%d9%82%d9%88%d8%af-%d8%ae%d8%b3%d8%a7%d8%a6%d8%b1-%d8%a7%d9%84%d8%a3%d8%b3%d8%a8%d9%88%d8%b9-%d9%88%d8%a7%d9%84%d8%a3%d8%b3%d9%87%d9%85?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "خسر النفط أكثر من 7% في الأسبوع مع تنامي آمال التهدئة مع إيران، وتراجعت الأسهم الأمريكية والأوروبية وعقود الذهب، فيما ارتفع مؤشر الدولار 0.6% برفع الفائدة الأمريكية وتوقُّع زيادتين أخريين لها في 2027.",
+   "d": "2026-12-11T21:52:34+03:00",
+   "c": "money"
+  },
+  {
+   "t": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+   "u": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
+   "s": "CNBC Markets",
+   "x": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower.",
+   "d": "2026-12-11T20:23:20+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+   "u": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
+   "s": "CNBC Markets",
+   "x": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict.",
+   "d": "2026-12-11T19:58:33+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
    "u": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
    "s": "CNBC Markets",
    "x": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
-   "d": "2026-12-11T16:23:44+00:00",
+   "d": "2026-12-11T19:52:02+00:00",
    "c": "prices"
   },
   {
-   "t": "ولي العهد السعودي يتغيّب عن قمة مجموعة العشرين، والحوثيون يدعون إلى إخلاء ميناء جدة",
-   "u": "https://www.bbc.com/arabic/articles/cqwy4em90mp3o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC عربي",
-   "x": "ولي العهد السعودي، الأمير محمد بن سلمان، يلغي جولة خارجية مقررة، كانت تتضمن المشاركة في قمة قادة مجموعة العشرين التي تستضيفها الولايات المتحدة الأسبوع المقبل، \"للإشراف على الجهود الرامية إلى حماية أمن المملكة وسلامة شعبه…",
-   "d": "2026-12-11T16:19:44+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "البنزين أغلى في مصر.. وهذه السلع والخدمات مرشحة لزيادات جديدة",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/11/%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d8%a3%d8%ba%d9%84%d9%89-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-%d9%88%d9%87%d8%b0%d9%87-%d8%a7%d9%84%d8%b3%d9%84%d8%b9?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "مع ارتفاع تكاليف النقل والإنتاج، نتيجة زيادة أسعار الوقود، تجد الأسر المصرية نفسها أمام فاتورة غلاء متصاعدة، فيما بقيت دخولها ثابتة لا تواكب قفزات تكلفة المعيشة.",
-   "d": "2026-12-11T16:03:48+03:00",
-   "c": "prices"
-  },
-  {
-   "t": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
-   "u": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
-   "s": "BBC World",
-   "x": "The children found the jewellery hidden inside a glass jar wrapped in two plastic bags in May.",
-   "d": "2026-12-11T15:11:21+00:00",
+   "t": "Meta soars in a tough week for the market. What's going right there",
+   "u": "https://www.cnbc.com/investingclub/2026/12/11/meta-soars-in-a-tough-week-for-the-market-whats-going-right-there.html",
+   "s": "CNBC Markets",
+   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+   "d": "2026-12-11T19:23:22+00:00",
    "c": "money"
   },
   {
@@ -52,15 +68,23 @@
    "u": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
    "s": "CNBC Markets",
    "x": "The multi-year run for growth stocks has ended in 2026. Is value investing back in a way that should stick with investors?",
-   "d": "2026-12-11T14:56:56+00:00",
+   "d": "2026-12-11T19:21:19+00:00",
    "c": "money"
   },
   {
-   "t": "Oil falls more than 5% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-   "u": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
-   "s": "CNBC Markets",
-   "x": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict.",
-   "d": "2026-12-11T13:57:11+00:00",
+   "t": "ولي العهد السعودي يتغيّب عن قمة مجموعة العشرين، والحوثيون يدعون إلى إخلاء ميناء جدة ومبانٍ في الرياض",
+   "u": "https://www.bbc.com/arabic/articles/cqwy4em90mp3o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "ولي العهد السعودي، الأمير محمد بن سلمان، يلغي جولة خارجية مقررة، كانت تتضمن المشاركة في قمة قادة مجموعة العشرين التي تستضيفها الولايات المتحدة الأسبوع المقبل، \"للإشراف على الجهود الرامية إلى حماية أمن المملكة وسلامة شعبه…",
+   "d": "2026-12-11T17:37:47+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
+   "u": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
+   "s": "BBC World",
+   "x": "The children found the jewellery hidden inside a glass jar wrapped in two plastic bags in May.",
+   "d": "2026-12-11T15:11:21+00:00",
    "c": "money"
   },
   {
@@ -86,14 +110,6 @@
    "x": "The economy failed to grow in October, which was weaker than analysts had expected.",
    "d": "2026-12-11T10:07:51+00:00",
    "c": "money"
-  },
-  {
-   "t": "Chip export control bills in peril as House fails to advance defense authorization measure",
-   "u": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html",
-   "s": "CNBC Markets",
-   "x": "Bills to block AI chips from Nvidia and AMD being sold to China are stuck as Congress struggles to pass defense bill.",
-   "d": "2026-12-10T21:36:33+00:00",
-   "c": "supply"
   },
   {
    "t": "US inflation steady at 3.7% - here's what is happening with prices",
