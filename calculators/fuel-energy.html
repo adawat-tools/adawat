@@ -18,8 +18,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / حاسبة البنزين والكهرباء</div>
-  <h1>حاسبة البنزين والكهرباء</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / حاسبة البنزين والكهرباء</div>
+ <h1>حاسبة البنزين والكهرباء</h1>
 </header>
 <main>
 <div class="card">
@@ -51,30 +51,30 @@ const $=id=>document.getElementById(id);
 const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function calc(){
-  const km=+$('km').value||0, cons=+$('cons').value||0, lp=+$('lp').value||0;
-  const ep=+$('ep').value||0, w=+$('w').value||0, h=+$('h').value||0, n=+$('n').value||0;
-  const liters=km*cons/100, fuelMonth=liters*lp, perKm=km>0?fuelMonth/km:0;
-  const kwhDay=w/1000*h*n, elecMonth=kwhDay*30*ep, elecYear=elecMonth*12;
-  $('o').innerHTML=`
-   <div>تكلفة البنزين في الشهر</div>
-   <div class="big">${nf(fuelMonth)}</div>
-   <div style="margin-top:6px">${nf2(liters)} لتر، وتكلفة الكيلومتر ${nf2(perKm)} جنيه، والسنة ${nf(fuelMonth*12)}.</div>
-   <div style="margin-top:14px">تكلفة الكهرباء للجهاز/الأجهزة دي في الشهر</div>
-   <div class="big2">${nf(elecMonth)}</div>
-   <div style="margin-top:6px">${nf2(kwhDay)} كيلووات في اليوم، والسنة ${nf(elecYear)}.</div>
-   <table>
-    <tr><th>البند</th><th>شهري</th><th>سنوي</th></tr>
-    <tr><td>البنزين</td><td>${nf(fuelMonth)}</td><td>${nf(fuelMonth*12)}</td></tr>
-    <tr><td>الكهرباء</td><td>${nf(elecMonth)}</td><td>${nf(elecYear)}</td></tr>
-    <tr><td><b>الإجمالي</b></td><td><b>${nf(fuelMonth+elecMonth)}</b></td><td><b>${nf((fuelMonth+elecMonth)*12)}</b></td></tr>
-   </table>`;
+ const km=+$('km').value||0, cons=+$('cons').value||0, lp=+$('lp').value||0;
+ const ep=+$('ep').value||0, w=+$('w').value||0, h=+$('h').value||0, n=+$('n').value||0;
+ const liters=km*cons/100, fuelMonth=liters*lp, perKm=km>0?fuelMonth/km:0;
+ const kwhDay=w/1000*h*n, elecMonth=kwhDay*30*ep, elecYear=elecMonth*12;
+ $('o').innerHTML=`
+ <div>تكلفة البنزين في الشهر</div>
+ <div class="big">${nf(fuelMonth)}</div>
+ <div style="margin-top:6px">${nf2(liters)} لتر، وتكلفة الكيلومتر ${nf2(perKm)} جنيه، والسنة ${nf(fuelMonth*12)}.</div>
+ <div style="margin-top:14px">تكلفة الكهرباء للجهاز/الأجهزة دي في الشهر</div>
+ <div class="big2">${nf(elecMonth)}</div>
+ <div style="margin-top:6px">${nf2(kwhDay)} كيلووات في اليوم، والسنة ${nf(elecYear)}.</div>
+ <table>
+ <tr><th>البند</th><th>شهري</th><th>سنوي</th></tr>
+ <tr><td>البنزين</td><td>${nf(fuelMonth)}</td><td>${nf(fuelMonth*12)}</td></tr>
+ <tr><td>الكهرباء</td><td>${nf(elecMonth)}</td><td>${nf(elecYear)}</td></tr>
+ <tr><td><b>الإجمالي</b></td><td><b>${nf(fuelMonth+elecMonth)}</b></td><td><b>${nf((fuelMonth+elecMonth)*12)}</b></td></tr>
+ </table>`;
 }
 ['km','cons','lp','ep','w','h','n'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
