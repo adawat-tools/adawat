@@ -7,16 +7,16 @@
 <meta name="description" content="حاسبة تقارن راتبك في بلد تاني بعد فرق الأسعار، وتقولك الرقم المكافئ لقوة شرائك الحالية.">
 <style>
 :root{
-  --bg:#f6f5f2; --card:#ffffff; --ink:#1b1c1e; --muted:#5c6066; --line:#dcd8d0;
-  --a:#0f5f5c; --a-soft:#e6f0ef; --b:#7a4b12; --b-soft:#f7efe2; --c:#3f3a66; --c-soft:#eeecf7;
-  --warn:#8a3a12; --warn-bg:#fbeade; --ok:#1f5b33;
-  --r:12px;
+ --bg:#f6f5f2; --card:#ffffff; --ink:#1b1c1e; --muted:#5c6066; --line:#dcd8d0;
+ --a:#0f5f5c; --a-soft:#e6f0ef; --b:#7a4b12; --b-soft:#f7efe2; --c:#3f3a66; --c-soft:#eeecf7;
+ --warn:#8a3a12; --warn-bg:#fbeade; --ok:#1f5b33;
+ --r:12px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
-  font-size:17px;line-height:1.75}
+ font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+ font-size:17px;line-height:1.75}
 .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 64px}
 h1{font-size:1.55rem;line-height:1.4;margin:.2em 0 .3em}
 h2{font-size:1.2rem;margin:0 0 .5em}
@@ -24,7 +24,7 @@ h3{font-size:1.02rem;margin:0 0 .4em}
 p{margin:.5em 0}
 a{color:var(--a)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0;
-  box-shadow:0 1px 0 rgba(0,0,0,.02)}
+ box-shadow:0 1px 0 rgba(0,0,0,.02)}
 .head{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin:14px 0}
 .lede{color:var(--muted);margin:0 0 10px}
 .meta{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
@@ -36,16 +36,16 @@ label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
 .hint{font-weight:400;color:var(--muted);font-size:.85rem;display:block;margin-top:3px}
 input,select,textarea,button{font:inherit;color:inherit}
 input[type=number],input[type=text],select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #c9c4ba;
-  border-radius:10px;background:#fff}
+ border-radius:10px;background:#fff}
 input[type=number]{text-align:start}
 textarea{width:100%;min-height:90px;padding:10px 12px;border:1px solid #c9c4ba;border-radius:10px;background:#fff}
 :focus-visible{outline:3px solid #0f5f5c;outline-offset:2px}
 button{min-height:46px;padding:10px 16px;border-radius:10px;border:1px solid var(--a);background:var(--a);
-  color:#fff;font-weight:600;cursor:pointer}
+ color:#fff;font-weight:600;cursor:pointer}
 button.ghost{background:#fff;color:var(--a)}
 button:hover{filter:brightness(.95)}
 .badge{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;background:var(--a-soft);
-  color:var(--a);font-weight:600;vertical-align:middle}
+ color:var(--a);font-weight:600;vertical-align:middle}
 .badge.old{background:var(--warn-bg);color:var(--warn)}
 .badge.na{background:#f0e2e2;color:#7a1f1f}
 .badge.user{background:#eef0f3;color:#3b4149}
@@ -60,7 +60,7 @@ button:hover{filter:brightness(.95)}
 .out .outnum{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .eq{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;line-height:2;word-break:break-word}
 .formula{background:#f7f6f3;border:1px dashed #cfc9be;border-radius:10px;padding:10px 12px;margin:10px 0;
-  font-size:.95rem;overflow-x:auto}
+ font-size:.95rem;overflow-x:auto}
 .formula .lbl{font-size:.8rem;color:var(--muted);display:block;margin-bottom:2px}
 .src{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
 .src ul{margin:.3em 0;padding-inline-start:18px}
@@ -79,185 +79,185 @@ footer{color:var(--muted);font-size:.86rem;margin-top:26px;border-top:1px solid 
 .sep{height:1px;background:var(--line);margin:12px 0}
 .rowline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media print{
-  body{background:#fff;font-size:12pt}
-  .noprint{display:none!important}
-  .card,.panel,.head{box-shadow:none;break-inside:avoid}
-  details{border:none;padding:0}
-  details>summary{display:none}
+ body{background:#fff;font-size:12pt}
+ .noprint{display:none!important}
+ .card,.panel,.head{box-shadow:none;break-inside:avoid}
+ details{border:none;padding:0}
+ details>summary{display:none}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="head">
-  <h1>حاسبة القوة الشرائية والراتب عن بُعد</h1>
-  <p class="lede">تحوّل مبلغًا من عملة موقع إلى عملة موقع آخر، وتعرض ثلاثة أرقام منفصلة لا تُدمج: سعر الصرف السوقي، وأثر التضخم المحلي، وتعادل القوة الشرائية. كل رقم يظهر بجانبه مصدره وسنته، وكل الأرقام المرجعية قابلة للتعديل.</p>
-  <div class="meta">
-    <div><b>ما هذه الأداة</b> حاسبة تحويل ومقارنة. كل صيغة مستخدمة مكتوبة في الصفحة بخطواتها وبالأرقام المعوّضة، فيمكن مراجعة الحساب يدويًا.</div>
-    <div><b>ما ليست</b> ليست تنبؤًا بأسعار الصرف أو التضخم، وليست عرض عمل أو عرض راتب، وليست نصيحة مالية أو ضريبية أو هجرة. ولا تعرف السعر الذي ستحصل عليه فعليًا في السوق أو البنك؛ تعرف فقط الرقم المرجعي المسجّل بجانبه.</div>
-    <div><b>تاريخ قراءة الأرقام المرجعية</b> 11 ديسمبر 2026. المصدر: مؤشرات التنمية العالمية الصادرة عن البنك الدولي، عبر واجهة بياناته العامة، رخصة المشاع الإبداعي نَسب المُصنَّف 4.0 الدولية (CC BY 4.0). آخر تحديث أعلنته الواجهة: 11 نوفمبر 2026. أقدم رقم مستخدم في هذه الصفحة يعود إلى سنة 2019، ويظهر تاريخه بجانبه.</div>
-  </div>
+ <h1>حاسبة القوة الشرائية والراتب عن بُعد</h1>
+ <p class="lede">تحوّل مبلغًا من عملة موقع إلى عملة موقع آخر، وتعرض ثلاثة أرقام منفصلة لا تُدمج: سعر الصرف السوقي، وأثر التضخم المحلي، وتعادل القوة الشرائية. كل رقم يظهر بجانبه مصدره وسنته، وكل الأرقام المرجعية قابلة للتعديل.</p>
+ <div class="meta">
+ <div><b>ما هذه الأداة</b> حاسبة تحويل ومقارنة. كل صيغة مستخدمة مكتوبة في الصفحة بخطواتها وبالأرقام المعوّضة، فيمكن مراجعة الحساب يدويًا.</div>
+ <div><b>ما ليست</b> ليست تنبؤًا بأسعار الصرف أو التضخم، وليست عرض عمل أو عرض راتب، وليست نصيحة مالية أو ضريبية أو هجرة. ولا تعرف السعر الذي ستحصل عليه فعليًا في السوق أو البنك؛ تعرف فقط الرقم المرجعي المسجّل بجانبه.</div>
+ <div><b>تاريخ قراءة الأرقام المرجعية</b> 11 ديسمبر 2026. المصدر: مؤشرات التنمية العالمية الصادرة عن البنك الدولي، عبر واجهة بياناته العامة، رخصة المشاع الإبداعي نَسب المُصنَّف 4.0 الدولية (CC BY 4.0). آخر تحديث أعلنته الواجهة: 11 نوفمبر 2026. أقدم رقم مستخدم في هذه الصفحة يعود إلى سنة 2019، ويظهر تاريخه بجانبه.</div>
+ </div>
 </div>
 
 <div class="card">
-  <h2>١. المدخلات</h2>
-  <div class="grid two">
-    <div>
-      <label for="amount">المبلغ</label>
-      <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="10000">
-      <span class="hint">أدخل الرقم بعملة الموقع الأول. يمكن أن يكون راتبًا شهريًا أو سنويًا أو أي مبلغ؛ الأداة لا تضرب في عدد أشهر ولا تفترض دورة زمنية، فالرقم يبقى كما هو في الموقعين.</span>
-    </div>
-    <div>
-      <label for="years">عدد السنوات لتقدير أثر التضخم</label>
-      <input id="years" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="1">
-      <span class="hint">يُستخدم في القسم الثالث فقط. صفر يعني «بأسعار اليوم».</span>
-    </div>
-    <div>
-      <label for="locA">الموقع الأول (مصدر المبلغ)</label>
-      <select id="locA"></select>
-    </div>
-    <div>
-      <label for="locB">الموقع الثاني (المقارنة)</label>
-      <select id="locB"></select>
-    </div>
-  </div>
-  <p class="err" id="err" role="status" aria-live="polite"></p>
-  <div class="note" style="margin-top:6px">
-    اختيار «إدخال يدوي» يترك الحقول الثلاثة فارغة عن قصد: الأداة لا تملك رقمًا مرخَّصًا لذلك الموقع، فتملأه أنت. أي حقل تعدّله يتغيّر وسم مصدره إلى «من إدخالك»، ولا يُنسب بعد ذلك إلى المصدر المنشور.
-  </div>
+ <h2>١. المدخلات</h2>
+ <div class="grid two">
+ <div>
+ <label for="amount">المبلغ</label>
+ <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="10000">
+ <span class="hint">أدخل الرقم بعملة الموقع الأول. يمكن أن يكون راتبًا شهريًا أو سنويًا أو أي مبلغ؛ الأداة لا تضرب في عدد أشهر ولا تفترض دورة زمنية، فالرقم يبقى كما هو في الموقعين.</span>
+ </div>
+ <div>
+ <label for="years">عدد السنوات لتقدير أثر التضخم</label>
+ <input id="years" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="1">
+ <span class="hint">يُستخدم في القسم الثالث فقط. صفر يعني «بأسعار اليوم».</span>
+ </div>
+ <div>
+ <label for="locA">الموقع الأول (مصدر المبلغ)</label>
+ <select id="locA"></select>
+ </div>
+ <div>
+ <label for="locB">الموقع الثاني (المقارنة)</label>
+ <select id="locB"></select>
+ </div>
+ </div>
+ <p class="err" id="err" role="status" aria-live="polite"></p>
+ <div class="note" style="margin-top:6px">
+ اختيار «إدخال يدوي» يترك الحقول الثلاثة فارغة عن قصد: الأداة لا تملك رقمًا مرخَّصًا لذلك الموقع، فتملأه أنت. أي حقل تعدّله يتغيّر وسم مصدره إلى «من إدخالك»، ولا يُنسب بعد ذلك إلى المصدر المنشور.
+ </div>
 </div>
 
 <div class="card">
-  <h2>٢. المدخلات المرجعية لكل موقع</h2>
-  <p class="hint" style="margin-top:-4px">ثلاثة أرقام مستقلة لكل موقع، لكل منها سنة ومصدر منفصلان. تعديل أي حقل يجعله «من إدخالك».</p>
-  <div class="grid two">
-    <div class="panel p1">
-      <div class="tag">الموقع الأول</div>
-      <h3 id="nameA" style="margin-top:2px">—</h3>
-      <label for="fxA">سعر الصرف: وحدات العملة المحلية لكل دولار أمريكي</label>
-      <input id="fxA" type="number" inputmode="decimal" min="0" step="any">
-      <span class="hint" id="fxAsrc">—</span>
-      <div class="sep"></div>
-      <label for="cpiA">التضخم السنوي: نسبة مئوية لسنة واحدة</label>
-      <input id="cpiA" type="number" inputmode="decimal" step="any">
-      <span class="hint" id="cpiAsrc">—</span>
-      <div class="sep"></div>
-      <label for="pppA">معامل تعادل القوة الشرائية: وحدات محلية لكل دولار دولي</label>
-      <input id="pppA" type="number" inputmode="decimal" min="0" step="any">
-      <span class="hint" id="pppAsrc">—</span>
-    </div>
-    <div class="panel p1">
-      <div class="tag">الموقع الثاني</div>
-      <h3 id="nameB" style="margin-top:2px">—</h3>
-      <label for="fxB">سعر الصرف: وحدات العملة المحلية لكل دولار أمريكي</label>
-      <input id="fxB" type="number" inputmode="decimal" min="0" step="any">
-      <span class="hint" id="fxBsrc">—</span>
-      <div class="sep"></div>
-      <label for="cpiB">التضخم السنوي: نسبة مئوية لسنة واحدة</label>
-      <input id="cpiB" type="number" inputmode="decimal" step="any">
-      <span class="hint" id="cpiBsrc">—</span>
-      <div class="sep"></div>
-      <label for="pppB">معامل تعادل القوة الشرائية: وحدات محلية لكل دولار دولي</label>
-      <input id="pppB" type="number" inputmode="decimal" min="0" step="any">
-      <span class="hint" id="pppBsrc">—</span>
-    </div>
-  </div>
+ <h2>٢. المدخلات المرجعية لكل موقع</h2>
+ <p class="hint" style="margin-top:-4px">ثلاثة أرقام مستقلة لكل موقع، لكل منها سنة ومصدر منفصلان. تعديل أي حقل يجعله «من إدخالك».</p>
+ <div class="grid two">
+ <div class="panel p1">
+ <div class="tag">الموقع الأول</div>
+ <h3 id="nameA" style="margin-top:2px">—</h3>
+ <label for="fxA">سعر الصرف: وحدات العملة المحلية لكل دولار أمريكي</label>
+ <input id="fxA" type="number" inputmode="decimal" min="0" step="any">
+ <span class="hint" id="fxAsrc">—</span>
+ <div class="sep"></div>
+ <label for="cpiA">التضخم السنوي: نسبة مئوية لسنة واحدة</label>
+ <input id="cpiA" type="number" inputmode="decimal" step="any">
+ <span class="hint" id="cpiAsrc">—</span>
+ <div class="sep"></div>
+ <label for="pppA">معامل تعادل القوة الشرائية: وحدات محلية لكل دولار دولي</label>
+ <input id="pppA" type="number" inputmode="decimal" min="0" step="any">
+ <span class="hint" id="pppAsrc">—</span>
+ </div>
+ <div class="panel p1">
+ <div class="tag">الموقع الثاني</div>
+ <h3 id="nameB" style="margin-top:2px">—</h3>
+ <label for="fxB">سعر الصرف: وحدات العملة المحلية لكل دولار أمريكي</label>
+ <input id="fxB" type="number" inputmode="decimal" min="0" step="any">
+ <span class="hint" id="fxBsrc">—</span>
+ <div class="sep"></div>
+ <label for="cpiB">التضخم السنوي: نسبة مئوية لسنة واحدة</label>
+ <input id="cpiB" type="number" inputmode="decimal" step="any">
+ <span class="hint" id="cpiBsrc">—</span>
+ <div class="sep"></div>
+ <label for="pppB">معامل تعادل القوة الشرائية: وحدات محلية لكل دولار دولي</label>
+ <input id="pppB" type="number" inputmode="decimal" min="0" step="any">
+ <span class="hint" id="pppBsrc">—</span>
+ </div>
+ </div>
 </div>
 
 <div class="warnbox" style="margin:14px 0">
-  <b>الثلاثة أرقام لا تُدمج.</b> سعر الصرف السوقي والتضخم وتعادل القوة الشرائية تقيس ثلاثة أشياء مختلفة. هذه الصفحة تعرضها في ثلاثة صناديق منفصلة، ولا تحسب منها رقمًا مركّبًا واحدًا. أي رقم «مفهرس» أو «مرجَّح» يجمع بينها ليس في هذه الصفحة عن قصد.
+ <b>الثلاثة أرقام لا تُدمج.</b> سعر الصرف السوقي والتضخم وتعادل القوة الشرائية تقيس ثلاثة أشياء مختلفة. هذه الصفحة تعرضها في ثلاثة صناديق منفصلة، ولا تحسب منها رقمًا مركّبًا واحدًا. أي رقم «مفهرس» أو «مرجَّح» يجمع بينها ليس في هذه الصفحة عن قصد.
 </div>
 
 <h2 style="margin:22px 0 4px">٣. النتائج، ثلاثة صناديق منفصلة</h2>
 <div class="grid three">
-  <div class="panel p1">
-    <div class="tag">المقياس ١</div>
-    <h3>سعر الصرف السوقي</h3>
-    <p style="font-size:.9rem;color:var(--muted);margin:0">تحويل اسمي بالرقم المسجَّل. يجيب: كم يساوي المبلغ بعملة الموقع الثاني بسعر الصرف؟</p>
-    <div class="out" id="outFx">—</div>
-    <div class="formula" id="fxFormula">—</div>
-    <div class="src" id="fxSrc">—</div>
-  </div>
-  <div class="panel p2">
-    <div class="tag">المقياس ٢</div>
-    <h3>التضخم المحلي</h3>
-    <p style="font-size:.9rem;color:var(--muted);margin:0">أثر معدل تضخم سنوي مسجَّل على القوة الشرائية داخل كل بلد على حدة. لا يحوّل بين عملتين.</p>
-    <div class="out" id="outInfA">—</div>
-    <div class="out" id="outInfB">—</div>
-    <div class="formula" id="infFormula">—</div>
-    <div class="src" id="infSrc">—</div>
-  </div>
-  <div class="panel p3">
-    <div class="tag">المقياس ٣</div>
-    <h3>تعادل القوة الشرائية</h3>
-    <p style="font-size:.9rem;color:var(--muted);margin:0">تحويل بمعامل تعادل القوة الشرائية. يجيب: كم يعادل المبلغ بمعايير الأسعار المقارنة، لا بسعر الصرف؟</p>
-    <div class="out" id="outPpp">—</div>
-    <div class="formula" id="pppFormula">—</div>
-    <div class="src" id="pppSrc">—</div>
-  </div>
+ <div class="panel p1">
+ <div class="tag">المقياس ١</div>
+ <h3>سعر الصرف السوقي</h3>
+ <p style="font-size:.9rem;color:var(--muted);margin:0">تحويل اسمي بالرقم المسجَّل. يجيب: كم يساوي المبلغ بعملة الموقع الثاني بسعر الصرف؟</p>
+ <div class="out" id="outFx">—</div>
+ <div class="formula" id="fxFormula">—</div>
+ <div class="src" id="fxSrc">—</div>
+ </div>
+ <div class="panel p2">
+ <div class="tag">المقياس ٢</div>
+ <h3>التضخم المحلي</h3>
+ <p style="font-size:.9rem;color:var(--muted);margin:0">أثر معدل تضخم سنوي مسجَّل على القوة الشرائية داخل كل بلد على حدة. لا يحوّل بين عملتين.</p>
+ <div class="out" id="outInfA">—</div>
+ <div class="out" id="outInfB">—</div>
+ <div class="formula" id="infFormula">—</div>
+ <div class="src" id="infSrc">—</div>
+ </div>
+ <div class="panel p3">
+ <div class="tag">المقياس ٣</div>
+ <h3>تعادل القوة الشرائية</h3>
+ <p style="font-size:.9rem;color:var(--muted);margin:0">تحويل بمعامل تعادل القوة الشرائية. يجيب: كم يعادل المبلغ بمعايير الأسعار المقارنة، لا بسعر الصرف؟</p>
+ <div class="out" id="outPpp">—</div>
+ <div class="formula" id="pppFormula">—</div>
+ <div class="src" id="pppSrc">—</div>
+ </div>
 </div>
 
 <div class="card noprint" style="margin-top:14px">
-  <div class="rowline">
-    <button type="button" id="btnPrint">طباعة أو حفظ PDF</button>
-    <button type="button" class="ghost" id="btnReset">إعادة الأرقام المرجعية</button>
-    <span class="hint" style="margin:0">الحساب يتحدث تلقائيًا مع كل تعديل.</span>
-  </div>
+ <div class="rowline">
+ <button type="button" id="btnPrint">طباعة أو حفظ PDF</button>
+ <button type="button" class="ghost" id="btnReset">إعادة الأرقام المرجعية</button>
+ <span class="hint" style="margin:0">الحساب يتحدث تلقائيًا مع كل تعديل.</span>
+ </div>
 </div>
 
 <div class="card">
-  <h2>٤. الصيغ مكتوبة</h2>
-  <p>الرموز: <span class="num">M</span> المبلغ بعملة الموقع الأول. اللاحقة <span class="num">a</span> تعني الموقع الأول، واللاحقة <span class="num">b</span> تعني الموقع الثاني. <span class="num">F</span> سعر الصرف (وحدات محلية لكل دولار أمريكي)، <span class="num">i</span> معدل التضخم السنوي بالنسبة المئوية، <span class="num">P</span> معامل تعادل القوة الشرائية (وحدات محلية لكل دولار دولي)، <span class="num">t</span> عدد السنوات.</p>
-  <h3>المقياس ١: سعر الصرف السوقي</h3>
-  <div class="formula">
-    <span class="lbl">خطوة ١: المبلغ بالدولار الأمريكي</span>
-    <div class="eq">USD = M ÷ F<sub>a</sub></div>
-    <span class="lbl" style="margin-top:8px">خطوة ٢: المكافئ بعملة الموقع الثاني</span>
-    <div class="eq">X<sub>b</sub> = USD × F<sub>b</sub> = M × (F<sub>b</sub> ÷ F<sub>a</sub>)</div>
-  </div>
-  <h3>المقياس ٢: التضخم المحلي</h3>
-  <div class="formula">
-    <span class="lbl">القوة الشرائية للمبلغ داخل بلده بعد t سنة، بأسعار اليوم</span>
-    <div class="eq">Z<sub>a</sub> = M ÷ (1 + i<sub>a</sub> ÷ 100)<sup>t</sup></div>
-    <span class="lbl" style="margin-top:8px">معامل تضخم مستقل للموقع الثاني، يُضرب في أي مبلغ بعملته</span>
-    <div class="eq">k<sub>b</sub> = 1 ÷ (1 + i<sub>b</sub> ÷ 100)<sup>t</sup></div>
-  </div>
-  <p style="font-size:.92rem;color:var(--muted)">افتراض صريح: يُطبَّق معدل التضخم السنوي المسجَّل لسنة واحدة على كل السنوات المطلوبة. هذا افتراض حسابي، وليس تنبؤًا ولا متوسطًا تاريخيًا. إذا أردت متوسطًا لسنوات أخرى، أدخل الرقم الذي تريده في الحقل بنفسك.</p>
-  <h3>المقياس ٣: تعادل القوة الشرائية</h3>
-  <div class="formula">
-    <span class="lbl">خطوة ١: المبلغ بالدولار الدولي</span>
-    <div class="eq">I$ = M ÷ P<sub>a</sub></div>
-    <span class="lbl" style="margin-top:8px">خطوة ٢: المكافئ بمعايير الأسعار المقارنة بعملة الموقع الثاني</span>
-    <div class="eq">W<sub>b</sub> = I$ × P<sub>b</sub> = M × (P<sub>b</sub> ÷ P<sub>a</sub>)</div>
-  </div>
-  <div class="note" style="margin-top:10px">
-    معامل تعادل القوة الشرائية المستخدم هنا هو معامل الناتج المحلي الإجمالي، وليس معامل الاستهلاك المنزلي. الفرق مهم: سلة الأسعار التي يقيسها المعامل أوسع من سلة إنفاق أسرة. إذا كان لديك معامل خاص بالاستهلاك المنزلي من مصدر مرخَّص، ضعه في الحقل بدلًا منه وسيتغيّر الحساب.
-  </div>
+ <h2>٤. الصيغ مكتوبة</h2>
+ <p>الرموز: <span class="num">M</span> المبلغ بعملة الموقع الأول. اللاحقة <span class="num">a</span> تعني الموقع الأول، واللاحقة <span class="num">b</span> تعني الموقع الثاني. <span class="num">F</span> سعر الصرف (وحدات محلية لكل دولار أمريكي)، <span class="num">i</span> معدل التضخم السنوي بالنسبة المئوية، <span class="num">P</span> معامل تعادل القوة الشرائية (وحدات محلية لكل دولار دولي)، <span class="num">t</span> عدد السنوات.</p>
+ <h3>المقياس ١: سعر الصرف السوقي</h3>
+ <div class="formula">
+ <span class="lbl">خطوة ١: المبلغ بالدولار الأمريكي</span>
+ <div class="eq">USD = M ÷ F<sub>a</sub></div>
+ <span class="lbl" style="margin-top:8px">خطوة ٢: المكافئ بعملة الموقع الثاني</span>
+ <div class="eq">X<sub>b</sub> = USD × F<sub>b</sub> = M × (F<sub>b</sub> ÷ F<sub>a</sub>)</div>
+ </div>
+ <h3>المقياس ٢: التضخم المحلي</h3>
+ <div class="formula">
+ <span class="lbl">القوة الشرائية للمبلغ داخل بلده بعد t سنة، بأسعار اليوم</span>
+ <div class="eq">Z<sub>a</sub> = M ÷ (1 + i<sub>a</sub> ÷ 100)<sup>t</sup></div>
+ <span class="lbl" style="margin-top:8px">معامل تضخم مستقل للموقع الثاني، يُضرب في أي مبلغ بعملته</span>
+ <div class="eq">k<sub>b</sub> = 1 ÷ (1 + i<sub>b</sub> ÷ 100)<sup>t</sup></div>
+ </div>
+ <p style="font-size:.92rem;color:var(--muted)">افتراض صريح: يُطبَّق معدل التضخم السنوي المسجَّل لسنة واحدة على كل السنوات المطلوبة. هذا افتراض حسابي، وليس تنبؤًا ولا متوسطًا تاريخيًا. إذا أردت متوسطًا لسنوات أخرى، أدخل الرقم الذي تريده في الحقل بنفسك.</p>
+ <h3>المقياس ٣: تعادل القوة الشرائية</h3>
+ <div class="formula">
+ <span class="lbl">خطوة ١: المبلغ بالدولار الدولي</span>
+ <div class="eq">I$ = M ÷ P<sub>a</sub></div>
+ <span class="lbl" style="margin-top:8px">خطوة ٢: المكافئ بمعايير الأسعار المقارنة بعملة الموقع الثاني</span>
+ <div class="eq">W<sub>b</sub> = I$ × P<sub>b</sub> = M × (P<sub>b</sub> ÷ P<sub>a</sub>)</div>
+ </div>
+ <div class="note" style="margin-top:10px">
+ معامل تعادل القوة الشرائية المستخدم هنا هو معامل الناتج المحلي الإجمالي، وليس معامل الاستهلاك المنزلي. الفرق مهم: سلة الأسعار التي يقيسها المعامل أوسع من سلة إنفاق أسرة. إذا كان لديك معامل خاص بالاستهلاك المنزلي من مصدر مرخَّص، ضعه في الحقل بدلًا منه وسيتغيّر الحساب.
+ </div>
 </div>
 
 <details>
-  <summary>٥. جدول الأرقام المرجعية المستخدمة (مع سنة كل رقم)</summary>
-  <p class="hint">هذه هي الأرقام المضمّنة في الصفحة، كما قرأتها الأداة يوم 11 ديسمبر 2026 من مؤشرات التنمية العالمية. الأرقام المعلَّمة «قديم» ليست أحدث سنة متاحة لذلك المؤشر. الخلايا الفارغة تعني أن المصدر لم ينشر رقمًا، وتُترك لإدخالك.</p>
-  <div class="scroll"><table id="refTable">
-    <thead><tr><th>الموقع</th><th>العملة</th><th>سعر الصرف</th><th>سنة</th><th>التضخم %</th><th>سنة</th><th>تعادل القوة الشرائية</th><th>سنة</th></tr></thead>
-    <tbody></tbody>
-  </table></div>
+ <summary>٥. جدول الأرقام المرجعية المستخدمة (مع سنة كل رقم)</summary>
+ <p class="hint">هذه هي الأرقام المضمّنة في الصفحة، كما قرأتها الأداة يوم 11 ديسمبر 2026 من مؤشرات التنمية العالمية. الأرقام المعلَّمة «قديم» ليست أحدث سنة متاحة لذلك المؤشر. الخلايا الفارغة تعني أن المصدر لم ينشر رقمًا، وتُترك لإدخالك.</p>
+ <div class="scroll"><table id="refTable">
+ <thead><tr><th>الموقع</th><th>العملة</th><th>سعر الصرف</th><th>سنة</th><th>التضخم %</th><th>سنة</th><th>تعادل القوة الشرائية</th><th>سنة</th></tr></thead>
+ <tbody></tbody>
+ </table></div>
 </details>
 
 <details>
-  <summary>٦. حدود ومعروف مسبقًا</summary>
-  <ul class="tight">
-    <li>سعر الصرف المسجَّل في المصدر هو متوسط سنوي رسمي. السعر الذي تحصل عليه فعليًا قد يختلف، وقد يكون في بعض البلدان سعرين أو أكثر (رسمي وموازٍ). الحقل قابل للتعديل لهذا السبب.</li>
-    <li>التضخم المسجَّل متوسط سنوي وطني، وليس تضخم سلة أسرتك. لا يعوّض فرق المدن ولا فرق نمط الإنفاق.</li>
-    <li>تعادل القوة الشرائية يقارن مستويات الأسعار العامة، لا إيجارًا ولا مدرسة ولا تأمينًا. لا يستنتج منه راتب تفاوضي.</li>
-    <li>لا ضرائب، ولا رسوم تحويل، ولا فروق بنكية، ولا تكاليف انتقال. الأداة لا تعرفها ولا تفترضها.</li>
-    <li>السنة الظاهرة بجانب كل رقم هي سنة القيمة نفسها كما نشرها المصدر، وليست تاريخ قراءتها.</li>
-  </ul>
+ <summary>٦. حدود ومعروف مسبقًا</summary>
+ <ul class="tight">
+ <li>سعر الصرف المسجَّل في المصدر هو متوسط سنوي رسمي. السعر الذي تحصل عليه فعليًا قد يختلف، وقد يكون في بعض البلدان سعرين أو أكثر (رسمي وموازٍ). الحقل قابل للتعديل لهذا السبب.</li>
+ <li>التضخم المسجَّل متوسط سنوي وطني، وليس تضخم سلة أسرتك. لا يعوّض فرق المدن ولا فرق نمط الإنفاق.</li>
+ <li>تعادل القوة الشرائية يقارن مستويات الأسعار العامة، لا إيجارًا ولا مدرسة ولا تأمينًا. لا يستنتج منه راتب تفاوضي.</li>
+ <li>لا ضرائب، ولا رسوم تحويل، ولا فروق بنكية، ولا تكاليف انتقال. الأداة لا تعرفها ولا تفترضها.</li>
+ <li>السنة الظاهرة بجانب كل رقم هي سنة القيمة نفسها كما نشرها المصدر، وليست تاريخ قراءتها.</li>
+ </ul>
 </details>
 
 <footer>
-  <p>أرقام مؤشرات التنمية العالمية من البنك الدولي، مستخدمة بموجب رخصة CC BY 4.0، وبتصرف: استُخرجت قيم أحدث سنة متاحة لكل مؤشر ولكل بلد، دون تعديل في القيمة، وحُذفت باقي السنوات. تاريخ القراءة: 11 ديسمبر 2026. تاريخ إعلان المصدر لآخر تحديث: 11 نوفمبر 2026.</p>
-  <p>هذه الصفحة ملف واحد يعمل بدون شبكة وبدون أي ملف أو خدمة خارجية. لا تُرسل أي بيانات من هذا الجهاز إلى أي مكان.</p>
+ <p>أرقام مؤشرات التنمية العالمية من البنك الدولي، مستخدمة بموجب رخصة CC BY 4.0، وبتصرف: استُخرجت قيم أحدث سنة متاحة لكل مؤشر ولكل بلد، دون تعديل في القيمة، وحُذفت باقي السنوات. تاريخ القراءة: 11 ديسمبر 2026. تاريخ إعلان المصدر لآخر تحديث: 11 نوفمبر 2026.</p>
+ <p>هذه الصفحة ملف واحد يعمل بدون شبكة وبدون أي ملف أو خدمة خارجية. لا تُرسل أي بيانات من هذا الجهاز إلى أي مكان.</p>
 </footer>
 </div>
 
@@ -268,12 +268,12 @@ var DATA = {"read_date":"2026-12-11","src_updated":"2026-11-11","n":71,"rows":[{
 var ROWS = DATA.rows;
 var MANUAL = "__manual__";
 var FIELDS = [
-  {k:"fx",  side:"A", inp:"fxA",  src:"fxAsrc",  lbl:"سعر الصرف"},
-  {k:"cpi", side:"A", inp:"cpiA", src:"cpiAsrc", lbl:"التضخم"},
-  {k:"ppp", side:"A", inp:"pppA", src:"pppAsrc", lbl:"تعادل القوة الشرائية"},
-  {k:"fx",  side:"B", inp:"fxB",  src:"fxBsrc",  lbl:"سعر الصرف"},
-  {k:"cpi", side:"B", inp:"cpiB", src:"cpiBsrc", lbl:"التضخم"},
-  {k:"ppp", side:"B", inp:"pppB", src:"pppBsrc", lbl:"تعادل القوة الشرائية"}
+ {k:"fx", side:"A", inp:"fxA", src:"fxAsrc", lbl:"سعر الصرف"},
+ {k:"cpi", side:"A", inp:"cpiA", src:"cpiAsrc", lbl:"التضخم"},
+ {k:"ppp", side:"A", inp:"pppA", src:"pppAsrc", lbl:"تعادل القوة الشرائية"},
+ {k:"fx", side:"B", inp:"fxB", src:"fxBsrc", lbl:"سعر الصرف"},
+ {k:"cpi", side:"B", inp:"cpiB", src:"cpiBsrc", lbl:"التضخم"},
+ {k:"ppp", side:"B", inp:"pppB", src:"pppBsrc", lbl:"تعادل القوة الشرائية"}
 ];
 var YMAX = {fx:0, cpi:0, ppp:0};
 ROWS.forEach(function(r){ ["fx","cpi","ppp"].forEach(function(k){ if(r[k] && r[k][1] > YMAX[k]) YMAX[k] = r[k][1]; }); });
@@ -286,74 +286,74 @@ function el(id){ return document.getElementById(id); }
 function raw(id){ var v = el(id).value.trim(); if(v === "") return null; var n = Number(v); return isFinite(n) ? n : null; }
 function shortNum(v){ return String(+(+v).toFixed(6)); }
 function fmt(v, dp){
-  if(v === null || v === undefined || !isFinite(v)) return "—";
-  if(dp === undefined){ var a = Math.abs(v); dp = a >= 100 ? 2 : a >= 1 ? 3 : 5; }
-  return new Intl.NumberFormat("en-US", {maximumFractionDigits: dp, minimumFractionDigits: 0}).format(v);
+ if(v === null || v === undefined || !isFinite(v)) return "—";
+ if(dp === undefined){ var a = Math.abs(v); dp = a >= 100 ? 2 : a >= 1 ? 3 : 5; }
+ return new Intl.NumberFormat("en-US", {maximumFractionDigits: dp, minimumFractionDigits: 0}).format(v);
 }
 function ccyOf(sel){
-  var v = el(sel).value;
-  if(v === MANUAL) return "";
-  return byIso[v] ? byIso[v].c : "";
+ var v = el(sel).value;
+ if(v === MANUAL) return "";
+ return byIso[v] ? byIso[v].c : "";
 }
 function nameOf(sel){
-  var v = el(sel).value;
-  if(v === MANUAL) return "إدخال يدوي";
-  return byIso[v] ? byIso[v].ar : "—";
+ var v = el(sel).value;
+ if(v === MANUAL) return "إدخال يدوي";
+ return byIso[v] ? byIso[v].ar : "—";
 }
 function buildSelect(sel, defIso){
-  var s = el(sel);
-  var opt = document.createElement("option");
-  opt.value = MANUAL; opt.textContent = "إدخال يدوي (بلا رقم مرجعي)";
-  s.appendChild(opt);
-  ROWS.slice().sort(function(a,b){ return a.ar.localeCompare(b.ar, "ar"); }).forEach(function(r){
-    var o = document.createElement("option");
-    o.value = r.i; o.textContent = r.ar + " — " + r.c;
-    s.appendChild(o);
-  });
-  s.value = defIso;
+ var s = el(sel);
+ var opt = document.createElement("option");
+ opt.value = MANUAL; opt.textContent = "إدخال يدوي (بلا رقم مرجعي)";
+ s.appendChild(opt);
+ ROWS.slice().sort(function(a,b){ return a.ar.localeCompare(b.ar, "ar"); }).forEach(function(r){
+ var o = document.createElement("option");
+ o.value = r.i; o.textContent = r.ar + " — " + r.c;
+ s.appendChild(o);
+ });
+ s.value = defIso;
 }
 function srcBadge(text, kind){
-  var sp = document.createElement("span");
-  sp.className = "badge" + (kind ? " " + kind : "");
-  sp.textContent = text;
-  return sp;
+ var sp = document.createElement("span");
+ sp.className = "badge" + (kind ? " " + kind : "");
+ sp.textContent = text;
+ return sp;
 }
 function setSrc(id, parts){
-  var box = el(id);
-  box.textContent = "";
-  parts.forEach(function(p, i){
-    if(i) box.appendChild(document.createTextNode(" · "));
-    box.appendChild(document.createTextNode(p.t));
-    if(p.badge){ box.appendChild(document.createTextNode(" ")); box.appendChild(srcBadge(p.badge, p.kind)); }
-  });
+ var box = el(id);
+ box.textContent = "";
+ parts.forEach(function(p, i){
+ if(i) box.appendChild(document.createTextNode(" · "));
+ box.appendChild(document.createTextNode(p.t));
+ if(p.badge){ box.appendChild(document.createTextNode(" ")); box.appendChild(srcBadge(p.badge, p.kind)); }
+ });
 }
 function fillSide(side){
-  var iso = el("loc" + side).value;
-  var r = iso === MANUAL ? null : byIso[iso];
-  FIELDS.filter(function(f){ return f.side === side; }).forEach(function(f){
-    over[f.inp] = false;
-    var inp = el(f.inp);
-    if(r && r[f.k]){
-      inp.value = shortNum(r[f.k][0]);
-      var y = r[f.k][1], old = y < YMAX[f.k];
-      setSrc(f.src, [{t: f.lbl + " — سنة " + y + (old ? " (أحدث سنة متاحة " + YMAX[f.k] + ")" : ""), badge: old ? "قديم" : "مصدر منشور", kind: old ? "old" : ""}]);
-      srcTxt[f.inp] = "سنة " + y + (old ? " — أقدم من أحدث سنة متاحة" : " — مصدر منشور");
-    } else if(r){
-      inp.value = "";
-      setSrc(f.src, [{t: f.lbl + ": لا يوجد رقم منشور لهذا المؤشر. أدخل القيمة بنفسك.", badge: "غير متاح", kind: "na"}]);
-      srcTxt[f.inp] = "لا يوجد رقم منشور";
-    } else {
-      inp.value = "";
-      setSrc(f.src, [{t: f.lbl + ": بلا رقم مرجعي. أدخل القيمة بنفسك.", badge: "غير متاح", kind: "na"}]);
-      srcTxt[f.inp] = "بلا رقم مرجعي";
-    }
-  });
-  el("name" + side).textContent = nameOf("loc" + side) + (ccyOf("loc" + side) ? " — " + ccyOf("loc" + side) : "");
+ var iso = el("loc" + side).value;
+ var r = iso === MANUAL ? null : byIso[iso];
+ FIELDS.filter(function(f){ return f.side === side; }).forEach(function(f){
+ over[f.inp] = false;
+ var inp = el(f.inp);
+ if(r && r[f.k]){
+ inp.value = shortNum(r[f.k][0]);
+ var y = r[f.k][1], old = y < YMAX[f.k];
+ setSrc(f.src, [{t: f.lbl + " — سنة " + y + (old ? " (أحدث سنة متاحة " + YMAX[f.k] + ")" : ""), badge: old ? "قديم" : "مصدر منشور", kind: old ? "old" : ""}]);
+ srcTxt[f.inp] = "سنة " + y + (old ? " — أقدم من أحدث سنة متاحة" : " — مصدر منشور");
+ } else if(r){
+ inp.value = "";
+ setSrc(f.src, [{t: f.lbl + ": لا يوجد رقم منشور لهذا المؤشر. أدخل القيمة بنفسك.", badge: "غير متاح", kind: "na"}]);
+ srcTxt[f.inp] = "لا يوجد رقم منشور";
+ } else {
+ inp.value = "";
+ setSrc(f.src, [{t: f.lbl + ": بلا رقم مرجعي. أدخل القيمة بنفسك.", badge: "غير متاح", kind: "na"}]);
+ srcTxt[f.inp] = "بلا رقم مرجعي";
+ }
+ });
+ el("name" + side).textContent = nameOf("loc" + side) + (ccyOf("loc" + side) ? " — " + ccyOf("loc" + side) : "");
 }
 function markUser(inpId, srcId, lbl){
-  over[inpId] = true;
-  srcTxt[inpId] = "من إدخالك";
-  setSrc(srcId, [{t: lbl + ": " + (el(inpId).value.trim() === "" ? "فارغ." : "قيمة أدخلتها أنت."), badge: "من إدخالك", kind: "user"}]);
+ over[inpId] = true;
+ srcTxt[inpId] = "من إدخالك";
+ setSrc(srcId, [{t: lbl + ": " + (el(inpId).value.trim() === "" ? "فارغ." : "قيمة أدخلتها أنت."), badge: "من إدخالك", kind: "user"}]);
 }
 function err(msg){ el("err").textContent = msg || ""; }
 function put(id, html){ el(id).innerHTML = html; }
@@ -361,154 +361,154 @@ function n(v){ return '<span class="num">' + v + "</span>"; }
 function unit(u){ return u ? ' <span class="unit">' + u + "</span>" : ""; }
 
 function compute(){
-  var M = raw("amount"), t = raw("years");
-  var A = {fx: raw("fxA"), cpi: raw("cpiA"), ppp: raw("pppA")};
-  var B = {fx: raw("fxB"), cpi: raw("cpiB"), ppp: raw("pppB")};
-  var cA = ccyOf("locA"), cB = ccyOf("locB");
-  var msgs = [];
-  if(M === null || M < 0){ msgs.push("أدخل مبلغًا صحيحًا (صفر أو أكثر)."); }
-  if(t === null || t < 0){ msgs.push("أدخل عدد سنوات صحيحًا (صفر أو أكثر)."); }
-  if(A.fx !== null && A.fx <= 0) msgs.push("سعر الصرف للموقع الأول يجب أن يكون أكبر من صفر.");
-  if(B.fx !== null && B.fx <= 0) msgs.push("سعر الصرف للموقع الثاني يجب أن يكون أكبر من صفر.");
-  if(A.ppp !== null && A.ppp <= 0) msgs.push("معامل تعادل القوة الشرائية للموقع الأول يجب أن يكون أكبر من صفر.");
-  if(B.ppp !== null && B.ppp <= 0) msgs.push("معامل تعادل القوة الشرائية للموقع الثاني يجب أن يكون أكبر من صفر.");
-  err(msgs.join(" "));
+ var M = raw("amount"), t = raw("years");
+ var A = {fx: raw("fxA"), cpi: raw("cpiA"), ppp: raw("pppA")};
+ var B = {fx: raw("fxB"), cpi: raw("cpiB"), ppp: raw("pppB")};
+ var cA = ccyOf("locA"), cB = ccyOf("locB");
+ var msgs = [];
+ if(M === null || M < 0){ msgs.push("أدخل مبلغًا صحيحًا (صفر أو أكثر)."); }
+ if(t === null || t < 0){ msgs.push("أدخل عدد سنوات صحيحًا (صفر أو أكثر)."); }
+ if(A.fx !== null && A.fx <= 0) msgs.push("سعر الصرف للموقع الأول يجب أن يكون أكبر من صفر.");
+ if(B.fx !== null && B.fx <= 0) msgs.push("سعر الصرف للموقع الثاني يجب أن يكون أكبر من صفر.");
+ if(A.ppp !== null && A.ppp <= 0) msgs.push("معامل تعادل القوة الشرائية للموقع الأول يجب أن يكون أكبر من صفر.");
+ if(B.ppp !== null && B.ppp <= 0) msgs.push("معامل تعادل القوة الشرائية للموقع الثاني يجب أن يكون أكبر من صفر.");
+ err(msgs.join(" "));
 
-  function eq(s){ return '<div class="eq">' + s + "</div>"; }
-  function step(l, s){ return '<span class="lbl">' + l + "</span>" + eq(s); }
-  function res(t, note){
-    var hh = '<span class="outnum">' + t + "</span>";
-    if(note) hh += '<div class="unit">' + note + "</div>";
-    return hh;
-  }
+ function eq(s){ return '<div class="eq">' + s + "</div>"; }
+ function step(l, s){ return '<span class="lbl">' + l + "</span>" + eq(s); }
+ function res(t, note){
+ var hh = '<span class="outnum">' + t + "</span>";
+ if(note) hh += '<div class="unit">' + note + "</div>";
+ return hh;
+ }
 
-  /* ---------- المقياس ١: سعر الصرف السوقي ---------- */
-  if(M !== null && M >= 0 && A.fx > 0 && B.fx > 0){
-    var usd = M / A.fx, xb = usd * B.fx;
-    put("outFx", res(fmt(xb) + (cB ? " " + cB : ""), "المكافئ الاسمي بعملة الموقع الثاني، بسعر الصرف المسجَّل"));
-    put("fxFormula",
-      step("خطوة ١: المبلغ بالدولار الأمريكي", fmt(M) + " \u00f7 " + fmt(A.fx) + " = " + fmt(usd, 4) + " USD") +
-      step("خطوة ٢: التحويل إلى عملة الموقع الثاني", fmt(usd, 4) + " \u00d7 " + fmt(B.fx) + " = " + fmt(xb) + " " + (cB || "")));
-  } else {
-    put("outFx", "\u2014");
-    put("fxFormula", '<span class="lbl">ينتظر إدخالًا</span>' + eq("يحتاج: المبلغ، وسعر الصرف للموقعين."));
-  }
+ /* ---------- المقياس ١: سعر الصرف السوقي ---------- */
+ if(M !== null && M >= 0 && A.fx > 0 && B.fx > 0){
+ var usd = M / A.fx, xb = usd * B.fx;
+ put("outFx", res(fmt(xb) + (cB ? " " + cB : ""), "المكافئ الاسمي بعملة الموقع الثاني، بسعر الصرف المسجَّل"));
+ put("fxFormula",
+ step("خطوة ١: المبلغ بالدولار الأمريكي", fmt(M) + " \u00f7 " + fmt(A.fx) + " = " + fmt(usd, 4) + " USD") +
+ step("خطوة ٢: التحويل إلى عملة الموقع الثاني", fmt(usd, 4) + " \u00d7 " + fmt(B.fx) + " = " + fmt(xb) + " " + (cB || "")));
+ } else {
+ put("outFx", "\u2014");
+ put("fxFormula", '<span class="lbl">ينتظر إدخالًا</span>' + eq("يحتاج: المبلغ، وسعر الصرف للموقعين."));
+ }
 
-  /* ---------- المقياس ٢: التضخم ---------- */
-  if(M !== null && M >= 0 && A.cpi !== null && t !== null && t >= 0){
-    var fA = Math.pow(1 + A.cpi / 100, t), za = M / fA;
-    put("outInfA", res(fmt(za) + (cA ? " " + cA : ""), "قوة شرائية داخل الموقع الأول، بأسعار اليوم بعد " + fmt(t, 2) + " سنة"));
-    put("infFormula",
-      step("الموقع الأول: القوة الشرائية للمبلغ بعد " + fmt(t, 2) + " سنة",
-        fmt(M) + " \u00f7 (1 + " + fmt(A.cpi, 2) + " \u00f7 100)^" + fmt(t, 2) + " = " + fmt(M) + " \u00f7 " + fmt(fA, 4) + " = " + fmt(za)) +
-      '<span class="lbl">هذا ليس تحويلًا إلى عملة الموقع الثاني، بل قيمة المبلغ داخل بلده.</span>');
-  } else {
-    put("outInfA", "\u2014");
-    put("infFormula", '<span class="lbl">ينتظر إدخالًا</span>' + eq("يحتاج: المبلغ، ومعدل التضخم للموقع الأول، وعدد السنوات."));
-  }
-  if(B.cpi !== null && t !== null && t >= 0){
-    var fB = Math.pow(1 + B.cpi / 100, t), kb = 1 / fB;
-    put("outInfB", res(fmt(kb, 5), "معامل مستقل للموقع الثاني: يُضرب في أي مبلغ بعملته"));
-    put("infFormula", el("infFormula").innerHTML +
-      step("الموقع الثاني: معامل التضخم بعد " + fmt(t, 2) + " سنة",
-        "1 \u00f7 (1 + " + fmt(B.cpi, 2) + " \u00f7 100)^" + fmt(t, 2) + " = 1 \u00f7 " + fmt(fB, 4) + " = " + fmt(kb, 5)));
-  } else {
-    put("outInfB", "\u2014");
-  }
+ /* ---------- المقياس ٢: التضخم ---------- */
+ if(M !== null && M >= 0 && A.cpi !== null && t !== null && t >= 0){
+ var fA = Math.pow(1 + A.cpi / 100, t), za = M / fA;
+ put("outInfA", res(fmt(za) + (cA ? " " + cA : ""), "قوة شرائية داخل الموقع الأول، بأسعار اليوم بعد " + fmt(t, 2) + " سنة"));
+ put("infFormula",
+ step("الموقع الأول: القوة الشرائية للمبلغ بعد " + fmt(t, 2) + " سنة",
+ fmt(M) + " \u00f7 (1 + " + fmt(A.cpi, 2) + " \u00f7 100)^" + fmt(t, 2) + " = " + fmt(M) + " \u00f7 " + fmt(fA, 4) + " = " + fmt(za)) +
+ '<span class="lbl">هذا ليس تحويلًا إلى عملة الموقع الثاني، بل قيمة المبلغ داخل بلده.</span>');
+ } else {
+ put("outInfA", "\u2014");
+ put("infFormula", '<span class="lbl">ينتظر إدخالًا</span>' + eq("يحتاج: المبلغ، ومعدل التضخم للموقع الأول، وعدد السنوات."));
+ }
+ if(B.cpi !== null && t !== null && t >= 0){
+ var fB = Math.pow(1 + B.cpi / 100, t), kb = 1 / fB;
+ put("outInfB", res(fmt(kb, 5), "معامل مستقل للموقع الثاني: يُضرب في أي مبلغ بعملته"));
+ put("infFormula", el("infFormula").innerHTML +
+ step("الموقع الثاني: معامل التضخم بعد " + fmt(t, 2) + " سنة",
+ "1 \u00f7 (1 + " + fmt(B.cpi, 2) + " \u00f7 100)^" + fmt(t, 2) + " = 1 \u00f7 " + fmt(fB, 4) + " = " + fmt(kb, 5)));
+ } else {
+ put("outInfB", "\u2014");
+ }
 
-  /* ---------- المقياس ٣: تعادل القوة الشرائية ---------- */
-  if(M !== null && M >= 0 && A.ppp > 0 && B.ppp > 0){
-    var intl = M / A.ppp, wb = intl * B.ppp;
-    put("outPpp", res(fmt(wb) + (cB ? " " + cB : ""), "بعملة الموقع الثاني، بمعامل تعادل القوة الشرائية"));
-    put("pppFormula",
-      step("خطوة ١: المبلغ بالدولار الدولي", fmt(M) + " \u00f7 " + fmt(A.ppp) + " = " + fmt(intl, 4) + " I$") +
-      step("خطوة ٢: التحويل بمعامل الموقع الثاني", fmt(intl, 4) + " \u00d7 " + fmt(B.ppp) + " = " + fmt(wb) + " " + (cB || "")));
-  } else {
-    put("outPpp", "\u2014");
-    put("pppFormula", '<span class="lbl">ينتظر إدخالًا</span>' + eq("يحتاج: المبلغ، ومعامل تعادل القوة الشرائية للموقعين."));
-  }
+ /* ---------- المقياس ٣: تعادل القوة الشرائية ---------- */
+ if(M !== null && M >= 0 && A.ppp > 0 && B.ppp > 0){
+ var intl = M / A.ppp, wb = intl * B.ppp;
+ put("outPpp", res(fmt(wb) + (cB ? " " + cB : ""), "بعملة الموقع الثاني، بمعامل تعادل القوة الشرائية"));
+ put("pppFormula",
+ step("خطوة ١: المبلغ بالدولار الدولي", fmt(M) + " \u00f7 " + fmt(A.ppp) + " = " + fmt(intl, 4) + " I$") +
+ step("خطوة ٢: التحويل بمعامل الموقع الثاني", fmt(intl, 4) + " \u00d7 " + fmt(B.ppp) + " = " + fmt(wb) + " " + (cB || "")));
+ } else {
+ put("outPpp", "\u2014");
+ put("pppFormula", '<span class="lbl">ينتظر إدخالًا</span>' + eq("يحتاج: المبلغ، ومعامل تعادل القوة الشرائية للموقعين."));
+ }
 
-  /* ---------- مصادر ما استُخدم ---------- */
-  function srcLine(f, v, unitTxt){
-    var st = srcTxt[f.inp] || "—";
-    return f.lbl + ": " + fmt(v, 6) + (unitTxt ? " " + unitTxt : "") + " — " + st;
-  }
-  var usedFx = [], usedInf = [], usedPpp = [];
-  if(A.fx > 0 && B.fx > 0){ usedFx.push(srcLine(FIELDS[0], A.fx, cA + "/USD"), srcLine(FIELDS[3], B.fx, cB + "/USD")); }
-  if(A.cpi !== null || B.cpi !== null){
-    if(A.cpi !== null) usedInf.push(srcLine(FIELDS[1], A.cpi, "%"));
-    if(B.cpi !== null) usedInf.push(srcLine(FIELDS[4], B.cpi, "%"));
-    usedInf.push("السنوات: " + fmt(t, 2));
-  }
-  if(A.ppp > 0 && B.ppp > 0){ usedPpp.push(srcLine(FIELDS[2], A.ppp, cA + "/I$"), srcLine(FIELDS[5], B.ppp, cB + "/I$")); }
-  function writeSrc(id, arr){
-    var box = el(id); box.textContent = "";
-    if(!arr.length){ box.textContent = "لا أرقام مستخدمة بعد."; return; }
-    var ul = document.createElement("ul");
-    arr.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
-    var hh = document.createElement("div"); hh.textContent = "الأرقام المستخدمة ومصدرها:";
-    box.appendChild(hh); box.appendChild(ul);
-  }
-  writeSrc("fxSrc", usedFx);
-  writeSrc("infSrc", usedInf);
-  writeSrc("pppSrc", usedPpp);
+ /* ---------- مصادر ما استُخدم ---------- */
+ function srcLine(f, v, unitTxt){
+ var st = srcTxt[f.inp] || "—";
+ return f.lbl + ": " + fmt(v, 6) + (unitTxt ? " " + unitTxt : "") + " — " + st;
+ }
+ var usedFx = [], usedInf = [], usedPpp = [];
+ if(A.fx > 0 && B.fx > 0){ usedFx.push(srcLine(FIELDS[0], A.fx, cA + "/USD"), srcLine(FIELDS[3], B.fx, cB + "/USD")); }
+ if(A.cpi !== null || B.cpi !== null){
+ if(A.cpi !== null) usedInf.push(srcLine(FIELDS[1], A.cpi, "%"));
+ if(B.cpi !== null) usedInf.push(srcLine(FIELDS[4], B.cpi, "%"));
+ usedInf.push("السنوات: " + fmt(t, 2));
+ }
+ if(A.ppp > 0 && B.ppp > 0){ usedPpp.push(srcLine(FIELDS[2], A.ppp, cA + "/I$"), srcLine(FIELDS[5], B.ppp, cB + "/I$")); }
+ function writeSrc(id, arr){
+ var box = el(id); box.textContent = "";
+ if(!arr.length){ box.textContent = "لا أرقام مستخدمة بعد."; return; }
+ var ul = document.createElement("ul");
+ arr.forEach(function(s){ var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+ var hh = document.createElement("div"); hh.textContent = "الأرقام المستخدمة ومصدرها:";
+ box.appendChild(hh); box.appendChild(ul);
+ }
+ writeSrc("fxSrc", usedFx);
+ writeSrc("infSrc", usedInf);
+ writeSrc("pppSrc", usedPpp);
 }
 
 function buildTable(){
-  var tb = el("refTable").tBodies[0];
-  tb.textContent = "";
-  ROWS.slice().sort(function(a,b){ return a.ar.localeCompare(b.ar, "ar"); }).forEach(function(r){
-    var tr = document.createElement("tr");
-    var td0 = document.createElement("td"); td0.textContent = r.ar; tr.appendChild(td0);
-    var td1 = document.createElement("td"); td1.textContent = r.c; tr.appendChild(td1);
-    [["fx",0],["cpi",1],["ppp",2]].forEach(function(pair){
-      var k = pair[0], rec = r[k];
-      var td = document.createElement("td");
-      if(rec){ td.appendChild(document.createTextNode(fmt(rec[0], 4))); }
-      else { td.appendChild(srcBadge("غير متاح", "na")); }
-      tr.appendChild(td);
-      var ty = document.createElement("td");
-      if(rec){
-        ty.appendChild(document.createTextNode(String(rec[1])));
-        if(rec[1] < YMAX[k]){ ty.appendChild(document.createTextNode(" ")); ty.appendChild(srcBadge("قديم", "old")); }
-      } else { ty.textContent = "—"; }
-      tr.appendChild(ty);
-    });
-    tb.appendChild(tr);
-  });
+ var tb = el("refTable").tBodies[0];
+ tb.textContent = "";
+ ROWS.slice().sort(function(a,b){ return a.ar.localeCompare(b.ar, "ar"); }).forEach(function(r){
+ var tr = document.createElement("tr");
+ var td0 = document.createElement("td"); td0.textContent = r.ar; tr.appendChild(td0);
+ var td1 = document.createElement("td"); td1.textContent = r.c; tr.appendChild(td1);
+ [["fx",0],["cpi",1],["ppp",2]].forEach(function(pair){
+ var k = pair[0], rec = r[k];
+ var td = document.createElement("td");
+ if(rec){ td.appendChild(document.createTextNode(fmt(rec[0], 4))); }
+ else { td.appendChild(srcBadge("غير متاح", "na")); }
+ tr.appendChild(td);
+ var ty = document.createElement("td");
+ if(rec){
+ ty.appendChild(document.createTextNode(String(rec[1])));
+ if(rec[1] < YMAX[k]){ ty.appendChild(document.createTextNode(" ")); ty.appendChild(srcBadge("قديم", "old")); }
+ } else { ty.textContent = "—"; }
+ tr.appendChild(ty);
+ });
+ tb.appendChild(tr);
+ });
 }
 
 function init(){
-  buildSelect("locA", "EGY");
-  buildSelect("locB", "SAU");
-  buildTable();
-  fillSide("A"); fillSide("B");
-  FIELDS.forEach(function(f){
-    el(f.inp).addEventListener("input", function(){ markUser(f.inp, f.src, f.lbl); compute(); });
-  });
-  ["amount","years"].forEach(function(id){ el(id).addEventListener("input", compute); });
-  ["locA","locB"].forEach(function(id){
-    el(id).addEventListener("change", function(){ fillSide(id === "locA" ? "A" : "B"); compute(); });
-  });
-  el("btnPrint").addEventListener("click", function(){ window.print(); });
-  window.addEventListener("beforeprint", function(){
-    Array.prototype.forEach.call(document.querySelectorAll("details"), function(d){ d.open = true; });
-  });
-  el("btnReset").addEventListener("click", function(){
-    el("amount").value = "10000"; el("years").value = "1";
-    el("locA").value = "EGY"; el("locB").value = "SAU";
-    fillSide("A"); fillSide("B"); compute();
-  });
-  compute();
+ buildSelect("locA", "EGY");
+ buildSelect("locB", "SAU");
+ buildTable();
+ fillSide("A"); fillSide("B");
+ FIELDS.forEach(function(f){
+ el(f.inp).addEventListener("input", function(){ markUser(f.inp, f.src, f.lbl); compute(); });
+ });
+ ["amount","years"].forEach(function(id){ el(id).addEventListener("input", compute); });
+ ["locA","locB"].forEach(function(id){
+ el(id).addEventListener("change", function(){ fillSide(id === "locA" ? "A" : "B"); compute(); });
+ });
+ el("btnPrint").addEventListener("click", function(){ window.print(); });
+ window.addEventListener("beforeprint", function(){
+ Array.prototype.forEach.call(document.querySelectorAll("details"), function(d){ d.open = true; });
+ });
+ el("btnReset").addEventListener("click", function(){
+ el("amount").value = "10000"; el("years").value = "1";
+ el("locA").value = "EGY"; el("locB").value = "SAU";
+ fillSide("A"); fillSide("B"); compute();
+ });
+ compute();
 }
 if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
 
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
