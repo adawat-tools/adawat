@@ -18,8 +18,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / صيانة سريعة للأجهزة</div>
-  <h1>صيانة سريعة للأجهزة</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / صيانة سريعة للأجهزة</div>
+ <h1>صيانة سريعة للأجهزة</h1>
 </header>
 <main>
 <div class="card">
@@ -50,25 +50,25 @@ const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 const G={
  ac:{name:"تكييف",sym:{
-  weak:"تبريد ضعيف",
-  smell:"ريحة كريهة",
-  drip:"تنقيط مياه في الغرفة",
-  noise:"صوت عالي أو رجرجة"}},
+ weak:"تبريد ضعيف",
+ smell:"ريحة كريهة",
+ drip:"تنقيط مياه في الغرفة",
+ noise:"صوت عالي أو رجرجة"}},
  fridge:{name:"تلاجة",sym:{
-  warm:"مش بتبرّد كفاية",
-  water:"مياه متجمعة تحت الأدراج",
-  ice:"تلج بيتراكم في الفريزر",
-  noise:"صوت طنين مستمر"}},
+ warm:"مش بتبرّد كفاية",
+ water:"مياه متجمعة تحت الأدراج",
+ ice:"تلج بيتراكم في الفريزر",
+ noise:"صوت طنين مستمر"}},
  washer:{name:"غسالة أوتوماتيك",sym:{
-  drain:"مش بتصرف المياه",
-  spin:"مش بتعصر كويس",
-  smell:"ريحة وحشة في الحلة",
-  noise:"اهتزاز أو صوت جامد وقت العصر"}},
+ drain:"مش بتصرف المياه",
+ spin:"مش بتعصر كويس",
+ smell:"ريحة وحشة في الحلة",
+ noise:"اهتزاز أو صوت جامد وقت العصر"}},
  heater:{name:"سخان كهربائي",sym:{
-  cold:"المياه مش بتسخن",
-  trip:"بيقطع الكهرباء",
-  leak:"تنقيط من السخان",
-  noise:"صوت غليان عالي"}}
+ cold:"المياه مش بتسخن",
+ trip:"بيقطع الكهرباء",
+ leak:"تنقيط من السخان",
+ noise:"صوت غليان عالي"}}
 };
 const STEPS={
  "ac|weak":["نضّف فلتر الهوا (شيله واغسله بمياه وسايبه ينشف قبل ما يترجع).","قيس درجة حرارة الهوا الخارج من المخرج، لو قريبة من حرارة الغرفة يبقى فيه مشكلة فريون أو كباس.","اتأكد إن الريموت على وضع التبريد مش التسخين، وإن الحرارة مضبوطة.","لو الفلتر نضيف والتبريد لسه ضعيف: وقّف الجهاز وكلّم فني، مش موضوع تعبئة فريون بنفسك."],
@@ -92,22 +92,22 @@ const dev=$('dev'), sym=$('sym');
 function fillSym(){const s=G[dev.value].sym;sym.innerHTML=Object.keys(s).map(k=>`<option value="${k}">${s[k]}</option>`).join('');}
 dev.addEventListener('input',()=>{fillSym();calc();});
 function calc(){
-  const sKey=sym.value||Object.keys(G[dev.value].sym)[0];
-  const key=dev.value+'|'+sKey;
-  const steps=STEPS[key]||[];
-  $('o').innerHTML=`<div>${G[dev.value].name} — ${G[dev.value].sym[sKey]}</div>
-   <div class="big">${nf(steps.length)} خطوات</div>
-   <div style="margin-top:6px">ابدأ بالأسهل. أي حاجة فيها كهرباء أو غاز أو فك أجزاء: افصل الكهرباء وكلّم فني.</div>
-   <table><tr><th>#</th><th>الخطوة</th></tr>
-   ${steps.map((t,i)=>`<tr><td>${nf(i+1)}</td><td>${t}</td></tr>`).join('')}
-   </table>`;
+ const sKey=sym.value||Object.keys(G[dev.value].sym)[0];
+ const key=dev.value+'|'+sKey;
+ const steps=STEPS[key]||[];
+ $('o').innerHTML=`<div>${G[dev.value].name} — ${G[dev.value].sym[sKey]}</div>
+ <div class="big">${nf(steps.length)} خطوات</div>
+ <div style="margin-top:6px">ابدأ بالأسهل. أي حاجة فيها كهرباء أو غاز أو فك أجزاء: افصل الكهرباء وكلّم فني.</div>
+ <table><tr><th>#</th><th>الخطوة</th></tr>
+ ${steps.map((t,i)=>`<tr><td>${nf(i+1)}</td><td>${t}</td></tr>`).join('')}
+ </table>`;
 }
 fillSym();calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
