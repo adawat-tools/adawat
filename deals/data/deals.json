@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-12T07:10+02:00",
+ "generated_at": "2026-12-13T07:53+02:00",
  "currency": "EGP",
  "stats": {
   "seen": 58,
   "verified": 0,
-  "new": 10,
-  "rejected": 48,
+  "new": 8,
+  "rejected": 50,
   "stores": [
    "أمازون مصر",
    "بي تك"
@@ -14,137 +14,118 @@
  "errors": [],
  "deals": [
   {
-   "id": "amazon_eg:B0FRN8J85X",
+   "id": "amazon_eg:B0B6RRP6Z8",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "شاحن من ويوو بمنفذ USB تايب-C متوافق مع آيفون و أندرويد بمنفذ واحد وقدرة 30 واط مع تقنية GaN للشحن السريع والحماية الذكية | WiWU Wi-G008 30W GaN charger set includes USB-C PD adapter and Type-C cable for safe high-speed charging in White.",
-   "url": "https://www.amazon.eg/%D8%AA%D8%A7%D9%8A%D8%A8-C-%D9%85%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9-%D9%88%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9/dp/B0FRN8J85X",
-   "image": "https://m.media-amazon.com/images/I/31ToyNhFKTL.jpg",
-   "price": 249.0,
-   "list_price": 499.0,
+   "title": "عطر ريلمان سينت بيور وود من فوج، 100 مل",
+   "url": "https://www.amazon.eg/%D8%B9%D8%B7%D8%B1-%D8%B1%D9%8A%D9%84%D9%85%D8%A7%D9%86-%D8%B3%D9%8A%D9%86%D8%AA-%D8%A8%D9%8A%D9%88%D8%B1-%D9%81%D9%88%D8%AC%D8%8C/dp/B0B6RRP6Z8",
+   "image": "https://m.media-amazon.com/images/I/710PNY72KXL.jpg",
+   "price": 255.0,
+   "list_price": 511.29,
    "badge": "خصم  50%",
-   "ref_price": 499.0,
+   "ref_price": 511.29,
    "ref_source": "list_price",
    "off_pct": 50.1,
    "status": "new",
    "reasons": [],
    "history_days": 2,
    "first_seen": "2026-12-11",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0CJRRNN2Q",
+   "id": "amazon_eg:B0CDQD3H1D",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "صندل تريسمن-نورفيك فيشرمان للرجال من سكيتشرز",
-   "url": "https://www.amazon.eg/%D8%B5%D9%86%D8%AF%D9%84-%D8%AA%D8%B1%D9%8A%D8%B3%D9%85%D9%86-%D9%86%D9%88%D8%B1%D9%81%D9%8A%D9%83-%D9%81%D9%8A%D8%B4%D8%B1%D9%85%D8%A7%D9%86-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D8%B3%D9%83%D9%8A%D8%AA%D8%B4%D8%B1%D8%B2/dp/B0CJRRNN2Q",
-   "image": "https://m.media-amazon.com/images/I/514Y3I2uXGL.jpg",
-   "price": 3695.0,
-   "list_price": 5981.3,
-   "badge": "خصم  38%",
-   "ref_price": 5981.3,
+   "title": "حذاء اوربان كورت للرجال من اديداس",
+   "url": "https://www.amazon.eg/%D8%AD%D8%B0%D8%A7%D8%A1-%D8%A3%D9%88%D8%B1%D8%A8%D8%A7%D9%86-%D9%83%D9%88%D8%B1%D8%AA-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D8%A3%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3/dp/B0CDQD3H1D",
+   "image": "https://m.media-amazon.com/images/I/61+6eGGy22L.jpg",
+   "price": 2545.0,
+   "list_price": 4599.0,
+   "badge": "خصم  45%",
+   "ref_price": 4599.0,
    "ref_source": "list_price",
-   "off_pct": 38.2,
+   "off_pct": 44.7,
    "status": "new",
    "reasons": [],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0FF2Z8HRY",
+   "id": "amazon_eg:B0FVX9TQRX",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "سروال سترونج ضيق بتصميم زهور للنساء من بوما، لون أسود (Puma Black) (عبوة من قطعة واحدة)",
-   "url": "https://www.amazon.eg/%D8%A8%D9%86%D8%B7%D9%84%D9%88%D9%86-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%B3%D8%AA%D8%B1%D9%88%D9%86%D8%AC-%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D9%88%D9%85%D8%A7%D8%8C/dp/B0FF2Z8HRY",
-   "image": "https://m.media-amazon.com/images/I/51yFnbajacL.jpg",
-   "price": 2886.0,
-   "list_price": 4499.0,
-   "badge": "خصم  36%",
-   "ref_price": 4499.0,
+   "title": "حذاء ركض جالكسي 8 من اديداس",
+   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D9%88%D8%A7%D8%A8%D9%8A%D8%B6-%D9%83%D8%B1%D8%A8%D9%88%D9%86%D9%8A%D8%8C/dp/B0FVX9TQRX",
+   "image": "https://m.media-amazon.com/images/I/61K9CwkMMmL.jpg",
+   "price": 2608.0,
+   "list_price": 4118.03,
+   "badge": "خصم  37%",
+   "ref_price": 4118.03,
    "ref_source": "list_price",
-   "off_pct": 35.9,
-   "status": "new",
-   "reasons": [],
-   "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B00G8X06RU",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "خلاط حوض مطبخ باو ايدج 31367000 بمقبض واحد من جروهي، مقاس 1/2 بوصة (1.27 سم)",
-   "url": "https://www.amazon.eg/%D8%AE%D9%84%D8%A7%D8%B7-%D9%85%D8%B7%D8%A8%D8%AE-31367000-%D8%A8%D9%85%D9%82%D8%A8%D8%B6-%D8%AC%D8%B1%D9%88%D9%87%D9%8A%D8%8C/dp/B00G8X06RU",
-   "image": "https://m.media-amazon.com/images/I/61QTXwJHACL.jpg",
-   "price": 4308.23,
-   "list_price": 6482.93,
-   "badge": "خصم  34%",
-   "ref_price": 6482.93,
-   "ref_source": "list_price",
-   "off_pct": 33.5,
-   "status": "new",
-   "reasons": [],
-   "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B0F1YZVL5R",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "كريم مغذٍ ومصفف للشعر مضاد للتطاير (200 مل) | مضاد لتجعد الشعر",
-   "url": "https://www.amazon.eg/%D9%88%D9%85%D8%B5%D9%81%D9%81-%D9%84%D9%84%D8%B4%D8%B9%D8%B1-%D9%84%D9%84%D8%AA%D8%B7%D8%A7%D9%8A%D8%B1-%D9%84%D8%AA%D8%AC%D8%B9%D8%AF-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1/dp/B0F1YZVL5R",
-   "image": "https://m.media-amazon.com/images/I/61TWk-8khEL.jpg",
-   "price": 265.0,
-   "list_price": 375.0,
-   "badge": "خصم  29%",
-   "ref_price": 375.0,
-   "ref_source": "list_price",
-   "off_pct": 29.3,
+   "off_pct": 36.7,
    "status": "new",
    "reasons": [],
    "history_days": 2,
    "first_seen": "2026-12-11",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0CKXZPYKD",
+   "id": "amazon_eg:B0BJ6YCZ9N",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "اديداس - أحذية ران فالكون 5 للنساء",
-   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D9%81%D8%A7%D9%84%D9%83%D9%88%D9%86-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1%D8%8C-%D9%83%D9%84%D8%A7%D9%88%D8%AF-%D9%88%D8%A7%D8%A8%D9%8A%D8%B6%D8%8C/dp/B0CKXZPYKD",
-   "image": "https://m.media-amazon.com/images/I/51sIKgqoheL.jpg",
-   "price": 3045.0,
-   "list_price": 4214.0,
-   "badge": "خصم  28%",
-   "ref_price": 4214.0,
+   "title": "Casio Watch",
+   "url": "https://www.amazon.eg/%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%88%D9%84%D8%A7%D8%B0-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%85-A168WERG-2ADF-%D9%83%D8%A7%D8%B3%D9%8A%D9%88/dp/B0BJ6YCZ9N",
+   "image": "https://m.media-amazon.com/images/I/61hFL8W3YvL.jpg",
+   "price": 3689.0,
+   "list_price": 5589.0,
+   "badge": "خصم  34%",
+   "ref_price": 5589.0,
    "ref_source": "list_price",
-   "off_pct": 27.7,
+   "off_pct": 34.0,
    "status": "new",
    "reasons": [],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0D915NG86",
+   "id": "amazon_eg:B08T713Y58",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "أقراص غسالة الأطباق الكل في واحد بخلاصة الليمون من لودفيك، 40 قطعة",
-   "url": "https://www.amazon.eg/%D8%A3%D9%82%D8%B1%D8%A7%D8%B5-%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D9%82-%D8%A8%D8%AE%D9%84%D8%A7%D8%B5%D8%A9-%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86-%D9%84%D9%88%D8%AF%D9%81%D9%8A%D9%83%D8%8C/dp/B0D915NG86",
-   "image": "https://m.media-amazon.com/images/I/81cscmv9naL.jpg",
-   "price": 290.0,
-   "list_price": 398.54,
-   "badge": "خصم  27%",
-   "ref_price": 290.0,
+   "title": "هارد ديسك خارجي من هيك فيجن 512 جيجابايت USB 3.1 موديل T200N متوافق مع لابتوب وسطح المكتب وجهاز لوحي وهاتف ذكي",
+   "url": "https://www.amazon.eg/%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA-T200N-%D9%85%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8-%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8/dp/B08T713Y58",
+   "image": "https://m.media-amazon.com/images/I/71XH5+wYlTL.jpg",
+   "price": 3260.0,
+   "list_price": 4839.0,
+   "badge": "خصم  33%",
+   "ref_price": 4839.0,
+   "ref_source": "list_price",
+   "off_pct": 32.6,
+   "status": "new",
+   "reasons": [],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "amazon_eg:B0DC5F7P3N",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "سيروم معالجة الرموش من كابيكسي بألوان متعددة للجنسين بحجم 10 مل",
+   "url": "https://www.amazon.eg/%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9-%D8%A7%D9%84%D8%B1%D9%85%D9%88%D8%B4-%D9%83%D8%A7%D8%A8%D9%8A%D9%83%D8%B3%D9%8A-%D8%A8%D8%A3%D9%84%D9%88%D8%A7%D9%86-%D9%84%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D9%86/dp/B0DC5F7P3N",
+   "image": "https://m.media-amazon.com/images/I/61g+vjBnbAL.jpg",
+   "price": 275.0,
+   "list_price": 395.0,
+   "badge": "خصم  30%",
+   "ref_price": 275.0,
    "ref_source": "history",
-   "off_pct": 27.2,
+   "off_pct": 30.4,
    "status": "new",
    "reasons": [],
    "history_days": 3,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "amazon_eg:B0FR1YWRZF",
@@ -161,182 +142,144 @@
    "off_pct": 26.2,
    "status": "new",
    "reasons": [],
-   "history_days": 1,
+   "history_days": 2,
    "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0HPFRKT3D",
+   "id": "amazon_eg:B0D26FX2XR",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "عباية شتوية للنساء من القطيفة بتطريز على الصدر وفتحة رقبة بسوستة وأكمام طويلة بتصميم أنيق ومريح كملابس منزلية، من زيكوتكس متوفرة بمقاسات من ميديوم إلى 6 اكس لارج",
-   "url": "https://www.amazon.eg/%D8%B2%D8%AF%D9%83%D9%88%D8%AA%D9%83%D8%B3-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%A8%D8%AA%D8%B7%D8%B1%D9%8A%D8%B2-%D8%A8%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C-%D8%A8%D8%A7%D9%83%D9%85%D8%A7%D9%85/dp/B0HPFRKT3D",
-   "image": "https://m.media-amazon.com/images/I/61SGHg-qQjL.jpg",
-   "price": 1124.25,
-   "list_price": 1499.0,
-   "badge": "خصم  25%",
-   "ref_price": 1499.0,
-   "ref_source": "list_price",
-   "off_pct": 25.0,
-   "status": "new",
-   "reasons": [],
-   "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B0B3DQ2655",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "بخاخ تونيك مكثف للشعر من كابيكسي 125 مل",
-   "url": "https://www.amazon.eg/%D8%A8%D8%AE%D8%A7%D8%AE-%D8%AA%D9%88%D9%86%D9%8A%D9%83-%D9%85%D9%83%D8%AB%D9%81-%D9%84%D9%84%D8%B4%D8%B9%D8%B1-%D9%83%D8%A7%D8%A8%D9%8A%D9%83%D8%B3%D9%8A/dp/B0B3DQ2655",
-   "image": "https://m.media-amazon.com/images/I/41qmL-jO3oL.jpg",
-   "price": 350.0,
-   "list_price": 429.0,
+   "title": "روتين تبييض الوجه والرقبة من تيترا جلو، 3",
+   "url": "https://www.amazon.eg/%D8%B1%D9%88%D8%AA%D9%8A%D9%86-%D8%AA%D8%A8%D9%8A%D9%8A%D8%B6-%D8%A7%D9%84%D9%88%D8%AC%D9%87-%D9%88%D8%A7%D9%84%D8%B1%D9%82%D8%A8%D8%A9-%D8%AA%D9%8A%D8%AA%D8%B1%D8%A7/dp/B0D26FX2XR",
+   "image": "https://m.media-amazon.com/images/I/61XKoW4VRzL.jpg",
+   "price": 574.61,
+   "list_price": 700.0,
    "badge": "خصم  18%",
-   "ref_price": 350.0,
-   "ref_source": "history",
-   "off_pct": 18.4,
+   "ref_price": 700.0,
+   "ref_source": "list_price",
+   "off_pct": 17.9,
    "status": "new",
    "reasons": [],
-   "history_days": 3,
-   "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   }
  ],
  "all": [
   {
-   "id": "amazon_eg:B0FRN8J85X",
+   "id": "amazon_eg:B0B6RRP6Z8",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "شاحن من ويوو بمنفذ USB تايب-C متوافق مع آيفون و أندرويد بمنفذ واحد وقدرة 30 واط مع تقنية GaN للشحن السريع والحماية الذكية | WiWU Wi-G008 30W GaN charger set includes USB-C PD adapter and Type-C cable for safe high-speed charging in White.",
-   "url": "https://www.amazon.eg/%D8%AA%D8%A7%D9%8A%D8%A8-C-%D9%85%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9-%D9%88%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9/dp/B0FRN8J85X",
-   "image": "https://m.media-amazon.com/images/I/31ToyNhFKTL.jpg",
-   "price": 249.0,
-   "list_price": 499.0,
+   "title": "عطر ريلمان سينت بيور وود من فوج، 100 مل",
+   "url": "https://www.amazon.eg/%D8%B9%D8%B7%D8%B1-%D8%B1%D9%8A%D9%84%D9%85%D8%A7%D9%86-%D8%B3%D9%8A%D9%86%D8%AA-%D8%A8%D9%8A%D9%88%D8%B1-%D9%81%D9%88%D8%AC%D8%8C/dp/B0B6RRP6Z8",
+   "image": "https://m.media-amazon.com/images/I/710PNY72KXL.jpg",
+   "price": 255.0,
+   "list_price": 511.29,
    "badge": "خصم  50%",
-   "ref_price": 499.0,
+   "ref_price": 511.29,
    "ref_source": "list_price",
    "off_pct": 50.1,
    "status": "new",
    "reasons": [],
    "history_days": 2,
    "first_seen": "2026-12-11",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0CJRRNN2Q",
+   "id": "amazon_eg:B0CDQD3H1D",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "صندل تريسمن-نورفيك فيشرمان للرجال من سكيتشرز",
-   "url": "https://www.amazon.eg/%D8%B5%D9%86%D8%AF%D9%84-%D8%AA%D8%B1%D9%8A%D8%B3%D9%85%D9%86-%D9%86%D9%88%D8%B1%D9%81%D9%8A%D9%83-%D9%81%D9%8A%D8%B4%D8%B1%D9%85%D8%A7%D9%86-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D8%B3%D9%83%D9%8A%D8%AA%D8%B4%D8%B1%D8%B2/dp/B0CJRRNN2Q",
-   "image": "https://m.media-amazon.com/images/I/514Y3I2uXGL.jpg",
-   "price": 3695.0,
-   "list_price": 5981.3,
-   "badge": "خصم  38%",
-   "ref_price": 5981.3,
+   "title": "حذاء اوربان كورت للرجال من اديداس",
+   "url": "https://www.amazon.eg/%D8%AD%D8%B0%D8%A7%D8%A1-%D8%A3%D9%88%D8%B1%D8%A8%D8%A7%D9%86-%D9%83%D9%88%D8%B1%D8%AA-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D8%A3%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3/dp/B0CDQD3H1D",
+   "image": "https://m.media-amazon.com/images/I/61+6eGGy22L.jpg",
+   "price": 2545.0,
+   "list_price": 4599.0,
+   "badge": "خصم  45%",
+   "ref_price": 4599.0,
    "ref_source": "list_price",
-   "off_pct": 38.2,
+   "off_pct": 44.7,
    "status": "new",
    "reasons": [],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0FF2Z8HRY",
+   "id": "amazon_eg:B0FVX9TQRX",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "سروال سترونج ضيق بتصميم زهور للنساء من بوما، لون أسود (Puma Black) (عبوة من قطعة واحدة)",
-   "url": "https://www.amazon.eg/%D8%A8%D9%86%D8%B7%D9%84%D9%88%D9%86-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%B3%D8%AA%D8%B1%D9%88%D9%86%D8%AC-%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A8%D9%88%D9%85%D8%A7%D8%8C/dp/B0FF2Z8HRY",
-   "image": "https://m.media-amazon.com/images/I/51yFnbajacL.jpg",
-   "price": 2886.0,
-   "list_price": 4499.0,
-   "badge": "خصم  36%",
-   "ref_price": 4499.0,
+   "title": "حذاء ركض جالكسي 8 من اديداس",
+   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D9%88%D8%A7%D8%A8%D9%8A%D8%B6-%D9%83%D8%B1%D8%A8%D9%88%D9%86%D9%8A%D8%8C/dp/B0FVX9TQRX",
+   "image": "https://m.media-amazon.com/images/I/61K9CwkMMmL.jpg",
+   "price": 2608.0,
+   "list_price": 4118.03,
+   "badge": "خصم  37%",
+   "ref_price": 4118.03,
    "ref_source": "list_price",
-   "off_pct": 35.9,
-   "status": "new",
-   "reasons": [],
-   "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B00G8X06RU",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "خلاط حوض مطبخ باو ايدج 31367000 بمقبض واحد من جروهي، مقاس 1/2 بوصة (1.27 سم)",
-   "url": "https://www.amazon.eg/%D8%AE%D9%84%D8%A7%D8%B7-%D9%85%D8%B7%D8%A8%D8%AE-31367000-%D8%A8%D9%85%D9%82%D8%A8%D8%B6-%D8%AC%D8%B1%D9%88%D9%87%D9%8A%D8%8C/dp/B00G8X06RU",
-   "image": "https://m.media-amazon.com/images/I/61QTXwJHACL.jpg",
-   "price": 4308.23,
-   "list_price": 6482.93,
-   "badge": "خصم  34%",
-   "ref_price": 6482.93,
-   "ref_source": "list_price",
-   "off_pct": 33.5,
-   "status": "new",
-   "reasons": [],
-   "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B0F1YZVL5R",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "كريم مغذٍ ومصفف للشعر مضاد للتطاير (200 مل) | مضاد لتجعد الشعر",
-   "url": "https://www.amazon.eg/%D9%88%D9%85%D8%B5%D9%81%D9%81-%D9%84%D9%84%D8%B4%D8%B9%D8%B1-%D9%84%D9%84%D8%AA%D8%B7%D8%A7%D9%8A%D8%B1-%D9%84%D8%AA%D8%AC%D8%B9%D8%AF-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1/dp/B0F1YZVL5R",
-   "image": "https://m.media-amazon.com/images/I/61TWk-8khEL.jpg",
-   "price": 265.0,
-   "list_price": 375.0,
-   "badge": "خصم  29%",
-   "ref_price": 375.0,
-   "ref_source": "list_price",
-   "off_pct": 29.3,
+   "off_pct": 36.7,
    "status": "new",
    "reasons": [],
    "history_days": 2,
    "first_seen": "2026-12-11",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0CKXZPYKD",
+   "id": "amazon_eg:B0BJ6YCZ9N",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "اديداس - أحذية ران فالكون 5 للنساء",
-   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D9%81%D8%A7%D9%84%D9%83%D9%88%D9%86-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1%D8%8C-%D9%83%D9%84%D8%A7%D9%88%D8%AF-%D9%88%D8%A7%D8%A8%D9%8A%D8%B6%D8%8C/dp/B0CKXZPYKD",
-   "image": "https://m.media-amazon.com/images/I/51sIKgqoheL.jpg",
-   "price": 3045.0,
-   "list_price": 4214.0,
-   "badge": "خصم  28%",
-   "ref_price": 4214.0,
+   "title": "Casio Watch",
+   "url": "https://www.amazon.eg/%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%88%D9%84%D8%A7%D8%B0-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%85-A168WERG-2ADF-%D9%83%D8%A7%D8%B3%D9%8A%D9%88/dp/B0BJ6YCZ9N",
+   "image": "https://m.media-amazon.com/images/I/61hFL8W3YvL.jpg",
+   "price": 3689.0,
+   "list_price": 5589.0,
+   "badge": "خصم  34%",
+   "ref_price": 5589.0,
    "ref_source": "list_price",
-   "off_pct": 27.7,
+   "off_pct": 34.0,
    "status": "new",
    "reasons": [],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0D915NG86",
+   "id": "amazon_eg:B08T713Y58",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "أقراص غسالة الأطباق الكل في واحد بخلاصة الليمون من لودفيك، 40 قطعة",
-   "url": "https://www.amazon.eg/%D8%A3%D9%82%D8%B1%D8%A7%D8%B5-%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D9%82-%D8%A8%D8%AE%D9%84%D8%A7%D8%B5%D8%A9-%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86-%D9%84%D9%88%D8%AF%D9%81%D9%8A%D9%83%D8%8C/dp/B0D915NG86",
-   "image": "https://m.media-amazon.com/images/I/81cscmv9naL.jpg",
-   "price": 290.0,
-   "list_price": 398.54,
-   "badge": "خصم  27%",
-   "ref_price": 290.0,
+   "title": "هارد ديسك خارجي من هيك فيجن 512 جيجابايت USB 3.1 موديل T200N متوافق مع لابتوب وسطح المكتب وجهاز لوحي وهاتف ذكي",
+   "url": "https://www.amazon.eg/%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA-T200N-%D9%85%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8-%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8/dp/B08T713Y58",
+   "image": "https://m.media-amazon.com/images/I/71XH5+wYlTL.jpg",
+   "price": 3260.0,
+   "list_price": 4839.0,
+   "badge": "خصم  33%",
+   "ref_price": 4839.0,
+   "ref_source": "list_price",
+   "off_pct": 32.6,
+   "status": "new",
+   "reasons": [],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "amazon_eg:B0DC5F7P3N",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "سيروم معالجة الرموش من كابيكسي بألوان متعددة للجنسين بحجم 10 مل",
+   "url": "https://www.amazon.eg/%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9-%D8%A7%D9%84%D8%B1%D9%85%D9%88%D8%B4-%D9%83%D8%A7%D8%A8%D9%8A%D9%83%D8%B3%D9%8A-%D8%A8%D8%A3%D9%84%D9%88%D8%A7%D9%86-%D9%84%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D9%86/dp/B0DC5F7P3N",
+   "image": "https://m.media-amazon.com/images/I/61g+vjBnbAL.jpg",
+   "price": 275.0,
+   "list_price": 395.0,
+   "badge": "خصم  30%",
+   "ref_price": 275.0,
    "ref_source": "history",
-   "off_pct": 27.2,
+   "off_pct": 30.4,
    "status": "new",
    "reasons": [],
    "history_days": 3,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "amazon_eg:B0FR1YWRZF",
@@ -353,68 +296,28 @@
    "off_pct": 26.2,
    "status": "new",
    "reasons": [],
-   "history_days": 1,
+   "history_days": 2,
    "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0HPFRKT3D",
+   "id": "amazon_eg:B0D26FX2XR",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "عباية شتوية للنساء من القطيفة بتطريز على الصدر وفتحة رقبة بسوستة وأكمام طويلة بتصميم أنيق ومريح كملابس منزلية، من زيكوتكس متوفرة بمقاسات من ميديوم إلى 6 اكس لارج",
-   "url": "https://www.amazon.eg/%D8%B2%D8%AF%D9%83%D9%88%D8%AA%D9%83%D8%B3-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%A8%D8%AA%D8%B7%D8%B1%D9%8A%D8%B2-%D8%A8%D8%B3%D8%AD%D8%A7%D8%A8%D8%8C-%D8%A8%D8%A7%D9%83%D9%85%D8%A7%D9%85/dp/B0HPFRKT3D",
-   "image": "https://m.media-amazon.com/images/I/61SGHg-qQjL.jpg",
-   "price": 1124.25,
-   "list_price": 1499.0,
-   "badge": "خصم  25%",
-   "ref_price": 1499.0,
-   "ref_source": "list_price",
-   "off_pct": 25.0,
-   "status": "new",
-   "reasons": [],
-   "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B0B3DQ2655",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "بخاخ تونيك مكثف للشعر من كابيكسي 125 مل",
-   "url": "https://www.amazon.eg/%D8%A8%D8%AE%D8%A7%D8%AE-%D8%AA%D9%88%D9%86%D9%8A%D9%83-%D9%85%D9%83%D8%AB%D9%81-%D9%84%D9%84%D8%B4%D8%B9%D8%B1-%D9%83%D8%A7%D8%A8%D9%8A%D9%83%D8%B3%D9%8A/dp/B0B3DQ2655",
-   "image": "https://m.media-amazon.com/images/I/41qmL-jO3oL.jpg",
-   "price": 350.0,
-   "list_price": 429.0,
+   "title": "روتين تبييض الوجه والرقبة من تيترا جلو، 3",
+   "url": "https://www.amazon.eg/%D8%B1%D9%88%D8%AA%D9%8A%D9%86-%D8%AA%D8%A8%D9%8A%D9%8A%D8%B6-%D8%A7%D9%84%D9%88%D8%AC%D9%87-%D9%88%D8%A7%D9%84%D8%B1%D9%82%D8%A8%D8%A9-%D8%AA%D9%8A%D8%AA%D8%B1%D8%A7/dp/B0D26FX2XR",
+   "image": "https://m.media-amazon.com/images/I/61XKoW4VRzL.jpg",
+   "price": 574.61,
+   "list_price": 700.0,
    "badge": "خصم  18%",
-   "ref_price": 350.0,
-   "ref_source": "history",
-   "off_pct": 18.4,
+   "ref_price": 700.0,
+   "ref_source": "list_price",
+   "off_pct": 17.9,
    "status": "new",
    "reasons": [],
-   "history_days": 3,
-   "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B0DHXFYSZV",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "حذاء دورامو RC2 M للرجال من اديداس",
-   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D8%AF%D9%88%D8%B1%D8%A7%D9%85%D9%88-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84%D8%8C-Ftwr%D8%8C-%D9%83%D8%B1%D8%A8%D9%88%D9%86%D9%8A%D8%8C/dp/B0DHXFYSZV",
-   "image": "https://m.media-amazon.com/images/I/61V+XNDOi6L.jpg",
-   "price": 3205.0,
-   "list_price": 3769.0,
-   "badge": "خصم  15%",
-   "ref_price": 3769.0,
-   "ref_source": "list_price",
-   "off_pct": 15.0,
-   "status": "rejected",
-   "reasons": [
-    "below_threshold"
-   ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/midea-air-conditioner-1-5hp-cooling-msct-12cr-2022",
@@ -433,30 +336,9 @@
    "reasons": [
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B0HFYTY2KD",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "تابو كاميرا تتبع الحركة C232 360 درجة كي اي واي فاي وايثرنت/واي فاي 3K 5MP رؤية ليلية وصوت ثنائي الاتجاه متوافقة مع اليكسا ومساعد جوجل وبطاقة Micro SD حتى 512GB",
-   "url": "https://www.amazon.eg/%D8%AA%D8%A7%D8%A8%D9%88-C232-%D9%88%D8%A7%D9%8A%D8%AB%D8%B1%D9%86%D8%AA-%D8%A7%D9%84%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D9%85%D8%AA%D9%88%D8%A7%D9%81%D9%82%D8%A9/dp/B0HFYTY2KD",
-   "image": "https://m.media-amazon.com/images/I/515Fsuj+GuL.jpg",
-   "price": 1777.0,
-   "list_price": 1999.0,
-   "badge": "خصم  11%",
-   "ref_price": 1999.0,
-   "ref_source": "list_price",
-   "off_pct": 11.1,
-   "status": "rejected",
-   "reasons": [
-    "below_threshold"
-   ],
-   "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/fresh-relax-led-40-electric-water-heater-40-liter-white-500018806",
@@ -475,135 +357,94 @@
    "reasons": [
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B091F79M7K",
+   "id": "amazon_eg:B0117DM3X0",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "مجفف شعر طراز Bhd360 سلسلة 3000 من فيليبس، لون أسود",
-   "url": "https://www.amazon.eg/%D9%85%D8%AC%D9%81%D9%81-%D8%B7%D8%B1%D8%A7%D8%B2-Bhd360-%D8%B3%D9%84%D8%B3%D9%84%D8%A9-%D9%81%D9%8A%D9%84%D9%8A%D8%A8%D8%B3%D8%8C/dp/B091F79M7K",
-   "image": "https://m.media-amazon.com/images/I/51oDN3jxmvS.jpg",
-   "price": 1920.5,
-   "list_price": 2149.0,
+   "title": "ساعة بحركة كوارتز وعرض انالوج وسوار ستانلس ستيل للرجال من سيتيزين موديل BF2011-51AE بلون فضي",
+   "url": "https://www.amazon.eg/%D9%83%D9%88%D8%A7%D8%B1%D8%AA%D8%B2-%D8%A7%D9%86%D8%A7%D9%84%D9%88%D8%AC-%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D8%B3-%D8%B3%D9%8A%D8%AA%D9%8A%D8%B2%D9%8A%D9%86-BF2011-51AE/dp/B0117DM3X0",
+   "image": "https://m.media-amazon.com/images/I/613CtlNS5PL.jpg",
+   "price": 6681.11,
+   "list_price": 7489.0,
    "badge": "خصم  11%",
-   "ref_price": 2149.0,
+   "ref_price": 7489.0,
    "ref_source": "list_price",
-   "off_pct": 10.6,
+   "off_pct": 10.8,
    "status": "rejected",
    "reasons": [
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0F9LH61H7",
+   "id": "amazon_eg:B0DS29ZSGN",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "كاميرا أمان منزلية صغيرة لاسلكية داخلية، كاميرا مراقبة واي فاي خارجية للحيوانات الأليفة، تم ترقيتها عام 2025 بدقة 1080P، زاوية واسعة، رؤية ليلية، كاميرات منزلية داخلية وخارجية، لا تحتاج لشبكة واي فاي",
-   "url": "https://www.amazon.eg/%D9%84%D8%A7%D8%B3%D9%84%D9%83%D9%8A%D8%A9-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%D8%8C-%D9%84%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9%D8%8C-%D9%88%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9%D8%8C/dp/B0F9LH61H7",
-   "image": "https://m.media-amazon.com/images/I/51+-QBKga4L.jpg",
-   "price": 4499.1,
-   "list_price": 4999.0,
-   "badge": "خصم  10%",
-   "ref_price": 4999.0,
-   "ref_source": "list_price",
-   "off_pct": 10.0,
-   "status": "rejected",
-   "reasons": [
-    "below_threshold"
-   ],
-   "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B0HPHW6Q71",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "QBED دفاية سرير فرو قطيفة ناعمة بحواف مطاطية، وبرة كثيفة،، نبيتي، 180 * 200 * 30 cm",
-   "url": "https://www.amazon.eg/%D8%AF%D9%81%D8%A7%D9%8A%D8%A9-%D9%82%D8%B7%D9%8A%D9%81%D8%A9-%D9%85%D8%B7%D8%A7%D8%B7%D9%8A%D8%A9%D8%8C-%D9%83%D8%AB%D9%8A%D9%81%D8%A9%D8%8C%D8%8C-%D9%86%D8%A8%D9%8A%D8%AA%D9%8A%D8%8C/dp/B0HPHW6Q71",
-   "image": "https://m.media-amazon.com/images/I/517idK7TUNL.jpg",
-   "price": 760.5,
+   "title": "دفاية سرير قطيفة ثقيلة بحواف مطاطية لضمان الثبات والدفء الكامل (ازرق, 160*200*30 cm)",
+   "url": "https://www.amazon.eg/%D8%AF%D9%81%D8%A7%D9%8A%D8%A9-%D9%85%D8%B7%D8%A7%D8%B7%D9%8A%D8%A9-%D8%A7%D9%84%D8%AB%D8%A8%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%AF%D9%81%D8%A1-%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84/dp/B0DS29ZSGN",
+   "image": "https://m.media-amazon.com/images/I/71wUKPxHOSL.jpg",
+   "price": 758.81,
    "list_price": 845.0,
    "badge": "خصم  10%",
    "ref_price": 845.0,
    "ref_source": "list_price",
-   "off_pct": 10.0,
-   "status": "rejected",
-   "reasons": [
-    "below_threshold"
-   ],
-   "history_days": 2,
-   "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B0GWJZ7HFJ",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "تلفزيون كريستال UHD مقاس 85 بوصة U8000H بدقة 4K بمعالج كريستال تقنية رفع الدقة إلى 4K تقنية كيو-سيمفوني ومحتوى مجاني عبر سامسونج تي في بلس مع حماية نوكس من سامسونج، إصدار (2026) موديل UA85U8000HUXEG",
-   "url": "https://www.amazon.eg/%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86-%D9%83%D9%8A%D9%88-%D8%B3%D9%8A%D9%85%D9%81%D9%88%D9%86%D9%8A-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%D8%8C-UA85U8000HUXEG/dp/B0GWJZ7HFJ",
-   "image": "https://m.media-amazon.com/images/I/61KGlYA-T4L.jpg",
-   "price": 57899.0,
-   "list_price": 63999.0,
-   "badge": "خصم  10%",
-   "ref_price": 63999.0,
-   "ref_source": "list_price",
-   "off_pct": 9.5,
+   "off_pct": 10.2,
    "status": "rejected",
    "reasons": [
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "btech:/ar/p/carrier-ac-1-5hp-khct12n-708",
-   "store": "btech",
-   "store_name": "بي تك",
-   "title": "تكييف سبليت كاريير ، قدرة 1.5 حصان ،بارد فقط ،ابيض - KHCT12N-708",
-   "url": "https://btech.com/ar/p/carrier-ac-1-5hp-khct12n-708?offering_id=a0f6e82c-04cf-4cda-8639-b02254169d66",
-   "image": "https://media.btech.com/catalogs/e/4/e/5/e4e5abb4de942d290acf516e164a083f8db08901_B6000002651T.jpg",
-   "price": 24415.0,
-   "list_price": 26415.0,
+   "id": "amazon_eg:B096L6BZNB",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "توتال منفاخ هواء ومكنسة 800 واط",
+   "url": "https://www.amazon.eg/%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%D9%85%D9%86%D9%81%D8%A7%D8%AE-%D9%87%D9%88%D8%A7%D8%A1-%D9%88%D9%85%D9%83%D9%86%D8%B3%D8%A9-800/dp/B096L6BZNB",
+   "image": "https://m.media-amazon.com/images/I/61MOIIZR9YL.jpg",
+   "price": 1467.43,
+   "list_price": 1615.0,
    "badge": "",
-   "ref_price": 24415.0,
+   "ref_price": 1454.73,
    "ref_source": "history",
-   "off_pct": 7.6,
+   "off_pct": 9.1,
    "status": "rejected",
    "reasons": [
+    "list_price_raised",
     "below_threshold"
    ],
    "history_days": 3,
-   "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-11",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B07WGJ1JNW",
+   "id": "amazon_eg:B0D3HGFQSD",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "ساعة جي-شوك GA-2100-1A1 انالوج بعقارب ورقمية مع واقي من الكربون كاسيو أسود للرجال",
-   "url": "https://www.amazon.eg/%D8%AC%D9%8A-%D8%B4%D9%88%D9%83-GA-2100-1A1-%D8%A7%D9%86%D8%A7%D9%84%D9%88%D8%AC-%D8%A7%D9%84%D9%83%D8%B1%D8%A8%D9%88%D9%86-%D9%83%D8%A7%D8%B3%D9%8A%D9%88/dp/B07WGJ1JNW",
-   "image": "https://m.media-amazon.com/images/I/61g6yHKxg0L.jpg",
-   "price": 7460.92,
-   "list_price": 8065.5,
+   "title": "وحدة ذاكرة رام من هيكفيجن - بتقنية DDR4 وسعة 16 جيجا، مع عامل شكل SO-DIMM، سرعة 2666 ميجاهرتز، من هايكفيجين، سعة 16.0 GB",
+   "url": "https://www.amazon.eg/%D9%88%D8%AD%D8%AF%D8%A9-%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D8%B1%D8%A7%D9%85-%D9%87%D9%8A%D9%83%D9%81%D9%8A%D8%AC%D9%86-%D9%87%D8%A7%D9%8A%D9%83%D9%81%D9%8A%D8%AC%D9%8A%D9%86%D8%8C/dp/B0D3HGFQSD",
+   "image": "https://m.media-amazon.com/images/I/51Q6Rt4gZTL.jpg",
+   "price": 4389.0,
+   "list_price": 4714.93,
    "badge": "خصم  7%",
-   "ref_price": 8065.5,
+   "ref_price": 4714.93,
    "ref_source": "list_price",
-   "off_pct": 7.5,
+   "off_pct": 6.9,
    "status": "rejected",
    "reasons": [
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/ae8e726c-584f-4c12-ac33-de46c5257f99",
@@ -622,42 +463,21 @@
    "reasons": [
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B096L6BZNB",
+   "id": "amazon_eg:B0FVCJG3MN",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "توتال منفاخ هواء ومكنسة 800 واط",
-   "url": "https://www.amazon.eg/%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%D9%85%D9%86%D9%81%D8%A7%D8%AE-%D9%87%D9%88%D8%A7%D8%A1-%D9%88%D9%85%D9%83%D9%86%D8%B3%D8%A9-800/dp/B096L6BZNB",
-   "image": "https://m.media-amazon.com/images/I/61MOIIZR9YL.jpg",
-   "price": 1454.73,
-   "list_price": 1500.0,
-   "badge": "خصم  3%",
-   "ref_price": 1500.0,
-   "ref_source": "list_price",
-   "off_pct": 3.0,
-   "status": "rejected",
-   "reasons": [
-    "below_threshold"
-   ],
-   "history_days": 2,
-   "first_seen": "2026-12-11",
-   "checked_at": "2026-12-12T07:10+02:00"
-  },
-  {
-   "id": "amazon_eg:B079MLKJV5",
-   "store": "amazon_eg",
-   "store_name": "أمازون مصر",
-   "title": "كول هان حذاء اوكسفورد وينج للرجال من زيروجراند مصنوع من جلد جافا البريطاني بلون بيج داكن، مقاس 41.5 EU",
-   "url": "https://www.amazon.eg/%D9%83%D9%88%D9%84-%D9%87%D8%A7%D9%86-%D8%A7%D9%88%D9%83%D8%B3%D9%81%D9%88%D8%B1%D8%AF-%D8%B2%D9%8A%D8%B1%D9%88%D8%AC%D8%B1%D8%A7%D9%86%D8%AF-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A/dp/B079MLKJV5",
-   "image": "https://m.media-amazon.com/images/I/81-L38IVhJL.jpg",
-   "price": 9275.0,
+   "title": "حذاء كرة قدم إف 50 هايبرفاست كلوب FG/MG للجنسين من أديداس، مناسب للملاعب ذات الأرضية الصلبة",
+   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-Hyperfast-Club-%D9%84%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D9%86-%D8%A3%D8%B3%D9%88%D8%AF/dp/B0FVCJG3MN",
+   "image": "https://m.media-amazon.com/images/I/51DCE0UpQ8L.jpg",
+   "price": 3014.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 9275.0,
+   "ref_price": 3014.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -666,20 +486,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B08XBXCL3N",
+   "id": "amazon_eg:B0CZV29CS8",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "امبوريو ارماني ساعة للنساء بعقربين من الستانلس ستيل (الموديل: AR11354)، فضي",
-   "url": "https://www.amazon.eg/%D8%A7%D9%85%D8%A8%D9%88%D8%B1%D9%8A%D9%88-%D8%A7%D8%B1%D9%85%D8%A7%D9%86%D9%8A-%D8%A8%D8%B9%D9%82%D8%B1%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84/dp/B08XBXCL3N",
-   "image": "https://m.media-amazon.com/images/I/61ql-oE-+XL.jpg",
-   "price": 6514.21,
+   "title": "سويت شيرت بغطاء للرأس من نسيج فرينش تيري بثلاثة خطوط للرجال من اديداس (عبوة من قطعة واحدة)",
+   "url": "https://www.amazon.eg/%D8%A8%D8%AB%D9%84%D8%A7%D8%AB%D8%A9-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D9%84%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D9%88%D8%A7%D9%84%D8%AC%D9%8A%D9%85-%D8%A3%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3/dp/B0CZV29CS8",
+   "image": "https://m.media-amazon.com/images/I/81xhjcPmoVL.jpg",
+   "price": 2924.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 6514.21,
+   "ref_price": 2924.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -688,20 +508,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0FVX8GB5G",
+   "id": "amazon_eg:B0BTTQ2J5T",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "حذاء الجري جالكسي 8 للنساء من اديداس، أبيض، 5SHOES",
-   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D8%B3%D8%A7%D8%B9%D8%A9-%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A-%D8%AF%D8%A8%D9%84%D9%8A%D9%88-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1/dp/B0FVX8GB5G",
-   "image": "https://m.media-amazon.com/images/I/71i5IddgHBL.jpg",
-   "price": 2773.0,
+   "title": "حذاء رياضي كارلا للنساء من كالفن كلاين",
+   "url": "https://www.amazon.eg/%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D9%83%D8%A7%D9%84%D9%81%D9%86-%D9%83%D9%84%D8%A7%D9%8A%D9%86%D8%8C-%D8%A7%D9%84%D8%A3%D9%84%D9%88%D8%A7%D9%86/dp/B0BTTQ2J5T",
+   "image": "https://m.media-amazon.com/images/I/71QaWg1SNUL.jpg",
+   "price": 2975.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 2773.0,
+   "ref_price": 2975.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -710,20 +530,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B07GXQF76F",
+   "id": "amazon_eg:B0DHZRR3X8",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "كيدز حذاء رياضي في المنتصف للنساء",
-   "url": "https://www.amazon.eg/%D9%83%D9%8A%D8%AF%D8%B2-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D9%83%D8%A7%D8%AC%D9%88%D8%A7%D9%84/dp/B07GXQF76F",
-   "image": "https://m.media-amazon.com/images/I/71QcD+++YFL.jpg",
-   "price": 3289.0,
+   "title": "حذاء رن 4.0 للرجال، تصميم مستوحى من الستينات من اديداس، لون أسود، مقاس 41 1/3",
+   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D8%AD%D8%B0%D8%A7%D8%A1-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D8%B3%D9%88%D8%AF-%D8%B1%D9%85%D8%A7%D8%AF%D9%8A/dp/B0DHZRR3X8",
+   "image": "https://m.media-amazon.com/images/I/415B5dwzjTL.jpg",
+   "price": 3315.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 3289.0,
+   "ref_price": 3315.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -732,20 +552,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0CP872YDK",
+   "id": "amazon_eg:B0G6DZQGSD",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "حذاء رياضي جلد ايدج لتمارين الكروس للرجال من اندر ارمور",
-   "url": "https://www.amazon.eg/%D8%A7%D9%86%D8%AF%D8%B1-%D8%A7%D8%B1%D9%85%D9%88%D8%B1-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84%D8%8C-%D9%88%D8%B1%D9%85%D8%A7%D8%AF%D9%8A/dp/B0CP872YDK",
-   "image": "https://m.media-amazon.com/images/I/4145suzCsGL.jpg",
-   "price": 2849.0,
+   "title": "حذاء رياضي رجالي جو ووك ماكس من سكيتشرز",
+   "url": "https://www.amazon.eg/%D8%B3%D9%83%D9%8A%D8%AA%D8%B4%D8%B1%D8%B2-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D9%85%D8%A7%D9%83%D8%B3%D8%8C-%D9%88%D9%83%D8%AD%D9%84%D9%8A%D8%8C/dp/B0G6DZQGSD",
+   "image": "https://m.media-amazon.com/images/I/71o68ixm28L.jpg",
+   "price": 4953.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 2849.0,
+   "ref_price": 4953.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -754,20 +574,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0GCJHR9FQ",
+   "id": "amazon_eg:B0DD87JP11",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "بنطلون جينز سوبر لو بقصة واسعة للنساء من لي فايس",
-   "url": "https://www.amazon.eg/%D8%A8%D9%86%D8%B7%D9%84%D9%88%D9%86-%D8%AC%D9%8A%D9%86%D8%B2-%D9%88%D8%A7%D8%B3%D8%B9%D8%A9-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D9%81%D8%A7%D9%8A%D8%B3%C2%AE/dp/B0GCJHR9FQ",
-   "image": "https://m.media-amazon.com/images/I/71P9Kei26bL.jpg",
-   "price": 2929.0,
+   "title": "Skechers mens 232839 Sneaker",
+   "url": "https://www.amazon.eg/%D8%B3%D9%83%D9%8A%D8%AA%D8%B4%D8%B1%D8%B2-%D8%A7%D9%8A%D8%AF%D8%AC-%D9%83%D9%88%D9%85%D9%8A%D8%B4%D9%86%D8%B1-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D9%88%D8%A7%D8%B3%D9%88%D8%AF/dp/B0DD87JP11",
+   "image": "https://m.media-amazon.com/images/I/81UhqUU8HkL.jpg",
+   "price": 4715.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 2929.0,
+   "ref_price": 4715.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -776,20 +596,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0GGHY3TLL",
+   "id": "amazon_eg:B0FVF4TYJZ",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "Activ Mens ACTIV BASIC PUMP JACKET Sweater (pack of 1)",
-   "url": "https://www.amazon.eg/%D8%AC%D8%A7%D9%83%D9%8A%D8%AA-%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%83%D8%AA%D9%8A%D9%81%D8%8C-%D8%B2%D9%8A%D8%AA%D9%8A%D8%8C/dp/B0GGHY3TLL",
-   "image": "https://m.media-amazon.com/images/I/51Ao-VI5WEL.jpg",
-   "price": 2579.0,
+   "title": "حذاء جامب هوك لو برقبة منخفضة للجنسين من أديداس، غير مخصص لكرة القدم",
+   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D8%AE%D8%B7%D8%A7%D9%81-%D9%85%D9%86%D8%AE%D9%81%D8%B6-%D9%84%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D9%86-%D8%A7%D8%B3%D9%88%D8%AF/dp/B0FVF4TYJZ",
+   "image": "https://m.media-amazon.com/images/I/61kPgNHbjUL.jpg",
+   "price": 2751.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 2579.0,
+   "ref_price": 2751.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -798,20 +618,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0G264WR9T",
+   "id": "amazon_eg:B0FSSPGDFY",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "حذاء شتوي جلد بتصميم أنيق مناسب لمختلف الأطوال مزود ببطانة دافئة ومريحة لفصل الشتاء للنساء",
-   "url": "https://www.amazon.eg/%D8%A8%D9%88%D8%AA-%D8%B4%D8%AA%D9%88%D9%8A-%D8%A7%D9%84%D8%AC%D9%84%D8%AF-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9%D8%A7%D8%AA%D8%8C/dp/B0G264WR9T",
-   "image": "https://m.media-amazon.com/images/I/61FrcTEoTgL.jpg",
-   "price": 764.1,
+   "title": "اديداس حذاء جالكسي 8 جونيور للاطفال من الجنسين",
+   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A-%D8%AC%D9%88%D9%86%D9%8A%D9%88%D8%B1-%D9%88%D8%A7%D8%A8%D9%8A%D8%B6-%D9%83%D8%B1%D8%A8%D9%88%D9%86%D9%8A%D8%8C/dp/B0FSSPGDFY",
+   "image": "https://m.media-amazon.com/images/I/71t-Fk-9cnL.jpg",
+   "price": 2583.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 764.1,
+   "ref_price": 2583.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -820,20 +640,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0F1X2YWVV",
+   "id": "amazon_eg:B00PTTO41S",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "حذاء F50 ميسي كلوب للملاعب العشبية الصناعية لكرة القدم للبالغين من الجنسين من اديداس",
-   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D8%AD%D8%B0%D8%A7%D8%A1-%D9%84%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D9%86-%D9%81%D9%84%D8%A7%D9%83%D9%8A%D9%88-44-6666666666667/dp/B0F1X2YWVV",
-   "image": "https://m.media-amazon.com/images/I/61M9appEaBL.jpg",
-   "price": 3320.0,
+   "title": "رويال كانين للعناية بالتبول 2 كجم، مأكولات بحرية، حبيبات مضغوطة، 2.0 كيلوجرام | Helps Maintain Urinary Tract Health, Proven Results in 10 Days",
+   "url": "https://www.amazon.eg/%D8%B1%D9%88%D9%8A%D8%A7%D9%84-%D9%83%D8%A7%D9%86%D9%8A%D9%86-%D9%84%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%AA%D8%A8%D9%88%D9%84-%D9%83%D9%8A%D9%84%D9%88%D8%AC%D8%B1%D8%A7%D9%85/dp/B00PTTO41S",
+   "image": "https://m.media-amazon.com/images/I/51Tkuvk5VHL.jpg",
+   "price": 2354.0,
    "list_price": null,
-   "badge": "عرض لمدة محدودة",
-   "ref_price": 3320.0,
+   "badge": "",
+   "ref_price": 2354.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -842,20 +662,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0F1XFQGX2",
+   "id": "amazon_eg:B0D19M13TK",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "حذاء رياضي كوبا بيور 4 كلوب مناسب للملاعب ذات العشب الطبيعي والصناعي للأطفال من الجنسين من اديداس",
-   "url": "https://www.amazon.eg/%D9%84%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D9%86-%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3%D8%8C-CBLACK-FTWWHT-LUCRED/dp/B0F1XFQGX2",
-   "image": "https://m.media-amazon.com/images/I/61F6ksSMO2L.jpg",
-   "price": 1799.0,
+   "title": "سويت شيرت بغطاء رأس اسنشيال من اديداس بثلاثة خطوط من الفرينش تيري للرجال",
+   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%A7%D9%84%D8%B9%D8%A7%D8%A8-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%8C/dp/B0D19M13TK",
+   "image": "https://m.media-amazon.com/images/I/81+1i7zwWZL.jpg",
+   "price": 2339.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 1799.0,
+   "ref_price": 2339.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -864,20 +684,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B07C29G74F",
+   "id": "amazon_eg:B0FJMJP2ZM",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "بلوفر منسوج أساسي برقبة دائرية ضيقة للرجال من جاك اند جونز",
-   "url": "https://www.amazon.eg/%D8%AC%D8%A7%D9%83-%D8%AC%D9%88%D9%86%D8%B2-%D8%AF%D8%A7%D8%A6%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84%D8%8C-%D8%A8%D8%A3%D9%83%D9%85%D8%A7%D9%85/dp/B07C29G74F",
-   "image": "https://m.media-amazon.com/images/I/81eZSQOZpvL.jpg",
-   "price": 1545.0,
+   "title": "بنطال جينز للنساء 318 بتصميم محدد للقوام وقصة أرجل واسعة من لي فايس، قطعة واحدة",
+   "url": "https://www.amazon.eg/%D9%84%D9%8A%D9%81%D8%A7%D9%8A%D8%B3%C2%AE-%D8%A8%D9%86%D8%B7%D9%84%D9%88%D9%86-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D8%AC%D9%84-%D9%88%D8%A7%D8%B3%D8%B9%D8%A9%D8%8C/dp/B0FJMJP2ZM",
+   "image": "https://m.media-amazon.com/images/I/61GQmobPixL.jpg",
+   "price": 2086.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 1545.0,
+   "ref_price": 2086.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -886,20 +706,20 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
-   "id": "amazon_eg:B0HQJRK35L",
+   "id": "amazon_eg:B01LI4HJYG",
    "store": "amazon_eg",
    "store_name": "أمازون مصر",
-   "title": "بليزر نسائي جوخ أسود بأزرار ذهبية | مزدوج الأزرار, قصة سليم",
-   "url": "https://www.amazon.eg/%D8%A8%D9%84%D9%8A%D8%B2%D8%B1-%D9%86%D8%B3%D8%A7%D8%A6%D9%8A-%D8%A8%D8%A3%D8%B2%D8%B1%D8%A7%D8%B1-%D8%B0%D9%87%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B2%D8%B1%D8%A7%D8%B1/dp/B0HQJRK35L",
-   "image": "https://m.media-amazon.com/images/I/51PBYi71DXL.jpg",
-   "price": 1068.0,
+   "title": "بنطلون للرجال من لي | أزرق داكن (Night Owl)، مصمم خصيصًا للرجال ذوي المقاسات الكبيرة والطويلة.",
+   "url": "https://www.amazon.eg/%D9%84%D9%8A-%D8%A8%D9%86%D8%B7%D9%84%D9%88%D9%86-%D8%A7%D9%83%D8%B3%D8%AA%D8%B1%D9%8A%D9%85-%D9%85%D8%B3%D8%AA%D9%82%D9%8A%D9%85%D8%A9-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84/dp/B01LI4HJYG",
+   "image": "https://m.media-amazon.com/images/I/61mb-gTMr-L.jpg",
+   "price": 1769.0,
    "list_price": null,
    "badge": "عرض لمدة محدودة",
-   "ref_price": 1068.0,
+   "ref_price": 1769.0,
    "ref_source": "list_price",
    "off_pct": 0.0,
    "status": "rejected",
@@ -908,8 +728,140 @@
     "below_threshold"
    ],
    "history_days": 1,
-   "first_seen": "2026-12-12",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "amazon_eg:B0FY3JM5RL",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "اديداس شنطة دفل صغيرة للنساء من اديداس، لون بنفسجي فاتح/ارجواني فروزن، مقاس واحد",
+   "url": "https://www.amazon.eg/%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3%D8%8C-%D8%A8%D9%86%D9%81%D8%B3%D8%AC%D9%8A-%D8%A7%D8%B1%D8%AC%D9%88%D8%A7%D9%86%D9%8A/dp/B0FY3JM5RL",
+   "image": "https://m.media-amazon.com/images/I/71npPFhjbyL.jpg",
+   "price": 1759.94,
+   "list_price": null,
+   "badge": "عرض لمدة محدودة",
+   "ref_price": 1759.94,
+   "ref_source": "list_price",
+   "off_pct": 0.0,
+   "status": "rejected",
+   "reasons": [
+    "no_list_price",
+    "below_threshold"
+   ],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "amazon_eg:B0DNQXWP8R",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "بلوزة يوفنتوس قبل المباراة للأولاد الصغار من اديداس",
+   "url": "https://www.amazon.eg/%D8%A8%D8%A3%D9%83%D9%85%D8%A7%D9%85-%D9%8A%D9%88%D9%81%D9%86%D8%AA%D9%88%D8%B3-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%84%D9%84%D8%A3%D9%88%D9%84%D8%A7%D8%AF-%D8%A7%D8%AF%D9%8A%D8%AF%D8%A7%D8%B3%D8%8C/dp/B0DNQXWP8R",
+   "image": "https://m.media-amazon.com/images/I/71TKKkaQA4L.jpg",
+   "price": 1685.0,
+   "list_price": null,
+   "badge": "عرض لمدة محدودة",
+   "ref_price": 1685.0,
+   "ref_source": "list_price",
+   "off_pct": 0.0,
+   "status": "rejected",
+   "reasons": [
+    "no_list_price",
+    "below_threshold"
+   ],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "amazon_eg:B093TY15ZT",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "حذاء رياضي للرجال بنمط مخرم وبأربطة وشعار مطرز من ريبوك، 34.5 EU",
+   "url": "https://www.amazon.eg/%D8%B1%D9%8A%D8%A8%D9%88%D9%83-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A-%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A-%D9%84%D9%84%D8%B1%D8%AC%D8%A7%D9%84%D8%8C-%D8%B1%D9%85%D8%A7%D8%AF%D9%8A/dp/B093TY15ZT",
+   "image": "https://m.media-amazon.com/images/I/71FEnjTLuWL.jpg",
+   "price": 4519.0,
+   "list_price": null,
+   "badge": "عرض لمدة محدودة",
+   "ref_price": 4519.0,
+   "ref_source": "list_price",
+   "off_pct": 0.0,
+   "status": "rejected",
+   "reasons": [
+    "no_list_price",
+    "below_threshold"
+   ],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "amazon_eg:B091J9M6L7",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "مروحة فريش اسمارت عامود بريموت، عدد المنافذ: 3، أبيض 1000 واط",
+   "url": "https://www.amazon.eg/%D9%85%D8%B1%D9%88%D8%AD%D8%A9-%D9%81%D8%B1%D9%8A%D8%B4-%D8%A7%D8%B3%D9%85%D8%A7%D8%B1%D8%AA-%D8%A8%D8%B1%D9%8A%D9%85%D9%88%D8%AA%D8%8C-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B0/dp/B091J9M6L7",
+   "image": "https://m.media-amazon.com/images/I/51svdw1YVOL.jpg",
+   "price": 1930.0,
+   "list_price": null,
+   "badge": "عرض لمدة محدودة",
+   "ref_price": 1930.0,
+   "ref_source": "list_price",
+   "off_pct": 0.0,
+   "status": "rejected",
+   "reasons": [
+    "no_list_price",
+    "below_threshold"
+   ],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "amazon_eg:B0BTFCTVVS",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "وايت كلاسيك مناشف حمام فاخرة بلون عاجي من 12 قطعة - 33 × 33 سم / 33 × 33 | مناشف وجه ناعمة، 650 غرام لكل متر مربع، مناشف قطنية ناعمة عالية الامتصاص للفنادق والمنتجعات الصحية وصالات الألعاب الرياضية",
+   "url": "https://www.amazon.eg/%D9%88%D8%A7%D9%8A%D8%AA-%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83-%D9%85%D9%86%D8%A7%D8%B4%D9%81-%D8%AD%D9%85%D8%A7%D9%85-%D9%81%D8%A7%D8%AE%D8%B1%D8%A9/dp/B0BTFCTVVS",
+   "image": "https://m.media-amazon.com/images/I/71oeWLqJc5L.jpg",
+   "price": 719.99,
+   "list_price": null,
+   "badge": "عرض لمدة محدودة",
+   "ref_price": 719.99,
+   "ref_source": "list_price",
+   "off_pct": 0.0,
+   "status": "rejected",
+   "reasons": [
+    "no_list_price",
+    "below_threshold"
+   ],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "amazon_eg:B0HKT4LW4D",
+   "store": "amazon_eg",
+   "store_name": "أمازون مصر",
+   "title": "LC واكيكي معطف مطر بغطاء للرأس للنساء مقاس 38 لون بيج W65979Z8-YE6-38-8685000919808",
+   "url": "https://www.amazon.eg/LC-%D9%88%D8%A7%D9%83%D9%8A%D9%83%D9%8A-%D8%A8%D8%BA%D8%B7%D8%A7%D8%A1-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-W65979Z8-YE6-38-8685000919808/dp/B0HKT4LW4D",
+   "image": "https://m.media-amazon.com/images/I/51WAeINeQPL.jpg",
+   "price": 1499.9,
+   "list_price": null,
+   "badge": "عرض لمدة محدودة",
+   "ref_price": 1499.9,
+   "ref_source": "list_price",
+   "off_pct": 0.0,
+   "status": "rejected",
+   "reasons": [
+    "no_list_price",
+    "below_threshold"
+   ],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/lg-air-conditioner-1-5-hp-cool-heat-s4-h12rzaaa",
@@ -929,9 +881,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/samsung-galaxy-a16-128gb-4gb-4g-lte-dual-sim-grey-local",
@@ -944,16 +896,16 @@
    "list_price": null,
    "badge": "",
    "ref_price": 11710.0,
-   "ref_source": "list_price",
+   "ref_source": "history",
    "off_pct": 0.0,
    "status": "rejected",
    "reasons": [
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 2,
+   "history_days": 3,
    "first_seen": "2026-12-11",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/haier-43-inch-frameless-smart-tv-fhd-qled-h43q80gfx",
@@ -973,9 +925,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/samsung-32-inch-qhd-va-gaming-monitor-ls32cg552emxeg",
@@ -995,9 +947,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/fresh-relax-led-50-vf-electric-water-heater-50-liter-white-500018807",
@@ -1017,9 +969,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/sony-dual-wireless-controller-ps5-black",
@@ -1039,9 +991,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/anker-soundcore-r50i-earbuds-with-noise-cancellation-black-a3959h11",
@@ -1061,9 +1013,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/tv-haier-h55k75gux-smart-4k",
@@ -1083,9 +1035,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/hp-smart-tank-581-all-in-one-inkjet-printer-4a8d4a",
@@ -1105,9 +1057,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/toshiba-freestanding-dishwasher-598mm-13-persons-silver-dw-13f8af-ss",
@@ -1127,9 +1079,31 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
+  },
+  {
+   "id": "btech:/ar/p/463276b4-76a4-48b9-acdc-06d97a21b828",
+   "store": "btech",
+   "store_name": "بي تك",
+   "title": "ريلمي C85 برو ، سعة 256 جيجا بايت ، رام 8 جيجا بايت ، شبكة 4G LTE ، شريحتين - أخضر بيكوك",
+   "url": "https://btech.com/ar/p/463276b4-76a4-48b9-acdc-06d97a21b828?offering_id=fd1789d3-5a42-4925-9a4f-e1a063155216",
+   "image": "https://media.btech.com/catalogs/0/9/5/3/0953fe40bd183e878d04ffbc1b105ca58482b788_imgi_97_Realme_C85_Pro_Dual_Sim_256GB_8GB_Ram4G_6832_1.jpg",
+   "price": 18499.0,
+   "list_price": null,
+   "badge": "",
+   "ref_price": 18499.0,
+   "ref_source": "list_price",
+   "off_pct": 0.0,
+   "status": "rejected",
+   "reasons": [
+    "no_list_price",
+    "below_threshold"
+   ],
+   "history_days": 1,
+   "first_seen": "2026-12-13",
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/midea-nofrost-refrigerator-310l-mdrb424fgn46",
@@ -1149,9 +1123,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/rush-brush-hair-straightener-rose-gold-x1-pro",
@@ -1172,9 +1146,9 @@
     "not_a_new_low",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/black-decker-sandwich-maker-grill-ts2130-b5",
@@ -1194,9 +1168,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/mlay-t14-pro-ipl-hair-removal-gold",
@@ -1216,9 +1190,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/7de1f0f8-9d60-4ca1-a589-4af3d291472f",
@@ -1238,9 +1212,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/4b82c06b-3890-489e-a208-fa83ddda71ec",
@@ -1260,9 +1234,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/samsung-galaxy-a18-128-gb-4-gb-4g-dual-sim-silver",
@@ -1282,9 +1256,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/02080b6c-d6f1-4208-8ab9-ed4bfcc91df0",
@@ -1304,9 +1278,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/unionaire-defrost-top-freezer-refrigerator-310-liter-dark-silver-rd-320vva-dhghusto",
@@ -1326,9 +1300,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/joyroom-classic-series-smart-watch-1-43-inch-silver-jr-fc3",
@@ -1348,9 +1322,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/zanussi-perlamax-washing-machine-8-kg-silver-zwf8240ss6",
@@ -1370,9 +1344,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/samsung-microwave-grill-40-liters-black-silver-mg40dg5524atsg",
@@ -1392,9 +1366,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/3cb84877-8585-4b56-8d54-d4f22c9affe7",
@@ -1414,9 +1388,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   },
   {
    "id": "btech:/ar/p/23c90d6e-2fbc-41a0-941d-e5eca1b1caf1",
@@ -1436,9 +1410,9 @@
     "no_list_price",
     "below_threshold"
    ],
-   "history_days": 3,
+   "history_days": 4,
    "first_seen": "2026-12-10",
-   "checked_at": "2026-12-12T07:10+02:00"
+   "checked_at": "2026-12-13T07:53+02:00"
   }
  ]
 }
