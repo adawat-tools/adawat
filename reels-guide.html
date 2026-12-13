@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميا ستوديو — قبل ما تبعت مواد الريل</title>
+<meta name="description" content="ميا ستوديو: إيه اللي بنستلمه منك لمونتاج الريل، وإيه اللي بيفرق في النتيجة — المقاس، المدة، الموسيقى، اللوجو، النص على الشاشة، وعدد النسخ.">
+<meta name="theme-color" content="#0d1b2a">
+<style>
+  :root{
+    --ink:#0d1b2a; --card:#14283d; --card2:#18314a; --line:rgba(255,255,255,.09);
+    --text:#e8eef5; --muted:#9fb3c8; --mint:#5fd0a0; --gold:#f0c27b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(95,208,160,.14), transparent 60%),
+      radial-gradient(700px 420px at 10% 0%, rgba(240,194,123,.10), transparent 55%),
+      var(--ink);
+    color:var(--text);
+    font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.85; font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 22px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.2px}
+  .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--mint),#2f9e78);display:grid;place-items:center;color:#07231a;font-weight:800;font-size:16px}
+  .pill{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  h1{font-size:clamp(28px,6.4vw,42px);line-height:1.35;margin:18px 0 10px;font-weight:800;letter-spacing:-.2px}
+  .lead{color:var(--muted);font-size:clamp(16px,4.2vw,18px);margin:0 0 8px}
+  .kicker{color:var(--mint);font-weight:700;font-size:14px;letter-spacing:.4px;margin:0 0 4px}
+  .motif{display:block;width:100%;height:auto;margin:22px 0 4px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  section{margin-top:40px}
+  h2{font-size:clamp(21px,5vw,26px);margin:0 0 16px;font-weight:800}
+  .steps{display:grid;gap:10px}
+  .step{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .step .n{flex:0 0 28px;height:28px;border-radius:50%;background:rgba(95,208,160,.16);color:var(--mint);display:grid;place-items:center;font-weight:700;font-size:14px}
+  .step h3{margin:0 0 2px;font-size:16.5px;font-weight:700}
+  .step p{margin:0;font-size:15px;color:var(--muted)}
+  ul.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  ul.notes li{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15.5px}
+  ul.notes li b{color:var(--mint);font-weight:700}
+  .tpl{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .tpl p{margin:0 0 8px;font-size:16px;color:var(--text)}
+  .tpl p:last-child{margin-bottom:0}
+  .tpl .hint{margin:14px 0 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .card-note{background:rgba(95,208,160,.06);border:1px solid rgba(95,208,160,.25);border-radius:14px;padding:16px;margin-top:16px}
+  .card-note p{margin:0;font-size:15.5px}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:22px;text-align:center}
+  footer .who{font-weight:800;font-size:17px;margin:0 0 4px}
+  footer .contact{font-size:18px;margin:8px 0 0}
+  .btn{display:inline-block;margin-top:10px;background:linear-gradient(145deg,var(--mint),#2f9e78);color:#07231a;font-weight:800;font-size:17px;text-decoration:none;padding:13px 30px;border-radius:999px;letter-spacing:.2px}
+  footer .fine{color:var(--muted);font-size:13px;margin:12px 0 0}
+  @media (max-width:560px){
+    body{font-size:16px;line-height:1.8}
+    .wrap{padding:20px 16px 48px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark">م</span> ميا ستوديو</div>
+    <span class="pill">دليل الريل</span>
+  </header>
+
+  <p class="kicker">قبل ما تبعت</p>
+  <h1>قبل ما تبعت مواد الريل</h1>
+  <p class="lead">الريل الناجح مش سحر في المونتاج، أكتر منه مواد واضحة وقرارات متاخدة قبل ما نبدأ. دي الحاجات اللي بنحتاجها منك، والحاجات اللي بتفرق فعلاً في النتيجة النهائية.</p>
+
+  <svg class="motif" viewBox="0 0 720 170" role="presentation" aria-hidden="true">
+    <defs>
+      <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5fd0a0" stop-opacity=".95"/><stop offset="1" stop-color="#2f9e78" stop-opacity=".35"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#w1)">
+      <rect x="40" y="52" width="8" height="34" rx="4"/><rect x="56" y="40" width="8" height="58" rx="4"/>
+      <rect x="72" y="60" width="8" height="18" rx="4"/><rect x="88" y="34" width="8" height="70" rx="4"/>
+      <rect x="104" y="56" width="8" height="26" rx="4"/><rect x="120" y="44" width="8" height="50" rx="4"/>
+      <rect x="136" y="62" width="8" height="14" rx="4"/><rect x="152" y="38" width="8" height="62" rx="4"/>
+      <rect x="168" y="52" width="8" height="34" rx="4"/><rect x="184" y="30" width="8" height="78" rx="4"/>
+      <rect x="200" y="58" width="8" height="22" rx="4"/><rect x="216" y="46" width="8" height="46" rx="4"/>
+      <rect x="232" y="60" width="8" height="18" rx="4"/><rect x="248" y="36" width="8" height="66" rx="4"/>
+      <rect x="264" y="54" width="8" height="30" rx="4"/>
+    </g>
+    <g fill="none" stroke="rgba(95,208,160,.35)">
+      <line x1="24" y1="94" x2="288" y2="94"/>
+    </g>
+    <g fill="rgba(232,238,245,.62)">
+      <rect x="330" y="34" width="330" height="9" rx="4"/>
+      <rect x="330" y="56" width="286" height="9" rx="4"/>
+      <rect x="392" y="78" width="268" height="9" rx="4"/>
+      <rect x="330" y="100" width="310" height="9" rx="4"/>
+      <rect x="440" y="122" width="220" height="9" rx="4"/>
+    </g>
+    <g fill="rgba(240,194,123,.75)">
+      <rect x="330" y="34" width="44" height="9" rx="4"/>
+      <rect x="392" y="78" width="34" height="9" rx="4"/>
+      <rect x="440" y="122" width="30" height="9" rx="4"/>
+    </g>
+  </svg>
+
+  <section>
+    <h2>اللي بنستلمه منك</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>اللقطات الأصلية</h3><p>الملفات زي ما طلعت من الموبايل أو الكاميرا، مش النسخة اللي اتبعتت على واتساب أو اتنزلت من تيك توك — الضغط بياكل التفاصيل والجودة.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>ترتيب أو ملاحظات</h3><p>لو لقطات كتير: قول لنا إيه أهم لقطة، وإيه اللي مينفعش يتقص، وإيه اللي عادي يتشال.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>اللوجو والهوية</h3><p>اللوجو PNG بخلفية شفافة، وألوان أو خط العلامة لو موجودين، عشان الريل يطلع على هويتك مش على ذوقنا.</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>النص اللي على الشاشة</h3><p>اكتبه زي ما عايزه بالظبط: العنوان، السعر، العرض، والسطر الأخير. إحنا بنظبط الشكل، مش بنألف الرسالة بدالك.</p></div></div>
+      <div class="step"><div class="n">5</div><div><h3>الموسيقى</h3><p>لو عندك تراك بترخيص للاستخدام التجاري ابعته. لو لأ، بنختار من مكتبة مسموحة تجاريًا — التراك المشهور من تيك توك مش دايمًا مسموح في الإعلان المدفوع.</p></div></div>
+      <div class="step"><div class="n">6</div><div><h3>الحساب والهدف</h3><p>اسم الحساب أو المنشن اللي يتحط في آخر الريل، والهدف: مبيعات، متابعة، إعلان عرض، ولا محتوى عادي. الهدف بيغيّر شكل المونتاج.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>سبع حاجات بتفرق في النتيجة</h2>
+    <ul class="notes">
+      <li><b>المقاس:</b> ١٠٨٠×١٩٢٠ (٩:١٦). سيب ٢٥٠ بكسل فوق و٣٥٠ تحت فاضيين — دي منطقة الأزرار والكابشن، أي نص فيها بيتغطى.</li>
+      <li><b>المدة:</b> ١٥–٣٠ ثانية لريل البيع، و٣٠–٦٠ للتعليمي. أول ٣ ثواني هي اللي بتوقف السكرول، فابدأ بأقوى لقطة مش باللوجو.</li>
+      <li><b>الموسيقى:</b> الإيقاع هو اللي بيحدد مكان القطع. تراك واحد من الأول للآخر أنضف من كذا تراك متقطّع.</li>
+      <li><b>اللوجو:</b> مكان واحد ثابت، صغير، وبره منطقة الأزرار. اللوجو الكبير في كل لقطة بيشيل من قوة الصورة.</li>
+      <li><b>النص على الشاشة:</b> سطرين بالكتير، خط كبير يبان على الموبايل، وسبتايتل دايماً — أغلب الناس بتتفرج من غير صوت.</li>
+      <li><b>عدد النسخ:</b> نسختين من نفس الريل: ٩:١٦ للريلز، و١:١ أو ٤:٥ للفيد والبوستات — بدل ما تعيد المونتاج لكل مكان.</li>
+      <li><b>اللقطات:</b> ١٢–٢٠ لقطة للريل ٢٠ ثانية، اللقطة ١–٢ ثانية، وحركة كاميرا واحدة في اللقطة. الأسرع من كده بيطلع مهزوز.</li>
+    </ul>
+    <div class="card-note">
+      <p>ولو اللقطات قليلة أو الإضاءة ضعيفة؟ بنقولك قبل ما نبدأ، وبنشتغل على اللي موجود بدل ما نوعدك بحاجة مش هتطلع.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>خانة جاهزة تملوها</h2>
+    <div class="tpl">
+      <p>نوع الريل: …</p>
+      <p>الهدف: …</p>
+      <p>المدة المطلوبة: …</p>
+      <p>المقاس والنسخ: …</p>
+      <p>الموسيقى: عندي تراك / اختاروا ليّ …</p>
+      <p>اللوجو والهوية: …</p>
+      <p>النص على الشاشة: …</p>
+      <p>الحساب أو المنشن: …</p>
+      <p>لينك اللقطات: …</p>
+      <p class="hint">انسخ الخانة دي وابعتها في الفورم مع لينك المواد.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="who">ميا ستوديو</p>
+    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform">اطلب الخدمة</a></p>
+    <p class="fine">مونتاج ريلز.</p>
+  </footer>
+
+</div>
+</body>
+</html>
