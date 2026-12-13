@@ -18,8 +18,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / قايمة فحص قبل الشحن</div>
-  <h1>قايمة فحص قبل الشحن</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / قايمة فحص قبل الشحن</div>
+ <h1>قايمة فحص قبل الشحن</h1>
 </header>
 <main>
 <div class="card">
@@ -59,40 +59,40 @@ const BASE=[
  "الاحتفاظ بنسخة إلكترونية من كل ورقة في فولدر واحد."
 ];
 const BY={personal:[
-  "لو فيه أدوية أو مستحضرات تجميل: شوف شرط الشحن والكمية المسموحة قبل ما تشتري.",
-  "لو فيه أجهزة فيها بطاريات: بطاريات الليثيوم لها شروط تعبئة ونقل خاصة.",
-  "حدد إن الشحنة شخصية وليست تجارية في الوصف، واطلب ده مكتوب في الفاتورة."
+ "لو فيه أدوية أو مستحضرات تجميل: شوف شرط الشحن والكمية المسموحة قبل ما تشتري.",
+ "لو فيه أجهزة فيها بطاريات: بطاريات الليثيوم لها شروط تعبئة ونقل خاصة.",
+ "حدد إن الشحنة شخصية وليست تجارية في الوصف، واطلب ده مكتوب في الفاتورة."
 ],resell:[
-  "حساب سعر البيع بعد الجمارك والضريبة والمصاريف، مش على سعر الشراء بس.",
-  "شوف إن كان نشاطك محتاج سجل تجاري أو بطاقة ضريبية للاستيراد باسمك.",
-  "اعرف هل الصنف له جهة موافقة قبل الإفراج (صحة، اتصالات، هيئة مواصفات).",
-  "خطة لتخزين الكمية، وتكلفة التخزين في السعر."
+ "حساب سعر البيع بعد الجمارك والضريبة والمصاريف، مش على سعر الشراء بس.",
+ "شوف إن كان نشاطك محتاج سجل تجاري أو بطاقة ضريبية للاستيراد باسمك.",
+ "اعرف هل الصنف له جهة موافقة قبل الإفراج (صحة، اتصالات، هيئة مواصفات).",
+ "خطة لتخزين الكمية، وتكلفة التخزين في السعر."
 ],samples:[
-  "اتفاق مكتوب إن العينات مش للبيع، ووصف واضح على الفاتورة.",
-  "الكمية صغيرة بجد، لأن الكميات الكبيرة بتتعامل كشحنة تجارية.",
-  "سؤال المخلص عن إعفاء العينات إن وجد، وتوثيق الرد."
+ "اتفاق مكتوب إن العينات مش للبيع، ووصف واضح على الفاتورة.",
+ "الكمية صغيرة بجد، لأن الكميات الكبيرة بتتعامل كشحنة تجارية.",
+ "سؤال المخلص عن إعفاء العينات إن وجد، وتوثيق الرد."
 ],digital:[
-  "الموديل والرقم التسلسلي على الفاتورة، ومطابقته على الجهاز.",
-  "الفاتورة بتوضح إن الجهاز جديد ومش مستعمل.",
-  "شاحن مناسب للجهد المحلي أو محول، وتأكد من الضمان الدولي.",
-  "لو الجهاز فيه خدمات مدفوعة أو قفل شبكة، اسأل قبل الشراء."
+ "الموديل والرقم التسلسلي على الفاتورة، ومطابقته على الجهاز.",
+ "الفاتورة بتوضح إن الجهاز جديد ومش مستعمل.",
+ "شاحن مناسب للجهد المحلي أو محول، وتأكد من الضمان الدولي.",
+ "لو الجهاز فيه خدمات مدفوعة أو قفل شبكة، اسأل قبل الشراء."
 ]};
 function calc(){
-  const k=$('kind').value, from=$('from').value||'—', val=+$('val').value||0;
-  const list=BASE.concat(BY[k]||[]);
-  $('o').innerHTML=`<div>شحنة من ${from} بقيمة ${nf(val)} جنيه</div>
-   <div class="big">${nf(list.length)} نقطة</div>
-   <div style="margin-top:6px">راجعها كلها قبل الدفع، واللي مش فاهمه اسأل عليه المخلص أو شركة الشحن.</div>
-   <table><tr><th>#</th><th>النقطة</th></tr>
-   ${list.map((t,i)=>`<tr><td>${nf(i+1)}</td><td>${t}</td></tr>`).join('')}
-   </table>`;
+ const k=$('kind').value, from=$('from').value||'—', val=+$('val').value||0;
+ const list=BASE.concat(BY[k]||[]);
+ $('o').innerHTML=`<div>شحنة من ${from} بقيمة ${nf(val)} جنيه</div>
+ <div class="big">${nf(list.length)} نقطة</div>
+ <div style="margin-top:6px">راجعها كلها قبل الدفع، واللي مش فاهمه اسأل عليه المخلص أو شركة الشحن.</div>
+ <table><tr><th>#</th><th>النقطة</th></tr>
+ ${list.map((t,i)=>`<tr><td>${nf(i+1)}</td><td>${t}</td></tr>`).join('')}
+ </table>`;
 }
 ['kind','from','val'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
