@@ -19,8 +19,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / سعر البيع والخصم</div>
-  <h1>سعر البيع والخصم</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / سعر البيع والخصم</div>
+ <h1>سعر البيع والخصم</h1>
 </header>
 <main>
 <div class="card">
@@ -40,15 +40,15 @@
 </div>
 <p class="note">الربح هنا محسوب كنسبة من سعر البيع بعد الخصم، مش من التكلفة. لو بتفكر بالنسبة من التكلفة، الرقم بيختلف، فاتأكد إنت بتتكلم على إيه.</p>
 <section class="panel" id="about-tool">
-  <h2>بتعمل إيه وإمتى تستخدمها</h2>
-  <p>بتحسب السعر قبل الخصم اللي يحافظ على هامشك، أو السعر النهائي بعد خصم بنسبة، وبتوضح الهامش الفعلي بعد الخصم. استخدمها قبل أي عرض تخفيض أو لما تتفاوض مع عميل على سعر.</p>
-  <h2>أسئلة شائعة</h2>
-  <h3>إزاي أحافظ على هامشي وأنا بعمل خصم؟</h3>
-  <p>السعر المطلوب قبل الخصم = التكلفة ÷ (١ − الهامش المستهدف). لو الهامش المستهدف ٣٠٪ والتكلفة ١٠٠، السعر لازم يبقى ١٤٣ تقريبًا، والخصم بيتحسب من الرقم ده.</p>
-  <h3>خصمين ورا بعض بيتجمعوا؟</h3>
-  <p>لأ، بيتضاعفوا. خصم ٢٠٪ وبعده ١٠٪ على الناتج = خصم إجمالي ٢٨٪، مش ٣٠٪. الفرق ده بياكل من هامشك لو حسبته جمع.</p>
-  <h3>الهامش بيتحسب على التكلفة ولا على سعر البيع؟</h3>
-  <p>الهامش على سعر البيع، والمكسب على التكلفة. الاتنين أرقام مختلفة: هامش ٣٠٪ مش زي مكسب ٣٠٪، والفرق بيوصل لضعف الرقم في بعض الحالات.</p>
+ <h2>بتعمل إيه وإمتى تستخدمها</h2>
+ <p>بتحسب السعر قبل الخصم اللي يحافظ على هامشك، أو السعر النهائي بعد خصم بنسبة، وبتوضح الهامش الفعلي بعد الخصم. استخدمها قبل أي عرض تخفيض أو لما تتفاوض مع عميل على سعر.</p>
+ <h2>أسئلة شائعة</h2>
+ <h3>إزاي أحافظ على هامشي وأنا بعمل خصم؟</h3>
+ <p>السعر المطلوب قبل الخصم = التكلفة ÷ (١ − الهامش المستهدف). لو الهامش المستهدف ٣٠٪ والتكلفة ١٠٠، السعر لازم يبقى ١٤٣ تقريبًا، والخصم بيتحسب من الرقم ده.</p>
+ <h3>خصمين ورا بعض بيتجمعوا؟</h3>
+ <p>لأ، بيتضاعفوا. خصم ٢٠٪ وبعده ١٠٪ على الناتج = خصم إجمالي ٢٨٪، مش ٣٠٪. الفرق ده بياكل من هامشك لو حسبته جمع.</p>
+ <h3>الهامش بيتحسب على التكلفة ولا على سعر البيع؟</h3>
+ <p>الهامش على سعر البيع، والمكسب على التكلفة. الاتنين أرقام مختلفة: هامش ٣٠٪ مش زي مكسب ٣٠٪، والفرق بيوصل لضعف الرقم في بعض الحالات.</p>
 </section>
 </main>
 <footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
@@ -57,34 +57,34 @@ const $=id=>document.getElementById(id);
 const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function calc(){
-  const cost=+$('cost').value||0, disc=Math.min(90,Math.max(0,+$('disc').value||0))/100;
-  const mar=Math.max(0,+$('mar').value||0)/100;
-  const after=cost*(1+mar);
-  const list=disc<1?after/(1-disc):0;
-  const profit=after-cost;
-  const profitOnPrice=after>0?profit/after*100:0;
-  const maxDisc=list>0?(1-cost/list)*100:0;
-  $('o').innerHTML=`
-   <div>اعرض السعر ده قبل الخصم</div>
-   <div class="big">${nf2(list)}</div>
-   <div style="margin-top:6px">بعد خصم ${nf2(disc*100)}% العميل هيدفع ${nf2(after)}، وتكسب ${nf2(profit)} جنيه.</div>
-   <table>
-    <tr><th>البند</th><th>القيمة</th></tr>
-    <tr><td>التكلفة</td><td>${nf2(cost)}</td></tr>
-    <tr><td>السعر بعد الخصم</td><td>${nf2(after)}</td></tr>
-    <tr><td>السعر قبل الخصم</td><td>${nf2(list)}</td></tr>
-    <tr><td>الربح بالجنيه</td><td>${nf2(profit)}</td></tr>
-    <tr><td>الربح كنسبة من سعر البيع</td><td>${nf2(profitOnPrice)}%</td></tr>
-    <tr><td>أقصى خصم ممكن من غير خسارة</td><td>${nf2(maxDisc)}%</td></tr>
-   </table>
-   <div style="margin-top:12px">خد بالك: خصم ${nf2(disc*100)}% على السعر مش بياخد ${nf2(disc*100)}% من الربح، بياخد نسبة أكبر بكتير. عشان كده السعر قبل الخصم لازم يكون أعلى من التكلفة بفارق كبير.</div>`;
+ const cost=+$('cost').value||0, disc=Math.min(90,Math.max(0,+$('disc').value||0))/100;
+ const mar=Math.max(0,+$('mar').value||0)/100;
+ const after=cost*(1+mar);
+ const list=disc<1?after/(1-disc):0;
+ const profit=after-cost;
+ const profitOnPrice=after>0?profit/after*100:0;
+ const maxDisc=list>0?(1-cost/list)*100:0;
+ $('o').innerHTML=`
+ <div>اعرض السعر ده قبل الخصم</div>
+ <div class="big">${nf2(list)}</div>
+ <div style="margin-top:6px">بعد خصم ${nf2(disc*100)}% العميل هيدفع ${nf2(after)}، وتكسب ${nf2(profit)} جنيه.</div>
+ <table>
+ <tr><th>البند</th><th>القيمة</th></tr>
+ <tr><td>التكلفة</td><td>${nf2(cost)}</td></tr>
+ <tr><td>السعر بعد الخصم</td><td>${nf2(after)}</td></tr>
+ <tr><td>السعر قبل الخصم</td><td>${nf2(list)}</td></tr>
+ <tr><td>الربح بالجنيه</td><td>${nf2(profit)}</td></tr>
+ <tr><td>الربح كنسبة من سعر البيع</td><td>${nf2(profitOnPrice)}%</td></tr>
+ <tr><td>أقصى خصم ممكن من غير خسارة</td><td>${nf2(maxDisc)}%</td></tr>
+ </table>
+ <div style="margin-top:12px">خد بالك: خصم ${nf2(disc*100)}% على السعر مش بياخد ${nf2(disc*100)}% من الربح، بياخد نسبة أكبر بكتير. عشان كده السعر قبل الخصم لازم يكون أعلى من التكلفة بفارق كبير.</div>`;
 }
 ['cost','disc','mar'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
