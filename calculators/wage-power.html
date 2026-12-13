@@ -18,8 +18,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / قوة راتبك الشرائية</div>
-  <h1>قوة راتبك الشرائية</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / قوة راتبك الشرائية</div>
+ <h1>قوة راتبك الشرائية</h1>
 </header>
 <main>
 <div class="card">
@@ -47,33 +47,33 @@ const $=id=>document.getElementById(id);
 const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function calc(){
-  const s0=+$('s0').value||0, s1=+$('s1').value||0;
-  const y0=+$('y0').value||0, y1=+$('y1').value||0, i=(+$('i').value||0)/100;
-  const yrs=Math.max(0,y1-y0);
-  const raisePct=s0>0?((s1-s0)/s0*100):0;
-  const need=s0*Math.pow(1+i,yrs), needPct=s0>0?((need-s0)/s0*100):0;
-  const realNow=s1/Math.pow(1+i,yrs);
-  const realChange=s0>0?((realNow-s0)/s0*100):0;
-  const gap=need-s1;
-  $('o').innerHTML=`
-   <div>راتبك الحالي بالقوة الشرائية لسنة ${y0}</div>
-   <div class="big">${nf(realNow)}</div>
-   <div style="margin-top:6px">يعني قوتك الشرائية ${realChange>=0?'زادت':'قلّت'} بنسبة ${nf2(Math.abs(realChange))}% عن ${y0}.</div>
-   <table>
-    <tr><th>البند</th><th>القيمة</th></tr>
-    <tr><td>الزيادة اللي خدتها</td><td>${nf2(raisePct)}%</td></tr>
-    <tr><td>الزيادة المطلوبة لتغطية التضخم</td><td>${nf2(needPct)}%</td></tr>
-    <tr><td>الراتب المكافئ لراتب ${y0}</td><td>${nf(need)}</td></tr>
-    <tr><td>${gap>0?'الناقص':'الزيادة عن المطلوب'}</td><td>${nf(Math.abs(gap))}</td></tr>
-   </table>
-   <div style="margin-top:12px">${gap>0?'عشان ترجع لنفس القوة الشرائية بتاعة '+y0+'، راتبك لازم يزيد '+nf(gap)+' جنيه.':'راتبك سبق التضخم بـ'+nf(-gap)+' جنيه.'}</div>`;
+ const s0=+$('s0').value||0, s1=+$('s1').value||0;
+ const y0=+$('y0').value||0, y1=+$('y1').value||0, i=(+$('i').value||0)/100;
+ const yrs=Math.max(0,y1-y0);
+ const raisePct=s0>0?((s1-s0)/s0*100):0;
+ const need=s0*Math.pow(1+i,yrs), needPct=s0>0?((need-s0)/s0*100):0;
+ const realNow=s1/Math.pow(1+i,yrs);
+ const realChange=s0>0?((realNow-s0)/s0*100):0;
+ const gap=need-s1;
+ $('o').innerHTML=`
+ <div>راتبك الحالي بالقوة الشرائية لسنة ${y0}</div>
+ <div class="big">${nf(realNow)}</div>
+ <div style="margin-top:6px">يعني قوتك الشرائية ${realChange>=0?'زادت':'قلّت'} بنسبة ${nf2(Math.abs(realChange))}% عن ${y0}.</div>
+ <table>
+ <tr><th>البند</th><th>القيمة</th></tr>
+ <tr><td>الزيادة اللي خدتها</td><td>${nf2(raisePct)}%</td></tr>
+ <tr><td>الزيادة المطلوبة لتغطية التضخم</td><td>${nf2(needPct)}%</td></tr>
+ <tr><td>الراتب المكافئ لراتب ${y0}</td><td>${nf(need)}</td></tr>
+ <tr><td>${gap>0?'الناقص':'الزيادة عن المطلوب'}</td><td>${nf(Math.abs(gap))}</td></tr>
+ </table>
+ <div style="margin-top:12px">${gap>0?'عشان ترجع لنفس القوة الشرائية بتاعة '+y0+'، راتبك لازم يزيد '+nf(gap)+' جنيه.':'راتبك سبق التضخم بـ'+nf(-gap)+' جنيه.'}</div>`;
 }
 ['s0','s1','y0','y1','i'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
