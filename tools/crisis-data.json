@@ -1,35 +1,51 @@
 {
- "updated": "2026-12-12 06:54 (توقيت القاهرة)",
+ "updated": "2026-12-13 07:25 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 21
+  "items": 19
  },
  "items": [
   {
-   "t": "مودي في كندا.. زيارة لتعزيز الاقتصاد تثير استياء السيخ",
-   "u": "https://www.aljazeera.net/news/2026/12/12/%d9%85%d9%88%d8%af%d9%8a-%d9%81%d9%8a-%d9%83%d9%86%d8%af%d8%a7-%d8%b2%d9%8a%d8%a7%d8%b1%d8%a9-%d9%84%d8%aa%d8%b9%d8%b2%d9%8a%d8%b2-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af?traffic_source=rss",
+   "t": "بعد اعتزال هوغو لوريس.. أين ذهب أبطال فرنسا المتوجون بمونديال 2018؟",
+   "u": "https://www.aljazeera.net/sport/2026/12/13/%d9%84%d9%88%d8%b1%d9%8a%d8%b3-%d9%85%d8%a8%d8%a7%d8%a8%d9%8a-%d8%a8%d9%88%d8%ba%d8%a8%d8%a7-%d9%83%d8%a7%d9%86%d8%aa%d9%8a-%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d9%81%d8%b1%d9%86%d8%b3%d8%a7?traffic_source=rss",
    "s": "الجزيرة",
-   "x": "تتصدر الأجندة الاقتصادية زيارة رئيس وزراء الهند ناريندرا مودي لكندا بحثا عن أسواق تؤمن لبلاده الطاقة والمعادن، بينما يسعى نظيره الكندي لتوثيق علاقات بلاده الخارجية بعد أزمة الرسوم الجمركية مع واشنطن.",
-   "d": "2026-12-12T04:39:21+03:00",
+   "x": "تفرقت السبل باللاعبين الـ23 الذين منحوا فرنسا لقب كأس العالم في روسيا؛ فبعد انضمام القائد لوريس إلى قائمة المعتزلين السبعة، تباينت مصائر البقية بين القمة الأوروبية ودوريات الظل.",
+   "d": "2026-12-12T22:59:00+03:00",
    "c": "money"
   },
   {
-   "t": "انخفاض أسعار النفط إلى أدنى مستوياتها منذ أغسطس، وسط آمال بانتهاء حرب إيران",
-   "u": "https://www.bbc.com/arabic/articles/c893r574vy9wo?at_medium=RSS&at_campaign=rss",
+   "t": "جماعة أنصار الله تعلن استهداف المركز المالي في الرياض وميناء جدة وخط أنابيب نفط",
+   "u": "https://www.bbc.com/arabic/articles/cmlyw5gjq1glo?at_medium=RSS&at_campaign=rss",
    "s": "BBC عربي",
-   "x": "هبط سعر خام برنت بنسبة 6 في المئة عند نقطة ما خلال يوم الجمعة، لينزل عن مستوى 85 دولاراً للبرميل، وذلك عقب تصويت في الكونغرس الأمريكي يهدف إلى كبح جماح الصراع في الشرق الأوسط، وبالتزامن مع الإطاحة ببنيامين نتنياهو من منص…",
-   "d": "2026-12-11T22:33:50+00:00",
-   "c": "prices"
+   "x": "جماعة أنصار الله في اليمن تعلن شنّ سلسلة هجمات طالت مواقع في السعودية وخط أنابيب شرق–غرب، دون صدور تعليق رسمي سعودي",
+   "d": "2026-12-12T21:59:16+00:00",
+   "c": "supply"
   },
   {
-   "t": "النفط يقود خسائر الأسبوع وسوقا الأسهم والذهب يتراجعان",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/12/%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%8a%d9%82%d9%88%d8%af-%d8%ae%d8%b3%d8%a7%d8%a6%d8%b1-%d8%a7%d9%84%d8%a3%d8%b3%d8%a8%d9%88%d8%b9-%d9%88%d8%a7%d9%84%d8%a3%d8%b3%d9%87%d9%85?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "خسر النفط أكثر من 7% في الأسبوع مع تنامي آمال التهدئة مع إيران، وتراجعت الأسهم الأمريكية والأوروبية وعقود الذهب، فيما ارتفع مؤشر الدولار 0.6% برفع الفائدة الأمريكية وتوقُّع زيادتين أخريين لها في 2027.",
-   "d": "2026-12-11T21:52:34+03:00",
+   "t": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
+   "u": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+   "s": "CNBC Markets",
+   "x": "Janus Henderson Investors' Michael Contopoulos warns a dilemma may be unfolding for the Federal Reserve.",
+   "d": "2026-12-12T18:00:01+00:00",
    "c": "money"
+  },
+  {
+   "t": "'Not a glass-half-empty market': Pimco sees fixed income ETFs as key tool for fighting volatility",
+   "u": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+   "s": "CNBC Markets",
+   "x": "High-yield fixed income exchange-traded funds are a strategic way for investors to navigate the turbulent stock market, according to Pimco's Jerome Schneider.",
+   "d": "2026-12-12T16:00:01+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Food bank fears closure could lead to shoplifting",
+   "u": "https://www.bbc.co.uk/news/articles/c6regp77nw8ro?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Rising demand and falling donations put increasing pressure on food banks across East Yorkshire.",
+   "d": "2026-12-12T09:07:35+00:00",
+   "c": "prices"
   },
   {
    "t": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
@@ -40,44 +56,12 @@
    "c": "money"
   },
   {
-   "t": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-   "u": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
-   "s": "CNBC Markets",
-   "x": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict.",
-   "d": "2026-12-11T19:58:33+00:00",
-   "c": "money"
-  },
-  {
    "t": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
    "u": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
    "s": "CNBC Markets",
    "x": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
    "d": "2026-12-11T19:52:02+00:00",
    "c": "prices"
-  },
-  {
-   "t": "Meta soars in a tough week for the market. What's going right there",
-   "u": "https://www.cnbc.com/investingclub/2026/12/11/meta-soars-in-a-tough-week-for-the-market-whats-going-right-there.html",
-   "s": "CNBC Markets",
-   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
-   "d": "2026-12-11T19:23:22+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
-   "u": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
-   "s": "CNBC Markets",
-   "x": "The multi-year run for growth stocks has ended in 2026. Is value investing back in a way that should stick with investors?",
-   "d": "2026-12-11T19:21:19+00:00",
-   "c": "money"
-  },
-  {
-   "t": "ولي العهد السعودي يتغيّب عن قمة مجموعة العشرين، والحوثيون يدعون إلى إخلاء ميناء جدة ومبانٍ في الرياض",
-   "u": "https://www.bbc.com/arabic/articles/cqwy4em90mp3o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC عربي",
-   "x": "ولي العهد السعودي، الأمير محمد بن سلمان، يلغي جولة خارجية مقررة، كانت تتضمن المشاركة في قمة قادة مجموعة العشرين التي تستضيفها الولايات المتحدة الأسبوع المقبل، \"للإشراف على الجهود الرامية إلى حماية أمن المملكة وسلامة شعبه…",
-   "d": "2026-12-11T17:37:47+00:00",
-   "c": "supply"
   },
   {
    "t": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
