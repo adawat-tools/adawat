@@ -19,8 +19,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / تآكل المدخرات بالتضخم</div>
-  <h1>تآكل المدخرات بالتضخم</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / تآكل المدخرات بالتضخم</div>
+ <h1>تآكل المدخرات بالتضخم</h1>
 </header>
 <main>
 <div class="card">
@@ -40,15 +40,15 @@
 </div>
 <p class="note">المعادلة: القيمة الحقيقية = المبلغ ÷ (1 + التضخم)<sup>عدد السنين</sup>. النتيجة على افتراض معدل ثابت، والمعدل الحقيقي بيتغير كل سنة.</p>
 <section class="panel" id="about-tool">
-  <h2>بتعمل إيه وإمتى تستخدمها</h2>
-  <p>بتحسب القوة الشرائية الحقيقية لمبلغ بعد عدد سنين عند معدل تضخم، وتوريك الفرق بين الرقم الاسمي وقيمته الفعلية. استخدمها لما تحب تعرف إذا كان مبلغ مدخراتك هيكفي نفس الحاجات بعد ٥ أو ١٠ سنين.</p>
-  <h2>أسئلة شائعة</h2>
-  <h3>القوة الشرائية بتتحسب إزاي؟</h3>
-  <p>المبلغ ÷ (١ + معدل التضخم) مرفوع لعدد السنين. الناتج هو اللي المبلغ ده هيشتري بيه بنفس أسعار النهارده.</p>
-  <h3>لو التضخم بيتغير كل سنة؟</h3>
-  <p>الأداة بتفترض معدل ثابت. لو عايز تقدير أدق، استخدم متوسط تقديري للسنة الجاية وراجع الرقم كل فترة، لأن معدل واحد ثابت مش بيحصل في الواقع.</p>
-  <h3>«تخسر كام» يعني إيه؟</h3>
-  <p>الفرق بين المبلغ اللي معاك بالاسم والمبلغ اللي بيقابله من قوة شرائية. بتفضل نفس الفلوس في الرقم، بس بتشتري أقل.</p>
+ <h2>بتعمل إيه وإمتى تستخدمها</h2>
+ <p>بتحسب القوة الشرائية الحقيقية لمبلغ بعد عدد سنين عند معدل تضخم، وتوريك الفرق بين الرقم الاسمي وقيمته الفعلية. استخدمها لما تحب تعرف إذا كان مبلغ مدخراتك هيكفي نفس الحاجات بعد ٥ أو ١٠ سنين.</p>
+ <h2>أسئلة شائعة</h2>
+ <h3>القوة الشرائية بتتحسب إزاي؟</h3>
+ <p>المبلغ ÷ (١ + معدل التضخم) مرفوع لعدد السنين. الناتج هو اللي المبلغ ده هيشتري بيه بنفس أسعار النهارده.</p>
+ <h3>لو التضخم بيتغير كل سنة؟</h3>
+ <p>الأداة بتفترض معدل ثابت. لو عايز تقدير أدق، استخدم متوسط تقديري للسنة الجاية وراجع الرقم كل فترة، لأن معدل واحد ثابت مش بيحصل في الواقع.</p>
+ <h3>«تخسر كام» يعني إيه؟</h3>
+ <p>الفرق بين المبلغ اللي معاك بالاسم والمبلغ اللي بيقابله من قوة شرائية. بتفضل نفس الفلوس في الرقم، بس بتشتري أقل.</p>
 </section>
 </main>
 <footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
@@ -57,22 +57,22 @@ const $=id=>document.getElementById(id);
 const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function calc(){
-  const a=+$('a').value||0, i=(+$('i').value||0)/100, y=Math.max(0,Math.min(60,+$('y').value||0));
-  const real=a/Math.pow(1+i,y), need=a*Math.pow(1+i,y);
-  let rows='';
-  for(let k=0;k<=y;k++){const v=a/Math.pow(1+i,k);rows+=`<tr><td>${nf(k)}</td><td>${nf(v)}</td><td>${nf(a-v)}</td></tr>`;}
-  $('o').innerHTML=`<div>قيمة ${nf(a)} بعد ${y} سنة بالقوة الشرائية النهاردة</div>
-    <div class="big">${nf(real)}</div>
-    <div style="margin-top:10px">وعشان تحافظ على نفس القوة الشرائية بعد ${y} سنة، المبلغ لازم يبقى</div>
-    <div class="big2">${nf(need)}</div>
-    <table><tr><th>بعد سنة</th><th>القيمة الحقيقية</th><th>اللي ضاع</th></tr>${rows}</table>`;
+ const a=+$('a').value||0, i=(+$('i').value||0)/100, y=Math.max(0,Math.min(60,+$('y').value||0));
+ const real=a/Math.pow(1+i,y), need=a*Math.pow(1+i,y);
+ let rows='';
+ for(let k=0;k<=y;k++){const v=a/Math.pow(1+i,k);rows+=`<tr><td>${nf(k)}</td><td>${nf(v)}</td><td>${nf(a-v)}</td></tr>`;}
+ $('o').innerHTML=`<div>قيمة ${nf(a)} بعد ${y} سنة بالقوة الشرائية النهاردة</div>
+ <div class="big">${nf(real)}</div>
+ <div style="margin-top:10px">وعشان تحافظ على نفس القوة الشرائية بعد ${y} سنة، المبلغ لازم يبقى</div>
+ <div class="big2">${nf(need)}</div>
+ <table><tr><th>بعد سنة</th><th>القيمة الحقيقية</th><th>اللي ضاع</th></tr>${rows}</table>`;
 }
 ['a','i','y'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
