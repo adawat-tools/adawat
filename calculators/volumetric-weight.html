@@ -19,8 +19,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / الوزن الحجمي للشحن</div>
-  <h1>الوزن الحجمي للشحن</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / الوزن الحجمي للشحن</div>
+ <h1>الوزن الحجمي للشحن</h1>
 </header>
 <main>
 <div class="card">
@@ -45,15 +45,15 @@
 </div>
 <p class="note">معامل القسمة بيختلف من شركة لشركة (4000 أو 5000 أو 6000)، والأداة بتستخدم المعامل اللي تختاره. اسأل شركتك عن معاملها الفعلي قبل ما تعتمد على الرقم.</p>
 <section class="panel" id="about-tool">
-  <h2>بتعمل إيه وإمتى تستخدمها</h2>
-  <p>بتحسب الوزن الحجمي للكرتونة من مقاساتها، وتقارنه بالوزن الفعلي، وتقولك الشركة هتحاسبك على أنهي وزن، مع تكلفة تقديرية. استخدمها قبل ما تبعت شحنة أو تسعّر توصيل.</p>
-  <h2>أسئلة شائعة</h2>
-  <h3>الوزن الحجمي بيتحسب إزاي؟</h3>
-  <p>(الطول × العرض × الارتفاع بالسنتيمتر) ÷ ٥٠٠٠. بعض الشركات بتقسم على ٦٠٠٠، والفرق بيفرق في التكلفة، فاسأل شركتك عن الرقم اللي بتستخدمه.</p>
-  <h3>أنا هتحاسب على أنهي وزن؟</h3>
-  <p>على الأكبر بين الوزن الفعلي والوزن الحجمي. كرتونة خفيفة وكبيرة بتتحاسب بالحجم، وكرتونة صغيرة وتقيلة بتتحاسب بالوزن.</p>
-  <h3>إزاي أقلّل التكلفة؟</h3>
-  <p>قلّل الفراغ جوه الكرتونة: مقاس أقرب للشحنة، وتقليل الحشو الزيادة. الحجم هو اللي بيرفع الرقم في معظم الشحنات الخفيفة.</p>
+ <h2>بتعمل إيه وإمتى تستخدمها</h2>
+ <p>بتحسب الوزن الحجمي للكرتونة من مقاساتها، وتقارنه بالوزن الفعلي، وتقولك الشركة هتحاسبك على أنهي وزن، مع تكلفة تقديرية. استخدمها قبل ما تبعت شحنة أو تسعّر توصيل.</p>
+ <h2>أسئلة شائعة</h2>
+ <h3>الوزن الحجمي بيتحسب إزاي؟</h3>
+ <p>(الطول × العرض × الارتفاع بالسنتيمتر) ÷ ٥٠٠٠. بعض الشركات بتقسم على ٦٠٠٠، والفرق بيفرق في التكلفة، فاسأل شركتك عن الرقم اللي بتستخدمه.</p>
+ <h3>أنا هتحاسب على أنهي وزن؟</h3>
+ <p>على الأكبر بين الوزن الفعلي والوزن الحجمي. كرتونة خفيفة وكبيرة بتتحاسب بالحجم، وكرتونة صغيرة وتقيلة بتتحاسب بالوزن.</p>
+ <h3>إزاي أقلّل التكلفة؟</h3>
+ <p>قلّل الفراغ جوه الكرتونة: مقاس أقرب للشحنة، وتقليل الحشو الزيادة. الحجم هو اللي بيرفع الرقم في معظم الشحنات الخفيفة.</p>
 </section>
 </main>
 <footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
@@ -62,32 +62,32 @@ const $=id=>document.getElementById(id);
 const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function calc(){
-  const l=+$('l').value||0, w=+$('w').value||0, h=+$('h').value||0;
-  const kg=+$('kg').value||0, div=+$('div').value||6000, rate=+$('rate').value||0;
-  const vol=l*w*h/div;
-  const charge=Math.max(kg,vol);
-  const diff=vol-kg;
-  const cost=charge*rate;
-  $('o').innerHTML=`
-   <div>الوزن اللي هيتحسب عليك</div>
-   <div class="big">${nf2(charge)} كجم</div>
-   <div style="margin-top:6px">${diff>0?'الوزن الحجمي أكبر من الفعلي بـ'+nf2(diff)+' كجم، فشركة الشحن هتحاسبك على الحجم.':'الوزن الفعلي أكبر من الحجمي، فالحساب على الفعلي.'}</div>
-   <table>
-    <tr><th>البند</th><th>القيمة</th></tr>
-    <tr><td>الحجم (سم³)</td><td>${nf(l*w*h)}</td></tr>
-    <tr><td>الوزن الحجمي</td><td>${nf2(vol)} كجم</td></tr>
-    <tr><td>الوزن الفعلي</td><td>${nf2(kg)} كجم</td></tr>
-    <tr><td>الوزن المحتسب</td><td>${nf2(charge)} كجم</td></tr>
-    ${rate>0?`<tr><td>تكلفة الشحن التقديرية</td><td>${nf2(cost)} جنيه</td></tr>`:''}
-   </table>
-   <div style="margin-top:12px">لو تقدر تصغّر الكرتونة ${nf2(diff>0?((vol-kg)/vol*100):0)}% من الحجم، الوزن المحتسب ينزل للوزن الفعلي وتوفر فرق الشحن.</div>`;
+ const l=+$('l').value||0, w=+$('w').value||0, h=+$('h').value||0;
+ const kg=+$('kg').value||0, div=+$('div').value||6000, rate=+$('rate').value||0;
+ const vol=l*w*h/div;
+ const charge=Math.max(kg,vol);
+ const diff=vol-kg;
+ const cost=charge*rate;
+ $('o').innerHTML=`
+ <div>الوزن اللي هيتحسب عليك</div>
+ <div class="big">${nf2(charge)} كجم</div>
+ <div style="margin-top:6px">${diff>0?'الوزن الحجمي أكبر من الفعلي بـ'+nf2(diff)+' كجم، فشركة الشحن هتحاسبك على الحجم.':'الوزن الفعلي أكبر من الحجمي، فالحساب على الفعلي.'}</div>
+ <table>
+ <tr><th>البند</th><th>القيمة</th></tr>
+ <tr><td>الحجم (سم³)</td><td>${nf(l*w*h)}</td></tr>
+ <tr><td>الوزن الحجمي</td><td>${nf2(vol)} كجم</td></tr>
+ <tr><td>الوزن الفعلي</td><td>${nf2(kg)} كجم</td></tr>
+ <tr><td>الوزن المحتسب</td><td>${nf2(charge)} كجم</td></tr>
+ ${rate>0?`<tr><td>تكلفة الشحن التقديرية</td><td>${nf2(cost)} جنيه</td></tr>`:''}
+ </table>
+ <div style="margin-top:12px">لو تقدر تصغّر الكرتونة ${nf2(diff>0?((vol-kg)/vol*100):0)}% من الحجم، الوزن المحتسب ينزل للوزن الفعلي وتوفر فرق الشحن.</div>`;
 }
 ['l','w','h','kg','div','rate'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
