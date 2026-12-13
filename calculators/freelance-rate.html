@@ -19,8 +19,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / أجرة ساعة العمل الحر</div>
-  <h1>أجرة ساعة العمل الحر</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / أجرة ساعة العمل الحر</div>
+ <h1>أجرة ساعة العمل الحر</h1>
 </header>
 <main>
 <div class="card">
@@ -45,15 +45,15 @@
 </div>
 <p class="note">أهم رقم في الحساب هو نسبة الوقت المدفوع. لو بتشتغل 8 ساعات، مش كلهم مدفوعين: فيه تسويق ومراجعات وإيميلات. قلّل النسبة دي في الحساب وانت هتشوف سعر ساعتك بيطلع أعلى.</p>
 <section class="panel" id="about-tool">
-  <h2>بتعمل إيه وإمتى تستخدمها</h2>
-  <p>بتحسب أقل سعر ساعة تقدر تشتغل بيه من غير ما تخسر: بتجمع الدخل اللي عايزه + مصاريفك السنوية + الضرائب، وتقسمهم على الساعات اللي بتفوتر فيها فعلاً. استخدمها قبل ما تسعّر أي مشروع جديد.</p>
-  <h2>أسئلة شائعة</h2>
-  <h3>ليه بنقسم على ساعات قابلة للفوترة مش كل ساعات الشغل؟</h3>
-  <p>لأن جزء من يومك بيروح على تسويق ورد على عملاء وفواتير وتعديلات. لو حسبت على ٨ ساعات × ٥ أيام، هتطلع بسعر أقل من اللي محتاجه فعلاً عشان تعيش.</p>
-  <h3>المصاريف بتدخل إزاي؟</h3>
-  <p>اجمع المصاريف السنوية (إنترنت، اشتراكات برامج، جهاز، مواصلات، ضرائب) واقسمها على ١٢، وبعدين ضيفها على الدخل الشهري المستهدف قبل القسمة على الساعات.</p>
-  <h3>السعر ده للساعة، أعرضه للعميل إزاي؟</h3>
-  <p>حوّله لسعر مشروع: قدّر عدد الساعات + هامش للتعديلات والمراجعات، واضرب. العميل بيفهم سعر المشروع أحسن من سعر الساعة.</p>
+ <h2>بتعمل إيه وإمتى تستخدمها</h2>
+ <p>بتحسب أقل سعر ساعة تقدر تشتغل بيه من غير ما تخسر: بتجمع الدخل اللي عايزه + مصاريفك السنوية + الضرائب، وتقسمهم على الساعات اللي بتفوتر فيها فعلاً. استخدمها قبل ما تسعّر أي مشروع جديد.</p>
+ <h2>أسئلة شائعة</h2>
+ <h3>ليه بنقسم على ساعات قابلة للفوترة مش كل ساعات الشغل؟</h3>
+ <p>لأن جزء من يومك بيروح على تسويق ورد على عملاء وفواتير وتعديلات. لو حسبت على ٨ ساعات × ٥ أيام، هتطلع بسعر أقل من اللي محتاجه فعلاً عشان تعيش.</p>
+ <h3>المصاريف بتدخل إزاي؟</h3>
+ <p>اجمع المصاريف السنوية (إنترنت، اشتراكات برامج، جهاز، مواصلات، ضرائب) واقسمها على ١٢، وبعدين ضيفها على الدخل الشهري المستهدف قبل القسمة على الساعات.</p>
+ <h3>السعر ده للساعة، أعرضه للعميل إزاي؟</h3>
+ <p>حوّله لسعر مشروع: قدّر عدد الساعات + هامش للتعديلات والمراجعات، واضرب. العميل بيفهم سعر المشروع أحسن من سعر الساعة.</p>
 </section>
 </main>
 <footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
@@ -62,36 +62,36 @@ const $=id=>document.getElementById(id);
 const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function calc(){
-  const target=+$('target').value||0, exp=+$('exp').value||0;
-  const days=Math.max(1,+$('days').value||1), hours=+$('hours').value||1;
-  const bill=Math.max(0.1,(+$('bill').value||0)/100), off=+$('off').value||0;
-  const workDays=Math.max(1,days-off);
-  const billableHours=workDays*hours*bill;
-  const need=target+exp;
-  const perHour=billableHours>0?need/billableHours:0;
-  const perDay=perHour*hours;
-  const perWeek=perDay*(workDays/4.33);
-  $('o').innerHTML=`
-   <div>سعر ساعة شغلك</div>
-   <div class="big">${nf2(perHour)}</div>
-   <div style="margin-top:6px">يعني ${nf2(perDay)} جنيه في اليوم، وحوالي ${nf(perWeek)} جنيه في الأسبوع.</div>
-   <table>
-    <tr><th>البند</th><th>القيمة</th></tr>
-    <tr><td>المطلوب شهريًا (دخل + مصاريف)</td><td>${nf(need)}</td></tr>
-    <tr><td>أيام شغل فعلية</td><td>${nf(workDays)} يوم</td></tr>
-    <tr><td>ساعات مدفوعة في الشهر</td><td>${nf2(billableHours)} ساعة</td></tr>
-    <tr><td>سعر الساعة</td><td>${nf2(perHour)}</td></tr>
-    <tr><td>سعر اليوم</td><td>${nf2(perDay)}</td></tr>
-    <tr><td>سعر الأسبوع (تقديري)</td><td>${nf(perWeek)}</td></tr>
-   </table>
-   <div style="margin-top:12px">لو حسابك على ${nf2(bill*100)}% وقت مدفوع، معناها ${nf2(100-bill*100)}% من وقتك بيروح في تسويق ومراجعات وإيميلات. لو النسبة دي نزلت، سعر ساعتك لازم يزيد عشان توصل لنفس الدخل.</div>`;
+ const target=+$('target').value||0, exp=+$('exp').value||0;
+ const days=Math.max(1,+$('days').value||1), hours=+$('hours').value||1;
+ const bill=Math.max(0.1,(+$('bill').value||0)/100), off=+$('off').value||0;
+ const workDays=Math.max(1,days-off);
+ const billableHours=workDays*hours*bill;
+ const need=target+exp;
+ const perHour=billableHours>0?need/billableHours:0;
+ const perDay=perHour*hours;
+ const perWeek=perDay*(workDays/4.33);
+ $('o').innerHTML=`
+ <div>سعر ساعة شغلك</div>
+ <div class="big">${nf2(perHour)}</div>
+ <div style="margin-top:6px">يعني ${nf2(perDay)} جنيه في اليوم، وحوالي ${nf(perWeek)} جنيه في الأسبوع.</div>
+ <table>
+ <tr><th>البند</th><th>القيمة</th></tr>
+ <tr><td>المطلوب شهريًا (دخل + مصاريف)</td><td>${nf(need)}</td></tr>
+ <tr><td>أيام شغل فعلية</td><td>${nf(workDays)} يوم</td></tr>
+ <tr><td>ساعات مدفوعة في الشهر</td><td>${nf2(billableHours)} ساعة</td></tr>
+ <tr><td>سعر الساعة</td><td>${nf2(perHour)}</td></tr>
+ <tr><td>سعر اليوم</td><td>${nf2(perDay)}</td></tr>
+ <tr><td>سعر الأسبوع (تقديري)</td><td>${nf(perWeek)}</td></tr>
+ </table>
+ <div style="margin-top:12px">لو حسابك على ${nf2(bill*100)}% وقت مدفوع، معناها ${nf2(100-bill*100)}% من وقتك بيروح في تسويق ومراجعات وإيميلات. لو النسبة دي نزلت، سعر ساعتك لازم يزيد عشان توصل لنفس الدخل.</div>`;
 }
 ['target','exp','days','hours','bill','off'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
