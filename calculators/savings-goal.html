@@ -19,8 +19,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / حاسبة هدف التمويل</div>
-  <h1>حاسبة هدف التمويل</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / حاسبة هدف التمويل</div>
+ <h1>حاسبة هدف التمويل</h1>
 </header>
 <main>
 <div class="card">
@@ -44,15 +44,15 @@
 </div>
 <p class="note">العائد السنوي اللي بتدخله افتراض ثابت، والواقع بيتغير. لو خليته صفر، الحساب بيبقى توفير بسيط من غير أي فوايد. الأداة مش بتوصي بأي منتج استثماري.</p>
 <section class="panel" id="about-tool">
-  <h2>بتعمل إيه وإمتى تستخدمها</h2>
-  <p>بتحسب حاجتين: لو عندك مبلغ شهري ثابت، بتقولك توصل لهدفك في كام شهر؛ ولو عندك مدة محددة، بتقولك محتاج تدخر كام كل شهر. الهدف ممكن يكون مقدم شقة، مصاريف مدرسة، أو صندوق طوارئ.</p>
-  <h2>أسئلة شائعة</h2>
-  <h3>الادخار الشهري بيتحسب إزاي؟</h3>
-  <p>المطلوب = (مبلغ الهدف − اللي معاك دلوقتي) ÷ عدد الشهور. لو فعّلت عائد على المدخرات، الأداة بتحسبه مركب شهريًا فالمبلغ المطلوب بيقل.</p>
-  <h3>هل العائد بيفرق فعلاً؟</h3>
-  <p>على مدة قصيرة الفرق بسيط، وعلى مدة طويلة بيتراكم. لو بتدخر في مكان من غير عائد، سيب النسبة صفر عشان الرقم يبقى واقعي.</p>
-  <h3>ينفع لهدف مش شراء؟</h3>
-  <p>أي هدف ليه مبلغ وتاريخ: صندوق طوارئ، سفر، أو سداد مبلغ كبير. المهم تحدد الرقم والمدة.</p>
+ <h2>بتعمل إيه وإمتى تستخدمها</h2>
+ <p>بتحسب حاجتين: لو عندك مبلغ شهري ثابت، بتقولك توصل لهدفك في كام شهر؛ ولو عندك مدة محددة، بتقولك محتاج تدخر كام كل شهر. الهدف ممكن يكون مقدم شقة، مصاريف مدرسة، أو صندوق طوارئ.</p>
+ <h2>أسئلة شائعة</h2>
+ <h3>الادخار الشهري بيتحسب إزاي؟</h3>
+ <p>المطلوب = (مبلغ الهدف − اللي معاك دلوقتي) ÷ عدد الشهور. لو فعّلت عائد على المدخرات، الأداة بتحسبه مركب شهريًا فالمبلغ المطلوب بيقل.</p>
+ <h3>هل العائد بيفرق فعلاً؟</h3>
+ <p>على مدة قصيرة الفرق بسيط، وعلى مدة طويلة بيتراكم. لو بتدخر في مكان من غير عائد، سيب النسبة صفر عشان الرقم يبقى واقعي.</p>
+ <h3>ينفع لهدف مش شراء؟</h3>
+ <p>أي هدف ليه مبلغ وتاريخ: صندوق طوارئ، سفر، أو سداد مبلغ كبير. المهم تحدد الرقم والمدة.</p>
 </section>
 </main>
 <footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
@@ -61,38 +61,38 @@ const $=id=>document.getElementById(id);
 const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function calc(){
-  const goal=+$('goal').value||0, have=+$('have').value||0, save=+$('save').value||0;
-  const r=(+$('ret').value||0)/100, n=Math.max(1,Math.min(600,+$('inm').value||1));
-  const i=Math.pow(1+r,1/12)-1;
-  let bal=have, months=0, contributed=0;
-  while(bal<goal && months<600){ bal=bal*(1+i)+save; contributed+=save; months++; }
-  const reached=bal>=goal;
-  const total=contributed, gain=reached?bal-have-contributed:0;
-  const growth=Math.pow(1+i,n);
-  const needMonthly = i>0 ? (goal-have*growth)*i/(growth-1) : (goal-have)/n;
-  const d=new Date(); d.setMonth(d.getMonth()+months);
-  const when=d.toLocaleDateString('ar-EG-u-nu-latn',{year:'numeric',month:'long'});
-  $('o').innerHTML=`
-   <div>${reached?'هتوصل للهدف بعد':'مش هتوصل في 50 سنة بالخطة دي'}</div>
-   <div class="big">${reached?nf(months)+' شهر':'—'}</div>
-   <div style="margin-top:6px">${reached?'يعني حوالي '+when+'.':''}</div>
-   <table>
-    <tr><th>البند</th><th>القيمة</th></tr>
-    <tr><td>الهدف</td><td>${nf(goal)}</td></tr>
-    <tr><td>المتاح دلوقتي</td><td>${nf(have)}</td></tr>
-    <tr><td>التوفير الشهري</td><td>${nf(save)}</td></tr>
-    <tr><td>إجمالي اللي هتحطه من جيبك</td><td>${nf(total)}</td></tr>
-    <tr><td>عائد إضافي من الفوايد (تقديري)</td><td>${nf(gain)}</td></tr>
-    <tr><td>عشان توصل في ${nf(n)} شهر، توفر شهريًا</td><td>${nf(Math.max(0,needMonthly))}</td></tr>
-   </table>
-   <div style="margin-top:12px">${needMonthly>save?'يعني محتاج تزود توفيرك الشهري بحوالي '+nf(needMonthly-save)+' جنيه، أو تطوّل المدة.':'خطتك كفاية للمدة اللي انت محدّدها.'}</div>`;
+ const goal=+$('goal').value||0, have=+$('have').value||0, save=+$('save').value||0;
+ const r=(+$('ret').value||0)/100, n=Math.max(1,Math.min(600,+$('inm').value||1));
+ const i=Math.pow(1+r,1/12)-1;
+ let bal=have, months=0, contributed=0;
+ while(bal<goal && months<600){ bal=bal*(1+i)+save; contributed+=save; months++; }
+ const reached=bal>=goal;
+ const total=contributed, gain=reached?bal-have-contributed:0;
+ const growth=Math.pow(1+i,n);
+ const needMonthly = i>0 ? (goal-have*growth)*i/(growth-1) : (goal-have)/n;
+ const d=new Date(); d.setMonth(d.getMonth()+months);
+ const when=d.toLocaleDateString('ar-EG-u-nu-latn',{year:'numeric',month:'long'});
+ $('o').innerHTML=`
+ <div>${reached?'هتوصل للهدف بعد':'مش هتوصل في 50 سنة بالخطة دي'}</div>
+ <div class="big">${reached?nf(months)+' شهر':'—'}</div>
+ <div style="margin-top:6px">${reached?'يعني حوالي '+when+'.':''}</div>
+ <table>
+ <tr><th>البند</th><th>القيمة</th></tr>
+ <tr><td>الهدف</td><td>${nf(goal)}</td></tr>
+ <tr><td>المتاح دلوقتي</td><td>${nf(have)}</td></tr>
+ <tr><td>التوفير الشهري</td><td>${nf(save)}</td></tr>
+ <tr><td>إجمالي اللي هتحطه من جيبك</td><td>${nf(total)}</td></tr>
+ <tr><td>عائد إضافي من الفوايد (تقديري)</td><td>${nf(gain)}</td></tr>
+ <tr><td>عشان توصل في ${nf(n)} شهر، توفر شهريًا</td><td>${nf(Math.max(0,needMonthly))}</td></tr>
+ </table>
+ <div style="margin-top:12px">${needMonthly>save?'يعني محتاج تزود توفيرك الشهري بحوالي '+nf(needMonthly-save)+' جنيه، أو تطوّل المدة.':'خطتك كفاية للمدة اللي انت محدّدها.'}</div>`;
 }
 ['goal','have','save','ret','inm'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
