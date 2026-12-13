@@ -56,24 +56,24 @@ footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <h1 data-ar="حاسبة ضريبة القيمة المضافة" data-en="VAT calculator">حاسبة ضريبة القيمة المضافة</h1>
 <p class="lead" data-ar="اكتب المبلغ ونسبة الضريبة، وحدد إذا المبلغ قبل الضريبة ولا شاملها، وشوف الصافي والضريبة والإجمالي في نفس اللحظة." data-en="Type an amount and a rate, say whether it is before or after VAT, and see the net, the VAT and the total instantly.">اكتب المبلغ ونسبة الضريبة، وحدد إذا المبلغ قبل الضريبة ولا شاملها، وشوف الصافي والضريبة والإجمالي في نفس اللحظة.</p>
 <section class="panel">
-  <div class="grid2">
-    <div>
-      <label for="amount" data-ar="المبلغ (جنيه)" data-en="Amount (EGP)">المبلغ (جنيه)</label>
-      <input id="amount" type="number" inputmode="decimal" step="0.01" min="0" value="1000">
-    </div>
-    <div>
-      <label for="rate" data-ar="نسبة الضريبة %" data-en="VAT rate %">نسبة الضريبة %</label>
-      <input id="rate" type="number" inputmode="decimal" step="0.01" min="0" value="14">
-    </div>
-  </div>
-  <div style="margin-top:12px">
-    <label for="mode" data-ar="المبلغ اللي عندك" data-en="Your amount is">المبلغ اللي عندك</label>
-    <select id="mode">
-      <option value="net" data-ar="قبل الضريبة (ناقص)" data-en="Before VAT (excl.)">قبل الضريبة (ناقص)</option>
-      <option value="gross" data-ar="بعد الضريبة (شامل)" data-en="After VAT (incl.)">بعد الضريبة (شامل)</option>
-    </select>
-  </div>
-  <button class="go" id="go" type="button" data-ar="احسب" data-en="Calculate">احسب</button>
+ <div class="grid2">
+ <div>
+ <label for="amount" data-ar="المبلغ (جنيه)" data-en="Amount (EGP)">المبلغ (جنيه)</label>
+ <input id="amount" type="number" inputmode="decimal" step="0.01" min="0" value="1000">
+ </div>
+ <div>
+ <label for="rate" data-ar="نسبة الضريبة %" data-en="VAT rate %">نسبة الضريبة %</label>
+ <input id="rate" type="number" inputmode="decimal" step="0.01" min="0" value="14">
+ </div>
+ </div>
+ <div style="margin-top:12px">
+ <label for="mode" data-ar="المبلغ اللي عندك" data-en="Your amount is">المبلغ اللي عندك</label>
+ <select id="mode">
+ <option value="net" data-ar="قبل الضريبة (ناقص)" data-en="Before VAT (excl.)">قبل الضريبة (ناقص)</option>
+ <option value="gross" data-ar="بعد الضريبة (شامل)" data-en="After VAT (incl.)">بعد الضريبة (شامل)</option>
+ </select>
+ </div>
+ <button class="go" id="go" type="button" data-ar="احسب" data-en="Calculate">احسب</button>
 </section>
 <section class="out" id="out" aria-live="polite"></section>
 
@@ -85,64 +85,64 @@ footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </script>
 <script>
 (function(){
-  var KEY='mini.lang';
-  function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
-  function lang(){try{var v=localStorage.getItem(KEY);if(v==='ar'||v==='en')return v;}catch(e){}return 'ar';}
-  function apply(l){
-    document.documentElement.lang=l;
-    document.documentElement.dir=(l==='en')?'ltr':'rtl';
-    each('[data-ar]',function(el){var v=el.getAttribute(l==='en'?'data-en':'data-ar');if(v!==null)el.innerHTML=v;});
-    each('[data-ar-ph]',function(el){var v=el.getAttribute(l==='en'?'data-en-ph':'data-ar-ph');if(v!==null)el.setAttribute('placeholder',v);});
-    if(document.body.hasAttribute('data-title-ar'))document.title=document.body.getAttribute(l==='en'?'data-title-en':'data-title-ar');
-    var b=document.getElementById('lang');if(b)b.textContent=(l==='en')?'ع':'EN';
-    try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}
-  }
-  window.MT={
-    lang:lang,
-    t:function(ar,en){return lang()==='en'?en:ar;},
-    setLang:function(l){try{localStorage.setItem(KEY,l);}catch(e){}apply(l);},
-    fmt:function(n,d){if(n===null||n===undefined||!isFinite(n))return '—';var dd=(d===undefined)?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd});},
-    money:function(n){return window.MT.fmt(n,2)+' '+window.MT.t('ج.م','EGP');}
-  };
-  document.addEventListener('DOMContentLoaded',function(){
-    apply(lang());
-    var b=document.getElementById('lang');
-    if(b)b.addEventListener('click',function(){window.MT.setLang(lang()==='en'?'ar':'en');});
-  });
+ var KEY='mini.lang';
+ function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+ function lang(){try{var v=localStorage.getItem(KEY);if(v==='ar'||v==='en')return v;}catch(e){}return 'ar';}
+ function apply(l){
+ document.documentElement.lang=l;
+ document.documentElement.dir=(l==='en')?'ltr':'rtl';
+ each('[data-ar]',function(el){var v=el.getAttribute(l==='en'?'data-en':'data-ar');if(v!==null)el.innerHTML=v;});
+ each('[data-ar-ph]',function(el){var v=el.getAttribute(l==='en'?'data-en-ph':'data-ar-ph');if(v!==null)el.setAttribute('placeholder',v);});
+ if(document.body.hasAttribute('data-title-ar'))document.title=document.body.getAttribute(l==='en'?'data-title-en':'data-title-ar');
+ var b=document.getElementById('lang');if(b)b.textContent=(l==='en')?'ع':'EN';
+ try{window.dispatchEvent(new CustomEvent('langchange',{detail:{lang:l}}));}catch(e){}
+ }
+ window.MT={
+ lang:lang,
+ t:function(ar,en){return lang()==='en'?en:ar;},
+ setLang:function(l){try{localStorage.setItem(KEY,l);}catch(e){}apply(l);},
+ fmt:function(n,d){if(n===null||n===undefined||!isFinite(n))return '—';var dd=(d===undefined)?2:d;return n.toLocaleString('en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd});},
+ money:function(n){return window.MT.fmt(n,2)+' '+window.MT.t('ج.م','EGP');}
+ };
+ document.addEventListener('DOMContentLoaded',function(){
+ apply(lang());
+ var b=document.getElementById('lang');
+ if(b)b.addEventListener('click',function(){window.MT.setLang(lang()==='en'?'ar':'en');});
+ });
 })();
 document.addEventListener('DOMContentLoaded', function () {
-  var amount = document.getElementById('amount');
-  var rate = document.getElementById('rate');
-  var mode = document.getElementById('mode');
-  var out = document.getElementById('out');
-  function num(el) { var v = parseFloat(el.value); return isFinite(v) && v >= 0 ? v : 0; }
-  function render() {
-    var a = num(amount), r = num(rate) / 100, net, vat, gross;
-    if (mode.value === 'gross') { gross = a; net = a / (1 + r); vat = gross - net; }
-    else { net = a; vat = a * r; gross = a + vat; }
-    var t = window.MT;
-    out.innerHTML =
-      '<div class="big">' + t.money(gross) + '</div>' +
-      '<div class="row"><span>' + t.t('الإجمالي بعد الضريبة', 'Total incl. VAT') + '</span><span>' + t.money(gross) + '</span></div>' +
-      '<div class="row"><span>' + t.t('قيمة الضريبة', 'VAT amount') + '</span><span>' + t.money(vat) + '</span></div>' +
-      '<div class="row"><span>' + t.t('الصافي قبل الضريبة', 'Net before VAT') + '</span><span>' + t.money(net) + '</span></div>' +
-      '<div class="row"><span>' + t.t('النسبة المستخدمة', 'Rate used') + '</span><span>' + t.fmt(num(rate), 2) + '%</span></div>';
-  }
-  ['input', 'change'].forEach(function (ev) {
-    amount.addEventListener(ev, render);
-    rate.addEventListener(ev, render);
-    mode.addEventListener(ev, render);
-  });
-  document.getElementById('go').addEventListener('click', render);
-  window.addEventListener('langchange', render);
-  render();
+ var amount = document.getElementById('amount');
+ var rate = document.getElementById('rate');
+ var mode = document.getElementById('mode');
+ var out = document.getElementById('out');
+ function num(el) { var v = parseFloat(el.value); return isFinite(v) && v >= 0 ? v : 0; }
+ function render() {
+ var a = num(amount), r = num(rate) / 100, net, vat, gross;
+ if (mode.value === 'gross') { gross = a; net = a / (1 + r); vat = gross - net; }
+ else { net = a; vat = a * r; gross = a + vat; }
+ var t = window.MT;
+ out.innerHTML =
+ '<div class="big">' + t.money(gross) + '</div>' +
+ '<div class="row"><span>' + t.t('الإجمالي بعد الضريبة', 'Total incl. VAT') + '</span><span>' + t.money(gross) + '</span></div>' +
+ '<div class="row"><span>' + t.t('قيمة الضريبة', 'VAT amount') + '</span><span>' + t.money(vat) + '</span></div>' +
+ '<div class="row"><span>' + t.t('الصافي قبل الضريبة', 'Net before VAT') + '</span><span>' + t.money(net) + '</span></div>' +
+ '<div class="row"><span>' + t.t('النسبة المستخدمة', 'Rate used') + '</span><span>' + t.fmt(num(rate), 2) + '%</span></div>';
+ }
+ ['input', 'change'].forEach(function (ev) {
+ amount.addEventListener(ev, render);
+ rate.addEventListener(ev, render);
+ mode.addEventListener(ev, render);
+ });
+ document.getElementById('go').addEventListener('click', render);
+ window.addEventListener('langchange', render);
+ render();
 });
 
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
