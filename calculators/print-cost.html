@@ -19,8 +19,8 @@
 </head>
 <body>
 <header>
-  <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / تكلفة الطباعة</div>
-  <h1>تكلفة الطباعة</h1>
+ <div class="crumb"><a href="../">صندوق الأدوات</a> / <a href="./">حاسبات</a> / تكلفة الطباعة</div>
+ <h1>تكلفة الطباعة</h1>
 </header>
 <main>
 <div class="card">
@@ -46,15 +46,15 @@
 </div>
 <p class="note">الأسعار بتدخلها إنت، والهالك بيتحسب كزيادة في عدد النسخ المطبوعة. الطباعة الرقمية والفست بتختلف في التكلفة، فاسأل المطبعة على سعرها للكمية اللي عندك.</p>
 <section class="panel" id="about-tool">
-  <h2>بتعمل إيه وإمتى تستخدمها</h2>
-  <p>بتحسب تكلفة طباعة الكتاب أو المطبوع: ورق وحبر وتغليف وهالك، وتطلع تكلفة النسخة وسعر البيع اللي يحقق الهامش. استخدمها قبل ما تحدد سعر طبعة أو تتفق مع مطبعة.</p>
-  <h2>أسئلة شائعة</h2>
-  <h3>تكلفة النسخة بتتحسب إزاي؟</h3>
-  <p>(تكلفة الورق + الحبر + التغليف + الهالك) ÷ عدد النسخ. التكلفة الثابتة زي الإعداد بتتوزع على عدد النسخ، فكل ما العدد يزيد تقل تكلفة النسخة.</p>
-  <h3>«هالك» يعني إيه؟</h3>
-  <p>نسبة نسخ بتطلع تالفة في الطباعة والتغليف. لو مش عارف نسبة مطبعتك، ابدأ بـ٥–١٠٪ وزوّدها لو الشغل معقد.</p>
-  <h3>إزاي أحدد سعر البيع؟</h3>
-  <p>التكلفة ÷ (١ − الهامش المطلوب). الهامش بيتحسب على سعر البيع، مش مضاف على التكلفة، والفرق بين الاتنين بيفرق في الربح.</p>
+ <h2>بتعمل إيه وإمتى تستخدمها</h2>
+ <p>بتحسب تكلفة طباعة الكتاب أو المطبوع: ورق وحبر وتغليف وهالك، وتطلع تكلفة النسخة وسعر البيع اللي يحقق الهامش. استخدمها قبل ما تحدد سعر طبعة أو تتفق مع مطبعة.</p>
+ <h2>أسئلة شائعة</h2>
+ <h3>تكلفة النسخة بتتحسب إزاي؟</h3>
+ <p>(تكلفة الورق + الحبر + التغليف + الهالك) ÷ عدد النسخ. التكلفة الثابتة زي الإعداد بتتوزع على عدد النسخ، فكل ما العدد يزيد تقل تكلفة النسخة.</p>
+ <h3>«هالك» يعني إيه؟</h3>
+ <p>نسبة نسخ بتطلع تالفة في الطباعة والتغليف. لو مش عارف نسبة مطبعتك، ابدأ بـ٥–١٠٪ وزوّدها لو الشغل معقد.</p>
+ <h3>إزاي أحدد سعر البيع؟</h3>
+ <p>التكلفة ÷ (١ − الهامش المطلوب). الهامش بيتحسب على سعر البيع، مش مضاف على التكلفة، والفرق بين الاتنين بيفرق في الربح.</p>
 </section>
 </main>
 <footer>كل الحسابات بتتم داخل متصفحك، مفيش تسجيل ومفيش إرسال بيانات. الأداة مش نصيحة مالية أو طبية.</footer>
@@ -63,34 +63,34 @@ const $=id=>document.getElementById(id);
 const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n));
 const nf2=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
 function calc(){
-  const pages=Math.max(1,+$('pages').value||1), copies=Math.max(1,+$('copies').value||1);
-  const paper=+$('paper').value||0, ink=+$('ink').value||0, bind=+$('bind').value||0;
-  const waste=(+$('waste').value||0)/100, mar=(+$('mar').value||0)/100;
-  const printed=Math.ceil(copies*(1+waste));
-  const perCopyPaper=pages*paper, perCopyInk=pages*ink;
-  const totalPerCopy=perCopyPaper+perCopyInk+bind;
-  const total=totalPerCopy*printed;
-  const sell=totalPerCopy*(1+mar);
-  const profit=(sell-totalPerCopy)*printed;
-  $('o').innerHTML=`
-   <div>تكلفة النسخة الواحدة</div>
-   <div class="big">${nf2(totalPerCopy)}</div>
-   <div style="margin-top:6px">تكلفة الطبعة كلها ${nf(total)} جنيه على ${nf(printed)} نسخة (بعد الهالك).</div>
-   <table>
-    <tr><th>البند</th><th>للنسخة</th><th>للطبعة</th></tr>
-    <tr><td>الورق</td><td>${nf2(perCopyPaper)}</td><td>${nf(perCopyPaper*printed)}</td></tr>
-    <tr><td>الحبر/الطباعة</td><td>${nf2(perCopyInk)}</td><td>${nf(perCopyInk*printed)}</td></tr>
-    <tr><td>التغليف</td><td>${nf2(bind)}</td><td>${nf(bind*printed)}</td></tr>
-    <tr><td><b>الإجمالي</b></td><td><b>${nf2(totalPerCopy)}</b></td><td><b>${nf(total)}</b></td></tr>
-   </table>
-   <div style="margin-top:12px">سعر البيع اللي يحقق هامش ${nf2(mar*100)}% = ${nf2(sell)} للنسخة، والمكسب المتوقع ${nf(profit)} جنيه للطبعة.</div>`;
+ const pages=Math.max(1,+$('pages').value||1), copies=Math.max(1,+$('copies').value||1);
+ const paper=+$('paper').value||0, ink=+$('ink').value||0, bind=+$('bind').value||0;
+ const waste=(+$('waste').value||0)/100, mar=(+$('mar').value||0)/100;
+ const printed=Math.ceil(copies*(1+waste));
+ const perCopyPaper=pages*paper, perCopyInk=pages*ink;
+ const totalPerCopy=perCopyPaper+perCopyInk+bind;
+ const total=totalPerCopy*printed;
+ const sell=totalPerCopy*(1+mar);
+ const profit=(sell-totalPerCopy)*printed;
+ $('o').innerHTML=`
+ <div>تكلفة النسخة الواحدة</div>
+ <div class="big">${nf2(totalPerCopy)}</div>
+ <div style="margin-top:6px">تكلفة الطبعة كلها ${nf(total)} جنيه على ${nf(printed)} نسخة (بعد الهالك).</div>
+ <table>
+ <tr><th>البند</th><th>للنسخة</th><th>للطبعة</th></tr>
+ <tr><td>الورق</td><td>${nf2(perCopyPaper)}</td><td>${nf(perCopyPaper*printed)}</td></tr>
+ <tr><td>الحبر/الطباعة</td><td>${nf2(perCopyInk)}</td><td>${nf(perCopyInk*printed)}</td></tr>
+ <tr><td>التغليف</td><td>${nf2(bind)}</td><td>${nf(bind*printed)}</td></tr>
+ <tr><td><b>الإجمالي</b></td><td><b>${nf2(totalPerCopy)}</b></td><td><b>${nf(total)}</b></td></tr>
+ </table>
+ <div style="margin-top:12px">سعر البيع اللي يحقق هامش ${nf2(mar*100)}% = ${nf2(sell)} للنسخة، والمكسب المتوقع ${nf(profit)} جنيه للطبعة.</div>`;
 }
 ['pages','copies','paper','ink','bind','waste','mar'].forEach(id=>$(id).addEventListener('input',calc));calc();
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
