@@ -14,248 +14,248 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Adawat Flight Disruption Claim Checker",
-  "applicationCategory": "TravelApplication",
-  "operatingSystem": "Any",
-  "description": "A free browser-based flight disruption compensation eligibility checker and airline claim letter generator.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "isAccessibleForFree": true
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Adawat Flight Disruption Claim Checker",
+ "applicationCategory": "TravelApplication",
+ "operatingSystem": "Any",
+ "description": "A free browser-based flight disruption compensation eligibility checker and airline claim letter generator.",
+ "offers": {
+ "@type": "Offer",
+ "price": "0",
+ "priceCurrency": "USD"
+ },
+ "isAccessibleForFree": true
 }
 </script>
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Can I receive compensation if my flight was cancelled because of war or airspace closure?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Under EU261, extraordinary circumstances such as genuine airspace closures caused by armed conflict may exempt airlines from paying fixed compensation. However, passengers may retain rights to reimbursement, rerouting, care and assistance depending on the applicable rules."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much flight compensation can I receive?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "EU261 compensation is generally €250, €400 or €600 depending on flight distance and eligibility. Other jurisdictions have different compensation rules."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I claim compensation for a delayed flight?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Under EU261, passengers may qualify for fixed compensation when they arrive at their final destination at least three hours late, subject to applicable conditions and exceptions."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need a lawyer to submit a flight compensation claim?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Usually, passengers can submit an initial claim directly to the airline without hiring a lawyer. Keep your booking confirmation, boarding pass and evidence of the disruption."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is this calculator a guarantee that my claim will be approved?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. This tool provides an initial indicative assessment. Actual eligibility depends on the route, operating airline, notice period, cause of disruption, evidence and applicable law."
-      }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+ {
+ "@type": "Question",
+ "name": "Can I receive compensation if my flight was cancelled because of war or airspace closure?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Under EU261, extraordinary circumstances such as genuine airspace closures caused by armed conflict may exempt airlines from paying fixed compensation. However, passengers may retain rights to reimbursement, rerouting, care and assistance depending on the applicable rules."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "How much flight compensation can I receive?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "EU261 compensation is generally €250, €400 or €600 depending on flight distance and eligibility. Other jurisdictions have different compensation rules."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Can I claim compensation for a delayed flight?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Under EU261, passengers may qualify for fixed compensation when they arrive at their final destination at least three hours late, subject to applicable conditions and exceptions."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Do I need a lawyer to submit a flight compensation claim?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Usually, passengers can submit an initial claim directly to the airline without hiring a lawyer. Keep your booking confirmation, boarding pass and evidence of the disruption."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Is this calculator a guarantee that my claim will be approved?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "No. This tool provides an initial indicative assessment. Actual eligibility depends on the route, operating airline, notice period, cause of disruption, evidence and applicable law."
+ }
+ }
+ ]
 }
 </script>
 
 <style>
 :root{
-  --bg:#f3f6fa;
-  --surface:#fff;
-  --surface2:#f7f9fc;
-  --ink:#18263a;
-  --muted:#6b788c;
-  --line:#e3e9f1;
-  --primary:#1765d1;
-  --primary-dark:#1050ac;
-  --navy:#101c2d;
-  --green:#13865b;
-  --green-bg:#e9f7f0;
-  --orange:#c77a19;
-  --orange-bg:#fff5e5;
-  --red:#c74646;
-  --red-bg:#fff0f0;
-  --radius:15px;
-  --shadow:0 5px 22px rgba(20,40,70,.055);
+ --bg:#f3f6fa;
+ --surface:#fff;
+ --surface2:#f7f9fc;
+ --ink:#18263a;
+ --muted:#6b788c;
+ --line:#e3e9f1;
+ --primary:#1765d1;
+ --primary-dark:#1050ac;
+ --navy:#101c2d;
+ --green:#13865b;
+ --green-bg:#e9f7f0;
+ --orange:#c77a19;
+ --orange-bg:#fff5e5;
+ --red:#c74646;
+ --red-bg:#fff0f0;
+ --radius:15px;
+ --shadow:0 5px 22px rgba(20,40,70,.055);
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.6;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .topbar{
-  background:var(--navy);
-  color:white;
-  padding:15px 0;
+ background:var(--navy);
+ color:white;
+ padding:15px 0;
 }
 .topbar-inner{
-  max-width:1160px;
-  margin:auto;
-  padding:0 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+ max-width:1160px;
+ margin:auto;
+ padding:0 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
 }
 .logo{
-  font-size:25px;
-  font-weight:800;
-  letter-spacing:-1px;
-  color:white;
+ font-size:25px;
+ font-weight:800;
+ letter-spacing:-1px;
+ color:white;
 }
 .logo span{color:#65a6ff}
 .header-right{display:flex;align-items:center;gap:15px}
 .header-note{font-size:12px;color:#b9c8dc}
 .lang-btn{
-  background:#263b55;
-  border:1px solid #40536b;
-  border-radius:8px;
-  color:white;
-  padding:8px 14px;
-  font-weight:700;
+ background:#263b55;
+ border:1px solid #40536b;
+ border-radius:8px;
+ color:white;
+ padding:8px 14px;
+ font-weight:700;
 }
 .hero{
-  background:linear-gradient(125deg,#12243b,#173e70);
-  color:white;
-  padding:44px 20px 50px;
+ background:linear-gradient(125deg,#12243b,#173e70);
+ color:white;
+ padding:44px 20px 50px;
 }
 .hero-inner{max-width:1100px;margin:auto}
 .eyebrow{
-  color:#8ebaff;
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:1.5px;
-  font-weight:700;
+ color:#8ebaff;
+ font-size:12px;
+ text-transform:uppercase;
+ letter-spacing:1.5px;
+ font-weight:700;
 }
 .hero h1{
-  font-size:clamp(28px,5vw,43px);
-  line-height:1.17;
-  margin:13px 0;
-  max-width:780px;
-  letter-spacing:-1.2px;
+ font-size:clamp(28px,5vw,43px);
+ line-height:1.17;
+ margin:13px 0;
+ max-width:780px;
+ letter-spacing:-1.2px;
 }
 .hero p{max-width:720px;color:#c5d3e6;font-size:16px}
 .hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
 .hero-tags span{
-  border:1px solid #48617e;
-  border-radius:30px;
-  padding:5px 12px;
-  font-size:12px;
-  color:#dceaff;
+ border:1px solid #48617e;
+ border-radius:30px;
+ padding:5px 12px;
+ font-size:12px;
+ color:#dceaff;
 }
 .container{max-width:1160px;margin:auto;padding:0 22px}
 .stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-top:-25px;
-  position:relative;
-  z-index:2;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:-25px;
+ position:relative;
+ z-index:2;
 }
 .stat{
-  background:white;
-  padding:17px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  box-shadow:var(--shadow);
+ background:white;
+ padding:17px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ box-shadow:var(--shadow);
 }
 .stat strong{display:block;font-size:25px;color:var(--navy)}
 .stat span{font-size:12px;color:var(--muted)}
 .ad-slot{
-  margin:27px 0;
-  min-height:83px;
-  border:1px dashed #c5ceda;
-  background:#f8fafc;
-  border-radius:12px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:15px;
-  color:#8290a3;
-  font-size:12px;
+ margin:27px 0;
+ min-height:83px;
+ border:1px dashed #c5ceda;
+ background:#f8fafc;
+ border-radius:12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:15px;
+ color:#8290a3;
+ font-size:12px;
 }
 .ad-slot strong{display:block;font-size:10px;letter-spacing:1px;margin-bottom:4px}
 .section{margin:28px 0}
 .section-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:15px;
 }
 .section-heading h2{font-size:22px;margin:0;letter-spacing:-.4px}
 .section-heading p{margin:3px 0 0;color:var(--muted);font-size:13px}
 .card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:23px;
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ box-shadow:var(--shadow);
+ padding:23px;
 }
 .tool-grid{
-  display:grid;
-  grid-template-columns:1.12fr .88fr;
-  gap:18px;
-  align-items:start;
+ display:grid;
+ grid-template-columns:1.12fr .88fr;
+ gap:18px;
+ align-items:start;
 }
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{margin-bottom:14px}
 .field.full{grid-column:1/-1}
 .field label{
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:6px;
-  color:#43536a;
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:6px;
+ color:#43536a;
 }
 .field input,.field select,.field textarea{
-  width:100%;
-  border:1px solid #dce3ed;
-  background:#fff;
-  padding:11px 12px;
-  border-radius:8px;
-  color:var(--ink);
-  outline:none;
-  min-width:0;
+ width:100%;
+ border:1px solid #dce3ed;
+ background:#fff;
+ padding:11px 12px;
+ border-radius:8px;
+ color:var(--ink);
+ outline:none;
+ min-width:0;
 }
 .field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--primary);
-  box-shadow:0 0 0 3px rgba(23,101,209,.09);
+ border-color:var(--primary);
+ box-shadow:0 0 0 3px rgba(23,101,209,.09);
 }
 .field textarea{resize:vertical;min-height:85px}
 .hint{font-size:11px;color:var(--muted);margin-top:5px}
 .primary-btn,.secondary-btn,.danger-btn{
-  border:0;
-  border-radius:8px;
-  padding:11px 17px;
-  font-weight:700;
-  font-size:13px;
+ border:0;
+ border-radius:8px;
+ padding:11px 17px;
+ font-weight:700;
+ font-size:13px;
 }
 .primary-btn{background:var(--primary);color:white}
 .primary-btn:hover{background:var(--primary-dark)}
@@ -264,103 +264,103 @@ button{cursor:pointer}
 .button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
 .result-panel{position:sticky;top:15px}
 .result-placeholder{
-  min-height:280px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  color:var(--muted);
-  padding:25px;
+ min-height:280px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ color:var(--muted);
+ padding:25px;
 }
 .result-placeholder .symbol{font-size:43px;margin-bottom:10px}
 .result-placeholder h3{color:var(--ink);margin:5px}
 .result-placeholder p{font-size:13px;max-width:290px}
 .result-content{display:none}
 .result-status{
-  display:inline-block;
-  padding:5px 10px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:700;
+ display:inline-block;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:700;
 }
 .status-likely{background:var(--green-bg);color:var(--green)}
 .status-possible{background:var(--orange-bg);color:var(--orange)}
 .status-unlikely{background:var(--red-bg);color:var(--red)}
 .amount{
-  font-size:39px;
-  font-weight:800;
-  letter-spacing:-1px;
-  margin:13px 0 2px;
-  color:var(--navy);
+ font-size:39px;
+ font-weight:800;
+ letter-spacing:-1px;
+ margin:13px 0 2px;
+ color:var(--navy);
 }
 .amount-caption{font-size:11px;color:var(--muted)}
 .result-explanation{
-  margin:16px 0;
-  padding:13px;
-  background:var(--surface2);
-  border-radius:9px;
-  font-size:13px;
+ margin:16px 0;
+ padding:13px;
+ background:var(--surface2);
+ border-radius:9px;
+ font-size:13px;
 }
 .result-explanation ul{padding-inline-start:19px;margin:8px 0}
 .result-explanation li{margin:5px 0}
 .legal-note{
-  border-inline-start:3px solid var(--orange);
-  background:var(--orange-bg);
-  padding:11px 13px;
-  border-radius:5px;
-  font-size:11px;
-  color:#79501b;
-  margin-top:14px;
+ border-inline-start:3px solid var(--orange);
+ background:var(--orange-bg);
+ padding:11px 13px;
+ border-radius:5px;
+ font-size:11px;
+ color:#79501b;
+ margin-top:14px;
 }
 .divider{border:0;border-top:1px solid var(--line);margin:18px 0}
 .claim-area{margin-top:15px}
 .claim-area h3{font-size:14px}
 .claim-area textarea{
-  width:100%;
-  min-height:210px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:12px;
-  resize:vertical;
-  font-size:12px;
-  line-height:1.7;
+ width:100%;
+ min-height:210px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:12px;
+ resize:vertical;
+ font-size:12px;
+ line-height:1.7;
 }
 .subtle{font-size:11px;color:var(--muted)}
 .last-updated{font-size:11px;color:var(--muted)}
 .filters{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:10px;
-  margin-bottom:14px;
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr 1fr;
+ gap:10px;
+ margin-bottom:14px;
 }
 .filters input,.filters select{
-  width:100%;
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:10px;
-  background:white;
-  min-width:0;
+ width:100%;
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:10px;
+ background:white;
+ min-width:0;
 }
 .event-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .event-card{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:15px;
-  min-width:0;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:15px;
+ min-width:0;
 }
 .event-top{display:flex;justify-content:space-between;gap:10px}
 .event-card h3{font-size:14px;margin:0 0 3px}
 .event-card .route{font-size:12px;color:var(--muted)}
 .event-details{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  padding:12px 0;
-  margin-top:9px;
-  border-top:1px solid var(--line);
-  font-size:11px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ padding:12px 0;
+ margin-top:9px;
+ border-top:1px solid var(--line);
+ font-size:11px;
 }
 .event-details span{color:var(--muted)}
 .event-details strong{display:block;color:var(--ink);font-size:12px}
@@ -369,14 +369,14 @@ button{cursor:pointer}
 .save-btn.saved{background:var(--green-bg);color:var(--green)}
 .saved-list{display:grid;gap:9px}
 .saved-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:12px;
-  background:var(--surface2);
-  border:1px solid var(--line);
-  border-radius:8px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:12px;
+ background:var(--surface2);
+ border:1px solid var(--line);
+ border-radius:8px;
 }
 .saved-item strong{display:block;font-size:12px}
 .saved-item span{font-size:11px;color:var(--muted)}
@@ -390,10 +390,10 @@ button{cursor:pointer}
 .steps li{margin:12px 0;padding-inline-start:5px;font-size:14px}
 .steps strong{color:var(--navy)}
 .example-box{
-  background:#f3f7fd;
-  border:1px solid #dce7f5;
-  padding:17px;
-  border-radius:10px;
+ background:#f3f7fd;
+ border:1px solid #dce7f5;
+ padding:17px;
+ border-radius:10px;
 }
 .example-box p{font-size:13px}
 .example-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
@@ -406,33 +406,33 @@ button{cursor:pointer}
 .faq-item p{font-size:13px;color:var(--muted);margin:0}
 .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .related-link{
-  display:block;
-  text-decoration:none;
-  color:var(--ink);
-  padding:15px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:white;
+ display:block;
+ text-decoration:none;
+ color:var(--ink);
+ padding:15px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:white;
 }
 .related-link:hover{border-color:var(--primary)}
 .related-link strong{display:block;color:var(--primary);font-size:13px}
 .related-link span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 .disclaimer{
-  background:#fff8eb;
-  border:1px solid #f1e2c3;
-  padding:17px;
-  border-radius:10px;
-  font-size:12px;
-  color:#755526;
-  margin:25px 0;
+ background:#fff8eb;
+ border:1px solid #f1e2c3;
+ padding:17px;
+ border-radius:10px;
+ font-size:12px;
+ color:#755526;
+ margin:25px 0;
 }
 footer{
-  margin-top:40px;
-  background:var(--navy);
-  color:#c5d1df;
-  padding:25px 20px;
-  text-align:center;
-  font-size:11px;
+ margin-top:40px;
+ background:var(--navy);
+ color:#c5d1df;
+ padding:25px 20px;
+ text-align:center;
+ font-size:11px;
 }
 footer strong{color:white;font-size:20px}
 [dir="rtl"]{font-family:Arial,Tahoma,sans-serif}
@@ -440,27 +440,27 @@ footer strong{color:white;font-size:20px}
 [dir="rtl"] .steps{padding-inline-start:23px}
 [dir="rtl"] .field label{text-align:right}
 @media(max-width:800px){
-  .tool-grid{grid-template-columns:1fr}
-  .result-panel{position:static}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .info-grid{grid-template-columns:1fr}
+ .tool-grid{grid-template-columns:1fr}
+ .result-panel{position:static}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .info-grid{grid-template-columns:1fr}
 }
 @media(max-width:580px){
-  .container{padding:0 14px}
-  .hero{padding:34px 15px 42px}
-  .topbar-inner{padding:0 15px}
-  .header-note{display:none}
-  .stats{gap:8px}
-  .stat{padding:12px}
-  .stat strong{font-size:21px}
-  .field-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .filters{grid-template-columns:1fr 1fr}
-  .filters input{grid-column:1/-1}
-  .event-list{grid-template-columns:1fr}
-  .related-grid{grid-template-columns:1fr}
-  .card,.content-card{padding:17px}
-  .example-numbers{grid-template-columns:1fr 1fr}
+ .container{padding:0 14px}
+ .hero{padding:34px 15px 42px}
+ .topbar-inner{padding:0 15px}
+ .header-note{display:none}
+ .stats{gap:8px}
+ .stat{padding:12px}
+ .stat strong{font-size:21px}
+ .field-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .filters{grid-template-columns:1fr 1fr}
+ .filters input{grid-column:1/-1}
+ .event-list{grid-template-columns:1fr}
+ .related-grid{grid-template-columns:1fr}
+ .card,.content-card{padding:17px}
+ .example-numbers{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -468,364 +468,364 @@ footer strong{color:white;font-size:20px}
 <body>
 
 <header class="topbar">
-  <div class="topbar-inner">
-    <div class="logo">Adawat<span>.</span></div>
-    <div class="header-right">
-      <span class="header-note" data-i18n="headerNote">Free browser tools for everyone</span>
-      <button class="lang-btn" id="languageToggle" type="button">العربية</button>
-    </div>
-  </div>
+ <div class="topbar-inner">
+ <div class="logo">Adawat<span>.</span></div>
+ <div class="header-right">
+ <span class="header-note" data-i18n="headerNote">Free browser tools for everyone</span>
+ <button class="lang-btn" id="languageToggle" type="button">العربية</button>
+ </div>
+ </div>
 </header>
 
 <section class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow" data-i18n="eyebrow">TRAVEL RIGHTS & PASSENGER PROTECTION</div>
-    <h1 data-i18n="heroTitle">Flight Disruption Compensation Checker</h1>
-    <p data-i18n="heroDesc">Check whether your cancelled or delayed flight may qualify for financial compensation. Estimate your potential entitlement and generate a claim letter directly in your browser.</p>
-    <div class="hero-tags">
-      <span>EU261</span>
-      <span>UK261</span>
-      <span data-i18n="tagFree">100% Free</span>
-      <span data-i18n="tagOffline">Works Offline</span>
-      <span data-i18n="tagPrivate">Private & Local</span>
-    </div>
-  </div>
+ <div class="hero-inner">
+ <div class="eyebrow" data-i18n="eyebrow">TRAVEL RIGHTS & PASSENGER PROTECTION</div>
+ <h1 data-i18n="heroTitle">Flight Disruption Compensation Checker</h1>
+ <p data-i18n="heroDesc">Check whether your cancelled or delayed flight may qualify for financial compensation. Estimate your potential entitlement and generate a claim letter directly in your browser.</p>
+ <div class="hero-tags">
+ <span>EU261</span>
+ <span>UK261</span>
+ <span data-i18n="tagFree">100% Free</span>
+ <span data-i18n="tagOffline">Works Offline</span>
+ <span data-i18n="tagPrivate">Private & Local</span>
+ </div>
+ </div>
 </section>
 
 <main class="container">
 
-  <section class="stats" aria-label="Statistics">
-    <div class="stat">
-      <strong>€250–€600</strong>
-      <span data-i18n="stat1">Potential EU261 compensation</span>
-    </div>
-    <div class="stat">
-      <strong>3+ hrs</strong>
-      <span data-i18n="stat2">Typical delay threshold</span>
-    </div>
-    <div class="stat">
-      <strong>16</strong>
-      <span data-i18n="stat3">Illustrative disruption records</span>
-    </div>
-    <div class="stat">
-      <strong>€0</strong>
-      <span data-i18n="stat4">Cost to use this calculator</span>
-    </div>
-  </section>
+ <section class="stats" aria-label="Statistics">
+ <div class="stat">
+ <strong>€250–€600</strong>
+ <span data-i18n="stat1">Potential EU261 compensation</span>
+ </div>
+ <div class="stat">
+ <strong>3+ hrs</strong>
+ <span data-i18n="stat2">Typical delay threshold</span>
+ </div>
+ <div class="stat">
+ <strong>16</strong>
+ <span data-i18n="stat3">Illustrative disruption records</span>
+ </div>
+ <div class="stat">
+ <strong>€0</strong>
+ <span data-i18n="stat4">Cost to use this calculator</span>
+ </div>
+ </section>
 
-  <div class="ad-slot">
-    <div>
-      <strong data-i18n="adLabel">ADVERTISEMENT SPACE</strong>
-      <span data-i18n="adText">Reserved advertising area — replace with your approved advertising code.</span>
-    </div>
-  </div>
+ <div class="ad-slot">
+ <div>
+ <strong data-i18n="adLabel">ADVERTISEMENT SPACE</strong>
+ <span data-i18n="adText">Reserved advertising area — replace with your approved advertising code.</span>
+ </div>
+ </div>
 
-  <!-- Main calculator -->
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <h2 data-i18n="calculatorTitle">Check Your Flight Compensation</h2>
-        <p data-i18n="calculatorDesc">Enter your flight details for an initial eligibility assessment.</p>
-      </div>
-      <span class="last-updated" id="updatedLabel">●</span>
-    </div>
+ <!-- Main calculator -->
+ <section class="section">
+ <div class="section-heading">
+ <div>
+ <h2 data-i18n="calculatorTitle">Check Your Flight Compensation</h2>
+ <p data-i18n="calculatorDesc">Enter your flight details for an initial eligibility assessment.</p>
+ </div>
+ <span class="last-updated" id="updatedLabel">●</span>
+ </div>
 
-    <div class="tool-grid">
-      <div class="card">
-        <div class="field-grid">
+ <div class="tool-grid">
+ <div class="card">
+ <div class="field-grid">
 
-          <div class="field">
-            <label data-i18n="flightNumber" for="flightNumber">Flight number</label>
-            <input id="flightNumber" placeholder="e.g. BA123" maxlength="12">
-          </div>
+ <div class="field">
+ <label data-i18n="flightNumber" for="flightNumber">Flight number</label>
+ <input id="flightNumber" placeholder="e.g. BA123" maxlength="12">
+ </div>
 
-          <div class="field">
-            <label data-i18n="airline" for="airline">Operating airline</label>
-            <input id="airline" placeholder="e.g. British Airways">
-          </div>
+ <div class="field">
+ <label data-i18n="airline" for="airline">Operating airline</label>
+ <input id="airline" placeholder="e.g. British Airways">
+ </div>
 
-          <div class="field">
-            <label data-i18n="origin" for="origin">Departure airport / country</label>
-            <input id="origin" placeholder="e.g. London Heathrow">
-          </div>
+ <div class="field">
+ <label data-i18n="origin" for="origin">Departure airport / country</label>
+ <input id="origin" placeholder="e.g. London Heathrow">
+ </div>
 
-          <div class="field">
-            <label data-i18n="destination" for="destination">Arrival airport / country</label>
-            <input id="destination" placeholder="e.g. New York JFK">
-          </div>
+ <div class="field">
+ <label data-i18n="destination" for="destination">Arrival airport / country</label>
+ <input id="destination" placeholder="e.g. New York JFK">
+ </div>
 
-          <div class="field">
-            <label data-i18n="travelDate" for="travelDate">Flight date</label>
-            <input id="travelDate" type="date">
-          </div>
+ <div class="field">
+ <label data-i18n="travelDate" for="travelDate">Flight date</label>
+ <input id="travelDate" type="date">
+ </div>
 
-          <div class="field">
-            <label data-i18n="disruption" for="disruption">What happened?</label>
-            <select id="disruption">
-              <option value="delay" data-i18n="delay">Delayed flight</option>
-              <option value="cancel" data-i18n="cancel">Cancelled flight</option>
-              <option value="denied" data-i18n="denied">Denied boarding</option>
-              <option value="missed" data-i18n="missed">Missed connection</option>
-            </select>
-          </div>
+ <div class="field">
+ <label data-i18n="disruption" for="disruption">What happened?</label>
+ <select id="disruption">
+ <option value="delay" data-i18n="delay">Delayed flight</option>
+ <option value="cancel" data-i18n="cancel">Cancelled flight</option>
+ <option value="denied" data-i18n="denied">Denied boarding</option>
+ <option value="missed" data-i18n="missed">Missed connection</option>
+ </select>
+ </div>
 
-          <div class="field">
-            <label data-i18n="delayHours" for="delayHours">Arrival delay (hours)</label>
-            <input id="delayHours" type="number" min="0" max="100" step=".5" value="0">
-            <div class="hint" data-i18n="delayHint">Use the delay at your final destination.</div>
-          </div>
+ <div class="field">
+ <label data-i18n="delayHours" for="delayHours">Arrival delay (hours)</label>
+ <input id="delayHours" type="number" min="0" max="100" step=".5" value="0">
+ <div class="hint" data-i18n="delayHint">Use the delay at your final destination.</div>
+ </div>
 
-          <div class="field">
-            <label data-i18n="notice" for="notice">Cancellation notice</label>
-            <select id="notice">
-              <option value="unknown" data-i18n="noticeUnknown">Not sure / Unknown</option>
-              <option value="under14" data-i18n="noticeUnder">Less than 14 days</option>
-              <option value="over14" data-i18n="noticeOver">14 days or more</option>
-            </select>
-          </div>
+ <div class="field">
+ <label data-i18n="notice" for="notice">Cancellation notice</label>
+ <select id="notice">
+ <option value="unknown" data-i18n="noticeUnknown">Not sure / Unknown</option>
+ <option value="under14" data-i18n="noticeUnder">Less than 14 days</option>
+ <option value="over14" data-i18n="noticeOver">14 days or more</option>
+ </select>
+ </div>
 
-          <div class="field">
-            <label data-i18n="distance" for="distance">Flight distance</label>
-            <select id="distance">
-              <option value="short" data-i18n="shortDistance">Up to 1,500 km</option>
-              <option value="medium" data-i18n="mediumDistance">1,501–3,500 km</option>
-              <option value="long" data-i18n="longDistance">Over 3,500 km</option>
-            </select>
-          </div>
+ <div class="field">
+ <label data-i18n="distance" for="distance">Flight distance</label>
+ <select id="distance">
+ <option value="short" data-i18n="shortDistance">Up to 1,500 km</option>
+ <option value="medium" data-i18n="mediumDistance">1,501–3,500 km</option>
+ <option value="long" data-i18n="longDistance">Over 3,500 km</option>
+ </select>
+ </div>
 
-          <div class="field">
-            <label data-i18n="jurisdiction" for="jurisdiction">Applicable passenger rules</label>
-            <select id="jurisdiction">
-              <option value="eu">EU261 / EEA</option>
-              <option value="uk">UK261</option>
-              <option value="other" data-i18n="otherRules">Other / Not sure</option>
-            </select>
-          </div>
+ <div class="field">
+ <label data-i18n="jurisdiction" for="jurisdiction">Applicable passenger rules</label>
+ <select id="jurisdiction">
+ <option value="eu">EU261 / EEA</option>
+ <option value="uk">UK261</option>
+ <option value="other" data-i18n="otherRules">Other / Not sure</option>
+ </select>
+ </div>
 
-          <div class="field full">
-            <label data-i18n="cause" for="cause">Reason given by the airline</label>
-            <select id="cause">
-              <option value="unknown" data-i18n="causeUnknown">Unknown / No explanation</option>
-              <option value="technical" data-i18n="causeTechnical">Technical or operational problems</option>
-              <option value="weather" data-i18n="causeWeather">Severe weather</option>
-              <option value="airspace" data-i18n="causeAirspace">War / Airspace closure / Security</option>
-              <option value="strike" data-i18n="causeStrike">Strike or industrial action</option>
-              <option value="staff" data-i18n="causeStaff">Airline staff shortage</option>
-              <option value="other" data-i18n="causeOther">Other reason</option>
-            </select>
-          </div>
+ <div class="field full">
+ <label data-i18n="cause" for="cause">Reason given by the airline</label>
+ <select id="cause">
+ <option value="unknown" data-i18n="causeUnknown">Unknown / No explanation</option>
+ <option value="technical" data-i18n="causeTechnical">Technical or operational problems</option>
+ <option value="weather" data-i18n="causeWeather">Severe weather</option>
+ <option value="airspace" data-i18n="causeAirspace">War / Airspace closure / Security</option>
+ <option value="strike" data-i18n="causeStrike">Strike or industrial action</option>
+ <option value="staff" data-i18n="causeStaff">Airline staff shortage</option>
+ <option value="other" data-i18n="causeOther">Other reason</option>
+ </select>
+ </div>
 
-          <div class="field full">
-            <label data-i18n="extra" for="extra">Additional details (optional)</label>
-            <textarea id="extra" placeholder="Describe what happened, alternative flight offered, expenses, etc."></textarea>
-          </div>
-        </div>
+ <div class="field full">
+ <label data-i18n="extra" for="extra">Additional details (optional)</label>
+ <textarea id="extra" placeholder="Describe what happened, alternative flight offered, expenses, etc."></textarea>
+ </div>
+ </div>
 
-        <div class="button-row">
-          <button class="primary-btn" id="checkBtn" type="button" data-i18n="checkBtn">Check My Eligibility</button>
-          <button class="secondary-btn" id="resetBtn" type="button" data-i18n="clearBtn">Clear Form</button>
-        </div>
-        <p class="subtle" data-i18n="privacyNote">Your entries stay in this browser. No personal information is sent to a server.</p>
-      </div>
+ <div class="button-row">
+ <button class="primary-btn" id="checkBtn" type="button" data-i18n="checkBtn">Check My Eligibility</button>
+ <button class="secondary-btn" id="resetBtn" type="button" data-i18n="clearBtn">Clear Form</button>
+ </div>
+ <p class="subtle" data-i18n="privacyNote">Your entries stay in this browser. No personal information is sent to a server.</p>
+ </div>
 
-      <div class="card result-panel">
-        <div class="result-placeholder" id="placeholder">
-          <div class="symbol">✈</div>
-          <h3 data-i18n="waitingTitle">Your result will appear here</h3>
-          <p data-i18n="waitingDesc">Complete the flight details and select Check My Eligibility to see your estimated compensation.</p>
-        </div>
+ <div class="card result-panel">
+ <div class="result-placeholder" id="placeholder">
+ <div class="symbol">✈</div>
+ <h3 data-i18n="waitingTitle">Your result will appear here</h3>
+ <p data-i18n="waitingDesc">Complete the flight details and select Check My Eligibility to see your estimated compensation.</p>
+ </div>
 
-        <div class="result-content" id="resultContent">
-          <div id="resultStatus" class="result-status status-possible"></div>
-          <div class="amount" id="resultAmount">€0</div>
-          <div class="amount-caption" data-i18n="estimatedAmount">Indicative compensation per passenger</div>
+ <div class="result-content" id="resultContent">
+ <div id="resultStatus" class="result-status status-possible"></div>
+ <div class="amount" id="resultAmount">€0</div>
+ <div class="amount-caption" data-i18n="estimatedAmount">Indicative compensation per passenger</div>
 
-          <div class="result-explanation">
-            <strong data-i18n="assessmentTitle">Assessment</strong>
-            <p id="resultExplanation"></p>
-            <ul id="resultReasons"></ul>
-          </div>
+ <div class="result-explanation">
+ <strong data-i18n="assessmentTitle">Assessment</strong>
+ <p id="resultExplanation"></p>
+ <ul id="resultReasons"></ul>
+ </div>
 
-          <div class="legal-note" data-i18n="resultWarning">
-            This is a preliminary estimate, not a legal decision or guarantee of payment.
-          </div>
+ <div class="legal-note" data-i18n="resultWarning">
+ This is a preliminary estimate, not a legal decision or guarantee of payment.
+ </div>
 
-          <div class="claim-area">
-            <h3 data-i18n="letterTitle">Your Claim Letter</h3>
-            <textarea id="claimLetter" readonly></textarea>
-            <div class="button-row">
-              <button class="primary-btn" id="copyLetter" type="button" data-i18n="copyBtn">Copy Claim Letter</button>
-              <button class="secondary-btn" id="downloadLetter" type="button" data-i18n="downloadBtn">Download TXT</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+ <div class="claim-area">
+ <h3 data-i18n="letterTitle">Your Claim Letter</h3>
+ <textarea id="claimLetter" readonly></textarea>
+ <div class="button-row">
+ <button class="primary-btn" id="copyLetter" type="button" data-i18n="copyBtn">Copy Claim Letter</button>
+ <button class="secondary-btn" id="downloadLetter" type="button" data-i18n="downloadBtn">Download TXT</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-  <!-- Demonstration disruption database -->
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <h2 data-i18n="databaseTitle">Flight Disruption Monitor</h2>
-        <p data-i18n="databaseDesc">Explore illustrative flight disruption records and save relevant examples.</p>
-      </div>
-      <span class="last-updated" data-i18n="demoBadge">DEMO DATA</span>
-    </div>
+ <!-- Demonstration disruption database -->
+ <section class="section">
+ <div class="section-heading">
+ <div>
+ <h2 data-i18n="databaseTitle">Flight Disruption Monitor</h2>
+ <p data-i18n="databaseDesc">Explore illustrative flight disruption records and save relevant examples.</p>
+ </div>
+ <span class="last-updated" data-i18n="demoBadge">DEMO DATA</span>
+ </div>
 
-    <div class="card">
-      <div class="filters">
-        <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search airline, airport, flight or cause...">
-        <select id="statusFilter">
-          <option value="all" data-i18n="allStatuses">All statuses</option>
-          <option value="cancelled" data-i18n="filterCancelled">Cancelled</option>
-          <option value="delayed" data-i18n="filterDelayed">Delayed</option>
-          <option value="diverted" data-i18n="filterDiverted">Diverted</option>
-        </select>
-        <select id="causeFilter">
-          <option value="all" data-i18n="allCauses">All causes</option>
-          <option value="weather" data-i18n="causeWeather">Severe weather</option>
-          <option value="airspace" data-i18n="filterAirspace">Airspace / Security</option>
-          <option value="technical" data-i18n="filterTechnical">Technical</option>
-          <option value="operational" data-i18n="filterOperational">Operational</option>
-        </select>
-        <select id="sortFilter">
-          <option value="date" data-i18n="sortDate">Sort by date</option>
-          <option value="airline" data-i18n="sortAirline">Sort by airline</option>
-          <option value="delay" data-i18n="sortDelay">Sort by delay</option>
-        </select>
-      </div>
+ <div class="card">
+ <div class="filters">
+ <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search airline, airport, flight or cause...">
+ <select id="statusFilter">
+ <option value="all" data-i18n="allStatuses">All statuses</option>
+ <option value="cancelled" data-i18n="filterCancelled">Cancelled</option>
+ <option value="delayed" data-i18n="filterDelayed">Delayed</option>
+ <option value="diverted" data-i18n="filterDiverted">Diverted</option>
+ </select>
+ <select id="causeFilter">
+ <option value="all" data-i18n="allCauses">All causes</option>
+ <option value="weather" data-i18n="causeWeather">Severe weather</option>
+ <option value="airspace" data-i18n="filterAirspace">Airspace / Security</option>
+ <option value="technical" data-i18n="filterTechnical">Technical</option>
+ <option value="operational" data-i18n="filterOperational">Operational</option>
+ </select>
+ <select id="sortFilter">
+ <option value="date" data-i18n="sortDate">Sort by date</option>
+ <option value="airline" data-i18n="sortAirline">Sort by airline</option>
+ <option value="delay" data-i18n="sortDelay">Sort by delay</option>
+ </select>
+ </div>
 
-      <div class="event-list" id="eventList"></div>
-      <div class="empty-state" id="noResults" hidden data-i18n="noResults">No matching records found.</div>
-      <div class="subtle" style="margin-top:14px" data-i18n="databaseWarning">These records are embedded examples for demonstration only. They are not live flight tracking or verified current incidents.</div>
-    </div>
-  </section>
+ <div class="event-list" id="eventList"></div>
+ <div class="empty-state" id="noResults" hidden data-i18n="noResults">No matching records found.</div>
+ <div class="subtle" style="margin-top:14px" data-i18n="databaseWarning">These records are embedded examples for demonstration only. They are not live flight tracking or verified current incidents.</div>
+ </div>
+ </section>
 
-  <!-- Saved list -->
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <h2 data-i18n="savedTitle">Your Saved Records</h2>
-        <p data-i18n="savedDesc">Records you save remain available in this browser.</p>
-      </div>
-      <button class="danger-btn" id="clearSaved" type="button" data-i18n="clearSaved">Clear Saved List</button>
-    </div>
-    <div class="card">
-      <div class="saved-list" id="savedList"></div>
-      <div class="empty-state" id="savedEmpty" data-i18n="savedEmpty">You have not saved any records yet.</div>
-    </div>
-  </section>
+ <!-- Saved list -->
+ <section class="section">
+ <div class="section-heading">
+ <div>
+ <h2 data-i18n="savedTitle">Your Saved Records</h2>
+ <p data-i18n="savedDesc">Records you save remain available in this browser.</p>
+ </div>
+ <button class="danger-btn" id="clearSaved" type="button" data-i18n="clearSaved">Clear Saved List</button>
+ </div>
+ <div class="card">
+ <div class="saved-list" id="savedList"></div>
+ <div class="empty-state" id="savedEmpty" data-i18n="savedEmpty">You have not saved any records yet.</div>
+ </div>
+ </section>
 
-  <div class="disclaimer">
-    <strong data-i18n="disclaimerTitle">Important legal and accuracy notice</strong>
-    <p data-i18n="disclaimerText">This calculator is an educational tool and does not provide legal advice. It does not connect to airline systems, retrieve live flight information or verify actual airspace closures. Extraordinary circumstances, including certain armed conflicts and airspace restrictions, can exempt airlines from fixed compensation under EU261 or UK261, while other passenger rights may remain. Always verify the facts and applicable law with the airline or relevant national enforcement body.</p>
-  </div>
+ <div class="disclaimer">
+ <strong data-i18n="disclaimerTitle">Important legal and accuracy notice</strong>
+ <p data-i18n="disclaimerText">This calculator is an educational tool and does not provide legal advice. It does not connect to airline systems, retrieve live flight information or verify actual airspace closures. Extraordinary circumstances, including certain armed conflicts and airspace restrictions, can exempt airlines from fixed compensation under EU261 or UK261, while other passenger rights may remain. Always verify the facts and applicable law with the airline or relevant national enforcement body.</p>
+ </div>
 
-  <!-- CONTENT SECTION 1 -->
-  <section class="section">
-    <div class="section-heading">
-      <h2 data-i18n="howTitle">How to Use This Tool</h2>
-    </div>
-    <div class="content-card">
-      <ol class="steps">
-        <li><strong data-i18n="step1Title">Enter your flight information.</strong> <span data-i18n="step1Text">Provide your flight number, airline, departure and destination airports, and travel date.</span></li>
-        <li><strong data-i18n="step2Title">Describe the disruption.</strong> <span data-i18n="step2Text">Select whether the flight was delayed, cancelled, diverted or involved denied boarding. Enter your arrival delay where relevant.</span></li>
-        <li><strong data-i18n="step3Title">Choose the applicable rules.</strong> <span data-i18n="step3Text">Select EU261, UK261 or other rules, indicate the flight distance and identify the reason provided by the airline.</span></li>
-        <li><strong data-i18n="step4Title">Review your assessment.</strong> <span data-i18n="step4Text">The calculator estimates a possible compensation amount and explains important eligibility factors and exceptions.</span></li>
-        <li><strong data-i18n="step5Title">Generate your claim letter.</strong> <span data-i18n="step5Text">Copy or download the generated letter, complete any missing personal details and send it to the airline with supporting documents.</span></li>
-      </ol>
-    </div>
-  </section>
+ <!-- CONTENT SECTION 1 -->
+ <section class="section">
+ <div class="section-heading">
+ <h2 data-i18n="howTitle">How to Use This Tool</h2>
+ </div>
+ <div class="content-card">
+ <ol class="steps">
+ <li><strong data-i18n="step1Title">Enter your flight information.</strong> <span data-i18n="step1Text">Provide your flight number, airline, departure and destination airports, and travel date.</span></li>
+ <li><strong data-i18n="step2Title">Describe the disruption.</strong> <span data-i18n="step2Text">Select whether the flight was delayed, cancelled, diverted or involved denied boarding. Enter your arrival delay where relevant.</span></li>
+ <li><strong data-i18n="step3Title">Choose the applicable rules.</strong> <span data-i18n="step3Text">Select EU261, UK261 or other rules, indicate the flight distance and identify the reason provided by the airline.</span></li>
+ <li><strong data-i18n="step4Title">Review your assessment.</strong> <span data-i18n="step4Text">The calculator estimates a possible compensation amount and explains important eligibility factors and exceptions.</span></li>
+ <li><strong data-i18n="step5Title">Generate your claim letter.</strong> <span data-i18n="step5Text">Copy or download the generated letter, complete any missing personal details and send it to the airline with supporting documents.</span></li>
+ </ol>
+ </div>
+ </section>
 
-  <!-- CONTENT SECTION 2 -->
-  <section class="section">
-    <div class="section-heading">
-      <h2 data-i18n="exampleTitle">Real Example: A Delayed European Flight</h2>
-    </div>
-    <div class="content-card">
-      <div class="example-box">
-        <strong data-i18n="exampleIntro">Illustrative passenger scenario</strong>
-        <p data-i18n="exampleDesc">A passenger travels from Paris to Rome on a flight covered by EU261. The aircraft reaches the final destination 4 hours and 15 minutes later than scheduled. The airline identifies an ordinary operational problem, and no extraordinary circumstances are established.</p>
-        <div class="example-numbers">
-          <div><strong>4h 15m</strong><span data-i18n="exampleDelay">Arrival delay</span></div>
-          <div><strong>1,100 km</strong><span data-i18n="exampleDistance">Approximate distance</span></div>
-          <div><strong>€250</strong><span data-i18n="exampleAmount">Potential compensation</span></div>
-        </div>
-        <p data-i18n="exampleConclusion">Under the usual EU261 conditions, a passenger on an eligible flight of up to 1,500 km arriving at least three hours late may qualify for €250. The final decision depends on the actual cause, evidence and legal conditions.</p>
-      </div>
-    </div>
-  </section>
+ <!-- CONTENT SECTION 2 -->
+ <section class="section">
+ <div class="section-heading">
+ <h2 data-i18n="exampleTitle">Real Example: A Delayed European Flight</h2>
+ </div>
+ <div class="content-card">
+ <div class="example-box">
+ <strong data-i18n="exampleIntro">Illustrative passenger scenario</strong>
+ <p data-i18n="exampleDesc">A passenger travels from Paris to Rome on a flight covered by EU261. The aircraft reaches the final destination 4 hours and 15 minutes later than scheduled. The airline identifies an ordinary operational problem, and no extraordinary circumstances are established.</p>
+ <div class="example-numbers">
+ <div><strong>4h 15m</strong><span data-i18n="exampleDelay">Arrival delay</span></div>
+ <div><strong>1,100 km</strong><span data-i18n="exampleDistance">Approximate distance</span></div>
+ <div><strong>€250</strong><span data-i18n="exampleAmount">Potential compensation</span></div>
+ </div>
+ <p data-i18n="exampleConclusion">Under the usual EU261 conditions, a passenger on an eligible flight of up to 1,500 km arriving at least three hours late may qualify for €250. The final decision depends on the actual cause, evidence and legal conditions.</p>
+ </div>
+ </div>
+ </section>
 
-  <!-- CONTENT SECTION 3 -->
-  <section class="section">
-    <div class="section-heading">
-      <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
-    </div>
-    <div class="content-card">
-      <div class="faq-item">
-        <h3 data-i18n="faq1q">1. Can I receive compensation if my flight was cancelled because of war or airspace closure?</h3>
-        <p data-i18n="faq1a">Under EU261, extraordinary circumstances such as genuine airspace closures caused by armed conflict may exempt airlines from fixed compensation. However, passengers may retain rights to reimbursement, rerouting, care and assistance depending on the applicable rules.</p>
-      </div>
-      <div class="faq-item">
-        <h3 data-i18n="faq2q">2. How much flight compensation can I receive?</h3>
-        <p data-i18n="faq2a">EU261 compensation is generally €250, €400 or €600 depending on flight distance and eligibility. Other jurisdictions have different compensation rules.</p>
-      </div>
-      <div class="faq-item">
-        <h3 data-i18n="faq3q">3. Can I claim compensation for a delayed flight?</h3>
-        <p data-i18n="faq3a">Under EU261, passengers may qualify for fixed compensation when they arrive at their final destination at least three hours late, subject to applicable conditions and exceptions.</p>
-      </div>
-      <div class="faq-item">
-        <h3 data-i18n="faq4q">4. Do I need a lawyer to submit a flight compensation claim?</h3>
-        <p data-i18n="faq4a">Usually, passengers can submit an initial claim directly to the airline without hiring a lawyer. Keep your booking confirmation, boarding pass and evidence of the disruption.</p>
-      </div>
-      <div class="faq-item">
-        <h3 data-i18n="faq5q">5. Is this calculator a guarantee that my claim will be approved?</h3>
-        <p data-i18n="faq5a">No. This tool provides an initial indicative assessment. Actual eligibility depends on the route, operating airline, notice period, cause of disruption, evidence and applicable law.</p>
-      </div>
-    </div>
-  </section>
+ <!-- CONTENT SECTION 3 -->
+ <section class="section">
+ <div class="section-heading">
+ <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+ </div>
+ <div class="content-card">
+ <div class="faq-item">
+ <h3 data-i18n="faq1q">1. Can I receive compensation if my flight was cancelled because of war or airspace closure?</h3>
+ <p data-i18n="faq1a">Under EU261, extraordinary circumstances such as genuine airspace closures caused by armed conflict may exempt airlines from fixed compensation. However, passengers may retain rights to reimbursement, rerouting, care and assistance depending on the applicable rules.</p>
+ </div>
+ <div class="faq-item">
+ <h3 data-i18n="faq2q">2. How much flight compensation can I receive?</h3>
+ <p data-i18n="faq2a">EU261 compensation is generally €250, €400 or €600 depending on flight distance and eligibility. Other jurisdictions have different compensation rules.</p>
+ </div>
+ <div class="faq-item">
+ <h3 data-i18n="faq3q">3. Can I claim compensation for a delayed flight?</h3>
+ <p data-i18n="faq3a">Under EU261, passengers may qualify for fixed compensation when they arrive at their final destination at least three hours late, subject to applicable conditions and exceptions.</p>
+ </div>
+ <div class="faq-item">
+ <h3 data-i18n="faq4q">4. Do I need a lawyer to submit a flight compensation claim?</h3>
+ <p data-i18n="faq4a">Usually, passengers can submit an initial claim directly to the airline without hiring a lawyer. Keep your booking confirmation, boarding pass and evidence of the disruption.</p>
+ </div>
+ <div class="faq-item">
+ <h3 data-i18n="faq5q">5. Is this calculator a guarantee that my claim will be approved?</h3>
+ <p data-i18n="faq5a">No. This tool provides an initial indicative assessment. Actual eligibility depends on the route, operating airline, notice period, cause of disruption, evidence and applicable law.</p>
+ </div>
+ </div>
+ </section>
 
-  <!-- CONTENT SECTION 4 -->
-  <section class="section">
-    <div class="section-heading">
-      <h2 data-i18n="relatedTitle">Related Tools</h2>
-    </div>
-    <div class="content-card">
-      <div class="related-grid">
-        <a class="related-link" href="gold-currency-monitor.html">
-          <strong data-i18n="related1">Travel Cost Calculator</strong>
-          <span data-i18n="related1d">Estimate travel expenses and compare trip budgets.</span>
-        </a>
-        <a class="related-link" href="service-status.html">
-          <strong data-i18n="related2">Emergency Travel Planner</strong>
-          <span data-i18n="related2d">Organize alternative travel plans during unexpected disruptions.</span>
-        </a>
-        <a class="related-link" href="privacy-kit.html">
-          <strong data-i18n="related3">Digital Privacy & Security Guide</strong>
-          <span data-i18n="related3d">Explore practical privacy and digital safety resources.</span>
-        </a>
-        <a class="related-link" href="customs-guide.html">
-          <strong data-i18n="related4">Customs Restrictions Checker</strong>
-          <span data-i18n="related4d">Understand restricted and prohibited goods when travelling across borders.</span>
-        </a>
-      </div>
-    </div>
-  </section>
+ <!-- CONTENT SECTION 4 -->
+ <section class="section">
+ <div class="section-heading">
+ <h2 data-i18n="relatedTitle">Related Tools</h2>
+ </div>
+ <div class="content-card">
+ <div class="related-grid">
+ <a class="related-link" href="gold-currency-monitor.html">
+ <strong data-i18n="related1">Travel Cost Calculator</strong>
+ <span data-i18n="related1d">Estimate travel expenses and compare trip budgets.</span>
+ </a>
+ <a class="related-link" href="service-status.html">
+ <strong data-i18n="related2">Emergency Travel Planner</strong>
+ <span data-i18n="related2d">Organize alternative travel plans during unexpected disruptions.</span>
+ </a>
+ <a class="related-link" href="privacy-kit.html">
+ <strong data-i18n="related3">Digital Privacy & Security Guide</strong>
+ <span data-i18n="related3d">Explore practical privacy and digital safety resources.</span>
+ </a>
+ <a class="related-link" href="customs-guide.html">
+ <strong data-i18n="related4">Customs Restrictions Checker</strong>
+ <span data-i18n="related4d">Understand restricted and prohibited goods when travelling across borders.</span>
+ </a>
+ </div>
+ </div>
+ </section>
 
 </main>
 
 <footer>
-  <strong>Adawat.</strong>
-  <p data-i18n="footerText">Free browser-based tools. Useful information, practical calculations and privacy-friendly experiences.</p>
-  <span>© 2026 Adawat</span>
+ <strong>Adawat.</strong>
+ <p data-i18n="footerText">Free browser-based tools. Useful information, practical calculations and privacy-friendly experiences.</p>
+ <span>© 2026 Adawat</span>
 </footer>
 
 <script>
 "use strict";
 
 /* -------------------------------------------------------
-   INTERNATIONALIZATION
+ INTERNATIONALIZATION
 ------------------------------------------------------- */
 
 const translations = {
@@ -1008,29 +1008,29 @@ let currentLang="en";
 const t=(key)=>translations[currentLang][key] || translations.en[key] || key;
 
 function translatePage(){
-  document.documentElement.lang=currentLang;
-  document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.dataset.i18n;
-    if(t(key)) el.textContent=t(key);
-  });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-    el.placeholder=t(el.dataset.i18nPlaceholder);
-  });
-  document.getElementById("languageToggle").textContent=currentLang==="en"?"العربية":"English";
-  renderEvents();
-  renderSaved();
-  updateTimestamp();
-  if(lastAssessment) generateAssessment(lastAssessment,true);
+ document.documentElement.lang=currentLang;
+ document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+ const key=el.dataset.i18n;
+ if(t(key)) el.textContent=t(key);
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+ el.placeholder=t(el.dataset.i18nPlaceholder);
+ });
+ document.getElementById("languageToggle").textContent=currentLang==="en"?"العربية":"English";
+ renderEvents();
+ renderSaved();
+ updateTimestamp();
+ if(lastAssessment) generateAssessment(lastAssessment,true);
 }
 
 document.getElementById("languageToggle").addEventListener("click",()=>{
-  currentLang=currentLang==="en"?"ar":"en";
-  translatePage();
+ currentLang=currentLang==="en"?"ar":"en";
+ translatePage();
 });
 
 /* -------------------------------------------------------
-   DEMO DATA
+ DEMO DATA
 ------------------------------------------------------- */
 
 const events=[
@@ -1056,423 +1056,423 @@ let lastAssessment=null;
 let savedIds=[];
 
 try{
-  savedIds=JSON.parse(localStorage.getItem("adawat_flight_saved")||"[]");
-  if(!Array.isArray(savedIds))savedIds=[];
+ savedIds=JSON.parse(localStorage.getItem("adawat_flight_saved")||"[]");
+ if(!Array.isArray(savedIds))savedIds=[];
 }catch(e){savedIds=[]}
 
 /* -------------------------------------------------------
-   UTILITIES
+ UTILITIES
 ------------------------------------------------------- */
 
 function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
+ return String(value??"").replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
 
 function updateTimestamp(){
-  const now=new Date();
-  document.getElementById("updatedLabel").textContent=
-    t("updated")+now.toLocaleString(currentLang==="ar"?"ar-EG":"en-GB");
+ const now=new Date();
+ document.getElementById("updatedLabel").textContent=
+ t("updated")+now.toLocaleString(currentLang==="ar"?"ar-EG":"en-GB");
 }
 
 function statusText(status){
-  return t(status==="cancelled"?"statusCancelled":status==="delayed"?"statusDelayed":"statusDiverted");
+ return t(status==="cancelled"?"statusCancelled":status==="delayed"?"statusDelayed":"statusDiverted");
 }
 
 function causeText(cause){
-  return t(cause==="weather"?"causeLabelWeather":
-    cause==="airspace"?"causeLabelAirspace":
-    cause==="technical"?"causeLabelTechnical":"causeLabelOperational");
+ return t(cause==="weather"?"causeLabelWeather":
+ cause==="airspace"?"causeLabelAirspace":
+ cause==="technical"?"causeLabelTechnical":"causeLabelOperational");
 }
 
 /* -------------------------------------------------------
-   COMPENSATION ASSESSMENT
+ COMPENSATION ASSESSMENT
 ------------------------------------------------------- */
 
 function calculateCompensation(data){
-  const result={
-    amount:0,
-    status:"possible",
-    reasons:[],
-    explanation:"",
-    estimateAvailable:true
-  };
+ const result={
+ amount:0,
+ status:"possible",
+ reasons:[],
+ explanation:"",
+ estimateAvailable:true
+ };
 
-  const eu=data.jurisdiction==="eu"||data.jurisdiction==="uk";
-  const isCancel=data.disruption==="cancel";
-  const isDelay=data.disruption==="delay"||data.disruption==="missed";
-  const isAirspace=data.cause==="airspace";
-  const isWeather=data.cause==="weather";
-  const isTechnical=data.cause==="technical";
-  const isOperational=data.cause==="staff"||data.cause==="strike"||data.cause==="other";
-  const noticeOver=data.notice==="over14";
-  const shortNotice=data.notice==="under14";
+ const eu=data.jurisdiction==="eu"||data.jurisdiction==="uk";
+ const isCancel=data.disruption==="cancel";
+ const isDelay=data.disruption==="delay"||data.disruption==="missed";
+ const isAirspace=data.cause==="airspace";
+ const isWeather=data.cause==="weather";
+ const isTechnical=data.cause==="technical";
+ const isOperational=data.cause==="staff"||data.cause==="strike"||data.cause==="other";
+ const noticeOver=data.notice==="over14";
+ const shortNotice=data.notice==="under14";
 
-  if(!eu){
-    result.status="possible";
-    result.estimateAvailable=false;
-    result.explanation=t("unknownCompensation");
-    result.reasons.push(t("reasonRules"));
-    return result;
-  }
+ if(!eu){
+ result.status="possible";
+ result.estimateAvailable=false;
+ result.explanation=t("unknownCompensation");
+ result.reasons.push(t("reasonRules"));
+ return result;
+ }
 
-  const currency=data.jurisdiction==="uk"?"£":"€";
+ const currency=data.jurisdiction==="uk"?"£":"€";
 
-  let amount=0;
-  if(data.distance==="short") amount=250;
-  if(data.distance==="medium") amount=400;
-  if(data.distance==="long") amount=600;
+ let amount=0;
+ if(data.distance==="short") amount=250;
+ if(data.distance==="medium") amount=400;
+ if(data.distance==="long") amount=600;
 
-  if(isCancel){
-    if(noticeOver){
-      result.status="unlikely";
-      result.reasons.push(t("reasonNotice"));
-    }else if(!shortNotice){
-      result.status="possible";
-      result.reasons.push(t("reasonNotice"));
-    }else{
-      result.reasons.push(t("reasonNoticeShort"));
-    }
-    result.reasons.push(t("reasonCancel"));
-  }else if(isDelay){
-    if(data.delay<3){
-      result.status="unlikely";
-      result.reasons.push(t("reasonNoDelay"));
-    }else{
-      result.reasons.push(t("reasonDelay"));
-    }
-  }else if(data.disruption==="denied"){
-    result.reasons.push(t("reasonOther"));
-  }
+ if(isCancel){
+ if(noticeOver){
+ result.status="unlikely";
+ result.reasons.push(t("reasonNotice"));
+ }else if(!shortNotice){
+ result.status="possible";
+ result.reasons.push(t("reasonNotice"));
+ }else{
+ result.reasons.push(t("reasonNoticeShort"));
+ }
+ result.reasons.push(t("reasonCancel"));
+ }else if(isDelay){
+ if(data.delay<3){
+ result.status="unlikely";
+ result.reasons.push(t("reasonNoDelay"));
+ }else{
+ result.reasons.push(t("reasonDelay"));
+ }
+ }else if(data.disruption==="denied"){
+ result.reasons.push(t("reasonOther"));
+ }
 
-  if(isAirspace){
-    result.status="possible";
-    result.amount=0;
-    result.reasons.unshift(t("reasonAirspace"));
-    result.reasons.push(t("reasonExtraordinary"));
-  }else if(isWeather){
-    result.status="possible";
-    result.amount=0;
-    result.reasons.unshift(t("reasonWeather"));
-  }else if(isTechnical||isOperational){
-    result.reasons.push(t(isTechnical?"reasonTechnical":"reasonOther"));
-  }
+ if(isAirspace){
+ result.status="possible";
+ result.amount=0;
+ result.reasons.unshift(t("reasonAirspace"));
+ result.reasons.push(t("reasonExtraordinary"));
+ }else if(isWeather){
+ result.status="possible";
+ result.amount=0;
+ result.reasons.unshift(t("reasonWeather"));
+ }else if(isTechnical||isOperational){
+ result.reasons.push(t(isTechnical?"reasonTechnical":"reasonOther"));
+ }
 
-  if(data.cause==="staff"){
-    result.reasons.push(t("reasonOther"));
-  }
+ if(data.cause==="staff"){
+ result.reasons.push(t("reasonOther"));
+ }
 
-  if(result.status==="unlikely"){
-    result.amount=0;
-  }else if(!isAirspace&&!isWeather){
-    if(isDelay&&data.delay>=3){
-      result.amount=amount;
-      result.status="likely";
-    }else if(isCancel&&shortNotice){
-      result.amount=amount;
-      result.status="possible";
-    }else if(data.disruption==="denied"){
-      result.amount=amount;
-      result.status="possible";
-    }
-  }
+ if(result.status==="unlikely"){
+ result.amount=0;
+ }else if(!isAirspace&&!isWeather){
+ if(isDelay&&data.delay>=3){
+ result.amount=amount;
+ result.status="likely";
+ }else if(isCancel&&shortNotice){
+ result.amount=amount;
+ result.status="possible";
+ }else if(data.disruption==="denied"){
+ result.amount=amount;
+ result.status="possible";
+ }
+ }
 
-  if(isAirspace||isWeather){
-    result.amount=0;
-    result.status="possible";
-  }
+ if(isAirspace||isWeather){
+ result.amount=0;
+ result.status="possible";
+ }
 
-  if(data.disruption==="missed"){
-    result.status="possible";
-    result.reasons.push(t("reasonOther"));
-  }
+ if(data.disruption==="missed"){
+ result.status="possible";
+ result.reasons.push(t("reasonOther"));
+ }
 
-  result.currency=currency;
-  result.amountText=result.amount>0?currency+result.amount:t("noCompensation");
-  result.explanation=result.amount>0?
-    t("likely"):
-    (result.status==="unlikely"?t("unlikely"):t("unknownCompensation"));
+ result.currency=currency;
+ result.amountText=result.amount>0?currency+result.amount:t("noCompensation");
+ result.explanation=result.amount>0?
+ t("likely"):
+ (result.status==="unlikely"?t("unlikely"):t("unknownCompensation"));
 
-  result.reasons.push(t("reasonDistance"));
+ result.reasons.push(t("reasonDistance"));
 
-  return result;
+ return result;
 }
 
 function collectForm(){
-  return {
-    flight:document.getElementById("flightNumber").value.trim(),
-    airline:document.getElementById("airline").value.trim(),
-    origin:document.getElementById("origin").value.trim(),
-    destination:document.getElementById("destination").value.trim(),
-    date:document.getElementById("travelDate").value,
-    disruption:document.getElementById("disruption").value,
-    delay:Number(document.getElementById("delayHours").value),
-    notice:document.getElementById("notice").value,
-    distance:document.getElementById("distance").value,
-    jurisdiction:document.getElementById("jurisdiction").value,
-    cause:document.getElementById("cause").value,
-    extra:document.getElementById("extra").value.trim()
-  };
+ return {
+ flight:document.getElementById("flightNumber").value.trim(),
+ airline:document.getElementById("airline").value.trim(),
+ origin:document.getElementById("origin").value.trim(),
+ destination:document.getElementById("destination").value.trim(),
+ date:document.getElementById("travelDate").value,
+ disruption:document.getElementById("disruption").value,
+ delay:Number(document.getElementById("delayHours").value),
+ notice:document.getElementById("notice").value,
+ distance:document.getElementById("distance").value,
+ jurisdiction:document.getElementById("jurisdiction").value,
+ cause:document.getElementById("cause").value,
+ extra:document.getElementById("extra").value.trim()
+ };
 }
 
 function createClaimLetter(data,result){
-  const eventText=t(data.disruption==="delay"?"statusDelayed":
-    data.disruption==="cancel"?"statusCancelled":
-    data.disruption==="denied"?"denied":"statusDiverted");
+ const eventText=t(data.disruption==="delay"?"statusDelayed":
+ data.disruption==="cancel"?"statusCancelled":
+ data.disruption==="denied"?"denied":"statusDiverted");
 
-  const causeNames={
-    unknown:t("causeUnknown"),
-    technical:t("causeTechnical"),
-    weather:t("causeWeather"),
-    airspace:t("causeAirspace"),
-    strike:t("causeStrike"),
-    staff:t("causeStaff"),
-    other:t("causeOther")
-  };
+ const causeNames={
+ unknown:t("causeUnknown"),
+ technical:t("causeTechnical"),
+ weather:t("causeWeather"),
+ airspace:t("causeAirspace"),
+ strike:t("causeStrike"),
+ staff:t("causeStaff"),
+ other:t("causeOther")
+ };
 
-  return [
-    t("letterIntro"),
-    "",
-    t("letterGreeting"),
-    "",
-    t("letterBody"),
-    "",
-    t("letterFlight")+" "+(data.flight||t("notReported")),
-    t("airline")+": "+data.airline,
-    t("letterDate")+" "+(data.date||t("dateUnknown")),
-    t("letterRoute")+" "+data.origin+" - "+data.destination,
-    t("letterEvent")+" "+eventText,
-    t("letterDelay")+" "+data.delay+" "+t("hours"),
-    t("letterCause")+" "+causeNames[data.cause],
-    "",
-    t("letterLegal"),
-    "",
-    t("letterExtra"),
-    "",
-    data.extra,
-    "",
-    t("letterClosing"),
-    "",
-    t("letterRegards")
-  ].join("\n");
+ return [
+ t("letterIntro"),
+ "",
+ t("letterGreeting"),
+ "",
+ t("letterBody"),
+ "",
+ t("letterFlight")+" "+(data.flight||t("notReported")),
+ t("airline")+": "+data.airline,
+ t("letterDate")+" "+(data.date||t("dateUnknown")),
+ t("letterRoute")+" "+data.origin+" - "+data.destination,
+ t("letterEvent")+" "+eventText,
+ t("letterDelay")+" "+data.delay+" "+t("hours"),
+ t("letterCause")+" "+causeNames[data.cause],
+ "",
+ t("letterLegal"),
+ "",
+ t("letterExtra"),
+ "",
+ data.extra,
+ "",
+ t("letterClosing"),
+ "",
+ t("letterRegards")
+ ].join("\n");
 }
 
 function generateAssessment(data,refreshOnly=false){
-  const result=calculateCompensation(data);
-  lastAssessment=data;
+ const result=calculateCompensation(data);
+ lastAssessment=data;
 
-  document.getElementById("placeholder").style.display="none";
-  const content=document.getElementById("resultContent");
-  content.style.display="block";
+ document.getElementById("placeholder").style.display="none";
+ const content=document.getElementById("resultContent");
+ content.style.display="block";
 
-  const status=document.getElementById("resultStatus");
-  status.className="result-status status-"+(
-    result.status==="likely"?"likely":
-    result.status==="unlikely"?"unlikely":"possible"
-  );
-  status.textContent=t(result.status);
+ const status=document.getElementById("resultStatus");
+ status.className="result-status status-"+(
+ result.status==="likely"?"likely":
+ result.status==="unlikely"?"unlikely":"possible"
+ );
+ status.textContent=t(result.status);
 
-  document.getElementById("resultAmount").textContent=
-    result.estimateAvailable?result.amountText:t("unknownCompensation");
+ document.getElementById("resultAmount").textContent=
+ result.estimateAvailable?result.amountText:t("unknownCompensation");
 
-  document.getElementById("resultExplanation").textContent=result.explanation;
+ document.getElementById("resultExplanation").textContent=result.explanation;
 
-  const reasons=document.getElementById("resultReasons");
-  reasons.innerHTML=result.reasons.map(item=>"<li>"+escapeHTML(item)+"</li>").join("");
+ const reasons=document.getElementById("resultReasons");
+ reasons.innerHTML=result.reasons.map(item=>"<li>"+escapeHTML(item)+"</li>").join("");
 
-  document.getElementById("claimLetter").value=createClaimLetter(data,result);
+ document.getElementById("claimLetter").value=createClaimLetter(data,result);
 
-  if(!refreshOnly){
-    content.scrollIntoView({behavior:"smooth",block:"nearest"});
-  }
+ if(!refreshOnly){
+ content.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }
 }
 
 document.getElementById("checkBtn").addEventListener("click",()=>{
-  const data=collectForm();
+ const data=collectForm();
 
-  if(!data.origin||!data.destination||!data.airline){
-    alert(t("fillRequired"));return;
-  }
-  if(!Number.isFinite(data.delay)||data.delay<0){
-    alert(t("invalidDelay"));return;
-  }
-  generateAssessment(data);
+ if(!data.origin||!data.destination||!data.airline){
+ alert(t("fillRequired"));return;
+ }
+ if(!Number.isFinite(data.delay)||data.delay<0){
+ alert(t("invalidDelay"));return;
+ }
+ generateAssessment(data);
 });
 
 document.getElementById("resetBtn").addEventListener("click",()=>{
-  if(!confirm(t("clearConfirm")))return;
-  document.querySelectorAll(".tool-grid input,.tool-grid textarea").forEach(el=>el.value="");
-  document.getElementById("delayHours").value="0";
-  document.getElementById("disruption").value="delay";
-  document.getElementById("notice").value="unknown";
-  document.getElementById("distance").value="short";
-  document.getElementById("jurisdiction").value="eu";
-  document.getElementById("cause").value="unknown";
-  document.getElementById("placeholder").style.display="flex";
-  document.getElementById("resultContent").style.display="none";
-  lastAssessment=null;
+ if(!confirm(t("clearConfirm")))return;
+ document.querySelectorAll(".tool-grid input,.tool-grid textarea").forEach(el=>el.value="");
+ document.getElementById("delayHours").value="0";
+ document.getElementById("disruption").value="delay";
+ document.getElementById("notice").value="unknown";
+ document.getElementById("distance").value="short";
+ document.getElementById("jurisdiction").value="eu";
+ document.getElementById("cause").value="unknown";
+ document.getElementById("placeholder").style.display="flex";
+ document.getElementById("resultContent").style.display="none";
+ lastAssessment=null;
 });
 
 document.getElementById("copyLetter").addEventListener("click",async()=>{
-  const text=document.getElementById("claimLetter").value;
-  try{
-    await navigator.clipboard.writeText(text);
-    alert(t("copied"));
-  }catch(e){
-    const el=document.getElementById("claimLetter");
-    el.select();
-    try{
-      document.execCommand("copy");
-      alert(t("copied"));
-    }catch(err){alert(t("copyError"));}
-  }
+ const text=document.getElementById("claimLetter").value;
+ try{
+ await navigator.clipboard.writeText(text);
+ alert(t("copied"));
+ }catch(e){
+ const el=document.getElementById("claimLetter");
+ el.select();
+ try{
+ document.execCommand("copy");
+ alert(t("copied"));
+ }catch(err){alert(t("copyError"));}
+ }
 });
 
 document.getElementById("downloadLetter").addEventListener("click",()=>{
-  const text=document.getElementById("claimLetter").value;
-  const blob=new Blob(["\uFEFF",text],{type:"text/plain;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="flight-compensation-claim.txt";
-  a.click();
-  URL.revokeObjectURL(url);
-  alert(t("downloaded"));
+ const text=document.getElementById("claimLetter").value;
+ const blob=new Blob(["\uFEFF",text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="flight-compensation-claim.txt";
+ a.click();
+ URL.revokeObjectURL(url);
+ alert(t("downloaded"));
 });
 
 /* -------------------------------------------------------
-   DISRUPTION DATABASE AND FILTERS
+ DISRUPTION DATABASE AND FILTERS
 ------------------------------------------------------- */
 
 function renderEvents(){
-  const search=document.getElementById("searchInput").value.toLowerCase().trim();
-  const status=document.getElementById("statusFilter").value;
-  const cause=document.getElementById("causeFilter").value;
-  const sort=document.getElementById("sortFilter").value;
+ const search=document.getElementById("searchInput").value.toLowerCase().trim();
+ const status=document.getElementById("statusFilter").value;
+ const cause=document.getElementById("causeFilter").value;
+ const sort=document.getElementById("sortFilter").value;
 
-  let filtered=events.filter(e=>{
-    const searchable=[
-      e.flight,e.airline,e.origin,e.destination,t(e.description),causeText(e.cause)
-    ].join(" ").toLowerCase();
+ let filtered=events.filter(e=>{
+ const searchable=[
+ e.flight,e.airline,e.origin,e.destination,t(e.description),causeText(e.cause)
+ ].join(" ").toLowerCase();
 
-    return searchable.includes(search)&&
-      (status==="all"||e.status===status)&&
-      (cause==="all"||e.cause===cause);
-  });
+ return searchable.includes(search)&&
+ (status==="all"||e.status===status)&&
+ (cause==="all"||e.cause===cause);
+ });
 
-  filtered.sort((a,b)=>{
-    if(sort==="airline")return a.airline.localeCompare(b.airline);
-    if(sort==="delay")return b.delay-a.delay;
-    return b.date.localeCompare(a.date);
-  });
+ filtered.sort((a,b)=>{
+ if(sort==="airline")return a.airline.localeCompare(b.airline);
+ if(sort==="delay")return b.delay-a.delay;
+ return b.date.localeCompare(a.date);
+ });
 
-  const list=document.getElementById("eventList");
-  document.getElementById("noResults").hidden=filtered.length>0;
+ const list=document.getElementById("eventList");
+ document.getElementById("noResults").hidden=filtered.length>0;
 
-  list.innerHTML=filtered.map(e=>{
-    const isSaved=savedIds.includes(e.id);
-    return `
-      <article class="event-card">
-        <div class="event-top">
-          <div>
-            <h3>${escapeHTML(e.airline)}</h3>
-            <div class="route">${escapeHTML(e.flight)} · ${escapeHTML(e.origin)} → ${escapeHTML(e.destination)}</div>
-          </div>
-          <span class="result-status ${e.status==="cancelled"?"status-unlikely":e.status==="delayed"?"status-possible":"status-likely"}">${escapeHTML(statusText(e.status))}</span>
-        </div>
-        <div class="event-details">
-          <div><span>${escapeHTML(t("travelDate"))}</span><strong>${escapeHTML(e.date)}</strong></div>
-          <div><span>${escapeHTML(t("cause"))}</span><strong>${escapeHTML(causeText(e.cause))}</strong></div>
-          <div><span>${escapeHTML(t("delayHours"))}</span><strong>${e.delay} ${escapeHTML(t("hours"))}</strong></div>
-          <div><span>${escapeHTML(t("description"))}</span><strong>${escapeHTML(t(e.description))}</strong></div>
-        </div>
-        <div class="event-actions">
-          <span class="subtle">${escapeHTML(t("sample"))}</span>
-          <button class="secondary-btn save-btn ${isSaved?"saved":""}" data-save="${e.id}" type="button">${isSaved?"✓ "+escapeHTML(t("saved")):"+ "+escapeHTML(t("save"))}</button>
-        </div>
-      </article>
-    `;
-  }).join("");
+ list.innerHTML=filtered.map(e=>{
+ const isSaved=savedIds.includes(e.id);
+ return `
+ <article class="event-card">
+ <div class="event-top">
+ <div>
+ <h3>${escapeHTML(e.airline)}</h3>
+ <div class="route">${escapeHTML(e.flight)} · ${escapeHTML(e.origin)} → ${escapeHTML(e.destination)}</div>
+ </div>
+ <span class="result-status ${e.status==="cancelled"?"status-unlikely":e.status==="delayed"?"status-possible":"status-likely"}">${escapeHTML(statusText(e.status))}</span>
+ </div>
+ <div class="event-details">
+ <div><span>${escapeHTML(t("travelDate"))}</span><strong>${escapeHTML(e.date)}</strong></div>
+ <div><span>${escapeHTML(t("cause"))}</span><strong>${escapeHTML(causeText(e.cause))}</strong></div>
+ <div><span>${escapeHTML(t("delayHours"))}</span><strong>${e.delay} ${escapeHTML(t("hours"))}</strong></div>
+ <div><span>${escapeHTML(t("description"))}</span><strong>${escapeHTML(t(e.description))}</strong></div>
+ </div>
+ <div class="event-actions">
+ <span class="subtle">${escapeHTML(t("sample"))}</span>
+ <button class="secondary-btn save-btn ${isSaved?"saved":""}" data-save="${e.id}" type="button">${isSaved?"✓ "+escapeHTML(t("saved")):"+ "+escapeHTML(t("save"))}</button>
+ </div>
+ </article>
+ `;
+ }).join("");
 
-  list.querySelectorAll("[data-save]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      toggleSaved(Number(btn.dataset.save));
-    });
-  });
+ list.querySelectorAll("[data-save]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+ toggleSaved(Number(btn.dataset.save));
+ });
+ });
 }
 
 ["searchInput","statusFilter","causeFilter","sortFilter"].forEach(id=>{
-  document.getElementById(id).addEventListener(
-    id==="searchInput"?"input":"change",renderEvents
-  );
+ document.getElementById(id).addEventListener(
+ id==="searchInput"?"input":"change",renderEvents
+ );
 });
 
 /* -------------------------------------------------------
-   LOCAL SAVED RECORDS
+ LOCAL SAVED RECORDS
 ------------------------------------------------------- */
 
 function persistSaved(){
-  try{
-    localStorage.setItem("adawat_flight_saved",JSON.stringify(savedIds));
-    return true;
-  }catch(e){
-    alert(t("noSave"));
-    return false;
-  }
+ try{
+ localStorage.setItem("adawat_flight_saved",JSON.stringify(savedIds));
+ return true;
+ }catch(e){
+ alert(t("noSave"));
+ return false;
+ }
 }
 
 function toggleSaved(id){
-  const old=[...savedIds];
-  if(savedIds.includes(id)){
-    savedIds=savedIds.filter(x=>x!==id);
-  }else{
-    savedIds.push(id);
-  }
-  if(!persistSaved()){
-    savedIds=old;
-    return;
-  }
-  renderEvents();
-  renderSaved();
+ const old=[...savedIds];
+ if(savedIds.includes(id)){
+ savedIds=savedIds.filter(x=>x!==id);
+ }else{
+ savedIds.push(id);
+ }
+ if(!persistSaved()){
+ savedIds=old;
+ return;
+ }
+ renderEvents();
+ renderSaved();
 }
 
 function renderSaved(){
-  const list=document.getElementById("savedList");
-  const selected=events.filter(e=>savedIds.includes(e.id));
+ const list=document.getElementById("savedList");
+ const selected=events.filter(e=>savedIds.includes(e.id));
 
-  document.getElementById("savedEmpty").style.display=
-    selected.length?"none":"block";
+ document.getElementById("savedEmpty").style.display=
+ selected.length?"none":"block";
 
-  list.innerHTML=selected.map(e=>`
-    <div class="saved-item">
-      <div>
-        <strong>${escapeHTML(e.flight)} · ${escapeHTML(e.airline)}</strong>
-        <span>${escapeHTML(e.origin)} → ${escapeHTML(e.destination)} · ${escapeHTML(e.date)}</span>
-      </div>
-      <button type="button" class="danger-btn" data-remove="${e.id}">${escapeHTML(t("remove"))}</button>
-    </div>
-  `).join("");
+ list.innerHTML=selected.map(e=>`
+ <div class="saved-item">
+ <div>
+ <strong>${escapeHTML(e.flight)} · ${escapeHTML(e.airline)}</strong>
+ <span>${escapeHTML(e.origin)} → ${escapeHTML(e.destination)} · ${escapeHTML(e.date)}</span>
+ </div>
+ <button type="button" class="danger-btn" data-remove="${e.id}">${escapeHTML(t("remove"))}</button>
+ </div>
+ `).join("");
 
-  list.querySelectorAll("[data-remove]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      toggleSaved(Number(btn.dataset.remove));
-    });
-  });
+ list.querySelectorAll("[data-remove]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+ toggleSaved(Number(btn.dataset.remove));
+ });
+ });
 }
 
 document.getElementById("clearSaved").addEventListener("click",()=>{
-  if(!savedIds.length)return;
-  if(!confirm(t("savedConfirm")))return;
-  const old=[...savedIds];
-  savedIds=[];
-  if(!persistSaved())savedIds=old;
-  renderEvents();
-  renderSaved();
+ if(!savedIds.length)return;
+ if(!confirm(t("savedConfirm")))return;
+ const old=[...savedIds];
+ savedIds=[];
+ if(!persistSaved())savedIds=old;
+ renderEvents();
+ renderSaved();
 });
 
 /* -------------------------------------------------------
-   INITIALIZATION
+ INITIALIZATION
 ------------------------------------------------------- */
 
 translatePage();
@@ -1481,9 +1481,9 @@ renderSaved();
 
 </script>
 <div id="adawat-cta" style="max-width:1080px;margin:28px auto 34px;padding:16px 18px;border:1px solid #dde1e6;border-radius:12px;background:#fff8ef;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#161b22;text-align:center">
-<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio — واتساب <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · إيميل <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio — WhatsApp <a href="https://wa.me/201016268490" style="color:#1f5fd0;white-space:nowrap">01016268490</a> · email <a href="mailto:studiobela.eg.work@gmail.com" style="color:#1f5fd0;white-space:nowrap">studiobela.eg.work@gmail.com</a></p>
-<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://wa.me/201016268490" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">واتساب</a></p>
+<p style="margin:0 0 6px;font-weight:700" dir="rtl" lang="ar">محتاج مونتاج / تفريغ / وصف منتجات بالعربي؟ Mia Studio </p>
+<p style="margin:0 0 10px" lang="en">Need video editing, transcription or Arabic product copy? Mia Studio </p>
+<p style="margin:0 0 10px"><a href="/adawat/services.html" style="display:inline-block;background:#1f5fd0;color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:999px" dir="rtl" lang="ar">محتاج شغل زي ده؟ كلّمنا</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform" style="display:inline-block;background:#fff;color:#1f5fd0;border:1.5px solid #1f5fd0;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;margin-inline-start:6px" dir="rtl" lang="ar">اطلب الخدمة</a></p>
 <p style="margin:0"><a href="/adawat/services.html" style="color:#1f5fd0;font-weight:600" dir="rtl" lang="ar">الخدمات والأسعار</a> <span style="color:#9aa4b2">·</span> <a href="/adawat/services.html" style="color:#1f5fd0" lang="en">Services &amp; prices</a></p>
 </div>
 </body>
