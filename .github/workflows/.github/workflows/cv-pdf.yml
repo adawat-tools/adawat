@@ -1,0 +1,21 @@
+name: cv-pdf
+on:
+  push:
+    paths:
+      - "cv-base64.txt"
+permissions:
+  contents: write
+jobs:
+  cv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the PDF
+        run: base64 -d cv-base64.txt > cv-shehab-el-din.pdf
+      - name: Commit the PDF
+        run: |
+          git config user.name "adawat-bot"
+          git config user.email "adawat-bot@users.noreply.github.com"
+          git add cv-shehab-el-din.pdf
+          git diff --staged --quiet || git commit -m "CV: replace with the 2026 video-editor version"
+          git push
