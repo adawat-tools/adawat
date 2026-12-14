@@ -1,27 +1,75 @@
 {
- "updated": "2026-12-13 07:25 (توقيت القاهرة)",
+ "updated": "2026-12-14 07:11 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 19
+  "items": 21
  },
  "items": [
   {
-   "t": "بعد اعتزال هوغو لوريس.. أين ذهب أبطال فرنسا المتوجون بمونديال 2018؟",
-   "u": "https://www.aljazeera.net/sport/2026/12/13/%d9%84%d9%88%d8%b1%d9%8a%d8%b3-%d9%85%d8%a8%d8%a7%d8%a8%d9%8a-%d8%a8%d9%88%d8%ba%d8%a8%d8%a7-%d9%83%d8%a7%d9%86%d8%aa%d9%8a-%d9%85%d9%86%d8%aa%d8%ae%d8%a8-%d9%81%d8%b1%d9%86%d8%b3%d8%a7?traffic_source=rss",
+   "t": "عشرات القتلى في زلزال ضرب مقاطعة غانسو شمال غربي الصين",
+   "u": "https://www.aljazeera.net/news/2026/12/14/%d9%85%d8%b5%d8%b1%d8%b9-14-%d8%b4%d8%ae%d8%b5%d8%a7-%d9%81%d9%8a-%d8%b2%d9%84%d8%b2%d8%a7%d9%84-%d8%b6%d8%b1%d8%a8-%d9%85%d9%82%d8%a7%d8%b7%d8%b9%d8%a9-%d8%ba%d8%a7%d9%86%d8%b3%d9%88?traffic_source=rss",
    "s": "الجزيرة",
-   "x": "تفرقت السبل باللاعبين الـ23 الذين منحوا فرنسا لقب كأس العالم في روسيا؛ فبعد انضمام القائد لوريس إلى قائمة المعتزلين السبعة، تباينت مصائر البقية بين القمة الأوروبية ودوريات الظل.",
-   "d": "2026-12-12T22:59:00+03:00",
+   "x": "ارتفعت حصيلة ضحايا الزلزال الذي ضرب مقاطعة غانسو شمال غربي الصين إلى 39 قتيلا، إضافة إلى عشرات الجرحى، فيما فعّلت سلطات المقاطعة إجراءات الاستجابة للطوارئ عقب وقوع الزلزال.",
+   "d": "2026-12-14T03:17:56+03:00",
+   "c": "boycott"
+  },
+  {
+   "t": "'There's no stigma in asking': How to split the cost of Christmas dinner without falling out",
+   "u": "https://www.bbc.co.uk/news/articles/cm62p4rgnndeo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Sharing the cost can ease the financial burden, but asking guests to chip in may feel awkward.",
+   "d": "2026-12-14T00:01:45+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "سوريا تتمسك بإنهاء المخيمات في 2027 بتكلفة 1.9 مليار دولار",
+   "u": "https://www.aljazeera.net/news/2026/12/14/%d8%b3%d9%88%d8%b1%d9%8a%d8%a7-%d8%aa%d8%aa%d9%85%d8%b3%d9%83-%d8%a8%d8%a5%d9%86%d9%87%d8%a7%d8%a1-%d8%a7%d9%84%d9%85%d8%ae%d9%8a%d9%85%d8%a7%d8%aa-%d9%81%d9%8a-2027?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "تتمسك الحكومة السورية بإنهاء ملف المخيمات في 2027، وتقدر كلفة المشاريع بـ1.9 مليار دولار. لكن استقرار العائدين يرتبط بالسكن والخدمات والعمل، مع بقاء أكثر من 87 ألف عائلة في مخيمات الشمال.",
+   "d": "2026-12-13T22:01:17+03:00",
    "c": "money"
   },
   {
-   "t": "جماعة أنصار الله تعلن استهداف المركز المالي في الرياض وميناء جدة وخط أنابيب نفط",
-   "u": "https://www.bbc.com/arabic/articles/cmlyw5gjq1glo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC عربي",
-   "x": "جماعة أنصار الله في اليمن تعلن شنّ سلسلة هجمات طالت مواقع في السعودية وخط أنابيب شرق–غرب، دون صدور تعليق رسمي سعودي",
-   "d": "2026-12-12T21:59:16+00:00",
-   "c": "supply"
+   "t": "بين تحسين الدخل وتداعيات التضخم.. هل تنجح مأسسة الحوار الاجتماعي في المغرب؟",
+   "u": "https://www.aljazeera.net/politics/2026/12/14/%d8%a8%d9%8a%d9%86-%d8%aa%d8%ad%d8%b3%d9%8a%d9%86-%d8%a7%d9%84%d8%af%d8%ae%d9%84-%d9%88%d8%aa%d8%af%d8%a7%d8%b9%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%b6%d8%ae%d9%85-%d9%87%d9%84?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "بين مكاسب مالية حكومية لتحسين الدخل ومطالب نقابية بتوسيع التفاوض ليشمل بيئة العمل ومأسسة الحوار، يواجه المسار الاجتماعي في المغرب اختبارا صعبا وسط خلافات حول التقاعد وقانون الإضراب وتداعيات التضخم.",
+   "d": "2026-12-13T22:00:33+03:00",
+   "c": "prices"
+  },
+  {
+   "t": "U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz",
+   "u": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+   "s": "CNBC Markets",
+   "x": "Iran's Islamic Revolutionary Guard Corps Navy said the incidents happened despite U.S. military escorts of tankers through the economically crucial strait.",
+   "d": "2026-12-13T21:13:06+00:00",
+   "c": "money"
+  },
+  {
+   "t": "4 big things we're watching in the stock market this week",
+   "u": "https://www.cnbc.com/investingclub/2026/12/13/4-big-things-were-watching-in-the-stock-market-this-week.html",
+   "s": "CNBC Markets",
+   "x": "The Street's already shaken confidence in the AI trade will face major tests.",
+   "d": "2026-12-13T15:40:54+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
+   "u": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
+   "s": "CNBC Markets",
+   "x": "Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor.",
+   "d": "2026-12-13T13:37:55+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Volunteers give mattresses and food to those displaced by Serbian blast",
+   "u": "https://www.bbc.co.uk/news/videos/cw0k6myvv1ldo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC World",
+   "x": "Thousands of people evacuated from the area around Barič were asked late on Saturday to stay away from their homes due to a potential risk of further explosions.",
+   "d": "2026-12-13T00:02:27+00:00",
+   "c": "prices"
   },
   {
    "t": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
@@ -37,38 +85,6 @@
    "s": "CNBC Markets",
    "x": "High-yield fixed income exchange-traded funds are a strategic way for investors to navigate the turbulent stock market, according to Pimco's Jerome Schneider.",
    "d": "2026-12-12T16:00:01+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Food bank fears closure could lead to shoplifting",
-   "u": "https://www.bbc.co.uk/news/articles/c6regp77nw8ro?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Rising demand and falling donations put increasing pressure on food banks across East Yorkshire.",
-   "d": "2026-12-12T09:07:35+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-   "u": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
-   "s": "CNBC Markets",
-   "x": "A major military escalation in the Middle East would erase oil supply forecasts that have pushed crude prices lower.",
-   "d": "2026-12-11T20:23:20+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
-   "u": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-   "s": "CNBC Markets",
-   "x": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
-   "d": "2026-12-11T19:52:02+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
-   "u": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
-   "s": "BBC World",
-   "x": "The children found the jewellery hidden inside a glass jar wrapped in two plastic bags in May.",
-   "d": "2026-12-11T15:11:21+00:00",
    "c": "money"
   },
   {
@@ -96,6 +112,14 @@
    "c": "money"
   },
   {
+   "t": "Indian investors pull out from domestic stock market as foreign capital makes record comeback",
+   "u": "https://www.cnbc.com/2026/12/11/india-nifty-50-foreign-capital-ai.html",
+   "s": "CNBC Markets",
+   "x": "Local investors play a significant role in Indian equity markets, together owning more than 43% of the free float market cap of companies listed on India's major exchange.",
+   "d": "2026-12-11T07:02:01+00:00",
+   "c": "money"
+  },
+  {
    "t": "US inflation steady at 3.7% - here's what is happening with prices",
    "u": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
    "s": "BBC Business",
@@ -110,14 +134,6 @@
    "x": "Iceland bought a private executive jet shortly before its boss was made the government's cost-of-living tsar.",
    "d": "2026-12-10T14:17:21+00:00",
    "c": "prices"
-  },
-  {
-   "t": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
-   "u": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "It comes after Trump called higher interest rates \"very unfair\" and said lower rates would help the government pay down its debt.",
-   "d": "2026-12-09T21:02:37+00:00",
-   "c": "money"
   },
   {
    "t": "Why the US central bank has raised interest rates despite Trump's call for cuts",
