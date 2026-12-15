@@ -1,91 +1,59 @@
 {
- "updated": "2026-12-14 07:11 (توقيت القاهرة)",
+ "updated": "2026-12-15 07:02 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 21
+  "items": 13
  },
  "items": [
   {
-   "t": "عشرات القتلى في زلزال ضرب مقاطعة غانسو شمال غربي الصين",
-   "u": "https://www.aljazeera.net/news/2026/12/14/%d9%85%d8%b5%d8%b1%d8%b9-14-%d8%b4%d8%ae%d8%b5%d8%a7-%d9%81%d9%8a-%d8%b2%d9%84%d8%b2%d8%a7%d9%84-%d8%b6%d8%b1%d8%a8-%d9%85%d9%82%d8%a7%d8%b7%d8%b9%d8%a9-%d8%ba%d8%a7%d9%86%d8%b3%d9%88?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "ارتفعت حصيلة ضحايا الزلزال الذي ضرب مقاطعة غانسو شمال غربي الصين إلى 39 قتيلا، إضافة إلى عشرات الجرحى، فيما فعّلت سلطات المقاطعة إجراءات الاستجابة للطوارئ عقب وقوع الزلزال.",
-   "d": "2026-12-14T03:17:56+03:00",
-   "c": "boycott"
-  },
-  {
-   "t": "'There's no stigma in asking': How to split the cost of Christmas dinner without falling out",
-   "u": "https://www.bbc.co.uk/news/articles/cm62p4rgnndeo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Sharing the cost can ease the financial burden, but asking guests to chip in may feel awkward.",
-   "d": "2026-12-14T00:01:45+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "سوريا تتمسك بإنهاء المخيمات في 2027 بتكلفة 1.9 مليار دولار",
-   "u": "https://www.aljazeera.net/news/2026/12/14/%d8%b3%d9%88%d8%b1%d9%8a%d8%a7-%d8%aa%d8%aa%d9%85%d8%b3%d9%83-%d8%a8%d8%a5%d9%86%d9%87%d8%a7%d8%a1-%d8%a7%d9%84%d9%85%d8%ae%d9%8a%d9%85%d8%a7%d8%aa-%d9%81%d9%8a-2027?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "تتمسك الحكومة السورية بإنهاء ملف المخيمات في 2027، وتقدر كلفة المشاريع بـ1.9 مليار دولار. لكن استقرار العائدين يرتبط بالسكن والخدمات والعمل، مع بقاء أكثر من 87 ألف عائلة في مخيمات الشمال.",
-   "d": "2026-12-13T22:01:17+03:00",
-   "c": "money"
-  },
-  {
-   "t": "بين تحسين الدخل وتداعيات التضخم.. هل تنجح مأسسة الحوار الاجتماعي في المغرب؟",
-   "u": "https://www.aljazeera.net/politics/2026/12/14/%d8%a8%d9%8a%d9%86-%d8%aa%d8%ad%d8%b3%d9%8a%d9%86-%d8%a7%d9%84%d8%af%d8%ae%d9%84-%d9%88%d8%aa%d8%af%d8%a7%d8%b9%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%b6%d8%ae%d9%85-%d9%87%d9%84?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "بين مكاسب مالية حكومية لتحسين الدخل ومطالب نقابية بتوسيع التفاوض ليشمل بيئة العمل ومأسسة الحوار، يواجه المسار الاجتماعي في المغرب اختبارا صعبا وسط خلافات حول التقاعد وقانون الإضراب وتداعيات التضخم.",
-   "d": "2026-12-13T22:00:33+03:00",
-   "c": "prices"
-  },
-  {
-   "t": "U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz",
-   "u": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+   "t": "China's economy shows continued weakness in November as key economic indicators disappoint",
+   "u": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html",
    "s": "CNBC Markets",
-   "x": "Iran's Islamic Revolutionary Guard Corps Navy said the incidents happened despite U.S. military escorts of tankers through the economically crucial strait.",
-   "d": "2026-12-13T21:13:06+00:00",
+   "x": "China's investment slump continued in November, with key economic indicators faring worse than expected in the world's second largest economy.",
+   "d": "2026-12-15T03:30:00+00:00",
    "c": "money"
   },
   {
-   "t": "4 big things we're watching in the stock market this week",
-   "u": "https://www.cnbc.com/investingclub/2026/12/13/4-big-things-were-watching-in-the-stock-market-this-week.html",
-   "s": "CNBC Markets",
-   "x": "The Street's already shaken confidence in the AI trade will face major tests.",
-   "d": "2026-12-13T15:40:54+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Hedge funds gave an early hint about the rapid repricing of risk in the 2026 stock market",
-   "u": "https://www.cnbc.com/2026/12/13/hedge-funds-stock-market-selling.html",
-   "s": "CNBC Markets",
-   "x": "Heavy days of stock selling and high market volatility have led some investing experts to take a closer look at mass hedge fund moves as a swing factor.",
-   "d": "2026-12-13T13:37:55+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Volunteers give mattresses and food to those displaced by Serbian blast",
-   "u": "https://www.bbc.co.uk/news/videos/cw0k6myvv1ldo?at_medium=RSS&at_campaign=rss",
+   "t": "First major redesign of euro banknotes revealed",
+   "u": "https://www.bbc.co.uk/news/articles/cxdd1v8p9844o?at_medium=RSS&at_campaign=rss",
    "s": "BBC World",
-   "x": "Thousands of people evacuated from the area around Barič were asked late on Saturday to stay away from their homes due to a potential risk of further explosions.",
-   "d": "2026-12-13T00:02:27+00:00",
+   "x": "Birds and rivers feature on the first overhaul of the pan-European currency that could be in circulation in the early 2030s.",
+   "d": "2026-12-15T02:21:05+00:00",
+   "c": "money"
+  },
+  {
+   "t": "مشتريات السعودية تدعم أسعار القمح عالميا والدولار يضغط على الذرة وفول الصويا",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/15/%d9%85%d8%b4%d8%aa%d8%b1%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-%d8%aa%d8%af%d8%b9%d9%85-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%82%d9%85%d8%ad?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "ارتفعت أسعار القمح 0.1% بدعم من شراء السعودية 795 ألف طن، فيما تراجعت أسعار الذرة وفول الصويا 0.3% لكل منهما، تحت ضغط قوة الدولار ووفرة الإمدادات العالمية.",
+   "d": "2026-12-14T21:36:01+03:00",
    "c": "prices"
   },
   {
-   "t": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
-   "u": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
-   "s": "CNBC Markets",
-   "x": "Janus Henderson Investors' Michael Contopoulos warns a dilemma may be unfolding for the Federal Reserve.",
-   "d": "2026-12-12T18:00:01+00:00",
-   "c": "money"
+   "t": "من جوائز الأرز والسجاد إلى العقود الاحترافية.. رحلة تطور منافسات \"البزكشي\" في أفغانستان",
+   "u": "https://www.aljazeera.net/culture/2026/12/15/%d9%85%d9%86-%d8%ac%d9%88%d8%a7%d8%a6%d8%b2-%d8%a7%d9%84%d8%a3%d8%b1%d8%b2-%d9%88%d8%a7%d9%84%d8%b3%d8%ac%d8%a7%d8%af-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d8%b9%d9%82%d9%88%d8%af?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "منافسات النسخة الثامنة من الدوري الممتاز للبزكشي والرماح في كابل، متتبعا جذور اللعبة التاريخية، والعناية بخيولها، وتحولها نحو الاحتراف ودورها في تعزيز الروابط الاجتماعية بأفغانستان.",
+   "d": "2026-12-14T21:29:00+03:00",
+   "c": "prices"
   },
   {
-   "t": "'Not a glass-half-empty market': Pimco sees fixed income ETFs as key tool for fighting volatility",
-   "u": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+   "t": "ASML, a company crucial to Nvidia's AI chips, is caught in an export controls dispute heading to Trump’s G20",
+   "u": "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html",
    "s": "CNBC Markets",
-   "x": "High-yield fixed income exchange-traded funds are a strategic way for investors to navigate the turbulent stock market, according to Pimco's Jerome Schneider.",
-   "d": "2026-12-12T16:00:01+00:00",
-   "c": "money"
+   "x": "Dutch Prime Minister Rob Jetten plans to press Donald Trump at the G20 in Miami over proposed U.S. curbs that would impact ASML’s China sales.",
+   "d": "2026-12-14T14:32:45+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
+   "u": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
+   "s": "CNBC Markets",
+   "x": "Musalem spoke Monday to CNBC and voiced a hawkish tone on inflation.",
+   "d": "2026-12-14T14:31:33+00:00",
+   "c": "prices"
   },
   {
    "t": "Oil price falls to lowest since August on US-Iran war peace hopes",
@@ -109,38 +77,6 @@
    "s": "BBC Business",
    "x": "The economy failed to grow in October, which was weaker than analysts had expected.",
    "d": "2026-12-11T10:07:51+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Indian investors pull out from domestic stock market as foreign capital makes record comeback",
-   "u": "https://www.cnbc.com/2026/12/11/india-nifty-50-foreign-capital-ai.html",
-   "s": "CNBC Markets",
-   "x": "Local investors play a significant role in Indian equity markets, together owning more than 43% of the free float market cap of companies listed on India's major exchange.",
-   "d": "2026-12-11T07:02:01+00:00",
-   "c": "money"
-  },
-  {
-   "t": "US inflation steady at 3.7% - here's what is happening with prices",
-   "u": "https://www.bbc.co.uk/news/articles/cwy8lx3pg4k2o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "US inflation eased slightly in November due to lower petrol prices.",
-   "d": "2026-12-10T14:37:50+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Iceland supermarket bought jet before boss was made UK cost-of-living champion",
-   "u": "https://www.bbc.co.uk/news/articles/cwly4e14vxxzo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Iceland bought a private executive jet shortly before its boss was made the government's cost-of-living tsar.",
-   "d": "2026-12-10T14:17:21+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Why the US central bank has raised interest rates despite Trump's call for cuts",
-   "u": "https://www.bbc.co.uk/news/videos/c64gn41vw8k9o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "President Trump earlier this week fumed at the Fed, demanding a \"giant\" cut as he went on to claim rates are currently \"far too high\".",
-   "d": "2026-12-09T19:12:42+00:00",
    "c": "money"
   },
   {
