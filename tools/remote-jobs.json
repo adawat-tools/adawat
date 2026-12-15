@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 07:28 (توقيت القاهرة)",
+ "updated": "2026-12-15 07:19 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,7 +7,7 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 18
+  "kept": 20
  },
  "jobs": [
   {
@@ -176,6 +176,30 @@
    "d": "2026-12-08T18:15:49+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-paid-media-specialist-noventra-group-europe-1138780",
    "x": "Drive digital growth for Europe's most iconic luxury brands through Meta Ads and Google Ads — as Noventra Group expands across Asia and the Americas. View Role Brief [Apply for this Role] Compensation $65k – $85k per yea…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Telugu Localization Translator (Localization)",
+   "co": "Duolingo",
+   "cat": "other",
+   "type": "عن بُعد",
+   "loc": "Worldwide",
+   "sal": "",
+   "d": "2026-12-08T16:20:12+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-telugu-localization-translator-localization-duolingo-1138774",
+   "x": "Our mission at Duolingo is to develop the best education in the world and make it universally available. But we’ve got more left to do — and that's where you come in! Come join our Localization team and help us create th…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Entry Level Market Specialist ( Full Training Provide",
+   "co": "HILLSIDE ASSETS LIMITED",
+   "cat": "other, crypto, finance",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "50000–70000",
+   "d": "2026-12-08T15:23:45+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-entry-level-market-specialist-full-training-provide-hillside-assets-limited-1138770",
+   "x": "Apply URL* https://hillside-assets.com/work/remoteok HILLSIDE ASSETS LIMITED is an international company working with digital assets, market research, and data-driven trading solutions. We are building a team of speciali…",
    "s": "RemoteOK"
   },
   {
