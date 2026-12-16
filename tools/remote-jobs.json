@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 07:19 (توقيت القاهرة)",
+ "updated": "2026-12-16 06:22 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,9 +7,45 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 20
+  "kept": 18
  },
  "jobs": [
+  {
+   "t": "CRO Manager E Commerce Â",
+   "co": "Evolve Digital GmbH",
+   "cat": "exec, design, hr",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-14T16:00:16+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-cro-manager-e-commerce-a-evolve-digital-gmbh-1138940",
+   "x": "Du hast schon Onlineshops zum Wachsen gebracht und willst für Marken arbeiten, bei denen deine Entscheidungen spürbar Umsatz bewegen? Dann übernimm bei EVOLVE die Conversion-Optimierung und Funnelentwicklung von E-Commer…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Platform Engineer",
+   "co": "Kagi",
+   "cat": "dev, engineer, programming",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "90000–140000",
+   "d": "2026-12-14T15:17:14+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-platform-engineer-kagi-1138937",
+   "x": "About Kagi Kagi is your companion for a better web. We're building a friendly internet where you can explore, learn, and interact with confidence - free from ads, tracking, and distractions. Kagi builds advanced, user-ce…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Current Openings",
+   "co": "Remote Raven",
+   "cat": "design, customer support, accounting",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-14T08:00:53+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-current-openings-remote-raven-1138916",
+   "x": "At Remote Raven, we are all proud to work for a company that values integrity, creativity, and diversity. We invest in the professional development and communities of every team member. Our commitment is to foster a supp…",
+   "s": "RemoteOK"
+  },
   {
    "t": "Remote Office Assistant",
    "co": "Coalition Technologies",
@@ -131,30 +167,6 @@
    "s": "RemoteOK"
   },
   {
-   "t": "🏖️Affiliate Manager Sales Manager Job Code 179582160868857",
-   "co": "Coconut",
-   "cat": "dev, exec, technical",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-09T08:00:08+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-affiliate-manager-sales-manager-job-code-179582160868857-coconut-1138807",
-   "x": "At Coconut 🥥, we connect founders and businesses with top-tier remote talent while prioritizing meaningful, reliable partnerships. We believe success happens when everyone wins. Clients achieve their goals, and our virtu…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Partnerships Manager",
-   "co": "Deblock",
-   "cat": "exec, finance, ruby",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-09T00:00:17+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-partnerships-manager-deblock-1138786",
-   "x": "Deblock is the fastest growing consumer fintech in Europe and is on a mission to give everyone full control of their money. We combine banking-grade compliance with on-chain technology to build a radically better way to…",
-   "s": "RemoteOK"
-  },
-  {
    "t": "Inside Sales Contractor",
    "co": "Credit Wellness, LLC",
    "cat": "Sales",
@@ -165,42 +177,6 @@
    "u": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
    "x": "About Us We are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their first year while working…",
    "s": "Remotive"
-  },
-  {
-   "t": "Paid Media Specialist",
-   "co": "Noventra Group Europe",
-   "cat": "marketing, ads, facebook ads",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "60000–90000",
-   "d": "2026-12-08T18:15:49+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-paid-media-specialist-noventra-group-europe-1138780",
-   "x": "Drive digital growth for Europe's most iconic luxury brands through Meta Ads and Google Ads — as Noventra Group expands across Asia and the Americas. View Role Brief [Apply for this Role] Compensation $65k – $85k per yea…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Telugu Localization Translator (Localization)",
-   "co": "Duolingo",
-   "cat": "other",
-   "type": "عن بُعد",
-   "loc": "Worldwide",
-   "sal": "",
-   "d": "2026-12-08T16:20:12+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-telugu-localization-translator-localization-duolingo-1138774",
-   "x": "Our mission at Duolingo is to develop the best education in the world and make it universally available. But we’ve got more left to do — and that's where you come in! Come join our Localization team and help us create th…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Entry Level Market Specialist ( Full Training Provide",
-   "co": "HILLSIDE ASSETS LIMITED",
-   "cat": "other, crypto, finance",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "50000–70000",
-   "d": "2026-12-08T15:23:45+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-entry-level-market-specialist-full-training-provide-hillside-assets-limited-1138770",
-   "x": "Apply URL* https://hillside-assets.com/work/remoteok HILLSIDE ASSETS LIMITED is an international company working with digital assets, market research, and data-driven trading solutions. We are building a team of speciali…",
-   "s": "RemoteOK"
   },
   {
    "t": "Tier III Service Desk Engineer",
