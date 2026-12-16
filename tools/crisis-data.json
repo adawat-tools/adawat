@@ -1,75 +1,99 @@
 {
- "updated": "2026-12-15 07:02 (توقيت القاهرة)",
+ "updated": "2026-12-16 06:01 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 13
+  "items": 16
  },
  "items": [
   {
-   "t": "China's economy shows continued weakness in November as key economic indicators disappoint",
-   "u": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html",
+   "t": "SEC gives WisdomTree 'no-action' blessing for tokenization of core U.S. stock market index ETF",
+   "u": "https://www.cnbc.com/2026/12/15/wisdomtree-tokenized-etf-sec-no-action-letter.html",
    "s": "CNBC Markets",
-   "x": "China's investment slump continued in November, with key economic indicators faring worse than expected in the world's second largest economy.",
-   "d": "2026-12-15T03:30:00+00:00",
+   "x": "The Securities and Exchange Commission told WisdomTree it can proceed with tokenization of a core U.S. stock market ETF without fear of enforcement.",
+   "d": "2026-12-16T03:40:23+00:00",
    "c": "money"
+  },
+  {
+   "t": "Kourtney Kardashian Barker's Lemme supplement brand sold in reported $1bn deal",
+   "u": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Lemme, which was co-founded by the reality star four years ago, produces wellness and dietary supplements for women.",
+   "d": "2026-12-16T03:00:46+00:00",
+   "c": "boycott"
+  },
+  {
+   "t": "مكاسب محتملة بـ322 مليون دولار.. المفوضية الأوروبية تدرس شبهات دعم حكومي لريال مدريد",
+   "u": "https://www.aljazeera.net/sport/2026/12/16/%d9%85%d9%83%d8%a7%d8%b3%d8%a8-%d9%85%d8%ad%d8%aa%d9%85%d9%84%d8%a9-%d8%a8%d9%80322-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d9%81%d9%88%d8%b6%d9%8a%d8%a9?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "تدرس المفوضية الأوروبية شبهات حصول ريال مدريد على امتيازات حكومية غير مشروعة عبر معاملات عقارية مع بلدية العاصمة الإسبانية، قد تحقق للنادي مكاسب تصل إلى 322 مليون دولار.",
+   "d": "2026-12-16T00:00:00+03:00",
+   "c": "money"
+  },
+  {
+   "t": "مخالفات بأكثر من مليار دولار وخصم نقاط وحظر انتقالات.. قضايا قانونية وتأديبية هزت كرة القدم الأوروبية في 2026",
+   "u": "https://www.aljazeera.net/sport/2026/12/16/%d9%82%d8%b6%d8%a7%d9%8a%d8%a7-%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%85-2026?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "من مانشستر سيتي وتشيلسي إلى يوفنتوس ومارسيليا، شهد عام 2026 قضايا قانونية وتأديبية هزت أندية أوروبية بارزة، وتنوعت بين الغرامات المالية وخصم النقاط وقيود الانتقالات والنزاعات القضائية.",
+   "d": "2026-12-15T22:20:00+03:00",
+   "c": "money"
+  },
+  {
+   "t": "How falling oil prices can take pressure off the Fed and help stocks",
+   "u": "https://www.cnbc.com/investingclub/2026/12/15/how-falling-oil-prices-can-take-pressure-off-the-fed-and-help-stocks.html",
+   "s": "CNBC Markets",
+   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+   "d": "2026-12-15T19:55:58+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Gas prices fall to the lowest since early March but are stubbornly high for mid-December",
+   "u": "https://www.cnbc.com/2026/12/15/gas-diesel-oil-price-iran-strait-hormuz-ukraine-war.html",
+   "s": "CNBC Markets",
+   "x": "Fuel prices have eased lately, but the supply situation in the Middle East remains fragile as Iran continues to attack tankers.",
+   "d": "2026-12-15T18:04:42+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "The economy isn't doing Main Street many favors",
+   "u": "https://www.cnbc.com/2026/12/15/us-economic-growth-wages-small-business.html",
+   "s": "CNBC Markets",
+   "x": "Corporate profits are booming and the economy is growing, but everyday workers and small businesses don't feel like they're reaping the benefits.",
+   "d": "2026-12-15T17:00:32+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
+   "u": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html",
+   "s": "CNBC Markets",
+   "x": "Wholesale inflation eased slightly in November, providing some potential relief for consumers, though underlying pressures remained.",
+   "d": "2026-12-15T15:45:12+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Santoli: How the stock market lost its mojo instead of getting a normal year-end bid",
+   "u": "https://www.cnbc.com/2026/12/15/santoli-how-stock-market-lost-mojo.html",
+   "s": "CNBC Markets",
+   "x": "Why everything in the stock market eventually ends up in a boring place... and inevitably so will AI.",
+   "d": "2026-12-15T12:24:43+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Pay growth fails to outstrip price rises for first time in more than three years",
+   "u": "https://www.bbc.co.uk/news/articles/c65y150d1n3go?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Growth in regular earnings slowed to 3.4% in the three months to October and was unchanged once the impact of inflation is taken into account.",
+   "d": "2026-12-15T08:44:20+00:00",
+   "c": "prices"
   },
   {
    "t": "First major redesign of euro banknotes revealed",
    "u": "https://www.bbc.co.uk/news/articles/cxdd1v8p9844o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC World",
+   "s": "BBC Business",
    "x": "Birds and rivers feature on the first overhaul of the pan-European currency that could be in circulation in the early 2030s.",
    "d": "2026-12-15T02:21:05+00:00",
    "c": "money"
-  },
-  {
-   "t": "مشتريات السعودية تدعم أسعار القمح عالميا والدولار يضغط على الذرة وفول الصويا",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/15/%d9%85%d8%b4%d8%aa%d8%b1%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-%d8%aa%d8%af%d8%b9%d9%85-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%82%d9%85%d8%ad?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "ارتفعت أسعار القمح 0.1% بدعم من شراء السعودية 795 ألف طن، فيما تراجعت أسعار الذرة وفول الصويا 0.3% لكل منهما، تحت ضغط قوة الدولار ووفرة الإمدادات العالمية.",
-   "d": "2026-12-14T21:36:01+03:00",
-   "c": "prices"
-  },
-  {
-   "t": "من جوائز الأرز والسجاد إلى العقود الاحترافية.. رحلة تطور منافسات \"البزكشي\" في أفغانستان",
-   "u": "https://www.aljazeera.net/culture/2026/12/15/%d9%85%d9%86-%d8%ac%d9%88%d8%a7%d8%a6%d8%b2-%d8%a7%d9%84%d8%a3%d8%b1%d8%b2-%d9%88%d8%a7%d9%84%d8%b3%d8%ac%d8%a7%d8%af-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d8%b9%d9%82%d9%88%d8%af?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "منافسات النسخة الثامنة من الدوري الممتاز للبزكشي والرماح في كابل، متتبعا جذور اللعبة التاريخية، والعناية بخيولها، وتحولها نحو الاحتراف ودورها في تعزيز الروابط الاجتماعية بأفغانستان.",
-   "d": "2026-12-14T21:29:00+03:00",
-   "c": "prices"
-  },
-  {
-   "t": "ASML, a company crucial to Nvidia's AI chips, is caught in an export controls dispute heading to Trump’s G20",
-   "u": "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html",
-   "s": "CNBC Markets",
-   "x": "Dutch Prime Minister Rob Jetten plans to press Donald Trump at the G20 in Miami over proposed U.S. curbs that would impact ASML’s China sales.",
-   "d": "2026-12-14T14:32:45+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "St. Louis Fed President Musalem sees 'a few more' rate hikes to control inflation",
-   "u": "https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html",
-   "s": "CNBC Markets",
-   "x": "Musalem spoke Monday to CNBC and voiced a hawkish tone on inflation.",
-   "d": "2026-12-14T14:31:33+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Oil price falls to lowest since August on US-Iran war peace hopes",
-   "u": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Benchmark oil prices fall after events in US and Israel prompt hopes of an easing to hostilities in the Middle East.",
-   "d": "2026-12-11T13:53:36+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "NHS contract with Palantir to cost three times original estimate",
-   "u": "https://www.bbc.co.uk/news/articles/c8vg2eyxppw9o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "The original estimate was £163m over five years until 2029, but the NHS now expects to spend £570m.",
-   "d": "2026-12-11T13:44:53+00:00",
-   "c": "prices"
   },
   {
    "t": "UK economy stalls in October but overall growth robust",
