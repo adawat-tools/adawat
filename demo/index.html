@@ -41,7 +41,8 @@
 </main>
 
 <script type="module">
-  import Vapi from "https://cdn.jsdelivr.net/npm/@vapi-ai/web@2/+esm";
+  import VapiModule from "https://cdn.jsdelivr.net/npm/@vapi-ai/web@2/+esm";
+  const Vapi = (VapiModule && VapiModule.default) ? VapiModule.default : VapiModule;
   const PUBLIC_KEY = "6bad4e61-01aa-4a22-b157-405ebd2b99bb";
   const ASSISTANT_ID = "d60351aa-f486-4b19-960b-df4edbfa3b7c";
   const startBtn = document.getElementById('start');
