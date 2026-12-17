@@ -1,83 +1,83 @@
 {
- "updated": "2026-12-16 06:01 (توقيت القاهرة)",
+ "updated": "2026-12-17 06:00 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 16
+  "items": 15
  },
  "items": [
   {
-   "t": "SEC gives WisdomTree 'no-action' blessing for tokenization of core U.S. stock market index ETF",
-   "u": "https://www.cnbc.com/2026/12/15/wisdomtree-tokenized-etf-sec-no-action-letter.html",
+   "t": "Singapore non-oil exports growth plunges in November, missing expectations by a wide margin",
+   "u": "https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html",
    "s": "CNBC Markets",
-   "x": "The Securities and Exchange Commission told WisdomTree it can proceed with tokenization of a core U.S. stock market ETF without fear of enforcement.",
-   "d": "2026-12-16T03:40:23+00:00",
+   "x": "The increase missed median expectations of 51.1% from economists polled by Reuters, and was down from the multi-decade record of 79.8% in October.",
+   "d": "2026-12-17T03:52:12+00:00",
    "c": "money"
+  },
+  {
+   "t": "Interest rate vote on knife-edge ahead of decision",
+   "u": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Most analysts expect rates to be raised from 4% to 4.25% on Thursday but a rise is not nailed on.",
+   "d": "2026-12-17T00:07:29+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
+   "u": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html",
+   "s": "CNBC Markets",
+   "x": "Two bank ETFs fell for 12 straight sessions through Tuesday’s close as investors weighed a flattening Treasury yield curve and cybersecurity risks.",
+   "d": "2026-12-16T22:44:02+00:00",
+   "c": "money"
+  },
+  {
+   "t": "مشروع بـ47 مليار دولار و42 سؤالا وتحقيق مرفوض.. كواليس الخلافات بين فيفا ويويفا قبل انتخابات الرئاسة",
+   "u": "https://www.aljazeera.net/sport/2026/12/17/%d9%85%d8%b4%d8%b1%d9%88%d8%b9-%d8%a8%d9%8047-%d9%85%d9%84%d9%8a%d8%a7%d8%b1-%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d9%8842-%d8%b3%d8%a4%d8%a7%d9%84%d8%a7-%d9%88%d8%aa%d8%ad%d9%82%d9%8a%d9%82?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "يرفض الفيفا فتح تحقيق مستقل في مشروعه الاستثماري الملغى لكأس العالم، وسط خلافات مع اليويفا ومطالب بضمان حياد العملية الانتخابية قبل انتخابات الرئاسة في مارس/آذار 2027.",
+   "d": "2026-12-16T22:00:00+03:00",
+   "c": "money"
+  },
+  {
+   "t": "بيتكوين تفقد نصف قيمتها في 2026 وخسائر العملات المشفرة تتجاوز 1.3 تريليون دولار",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/16/%d8%a8%d9%8a%d8%aa%d9%83%d9%88%d9%8a%d9%86-%d8%aa%d9%81%d9%82%d8%af-%d9%86%d8%b5%d9%81-%d9%82%d9%8a%d9%85%d8%aa%d9%87%d8%a7-%d9%81%d9%8a-2026-%d9%88%d8%a7%d9%84%d8%b9%d9%85%d9%84%d8%a7%d8%aa?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "فقدت بيتكوين نحو نصف قيمتها في عام 2026، في حين تجاوزت خسائر سوق العملات المشفرة 1.3 تريليون دولار، وسجلت صناديق بيتكوين الفورية صافي تدفقات خارجة تجاوز 7 مليارات دولار.",
+   "d": "2026-12-16T20:41:26+03:00",
+   "c": "money"
+  },
+  {
+   "t": "Homebuilders warn frozen housing market could impact 2027 economy, as sentiment drops to 15-year low",
+   "u": "https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html",
+   "s": "CNBC Markets",
+   "x": "Homebuilder sentiment in December dropped to a 15-year low, as builders struggle with higher interest rates, economic uncertainty and higher costs.",
+   "d": "2026-12-16T15:27:07+00:00",
+   "c": "money"
+  },
+  {
+   "t": "What is happening to UK prices?",
+   "u": "https://www.bbc.co.uk/news/articles/c17rgd8e9gjo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "UK inflation rose in September, pushed up by higher petrol and diesel prices.",
+   "d": "2026-12-16T12:28:25+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+   "u": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said.",
+   "d": "2026-12-16T09:11:30+00:00",
+   "c": "prices"
   },
   {
    "t": "Kourtney Kardashian Barker's Lemme supplement brand sold in reported $1bn deal",
    "u": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
    "s": "BBC Business",
-   "x": "Lemme, which was co-founded by the reality star four years ago, produces wellness and dietary supplements for women.",
+   "x": "Lemme, co-founded by the reality star four years ago, produces wellness and dietary supplements for women.",
    "d": "2026-12-16T03:00:46+00:00",
    "c": "boycott"
-  },
-  {
-   "t": "مكاسب محتملة بـ322 مليون دولار.. المفوضية الأوروبية تدرس شبهات دعم حكومي لريال مدريد",
-   "u": "https://www.aljazeera.net/sport/2026/12/16/%d9%85%d9%83%d8%a7%d8%b3%d8%a8-%d9%85%d8%ad%d8%aa%d9%85%d9%84%d8%a9-%d8%a8%d9%80322-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d9%81%d9%88%d8%b6%d9%8a%d8%a9?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "تدرس المفوضية الأوروبية شبهات حصول ريال مدريد على امتيازات حكومية غير مشروعة عبر معاملات عقارية مع بلدية العاصمة الإسبانية، قد تحقق للنادي مكاسب تصل إلى 322 مليون دولار.",
-   "d": "2026-12-16T00:00:00+03:00",
-   "c": "money"
-  },
-  {
-   "t": "مخالفات بأكثر من مليار دولار وخصم نقاط وحظر انتقالات.. قضايا قانونية وتأديبية هزت كرة القدم الأوروبية في 2026",
-   "u": "https://www.aljazeera.net/sport/2026/12/16/%d9%82%d8%b6%d8%a7%d9%8a%d8%a7-%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%85-2026?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "من مانشستر سيتي وتشيلسي إلى يوفنتوس ومارسيليا، شهد عام 2026 قضايا قانونية وتأديبية هزت أندية أوروبية بارزة، وتنوعت بين الغرامات المالية وخصم النقاط وقيود الانتقالات والنزاعات القضائية.",
-   "d": "2026-12-15T22:20:00+03:00",
-   "c": "money"
-  },
-  {
-   "t": "How falling oil prices can take pressure off the Fed and help stocks",
-   "u": "https://www.cnbc.com/investingclub/2026/12/15/how-falling-oil-prices-can-take-pressure-off-the-fed-and-help-stocks.html",
-   "s": "CNBC Markets",
-   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
-   "d": "2026-12-15T19:55:58+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Gas prices fall to the lowest since early March but are stubbornly high for mid-December",
-   "u": "https://www.cnbc.com/2026/12/15/gas-diesel-oil-price-iran-strait-hormuz-ukraine-war.html",
-   "s": "CNBC Markets",
-   "x": "Fuel prices have eased lately, but the supply situation in the Middle East remains fragile as Iran continues to attack tankers.",
-   "d": "2026-12-15T18:04:42+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "The economy isn't doing Main Street many favors",
-   "u": "https://www.cnbc.com/2026/12/15/us-economic-growth-wages-small-business.html",
-   "s": "CNBC Markets",
-   "x": "Corporate profits are booming and the economy is growing, but everyday workers and small businesses don't feel like they're reaping the benefits.",
-   "d": "2026-12-15T17:00:32+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%",
-   "u": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html",
-   "s": "CNBC Markets",
-   "x": "Wholesale inflation eased slightly in November, providing some potential relief for consumers, though underlying pressures remained.",
-   "d": "2026-12-15T15:45:12+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Santoli: How the stock market lost its mojo instead of getting a normal year-end bid",
-   "u": "https://www.cnbc.com/2026/12/15/santoli-how-stock-market-lost-mojo.html",
-   "s": "CNBC Markets",
-   "x": "Why everything in the stock market eventually ends up in a boring place... and inevitably so will AI.",
-   "d": "2026-12-15T12:24:43+00:00",
-   "c": "money"
   },
   {
    "t": "Pay growth fails to outstrip price rises for first time in more than three years",
@@ -93,14 +93,6 @@
    "s": "BBC Business",
    "x": "Birds and rivers feature on the first overhaul of the pan-European currency that could be in circulation in the early 2030s.",
    "d": "2026-12-15T02:21:05+00:00",
-   "c": "money"
-  },
-  {
-   "t": "UK economy stalls in October but overall growth robust",
-   "u": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "The economy failed to grow in October, which was weaker than analysts had expected.",
-   "d": "2026-12-11T10:07:51+00:00",
    "c": "money"
   },
   {
