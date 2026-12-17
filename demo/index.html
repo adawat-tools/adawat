@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to the receptionist — Bright Smile Dental</title>
+<style>
+  :root { --ink:#12211f; --teal:#0f6b5f; --line:#d7dedc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#fbfcfc; }
+  main { max-width:560px; margin:0 auto; padding:28px 20px 40px; }
+  .eyebrow { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); font-weight:700; }
+  h1 { font-size:26px; line-height:1.2; margin:10px 0 8px; letter-spacing:-.01em; }
+  p.lede { font-size:15px; line-height:1.5; color:#33413f; margin:0 0 18px; }
+  button { width:100%; border:0; border-radius:14px; padding:16px 18px; font-size:17px; font-weight:700; color:#fff; background:var(--teal); cursor:pointer; }
+  button.secondary { background:#fff; color:var(--teal); border:1.5px solid var(--teal); }
+  button:disabled { opacity:.5; cursor:default; }
+  .status { margin:14px 0 0; font-size:14px; color:#5b6a67; min-height:20px; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#c9d3d1; margin-right:7px; vertical-align:1px; }
+  .dot.live { background:#17a673; }
+  .log { margin-top:18px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; max-height:46vh; overflow:auto; }
+  .turn { margin:0 0 10px; font-size:14px; line-height:1.45; }
+  .turn b { display:block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#5b6a67; margin-bottom:2px; }
+  .turn.mia b { color:var(--teal); }
+  .foot { margin-top:22px; font-size:12px; color:#5b6a67; line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Live demo · AI front desk</div>
+  <h1>Talk to the receptionist</h1>
+  <p class="lede">Press start, allow the microphone, and speak as if you were calling a dental practice. Ask for an appointment and see how it handles the call.</p>
+
+  <button id="start">Start the call</button>
+  <button id="stop" class="secondary" style="display:none;margin-top:10px">End the call</button>
+  <div class="status"><span class="dot" id="dot"></span><span id="status">Not connected</span></div>
+
+  <div class="log" id="log" style="display:none"></div>
+
+  <p class="foot">This is a live AI voice agent, not a recording. It speaks English.</p>
+</main>
+
+<script type="module">
+  import Vapi from "https://cdn.jsdelivr.net/npm/@vapi-ai/web@2/+esm";
+  const PUBLIC_KEY = "6bad4e61-01aa-4a22-b157-405ebd2b99bb";
+  const ASSISTANT_ID = "d60351aa-f486-4b19-960b-df4edbfa3b7c";
+  const startBtn = document.getElementById('start');
+  const stopBtn = document.getElementById('stop');
+  const statusEl = document.getElementById('status');
+  const dot = document.getElementById('dot');
+  const logEl = document.getElementById('log');
+  let vapi = null;
+
+  function setStatus(t, live) {
+    statusEl.textContent = t;
+    dot.className = 'dot' + (live ? ' live' : '');
+  }
+  function addTurn(who, text) {
+    logEl.style.display = 'block';
+    const p = document.createElement('p');
+    p.className = 'turn' + (who === 'Mia' ? ' mia' : '');
+    p.innerHTML = '<b>' + who + '</b>';
+    p.appendChild(document.createTextNode(text));
+    logEl.appendChild(p);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  startBtn.addEventListener('click', async () => {
+    try {
+      startBtn.disabled = true;
+      setStatus('Connecting…', false);
+      vapi = new Vapi(PUBLIC_KEY);
+      vapi.on('call-start', () => {
+        setStatus('Connected — speak now', true);
+        startBtn.style.display = 'none';
+        stopBtn.style.display = 'block';
+      });
+      vapi.on('call-end', () => {
+        setStatus('Call ended', false);
+        startBtn.style.display = 'block';
+        startBtn.disabled = false;
+        stopBtn.style.display = 'none';
+      });
+      vapi.on('speech-start', () => setStatus('Mia is speaking', true));
+      vapi.on('speech-end', () => setStatus('Listening…', true));
+      vapi.on('message', (m) => {
+        if (m.type === 'transcript' && m.transcriptType === 'final' && m.transcript) {
+          addTurn(m.role === 'assistant' ? 'Mia' : 'You', m.transcript);
+        }
+      });
+      vapi.on('error', (e) => {
+        setStatus('Error: ' + (e && e.message ? e.message : 'could not connect'), false);
+        startBtn.disabled = false;
+      });
+      await vapi.start(ASSISTANT_ID);
+    } catch (e) {
+      setStatus('Error: ' + (e && e.message ? e.message : String(e)), false);
+      startBtn.disabled = false;
+    }
+  });
+
+  stopBtn.addEventListener('click', () => { if (vapi) vapi.stop(); });
+</script>
+</body>
+</html>
