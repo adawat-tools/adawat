@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتكلم مع موظفة الاستقبال</title>
+<style>
+  :root { --ink:#12211f; --teal:#0f6b5f; --line:#d7dedc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif; color:var(--ink); background:#fbfcfc; }
+  main { max-width:560px; margin:0 auto; padding:28px 20px 40px; }
+  .eyebrow { font-size:11px; letter-spacing:.1em; color:var(--teal); font-weight:700; }
+  h1 { font-size:26px; line-height:1.35; margin:10px 0 8px; }
+  p.lede { font-size:15px; line-height:1.7; color:#33413f; margin:0 0 14px; }
+  .hint { font-size:12.5px; color:#8a5a12; background:#fdf3e0; border:1px solid #f0d9a8; border-radius:10px; padding:9px 11px; margin:0 0 14px; line-height:1.5; }
+  button { width:100%; border:0; border-radius:14px; padding:16px 18px; font-size:17px; font-weight:700; color:#fff; background:var(--teal); cursor:pointer; font-family:inherit; }
+  button.secondary { background:#fff; color:var(--teal); border:1.5px solid var(--teal); }
+  button:disabled { opacity:.5; }
+  .status { margin:14px 0 0; font-size:14px; color:#5b6a67; min-height:20px; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#c9d3d1; margin-left:7px; vertical-align:1px; }
+  .dot.live { background:#17a673; }
+  .log { margin-top:18px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; max-height:46vh; overflow:auto; }
+  .turn { margin:0 0 10px; font-size:14.5px; line-height:1.6; }
+  .turn b { display:block; font-size:11px; color:#5b6a67; margin-bottom:2px; }
+  .turn.mia b { color:var(--teal); }
+  .foot { margin-top:22px; font-size:12px; color:#5b6a67; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">تجربة مباشرة · استقبال صوتي</div>
+  <h1>اتكلم مع موظفة الاستقبال</h1>
+  <p class="lede">دوس «ابدأ المكالمة»، واسمح بالمايكروفون، واتكلم كأنك بتتصل بعيادة أسنان. اطلب ميعاد وشوف بتتعامل إزاي.</p>
+  <p class="hint">لو مفيش حاجة حصلت، يبقى المتصفح منع المايكروفون. اسمح بيه للصفحة دي ودوس «ابدأ المكالمة» تاني.</p>
+
+  <button id="start">ابدأ المكالمة</button>
+  <button id="stop" class="secondary" style="display:none;margin-top:10px">اقفل المكالمة</button>
+  <div class="status"><span class="dot" id="dot"></span><span id="status">مش متصلة</span></div>
+
+  <div class="log" id="log" style="display:none"></div>
+
+  <p class="foot">دي موظفة استقبال بالذكاء الاصطناعي، مش تسجيل. بتتكلم مصري.</p>
+</main>
+
+<script type="module">
+  import VapiModule from "https://cdn.jsdelivr.net/npm/@vapi-ai/web@2/+esm";
+  const Vapi = (VapiModule && VapiModule.default) ? VapiModule.default : VapiModule;
+  const PUBLIC_KEY = "6bad4e61-01aa-4a22-b157-405ebd2b99bb";
+  const ASSISTANT_ID = "29b7b017-b609-4b05-8642-9ed068b8f390";
+  const startBtn = document.getElementById('start');
+  const stopBtn = document.getElementById('stop');
+  const statusEl = document.getElementById('status');
+  const dot = document.getElementById('dot');
+  const logEl = document.getElementById('log');
+  let vapi = null;
+
+  function setStatus(t, live) {
+    statusEl.textContent = t;
+    dot.className = 'dot' + (live ? ' live' : '');
+  }
+  function addTurn(who, text) {
+    logEl.style.display = 'block';
+    const p = document.createElement('p');
+    p.className = 'turn' + (who === 'ميا' ? ' mia' : '');
+    p.innerHTML = '<b>' + who + '</b>';
+    p.appendChild(document.createTextNode(text));
+    logEl.appendChild(p);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function friendly(e) {
+    const msg = (e && (e.message || e.errorMsg || e.error)) ? String(e.message || e.errorMsg || e.error) : String(e || '');
+    if (/permission|notallowed|denied|microphone|getusermedia/i.test(msg)) {
+      return 'المايكروفون مقفول. اسمح بيه للصفحة دي ودوس «ابدأ المكالمة» تاني.';
+    }
+    return 'المكالمة مبدأتش. اتأكد من إذن المايكروفون وجرب تاني.';
+  }
+
+  startBtn.addEventListener('click', async () => {
+    try {
+      startBtn.disabled = true;
+      setStatus('بتوصل…', false);
+      vapi = new Vapi(PUBLIC_KEY);
+      vapi.on('call-start', () => {
+        setStatus('المكالمة شغالة — اتكلم', true);
+        startBtn.style.display = 'none';
+        stopBtn.style.display = 'block';
+      });
+      vapi.on('call-end', () => {
+        setStatus('المكالمة قفلت', false);
+        startBtn.style.display = 'block';
+        startBtn.disabled = false;
+        stopBtn.style.display = 'none';
+      });
+      vapi.on('speech-start', () => setStatus('ميا بتتكلم', true));
+      vapi.on('speech-end', () => setStatus('بسمعك…', true));
+      vapi.on('message', (m) => {
+        if (m.type === 'transcript' && m.transcriptType === 'final' && m.transcript) {
+          addTurn(m.role === 'assistant' ? 'ميا' : 'إنت', m.transcript);
+        }
+      });
+      vapi.on('error', (e) => { setStatus(friendly(e), false); startBtn.disabled = false; });
+      await vapi.start(ASSISTANT_ID);
+    } catch (e) {
+      setStatus(friendly(e), false);
+      startBtn.disabled = false;
+    }
+  });
+
+  stopBtn.addEventListener('click', () => { if (vapi) vapi.stop(); });
+</script>
+</body>
+</html>
