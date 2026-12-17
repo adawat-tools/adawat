@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 06:22 (توقيت القاهرة)",
+ "updated": "2026-12-17 06:23 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,7 +7,7 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 18
+  "kept": 11
  },
  "jobs": [
   {
@@ -80,90 +80,6 @@
    "d": "2026-12-11T00:20:21+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-director-customer-services-elation-health-1138858",
    "x": "Our team is committed to enhancing physician and patient quality of life through Elation Health, a SaaS cloud-based clinical platform. Since inception, we’ve been focused on exceptional customer experience that delights…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Business Operations & Admin Coordinator",
-   "co": "D2B",
-   "cat": "hr, coordinator, customer support",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-10T08:01:04+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-business-operations-admin-coordinator-d2b-1138848",
-   "x": "Position : Business Operations & Admin Coordinator Salary : PHP 65,000 - PHP 75,000 Working Hours & Conditions: Observing AU business hours Holidays : Observing AU holidays ROLE OVERVIEW: Our Client is a well-established…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Financial Analyst",
-   "co": "Transfr",
-   "cat": "analyst, saas, salesforce",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "80000–100000",
-   "d": "2026-12-10T08:00:53+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-financial-analyst-transfr-1138847",
-   "x": "We are seeking a detail-oriented, analytically minded Financial Analyst to join our FP&A and Commissions team at Transfr! This is a unique opportunity to be part of a fast-growing team and have a direct impact on the com…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Real Estate & Property Law Specialist",
-   "co": "Turing Enterprise Inc.",
-   "cat": "education, finance, legal",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-10T08:00:48+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-real-estate-property-law-specialist-turing-enterprise-inc-1138846",
-   "x": "About Turing: Based in San Francisco, California, Turing is the world’s leading research accelerator for frontier AI labs and a trusted partner for global enterprises deploying advanced AI systems. Turing supports custom…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Amazon Marketplace Manager",
-   "co": "Hadley Designs",
-   "cat": "amazon, exec, marketing",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-10T00:00:19+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-amazon-marketplace-manager-hadley-designs-1138828",
-   "x": "Urgent Hiring. Applications are reviewed on a rolling basis. The selection process may take up to 4 weeks, but early applicants are strongly encouraged. Own Your Catalog Like a Business, and Win on Amazon. Hadley Designs…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Forward Deployed Product Manager New Verticals",
-   "co": "Midstream Health",
-   "cat": "product manager, exec, sys admin",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-10T00:00:13+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-forward-deployed-product-manager-new-verticals-midstream-health-1138826",
-   "x": "Opportunity We're looking for a Forward Deployed Product Manager to help define what's next for Midstream, identifying and building new product opportunities that expand the value we deliver to health systems. You'll wor…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Field Marketing Associate",
-   "co": "Skydio",
-   "cat": "infosec, technical, customer support",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-09T16:00:11+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-field-marketing-associate-skydio-1138817",
-   "x": "Skydio is the leading US drone company and the world leader in autonomous flight, the key technology for the future of drones and aerial mobility. The Skydio team combines deep expertise in artificial intelligence, best-…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Burmese speaking Interpreter",
-   "co": "Expansion International",
-   "cat": "sys admin, education, customer support",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-09T16:00:06+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-burmese-speaking-interpreter-expansion-international-1138816",
-   "x": "About the Opportunity Expansion International is partnering with our client, a healthcare interpreting and language services provider, to build out a team of Medical Video Remote Interpreters across multiple languages, i…",
    "s": "RemoteOK"
   },
   {
