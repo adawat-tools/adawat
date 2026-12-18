@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 06:23 (توقيت القاهرة)",
+ "updated": "2026-12-18 06:26 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,7 +7,7 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 11
+  "kept": 10
  },
  "jobs": [
   {
@@ -68,18 +68,6 @@
    "d": "2026-12-11T16:00:22+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-shipping-receiving-and-inventory-clerks-turing-enterprise-inc-1138875",
    "x": "Turing is looking for candidates with strong experience in logistics, manufacturing, and inventory management, particularly at the level expected for shipping or inventory clerks managing warehouse operations, materials…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Director, Customer Services",
-   "co": "Elation Health",
-   "cat": "customer support",
-   "type": "عن بُعد",
-   "loc": "Worldwide",
-   "sal": "",
-   "d": "2026-12-11T00:20:21+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-director-customer-services-elation-health-1138858",
-   "x": "Our team is committed to enhancing physician and patient quality of life through Elation Health, a SaaS cloud-based clinical platform. Since inception, we’ve been focused on exceptional customer experience that delights…",
    "s": "RemoteOK"
   },
   {
