@@ -1,59 +1,75 @@
 {
- "updated": "2026-12-17 06:00 (توقيت القاهرة)",
+ "updated": "2026-12-18 06:06 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 15
+  "items": 14
  },
  "items": [
   {
-   "t": "Singapore non-oil exports growth plunges in November, missing expectations by a wide margin",
-   "u": "https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html",
+   "t": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
+   "u": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
    "s": "CNBC Markets",
-   "x": "The increase missed median expectations of 51.1% from economists polled by Reuters, and was down from the multi-decade record of 79.8% in October.",
-   "d": "2026-12-17T03:52:12+00:00",
+   "x": "Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%.",
+   "d": "2026-12-18T03:58:03+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "الاتحاد الأوروبي يغرّم تيك توك 1.9 مليار يورو بسبب ميزاته \"المسببة للإدمان\"",
+   "u": "https://www.bbc.com/arabic/articles/c6evrrppy9kdo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "تتهم بروكسل التطبيق بتشجيع الاستخدام المفرط والإضرار بالصحة الجسدية والنفسية، خصوصاً لدى القاصرين. والشركة ترفض القرار وتعلن عزمها الطعن فيه.",
+   "d": "2026-12-18T02:51:56+00:00",
    "c": "money"
   },
   {
-   "t": "Interest rate vote on knife-edge ahead of decision",
-   "u": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+   "t": "احتجاجات واسعة لمعلمي موريتانيا للمطالبة بزيادة الرواتب ومواجهة الغلاء",
+   "u": "https://www.aljazeera.net/politics/2026/12/18/%d8%a7%d8%ad%d8%aa%d8%ac%d8%a7%d8%ac%d8%a7%d8%aa-%d9%88%d8%a7%d8%b3%d8%b9%d8%a9-%d9%84%d9%85%d8%b9%d9%84%d9%85%d9%8a-%d9%85%d9%88%d8%b1%d9%8a%d8%aa%d8%a7%d9%86%d9%8a%d8%a7?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "تصاعدت الاحتجاجات النقابية في قطاع التعليم بموريتانيا، وسط مطالب بزيادة رواتب المدرسين وعلاواتهم بنسبة 30% وإصلاح نظام الأجور لمواجهة الغلاء.",
+   "d": "2026-12-17T22:09:33+03:00",
+   "c": "prices"
+  },
+  {
+   "t": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+   "u": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+   "s": "CNBC Markets",
+   "x": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day, according to maritime security agencies.",
+   "d": "2026-12-17T19:47:04+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
+   "u": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
+   "s": "CNBC Markets",
+   "x": "The policymaker noted there are growing signs that price increases from energy and tariffs are beginning to wane.",
+   "d": "2026-12-17T19:40:59+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "ما الذي يميز الجنيه العربي السعودي المصنوع من الذهب البنفسجي النادر؟",
+   "u": "https://www.bbc.com/arabic/articles/cmn802ejgv91o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "قدّم محافظ البنك المركزي السعودي أيمن بن محمد السياري لولي العهد نسخة الجنيه البنفسجي النادر والأول من نوعه في العالم ...",
+   "d": "2026-12-17T17:38:43+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Rising demand for charity's food and fuel vouchers",
+   "u": "https://www.bbc.co.uk/news/articles/c59vwz90pwvlo?at_medium=RSS&at_campaign=rss",
    "s": "BBC Business",
-   "x": "Most analysts expect rates to be raised from 4% to 4.25% on Thursday but a rise is not nailed on.",
-   "d": "2026-12-17T00:07:29+00:00",
-   "c": "money"
+   "x": "The charity Caring Cooks says an increasing number of working families are asking for support.",
+   "d": "2026-12-17T09:36:04+00:00",
+   "c": "prices"
   },
   {
-   "t": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
-   "u": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html",
+   "t": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
+   "u": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
    "s": "CNBC Markets",
-   "x": "Two bank ETFs fell for 12 straight sessions through Tuesday’s close as investors weighed a flattening Treasury yield curve and cybersecurity risks.",
-   "d": "2026-12-16T22:44:02+00:00",
-   "c": "money"
-  },
-  {
-   "t": "مشروع بـ47 مليار دولار و42 سؤالا وتحقيق مرفوض.. كواليس الخلافات بين فيفا ويويفا قبل انتخابات الرئاسة",
-   "u": "https://www.aljazeera.net/sport/2026/12/17/%d9%85%d8%b4%d8%b1%d9%88%d8%b9-%d8%a8%d9%8047-%d9%85%d9%84%d9%8a%d8%a7%d8%b1-%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d9%8842-%d8%b3%d8%a4%d8%a7%d9%84%d8%a7-%d9%88%d8%aa%d8%ad%d9%82%d9%8a%d9%82?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "يرفض الفيفا فتح تحقيق مستقل في مشروعه الاستثماري الملغى لكأس العالم، وسط خلافات مع اليويفا ومطالب بضمان حياد العملية الانتخابية قبل انتخابات الرئاسة في مارس/آذار 2027.",
-   "d": "2026-12-16T22:00:00+03:00",
-   "c": "money"
-  },
-  {
-   "t": "بيتكوين تفقد نصف قيمتها في 2026 وخسائر العملات المشفرة تتجاوز 1.3 تريليون دولار",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/16/%d8%a8%d9%8a%d8%aa%d9%83%d9%88%d9%8a%d9%86-%d8%aa%d9%81%d9%82%d8%af-%d9%86%d8%b5%d9%81-%d9%82%d9%8a%d9%85%d8%aa%d9%87%d8%a7-%d9%81%d9%8a-2026-%d9%88%d8%a7%d9%84%d8%b9%d9%85%d9%84%d8%a7%d8%aa?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "فقدت بيتكوين نحو نصف قيمتها في عام 2026، في حين تجاوزت خسائر سوق العملات المشفرة 1.3 تريليون دولار، وسجلت صناديق بيتكوين الفورية صافي تدفقات خارجة تجاوز 7 مليارات دولار.",
-   "d": "2026-12-16T20:41:26+03:00",
-   "c": "money"
-  },
-  {
-   "t": "Homebuilders warn frozen housing market could impact 2027 economy, as sentiment drops to 15-year low",
-   "u": "https://www.cnbc.com/2026/12/16/homebuilders-warn-frozen-housing-market-could-impact-2027-economy.html",
-   "s": "CNBC Markets",
-   "x": "Homebuilder sentiment in December dropped to a 15-year low, as builders struggle with higher interest rates, economic uncertainty and higher costs.",
-   "d": "2026-12-16T15:27:07+00:00",
-   "c": "money"
+   "x": "New Delhi has been aggressively working to pivot the Indian economy toward exports, diversifying it from domestic consumption-led growth.",
+   "d": "2026-12-17T08:56:23+00:00",
+   "c": "supply"
   },
   {
    "t": "What is happening to UK prices?",
@@ -70,30 +86,6 @@
    "x": "Lower prices for diesel and petrol have helped offset higher inflation in food and clothing, the Office for National Statistics said.",
    "d": "2026-12-16T09:11:30+00:00",
    "c": "prices"
-  },
-  {
-   "t": "Kourtney Kardashian Barker's Lemme supplement brand sold in reported $1bn deal",
-   "u": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Lemme, co-founded by the reality star four years ago, produces wellness and dietary supplements for women.",
-   "d": "2026-12-16T03:00:46+00:00",
-   "c": "boycott"
-  },
-  {
-   "t": "Pay growth fails to outstrip price rises for first time in more than three years",
-   "u": "https://www.bbc.co.uk/news/articles/c65y150d1n3go?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Growth in regular earnings slowed to 3.4% in the three months to October and was unchanged once the impact of inflation is taken into account.",
-   "d": "2026-12-15T08:44:20+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "First major redesign of euro banknotes revealed",
-   "u": "https://www.bbc.co.uk/news/articles/cxdd1v8p9844o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Birds and rivers feature on the first overhaul of the pan-European currency that could be in circulation in the early 2030s.",
-   "d": "2026-12-15T02:21:05+00:00",
-   "c": "money"
   },
   {
    "t": "Comex Gold, Silver Settle Lower",
