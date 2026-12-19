@@ -1,83 +1,91 @@
 {
- "updated": "2026-12-18 06:06 (توقيت القاهرة)",
+ "updated": "2026-12-19 05:59 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 14
+  "items": 15
  },
  "items": [
   {
-   "t": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
-   "u": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+   "t": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
+   "u": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
    "s": "CNBC Markets",
-   "x": "Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%.",
-   "d": "2026-12-18T03:58:03+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "الاتحاد الأوروبي يغرّم تيك توك 1.9 مليار يورو بسبب ميزاته \"المسببة للإدمان\"",
-   "u": "https://www.bbc.com/arabic/articles/c6evrrppy9kdo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC عربي",
-   "x": "تتهم بروكسل التطبيق بتشجيع الاستخدام المفرط والإضرار بالصحة الجسدية والنفسية، خصوصاً لدى القاصرين. والشركة ترفض القرار وتعلن عزمها الطعن فيه.",
-   "d": "2026-12-18T02:51:56+00:00",
+   "x": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
+   "d": "2026-12-18T22:43:03+00:00",
    "c": "money"
   },
   {
-   "t": "احتجاجات واسعة لمعلمي موريتانيا للمطالبة بزيادة الرواتب ومواجهة الغلاء",
-   "u": "https://www.aljazeera.net/politics/2026/12/18/%d8%a7%d8%ad%d8%aa%d8%ac%d8%a7%d8%ac%d8%a7%d8%aa-%d9%88%d8%a7%d8%b3%d8%b9%d8%a9-%d9%84%d9%85%d8%b9%d9%84%d9%85%d9%8a-%d9%85%d9%88%d8%b1%d9%8a%d8%aa%d8%a7%d9%86%d9%8a%d8%a7?traffic_source=rss",
+   "t": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+   "u": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+   "s": "CNBC Markets",
+   "x": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+   "d": "2026-12-18T22:13:40+00:00",
+   "c": "money"
+  },
+  {
+   "t": "إيران.. طهران تعلن اشتعال ناقلة نفط شرق هرمز ومشاورات إقليمية لخفض التصعيد",
+   "u": "https://www.aljazeera.net/news/liveblog/2026/12/19/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d8%b7%d9%87%d8%b1%d8%a7%d9%86-%d8%aa%d8%b9%d9%84%d9%86-%d8%a7%d8%b4%d8%aa%d8%b9%d8%a7%d9%84-%d9%86%d8%a7%d9%82%d9%84%d8%a9-%d9%86%d9%81%d8%b7-%d8%b4%d8%b1%d9%82?traffic_source=rss",
    "s": "الجزيرة",
-   "x": "تصاعدت الاحتجاجات النقابية في قطاع التعليم بموريتانيا، وسط مطالب بزيادة رواتب المدرسين وعلاواتهم بنسبة 30% وإصلاح نظام الأجور لمواجهة الغلاء.",
-   "d": "2026-12-17T22:09:33+03:00",
-   "c": "prices"
-  },
-  {
-   "t": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
-   "u": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
-   "s": "CNBC Markets",
-   "x": "At least five tankers have come under attack in the Persian Gulf and Strait of Hormuz over the past day, according to maritime security agencies.",
-   "d": "2026-12-17T19:47:04+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
-   "u": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
-   "s": "CNBC Markets",
-   "x": "The policymaker noted there are growing signs that price increases from energy and tariffs are beginning to wane.",
-   "d": "2026-12-17T19:40:59+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "ما الذي يميز الجنيه العربي السعودي المصنوع من الذهب البنفسجي النادر؟",
-   "u": "https://www.bbc.com/arabic/articles/cmn802ejgv91o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC عربي",
-   "x": "قدّم محافظ البنك المركزي السعودي أيمن بن محمد السياري لولي العهد نسخة الجنيه البنفسجي النادر والأول من نوعه في العالم ...",
-   "d": "2026-12-17T17:38:43+00:00",
+   "x": "أعلنت إيران احتراق ناقلة نفط بلغم بحري شرقي مضيق هرمز، بالتزامن مع تنديد أوروبي باستهداف 8 سفن تجارية.",
+   "d": "2026-12-18T21:01:00+03:00",
    "c": "money"
   },
   {
-   "t": "Rising demand for charity's food and fuel vouchers",
-   "u": "https://www.bbc.co.uk/news/articles/c59vwz90pwvlo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "The charity Caring Cooks says an increasing number of working families are asking for support.",
-   "d": "2026-12-17T09:36:04+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse",
-   "u": "https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html",
+   "t": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+   "u": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
    "s": "CNBC Markets",
-   "x": "New Delhi has been aggressively working to pivot the Indian economy toward exports, diversifying it from domestic consumption-led growth.",
-   "d": "2026-12-17T08:56:23+00:00",
-   "c": "supply"
+   "x": "Iran's Revolutionary Guards Navy on Wednesday declared a \"new phase\" of management of the strategically vital Strait of Hormuz.",
+   "d": "2026-12-18T20:06:55+00:00",
+   "c": "money"
   },
   {
-   "t": "What is happening to UK prices?",
-   "u": "https://www.bbc.co.uk/news/articles/c17rgd8e9gjo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "UK inflation rose in September, pushed up by higher petrol and diesel prices.",
-   "d": "2026-12-16T12:28:25+00:00",
+   "t": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "u": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "s": "CNBC Markets",
+   "x": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.",
+   "d": "2026-12-18T19:54:20+00:00",
    "c": "prices"
+  },
+  {
+   "t": "هجمات حوثية على مرافق نفط وطاقة في السعودية، وتحذير أممي من \"كارثة إنسانية\" في تعز",
+   "u": "https://www.bbc.com/arabic/articles/crjwjjx5w7y3o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "أعلن التحالف بقيادة السعودية اعتراض مسيّرتين وصاروخين باليستيين أطلقهما الحوثيون باتجاه المملكة، وسط تحذيرات أممية من كارثة إنسانية في تعز المحاصرة.",
+   "d": "2026-12-18T19:50:40+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+   "u": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html",
+   "s": "CNBC Markets",
+   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+   "d": "2026-12-18T19:31:31+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "We're buying again in a market still oversold even after Thursday's incredible rally",
+   "u": "https://www.cnbc.com/investingclub/2026/12/18/were-buying-again-in-a-market-still-oversold-after-thursdays-big-rally.html",
+   "s": "CNBC Markets",
+   "x": "We first started putting money to work when the market tipped into oversold on Tuesday.",
+   "d": "2026-12-18T16:59:15+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
+   "u": "https://www.cnbc.com/2026/12/18/copper-price-forecast.html",
+   "s": "CNBC Markets",
+   "x": "Copper has been the metals market's artificial intelligence boom trade. The good times are over, and may not return in 2027, price forecasters say.",
+   "d": "2026-12-18T14:32:46+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Japan lifts interest rate again, ending the year with most hikes since 1989",
+   "u": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "The move is the third time the BoJ has lifted borrowing costs this year as it grapples with controlling inflation.",
+   "d": "2026-12-18T08:12:12+00:00",
+   "c": "money"
   },
   {
    "t": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
