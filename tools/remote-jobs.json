@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 06:26 (توقيت القاهرة)",
+ "updated": "2026-12-19 06:18 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,9 +7,45 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 10
+  "kept": 11
  },
  "jobs": [
+  {
+   "t": "Firearms and Ammunition Specialist",
+   "co": "Prointegrate",
+   "cat": "hr, education, technical",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "62400–195000",
+   "d": "2026-12-18T00:00:46+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-firearms-and-ammunition-specialist-prointegrate-1139117",
+   "x": "Role Title: Firearms and Ammunition Specialist Role Type: Contractor Location: Remote Pay Range: $80.00-$250.00/hr we are engaging Firearms and Ammunition Specialists to contribute expert knowledge to a customer-driven p…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Senior Software Engineer AI Enablement",
+   "co": "NinjaOne",
+   "cat": "dev, design, customer support",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-18T00:00:40+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-ai-enablement-ninjaone-1139116",
+   "x": "About us NinjaOne unifies IT to simplify work for nearly 40,000 customers in 140+ countries The NinjaOne Unified IT Operations Platform delivers endpoint management, autonomous patching, backup, and remote access in a si…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Head of Marketing & Communications",
+   "co": "garden3d",
+   "cat": "senior, marketing, design",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "140000–250000",
+   "d": "2026-12-17T16:52:19+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-head-of-marketing-communications-garden3d-1139114",
+   "x": "We are hiring a Head of Marketing & Communications to tell the garden3d story across the internet, from wherever in the world you happen to be. Original job posting link 🌎 About garden3d We are worker owned creative coll…",
+   "s": "RemoteOK"
+  },
   {
    "t": "CRO Manager E Commerce Â",
    "co": "Evolve Digital GmbH",
@@ -35,18 +71,6 @@
    "s": "RemoteOK"
   },
   {
-   "t": "Current Openings",
-   "co": "Remote Raven",
-   "cat": "design, customer support, accounting",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-14T08:00:53+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-current-openings-remote-raven-1138916",
-   "x": "At Remote Raven, we are all proud to work for a company that values integrity, creativity, and diversity. We invest in the professional development and communities of every team member. Our commitment is to foster a supp…",
-   "s": "RemoteOK"
-  },
-  {
    "t": "Remote Office Assistant",
    "co": "Coalition Technologies",
    "cat": "Marketing",
@@ -57,18 +81,6 @@
    "u": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
    "x": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role…",
    "s": "Remotive"
-  },
-  {
-   "t": "Shipping Receiving and Inventory Clerks",
-   "co": "Turing Enterprise Inc.",
-   "cat": "design, education, coordinator",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-11T16:00:22+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-shipping-receiving-and-inventory-clerks-turing-enterprise-inc-1138875",
-   "x": "Turing is looking for candidates with strong experience in logistics, manufacturing, and inventory management, particularly at the level expected for shipping or inventory clerks managing warehouse operations, materials…",
-   "s": "RemoteOK"
   },
   {
    "t": "Inside Sales Contractor",
