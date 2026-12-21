@@ -1,0 +1,24 @@
+name: remove-workflows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete temporary workflows
+        run: |
+          rm -f .github/workflows/rebrand.yml .github/workflows/rebrand2.yml .github/workflows/cleanup.yml .github/workflows/cleanup2.yml .github/workflows/remove-workflows.yml
+          ls .github/workflows || true
+      - name: Commit
+        run: |
+          git config user.name "Adawat Tools"
+          git config user.email "studiobela.eg.work@gmail.com"
+          git add -A
+          git commit -m "Remove temporary maintenance workflows" || echo "nothing to commit"
+          git push
