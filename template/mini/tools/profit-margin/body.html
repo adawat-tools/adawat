@@ -1,0 +1,30 @@
+<section class="panel">
+  <div class="grid2">
+    <div>
+      <label for="sell" data-ar="سعر البيع (جنيه)" data-en="Selling price (EGP)">سعر البيع (جنيه)</label>
+      <input id="sell" type="number" inputmode="decimal" step="0.01" min="0" value="500">
+    </div>
+    <div>
+      <label for="cost" data-ar="تكلفة المنتج (جنيه)" data-en="Product cost (EGP)">تكلفة المنتج (جنيه)</label>
+      <input id="cost" type="number" inputmode="decimal" step="0.01" min="0" value="250">
+    </div>
+    <div>
+      <label for="ship" data-ar="الشحن (جنيه)" data-en="Shipping (EGP)">الشحن (جنيه)</label>
+      <input id="ship" type="number" inputmode="decimal" step="0.01" min="0" value="60">
+    </div>
+    <div>
+      <label for="ads" data-ar="إعلان للطلب (جنيه)" data-en="Ads per order (EGP)">إعلان للطلب (جنيه)</label>
+      <input id="ads" type="number" inputmode="decimal" step="0.01" min="0" value="100">
+    </div>
+    <div>
+      <label for="fee" data-ar="عمولة الدفع %" data-en="Payment fee %">عمولة الدفع %</label>
+      <input id="fee" type="number" inputmode="decimal" step="0.01" min="0" value="2.75">
+    </div>
+    <div>
+      <label for="returns" data-ar="نسبة المرتجعات %" data-en="Return rate %">نسبة المرتجعات %</label>
+      <input id="returns" type="number" inputmode="decimal" step="0.01" min="0" value="0">
+    </div>
+  </div>
+  <button class="go" id="go" type="button" data-ar="احسب" data-en="Calculate">احسب</button>
+</section>
+<section class="out" id="out" aria-live="polite"></section>

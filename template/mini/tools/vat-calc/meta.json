@@ -1,0 +1,11 @@
+{
+  "slug": "vat-calc",
+  "title-ar": "حاسبة ضريبة القيمة المضافة",
+  "title-en": "VAT calculator",
+  "desc-ar": "احسب ضريبة القيمة المضافة على أي مبلغ: السعر قبل الضريبة، قيمة الضريبة، والإجمالي بعدها، بنسبة 14% الافتراضية في مصر.",
+  "desc-en": "Work out VAT on any amount: the net price, the VAT itself and the total, with Egypt's 14% default rate.",
+  "lead-ar": "اكتب المبلغ ونسبة الضريبة، وحدد إذا المبلغ قبل الضريبة ولا شاملها، وشوف الصافي والضريبة والإجمالي في نفس اللحظة.",
+  "lead-en": "Type an amount and a rate, say whether it is before or after VAT, and see the net, the VAT and the total instantly.",
+  "icon": "%",
+  "accent": "#0f766e"
+}

@@ -1,0 +1,107 @@
+{
+ "updated": "2026-12-21 06:17 (توقيت القاهرة)",
+ "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
+ "stats": {
+  "feeds_ok": 6,
+  "feeds_failed": [],
+  "items": 12
+ },
+ "items": [
+  {
+   "t": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
+   "u": "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_medium=RSS&at_campaign=rss",
+   "s": "BBC World",
+   "x": "Energy minister Tim Hodgson told the BBC that the completing the proposed Pacific Link pipeline would that Canada is a reliable partner.",
+   "d": "2026-12-21T00:28:22+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Ignore death crosses and other nonsense — signs of market resilience are everywhere",
+   "u": "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html",
+   "s": "CNBC Markets",
+   "x": "There are meaningless technical indicators, and there are meaningful ones.",
+   "d": "2026-12-20T23:45:53+00:00",
+   "c": "money"
+  },
+  {
+   "t": "كاتس يكشف كواليس إلغاء \"الحملة الثالثة\" ضد إيران",
+   "u": "https://www.aljazeera.net/news/2026/12/21/%d9%83%d8%a7%d8%aa%d8%b3-%d9%8a%d9%83%d8%b4%d9%81-%d8%b9%d9%86-%d9%83%d9%88%d8%a7%d9%84%d9%8a%d8%b3-%d8%a5%d9%84%d8%ba%d8%a7%d8%a1-%d8%a7%d9%84%d8%ad%d9%85%d9%84%d8%a9?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "قال وزير الدفاع الإسرائيلي السابق يسرائيل كاتس الأحد إنه كان هناك \"تاريخ محدد\" لشن هجوم إسرائيلي أمريكي جديد على إيران، لكن الأمريكيين ألغوه بعد تشكيل الحكومة الإسرائيلية الجديدة.",
+   "d": "2026-12-20T22:22:05+03:00",
+   "c": "boycott"
+  },
+  {
+   "t": "التحكيم من حاوية شحن في أصغر الدوريات الأوروبية.. تقنية \"فار لايت\" ثورة أم \"فوضى\"؟",
+   "u": "https://www.aljazeera.net/sport/2026/12/21/%d8%aa%d9%82%d9%86%d9%8a%d8%a9-%d9%81%d8%a7%d8%b1-%d9%84%d8%a7%d9%8a%d8%aa-%d8%ab%d9%88%d8%b1%d8%a9-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d8%a7?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "أثار اعتماد نظام \"فار لايت\" في الدوري الويلزي جدلا واسعا بين تطلع الاتحاد لتطوير التحكيم والمنظومة، وشكاوى الأندية والمدربين من محدودية التقنية وتعطيل اللعب.",
+   "d": "2026-12-20T21:45:01+03:00",
+   "c": "supply"
+  },
+  {
+   "t": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+   "u": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+   "s": "CNBC Markets",
+   "x": "The bill includes language from the closely watched AI Overwatch Act, Chip Security Act and MATCH Act",
+   "d": "2026-12-20T20:06:14+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "The food banks relieving Christmas anxiety",
+   "u": "https://www.bbc.co.uk/news/articles/cm792pgxzq83o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "A food bank says it is \"incredibly busy this year, it seems to get worse around Christmas time\".",
+   "d": "2026-12-20T06:47:12+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+   "u": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+   "s": "CNBC Markets",
+   "x": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
+   "d": "2026-12-18T22:13:40+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Japan lifts interest rate again, ending the year with most hikes since 1989",
+   "u": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "The move is the third time the BoJ has lifted borrowing costs this year as it grapples with controlling inflation.",
+   "d": "2026-12-18T08:12:12+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Comex Gold, Silver Settle Lower",
+   "u": "https://www.wsj.com/articles/gold-edges-lower-feds-rate-decision-in-focus-09dbfceb?mod=rss_markets_main",
+   "s": "WSJ Markets",
+   "x": "Gold settled 1.4% lower, down two of the past three sessions, and silver fell 2.5%, down three of the past four sessions.",
+   "d": "2025-01-27T14:01:00-05:00",
+   "c": "money"
+  },
+  {
+   "t": "Financial Services Roundup: Market Talk",
+   "u": "https://www.wsj.com/articles/financial-services-roundup-market-talk-94f52cba?mod=rss_markets_main",
+   "s": "WSJ Markets",
+   "x": "Gain insight on Experian, SoFi Technologies and more in the latest Market Talks covering Financial Services.",
+   "d": "2025-01-27T12:27:00-05:00",
+   "c": "money"
+  },
+  {
+   "t": "Arabica Coffee Prices Hit Record on U.S., Colombia Tariff Spat",
+   "u": "https://www.wsj.com/articles/arabica-coffee-prices-hit-new-high-on-u-s-colombia-tariff-spat-582446fe?mod=rss_markets_main",
+   "s": "WSJ Markets",
+   "x": "Arabica coffee prices hit a record level, as traders digested the withdrawal of President Trump’s threats to impose tariffs and economic sanctions on Colombia.",
+   "d": "2025-01-27T12:20:00-05:00",
+   "c": "prices"
+  },
+  {
+   "t": "One House, Three Owners: The Ballooning Cost of the American Dream",
+   "u": "https://www.wsj.com/articles/rising-house-mortgage-costs-north-carolina-home-468a46e5?mod=rss_markets_main",
+   "s": "WSJ Markets",
+   "x": "The story of home affordability in the U.S. told from a single front porch.",
+   "d": "2025-01-25T21:00:00-05:00",
+   "c": "prices"
+  }
+ ]
+}

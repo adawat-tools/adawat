@@ -1,0 +1,44 @@
+name: mini-kit
+
+# النسخة المصغّرة: بيبني صفحة أداة واحدة لكل فولدر في template/mini/tools،
+# بيحدّث النماذج في mini/ وsitemap.xml، وبيعمل commit.
+# الاستخدام: Actions → mini-kit → Run workflow (بعد أي أداة جديدة في template/mini/tools).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Write the kit and build the samples
+        run: |
+          set -euo pipefail
+          if [ -f template/mini/kit.mjs ]; then node template/mini/kit.mjs; fi
+          node template/mini/build.mjs --all --out mini
+          python3 deals/build_site.py --site .
+          rm -rf data
+
+      - name: Commit
+        run: |
+          git config user.name "adawat-bot"
+          git config user.email "adawat-bot@users.noreply.github.com"
+          git add -A template mini tools/tool-page-service.html sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "mini: build tool samples"
+            git push
+          fi

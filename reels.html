@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فريق ميا — مونتاج ريلز وفيديوهات قصيرة</title>
+<meta name="description" content="فريق ميا: مونتاج ريلز وفيديوهات قصيرة للسوشيال والإعلانات. قص وترتيب المشاهد، إيقاع سريع، كابشنز، وموشن جرافيك بسيط. الأسعار وجولات التعديل موضحة في الصفحة.">
+<meta name="theme-color" content="#0d1b2a">
+<style>
+  :root{
+    --ink:#0d1b2a; --card:#14283d; --card2:#18314a; --line:rgba(255,255,255,.09);
+    --text:#e8eef5; --muted:#9fb3c8; --mint:#5fd0a0; --gold:#f0c27b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(95,208,160,.14), transparent 60%),
+      radial-gradient(700px 420px at 10% 0%, rgba(240,194,123,.10), transparent 55%),
+      var(--ink);
+    color:var(--text);
+    font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.85; font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 22px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.2px}
+  .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--mint),#2f9e78);display:grid;place-items:center;color:#07231a;font-weight:800;font-size:16px}
+  .pill{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  h1{font-size:clamp(28px,6.4vw,42px);line-height:1.35;margin:18px 0 10px;font-weight:800;letter-spacing:-.2px}
+  .lead{color:var(--muted);font-size:clamp(16px,4.2vw,18px);margin:0 0 8px}
+  .kicker{color:var(--mint);font-weight:700;font-size:14px;letter-spacing:.4px;margin:0 0 4px}
+  .motif{display:block;width:100%;height:auto;margin:22px 0 4px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  section{margin-top:40px}
+  h2{font-size:clamp(21px,5vw,26px);margin:0 0 16px;font-weight:800}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .card h3{margin:0 0 6px;font-size:17px;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+  .num{width:26px;height:26px;border-radius:50%;background:rgba(95,208,160,.16);color:var(--mint);display:grid;place-items:center;font-size:14px;font-weight:700;margin-bottom:10px}
+  .steps{display:grid;gap:10px}
+  .step{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .step .n{flex:0 0 28px;height:28px;border-radius:50%;background:rgba(95,208,160,.16);color:var(--mint);display:grid;place-items:center;font-weight:700;font-size:14px}
+  .step p{margin:0;font-size:15.5px}
+  .prices{display:grid;gap:10px}
+  .price{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:16px}
+  .price .lbl{font-size:16px}
+  .price .lbl small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+  .amount{font-size:22px;font-weight:800;color:var(--mint);white-space:nowrap}
+  .amount span{font-size:14px;font-weight:600;color:var(--muted)}
+  .note{margin:14px 0 0;color:var(--muted);font-size:14.5px}
+  .rule{margin:14px 0 0;font-size:15.5px;font-weight:700;color:var(--text)}
+  .tpl{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .tpl p{margin:0 0 8px;font-size:16px;color:var(--text)}
+  .tpl p:last-child{margin-bottom:0}
+  .tpl .hint{margin:14px 0 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .btn{display:inline-block;margin-top:10px;background:linear-gradient(145deg,var(--mint),#2f9e78);color:#07231a;font-weight:800;font-size:17px;text-decoration:none;padding:13px 30px;border-radius:999px;letter-spacing:.2px}
+  .example{margin-top:14px;border:1px dashed rgba(240,194,123,.45);border-radius:14px;padding:14px 16px;background:rgba(240,194,123,.05)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);border:1px solid rgba(240,194,123,.5);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+  .example p{margin:0;font-size:15px}
+  .example b{color:var(--text)}
+  details{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:left;color:var(--mint);font-weight:700}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;color:var(--muted);font-size:15px}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:22px;text-align:center}
+  footer .who{font-weight:800;font-size:17px;margin:0 0 4px}
+  footer .fine{color:var(--muted);font-size:13px;margin:12px 0 0}
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    body{font-size:16px;line-height:1.8}
+    .wrap{padding:20px 16px 48px}
+    .price{flex-direction:column;align-items:flex-start;gap:6px}
+  }
+</style>
+</head>
+<body>
+<div dir="rtl" lang="ar" style="max-width:1080px;margin:0 auto;padding:12px 18px;font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;text-align:center;background:#fff8ef;border-bottom:1px solid #e7dfd2"><a href="./reels-guide.html" style="color:#1f5fd0;font-weight:700;text-decoration:none">قبل ما تبعت المواد، اقرا الدليل ←</a></div>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand"><span class="mark">م</span> فريق ميا</div>
+    <span class="pill">مونتاج ريلز وفيديوهات قصيرة</span>
+  </header>
+
+  <p class="kicker">الخدمة</p>
+  <h1>مونتاج الريلز والفيديوهات القصيرة للسوشيال والإعلانات</h1>
+  <p class="lead">قص وترتيب المشاهد، إيقاع سريع، كابشنز، وموشن جرافيك بسيط. بنستلم الفوتاج والبريف منكم، وبنعدّل على ملاحظاتكم في جولتين لكل ريل.</p>
+  <svg class="motif" viewBox="0 0 720 170" role="presentation" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5fd0a0" stop-opacity=".95"/><stop offset="1" stop-color="#2f9e78" stop-opacity=".85"/>
+      </linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f0c27b" stop-opacity=".9"/><stop offset="1" stop-color="#c9924a" stop-opacity=".8"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="rgba(255,255,255,.07)">
+      <line x1="28" y1="26" x2="692" y2="26"/><line x1="28" y1="118" x2="692" y2="118"/>
+    </g>
+    <g>
+      <rect x="28" y="44" width="168" height="52" rx="9" fill="url(#g1)" opacity=".85"/>
+      <rect x="208" y="44" width="96" height="52" rx="9" fill="#2b4a68"/>
+      <rect x="316" y="44" width="196" height="52" rx="9" fill="url(#g2)" opacity=".75"/>
+      <rect x="524" y="44" width="72" height="52" rx="9" fill="#2b4a68"/>
+      <rect x="608" y="44" width="84" height="52" rx="9" fill="#24405a"/>
+    </g>
+    <g fill="rgba(232,238,245,.55)">
+      <rect x="36" y="66" width="86" height="8" rx="4"/>
+      <rect x="216" y="66" width="56" height="8" rx="4"/>
+      <rect x="324" y="66" width="110" height="8" rx="4"/>
+      <rect x="532" y="66" width="40" height="8" rx="4"/>
+      <rect x="616" y="66" width="60" height="8" rx="4"/>
+    </g>
+    <g fill="rgba(159,179,200,.5)">
+      <rect x="28" y="132" width="74" height="16" rx="8"/>
+      <rect x="112" y="132" width="42" height="16" rx="8"/>
+      <rect x="164" y="132" width="96" height="16" rx="8"/>
+      <rect x="270" y="132" width="58" height="16" rx="8"/>
+      <rect x="338" y="132" width="120" height="16" rx="8"/>
+      <rect x="468" y="132" width="46" height="16" rx="8"/>
+      <rect x="524" y="132" width="88" height="16" rx="8"/>
+      <rect x="622" y="132" width="70" height="16" rx="8"/>
+    </g>
+    <g>
+      <line x1="466" y1="34" x2="466" y2="156" stroke="#5fd0a0" stroke-width="2" opacity=".9"/>
+      <circle cx="466" cy="34" r="5" fill="#5fd0a0"/>
+    </g>
+  </svg>
+
+
+  <section>
+    <h2>إيه اللي بيوصلكم</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>قص وترتيب المشاهد</h3>
+        <p>بنختار أقوى اللقطات ونرتّبها، والمشهد يمشي بسرعة من غير ما يتلخبط.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>إيقاع سريع</h3>
+        <p>القطع على الإيقاع، والبداية بتشد المشاهد من أول ثانية.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>كابشنز</h3>
+        <p>نص واضح ومقروء على الموبايل، متظبط على الكلام اللي في الفيديو.</p>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <h3>موشن جرافيك بسيط</h3>
+        <p>عناوين وأرقام وتأثيرات خفيفة توضّح الفكرة من غير زحمة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>إزاي بنشتغل</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p>تبعتوا الفوتاج الخام والبريف: الهدف، والجمهور، والرسالة اللي عايزين توصل.</p></div>
+      <div class="step"><div class="n">2</div><p>بنجهّز النسخة الأولى: قص، ترتيب، كابشنز، والموشن لو محتاج.</p></div>
+      <div class="step"><div class="n">3</div><p>جولتين تعديل لكل ريل على ملاحظاتكم، وأي جولة زيادة بتتحسب لكل ريل.</p></div>
+      <div class="step"><div class="n">4</div><p>نسخة نهائية جاهزة للنشر على المنصات.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>الأسعار</h2>
+    <div class="prices">
+      <div class="price">
+        <div class="lbl">ريل واحد<small>مونتاج كامل: قص، ترتيب، كابشنز، وموشن جرافيك بسيط</small></div>
+        <div class="amount">1,000 <span>جنيه</span></div>
+      </div>
+      <div class="price">
+        <div class="lbl">باكج 4 ريلز<small>نفس مستوى الشغل، أربع فيديوهات في طلب واحد</small></div>
+        <div class="amount">3,500 <span>جنيه</span></div>
+      </div>
+      <div class="price">
+        <div class="lbl">جولة تعديل إضافية<small>لكل ريل</small></div>
+        <div class="amount">250 <span>جنيه</span></div>
+      </div>
+    </div>
+    <p class="rule">جولتين تعديل لكل ريل متضمنين. أي جولة زيادة 250 جنيه لكل ريل.</p>
+    <p class="note">الفوتاج الخام والبريف من العميل. الأسعار بالجنيه المصري.</p>
+    <div class="example">
+      <span class="tag">نموذج توضيحي</span>
+      <p>باكج 4 ريلز مع جولة تعديل زيادة لريل واحد = <b>3,750 جنيه</b>، لأن الجولة الإضافية بـ250 جنيه لكل ريل. ولو الجولة الزيادة على أكتر من ريل، بتتحسب 250 جنيه لكل ريل.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>أسئلة متكررة</h2>
+    <details open>
+      <summary>مين بيوفّر الميديا؟</summary>
+      <p>العميل بيبعت الفوتاج الخام والبريف، وإحنا بنشتغل على اللي بيوصلنا.</p>
+    </details>
+    <details>
+      <summary>كام جولة تعديل؟</summary>
+      <p>جولتين تعديل لكل ريل متضمنين. أي جولة زيادة 250 جنيه لكل ريل.</p>
+    </details>
+    <details>
+      <summary>ينفع أطلب أكتر من 4 ريلز؟</summary>
+      <p>أيوه، بنشتغل على أي عدد. قولوا لنا العدد ونوع المحتوى، وإحنا نبعتلكم الإجمالي قبل ما نبدأ.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>تفاصيل الشغل</h2>
+    <div class="tpl">
+      <p>عدد الريلز: …</p>
+      <p>نوع المحتوى: …</p>
+      <p>الهدف من الفيديو: …</p>
+      <p>الجمهور: …</p>
+      <p>الرسالة اللي عايزين توصل: …</p>
+      <p>موشن جرافيك: محتاج / مش محتاج</p>
+      <p>المنصات اللي هينشر عليها: …</p>
+      <p class="hint">انسخ الخانة دي، املأها، وحطّها في خانة تفاصيل الشغل في الفورم. ولينك المواد (الفوتاج الخام والبريف) حطّه في خانة الملفات.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="who">فريق ميا</p>
+    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSffzbNO-K4gz1Rp5qr3lfO8ngZ6KaFRUjCNxDxuvHf8bZ0ABw/viewform">اطلب الخدمة</a></p>
+    <p class="fine">مونتاج ريلز وفيديوهات قصيرة للسوشيال والإعلانات.</p>
+  </footer>
+
+</div>
+</body>
+</html>

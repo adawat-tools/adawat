@@ -1,0 +1,21 @@
+<section class="panel">
+  <div class="grid2">
+    <div>
+      <label for="amount" data-ar="المبلغ (جنيه)" data-en="Amount (EGP)">المبلغ (جنيه)</label>
+      <input id="amount" type="number" inputmode="decimal" step="0.01" min="0" value="1000">
+    </div>
+    <div>
+      <label for="rate" data-ar="نسبة الضريبة %" data-en="VAT rate %">نسبة الضريبة %</label>
+      <input id="rate" type="number" inputmode="decimal" step="0.01" min="0" value="14">
+    </div>
+  </div>
+  <div style="margin-top:12px">
+    <label for="mode" data-ar="المبلغ اللي عندك" data-en="Your amount is">المبلغ اللي عندك</label>
+    <select id="mode">
+      <option value="net" data-ar="قبل الضريبة (ناقص)" data-en="Before VAT (excl.)">قبل الضريبة (ناقص)</option>
+      <option value="gross" data-ar="بعد الضريبة (شامل)" data-en="After VAT (incl.)">بعد الضريبة (شامل)</option>
+    </select>
+  </div>
+  <button class="go" id="go" type="button" data-ar="احسب" data-en="Calculate">احسب</button>
+</section>
+<section class="out" id="out" aria-live="polite"></section>

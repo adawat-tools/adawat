@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio: video editing, product photography, real estate photography</title>
+<style>
+  :root { --ink:#141414; --muted:#6b6b6b; --line:#e3e3e3; --bg:#faf9f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:64px 0 40px; border-bottom:1px solid var(--line); }
+  h1 { font-size:34px; line-height:1.15; margin:0 0 10px; letter-spacing:-0.5px; }
+  .sub { color:var(--muted); font-size:16px; margin:0 0 18px; }
+  .contact { font-size:14px; color:var(--ink); }
+  .contact span { color:#c9c9c9; padding:0 8px; }
+  section { padding:44px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.6px; color:var(--muted); margin:0 0 6px; }
+  .lead { font-size:17px; margin:0 0 22px; max-width:640px; }
+  .video-row { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+  video { width:300px; max-width:100%; border-radius:10px; background:#000; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+  .video-note { flex:1; min-width:240px; color:var(--muted); font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; align-items:start; }
+  .grid figure { margin:0; }
+  .grid img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:8px; background:#eee; }
+  .grid figcaption { font-size:13px; color:var(--muted); margin-top:8px; }
+  footer { padding:36px 0 60px; color:var(--muted); font-size:13px; }
+  @media (max-width:640px){ h1{font-size:26px} .grid{grid-template-columns:1fr} video{width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Adawat Tools</h1>
+    <p class="sub">Video editing · Product photography · Real estate and interior photography</p>
+    <p class="contact">mia.company.eg@gmail.com <span>|</span> Giza, Egypt · remote</p>
+  </header>
+
+  <section>
+    <h2>Video editing</h2>
+    <p class="lead">Vertical short-form edit: cuts, pacing, colour, captions and sound, delivered ready for reels, shorts and paid social.</p>
+    <div class="video-row">
+      <video controls playsinline preload="metadata" poster="assets/img/space-04.jpg">
+        <source src="assets/video/montage-sample.mp4" type="video/mp4">
+      </video>
+      <div class="video-note">
+        <p>Sample reel, 38 seconds, vertical 9:16.</p>
+        <p>Long-form edits, Arabic and English captions and SRT files are available on request.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Product photography</h2>
+    <p class="lead">Product work on white, black and set backgrounds, retouched and cropped for marketplace and social formats.</p>
+    <div class="grid">
+      <figure><img src="assets/img/product-01.jpg" alt="Skincare bottles on white"><figcaption>Bottles on white, listing crop</figcaption></figure>
+      <figure><img src="assets/img/product-02.jpg" alt="Perfume bottle on green leaves"><figcaption>Perfume, styled set</figcaption></figure>
+      <figure><img src="assets/img/product-03.jpg" alt="Jewellery on black"><figcaption>Jewellery, black background</figcaption></figure>
+      <figure><img src="assets/img/product-04.jpg" alt="Cookware set on black"><figcaption>Cookware set, black background</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Real estate and interiors</h2>
+    <p class="lead">Interior and exterior photography for listings and short-stay rentals: wide framing, straight verticals, colour balanced for screen.</p>
+    <div class="grid">
+      <figure><img src="assets/img/space-01.jpg" alt="Lounge interior"><figcaption>Lounge, wide interior</figcaption></figure>
+      <figure><img src="assets/img/space-02.jpg" alt="Residential building exterior"><figcaption>Building exterior, listing set</figcaption></figure>
+      <figure><img src="assets/img/space-03.jpg" alt="Villa and pool"><figcaption>Villa and pool</figcaption></figure>
+      <figure><img src="assets/img/space-04.jpg" alt="Classic dining room"><figcaption>Dining room, classic interior</figcaption></figure>
+      <figure><img src="assets/img/space-05.jpg" alt="Bedroom interior"><figcaption>Bedroom, short-stay set</figcaption></figure>
+      <figure><img src="assets/img/space-06.jpg" alt="Bright living room"><figcaption>Living room, bright interior</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>
+    <p>Work shown is produced by Adawat Tools. Full-resolution files and additional samples are available on request.</p>
+  </footer>
+</div>
+</body>
+</html>
