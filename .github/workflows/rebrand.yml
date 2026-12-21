@@ -1,0 +1,91 @@
+name: rebrand-adawat
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebrand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite branding, contact and phone
+        run: |
+          python3 - <<'PY'
+          import os, re, io
+
+          EMAIL = "studiobela.eg.work@gmail.com"
+          EXTS = (".html", ".htm", ".xml", ".txt", ".json", ".js", ".css", ".md")
+          SKIP_DIRS = {".git", ".github", "node_modules"}
+
+          def fix_text(s):
+              s = s.replace("ميا ستوديو", "Adawat Tools")
+              s = s.replace("فريق ميا", "Adawat Tools")
+              s = s.replace("Mia Studio", "Adawat Tools")
+              s = s.replace("MIA STUDIO", "ADAWAT TOOLS")
+              s = s.replace("mia studio", "Adawat Tools")
+              # WhatsApp / phone links -> email
+              s = re.sub(r"https?://wa\.me/\d+", "mailto:" + EMAIL, s)
+              s = re.sub(r"https?://api\.whatsapp\.com/send\?phone=\d+", "mailto:" + EMAIL, s)
+              s = s.replace("wa.me/201016268490", "mailto:" + EMAIL)
+              # visible numbers
+              for num in ("01016268490", "+201016268490", "201016268490", "201083333333", "0108 073 2190"):
+                  s = s.replace(num, "")
+              s = re.sub(r"واتساب\s*[:：]?\s*", "", s)
+              s = re.sub(r"WhatsApp\s*[:：]?\s*", "", s)
+              # tidy leftovers like "  · · "
+              s = re.sub(r"(·\s*){2,}", "· ", s)
+              s = re.sub(r">\s*·\s*<", "><", s)
+              return s
+
+          def add_email_to_footer(s):
+              def repl(m):
+                  inner = m.group(1)
+                  if EMAIL in inner:
+                      return m.group(0)
+                  sep = " · " if inner.strip() else ""
+                  return "<footer>" + inner.rstrip() + sep + '<a href="mailto:%s">%s</a>' % (EMAIL, EMAIL) + "</footer>"
+              return re.sub(r"<footer>(.*?)</footer>", repl, s, flags=re.S | re.I)
+
+          changed = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+              for fn in files:
+                  if not fn.lower().endswith(EXTS):
+                      continue
+                  p = os.path.join(root, fn)
+                  try:
+                      s = io.open(p, encoding="utf-8").read()
+                  except Exception:
+                      continue
+                  t = add_email_to_footer(fix_text(s))
+                  if t != s:
+                      io.open(p, "w", encoding="utf-8").write(t)
+                      changed.append(p)
+
+          print("changed files:", len(changed))
+          io.open("rebrand-report.txt", "w", encoding="utf-8").write("\n".join(sorted(changed)))
+          PY
+      - name: Add contact line to services page
+        run: |
+          python3 - <<'PY'
+          import io, os
+          EMAIL = "studiobela.eg.work@gmail.com"
+          p = "services.html"
+          if os.path.exists(p):
+              s = io.open(p, encoding="utf-8").read()
+              if EMAIL not in s:
+                  block = '<p class="contact" style="margin:18px 0"><b>للتواصل:</b> <a href="mailto:%s">%s</a></p>' % (EMAIL, EMAIL)
+                  s = s.replace("</main>", block + "</main>", 1) if "</main>" in s else s.replace("</body>", block + "</body>", 1)
+                  io.open(p, "w", encoding="utf-8").write(s)
+                  print("services.html contact added")
+          PY
+      - name: Commit
+        run: |
+          git config user.name "Adawat Tools"
+          git config user.email "studiobela.eg.work@gmail.com"
+          git add -A
+          git commit -m "Rebrand to Adawat Tools: remove Mia branding, WhatsApp/phone; add contact email" || echo "nothing to commit"
+          git push
