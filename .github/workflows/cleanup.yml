@@ -1,0 +1,39 @@
+name: cleanup-duplicates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove duplicate "(N)" files
+        run: |
+          python3 - <<'PY'
+          import os, re, io
+          SKIP = {".git", ".github", "node_modules"}
+          removed = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in SKIP]
+              for fn in files:
+                  if re.search(r" \(\d+\)(\.[A-Za-z0-9]+)$", fn):
+                      p = os.path.join(root, fn)
+                      try:
+                          os.remove(p)
+                          removed.append(p)
+                      except Exception as e:
+                          print("skip", p, e)
+          print("removed:", len(removed))
+          io.open("cleanup-report.txt", "w", encoding="utf-8").write("\n".join(sorted(removed)))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "Adawat Tools"
+          git config user.email "studiobela.eg.work@gmail.com"
+          git add -A
+          git commit -m "Remove duplicate (N) files from repo" || echo "nothing to commit"
+          git push
