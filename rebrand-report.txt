@@ -1,0 +1,318 @@
+./about.html
+./affiliate-disclosure.html
+./calculators/currency-converter.html
+./calculators/debt-payoff (2).html
+./calculators/debt-payoff.html
+./calculators/document-organizer (2).html
+./calculators/document-organizer.html
+./calculators/freelance-rate.html
+./calculators/fuel-energy.html
+./calculators/fx-parallel.html
+./calculators/gas-water.html
+./calculators/gold-currency-monitor (2).html
+./calculators/gold-currency-monitor.html
+./calculators/immigration-directory (2).html
+./calculators/immigration-directory.html
+./calculators/index (4).html
+./calculators/index.html
+./calculators/inflation-erosion.html
+./calculators/installments-vs-cash.html
+./calculators/meal-budget.html
+./calculators/money-over-time.html
+./calculators/packing-list.html
+./calculators/paid-alternatives.html
+./calculators/preparedness-planner (2).html
+./calculators/preparedness-planner.html
+./calculators/price-discount.html
+./calculators/print-cost.html
+./calculators/quick-maintenance.html
+./calculators/quote-total.html
+./calculators/salary-elsewhere.html
+./calculators/savings-goal.html
+./calculators/ship-checklist.html
+./calculators/shipping-charge.html
+./calculators/shipping-customs.html
+./calculators/shipping-disruption-tracker (2).html
+./calculators/shipping-disruption-tracker.html
+./calculators/shrinkflation.html
+./calculators/store-profit.html
+./calculators/temporary-stay-comparison (2).html
+./calculators/temporary-stay-comparison.html
+./calculators/trip-budget.html
+./calculators/unit-converter.html
+./calculators/vat-calc.html
+./calculators/volumetric-weight.html
+./calculators/wage-power.html
+./cta.js
+./data-deletion.html
+./index (2).html
+./index (9).html
+./index.html
+./mini/index (5).html
+./mini/index.html
+./mini/profit-margin.html
+./mini/vat-calc (2).html
+./mini/vat-calc.html
+./portfolio-work.html
+./portfolio/index.html
+./privacy-policy.html
+./privacy.html
+./products/index (6).html
+./products/index.html
+./reels-guide.html
+./reels.html
+./review.html
+./s/account-data-protection.html
+./s/agri-input-price-sheet.html
+./s/auction-lot-watch.html
+./s/audio-brief-60.html
+./s/budget-meal-plan.html
+./s/career-pivot-brief.html
+./s/claim-image-verification.html
+./s/cost-cutting-playbook.html
+./s/crisis-supply-brief.html
+./s/customs-compliance-sheet.html
+./s/debt-repayment-plan.html
+./s/destination-risk-brief.html
+./s/document-set-review.html
+./s/document-translation-summary.html
+./s/emergency-continuity-plan.html
+./s/energy-fuel-savings-audit.html
+./s/esco-0001 (2).html
+./s/esco-0001.html
+./s/esco-0002 (2).html
+./s/esco-0002.html
+./s/esco-0003 (2).html
+./s/esco-0003.html
+./s/esco-0004 (2).html
+./s/esco-0004.html
+./s/esco-0005 (2).html
+./s/esco-0005.html
+./s/esco-0006 (2).html
+./s/esco-0006.html
+./s/esco-0007 (2).html
+./s/esco-0007.html
+./s/esco-0008 (2).html
+./s/esco-0008.html
+./s/esco-0009 (2).html
+./s/esco-0009.html
+./s/esco-0010 (2).html
+./s/esco-0010.html
+./s/esco-0011 (2).html
+./s/esco-0011.html
+./s/esco-0012 (2).html
+./s/esco-0012.html
+./s/esco-0013 (2).html
+./s/esco-0013.html
+./s/esco-0014 (2).html
+./s/esco-0014.html
+./s/esco-0015 (2).html
+./s/esco-0015.html
+./s/esco-0016 (2).html
+./s/esco-0016.html
+./s/esco-0017 (2).html
+./s/esco-0017.html
+./s/esco-0018 (2).html
+./s/esco-0018.html
+./s/esco-0019 (2).html
+./s/esco-0019.html
+./s/esco-0020 (2).html
+./s/esco-0020.html
+./s/esco-0021 (5).html
+./s/esco-0021 (6).html
+./s/esco-0021 (7).html
+./s/esco-0021.html
+./s/esco-0022 (5).html
+./s/esco-0022 (6).html
+./s/esco-0022 (7).html
+./s/esco-0022.html
+./s/esco-0023 (5).html
+./s/esco-0023 (6).html
+./s/esco-0023 (7).html
+./s/esco-0023.html
+./s/esco-0024 (5).html
+./s/esco-0024 (6).html
+./s/esco-0024 (7).html
+./s/esco-0024.html
+./s/esco-0025 (5).html
+./s/esco-0025 (6).html
+./s/esco-0025 (7).html
+./s/esco-0025.html
+./s/esco-0026 (5).html
+./s/esco-0026 (6).html
+./s/esco-0026 (7).html
+./s/esco-0026.html
+./s/esco-0027 (5).html
+./s/esco-0027 (6).html
+./s/esco-0027 (7).html
+./s/esco-0027.html
+./s/esco-0028 (5).html
+./s/esco-0028 (6).html
+./s/esco-0028 (7).html
+./s/esco-0028.html
+./s/esco-0029 (5).html
+./s/esco-0029 (6).html
+./s/esco-0029 (7).html
+./s/esco-0029.html
+./s/esco-0030 (5).html
+./s/esco-0030 (6).html
+./s/esco-0030 (7).html
+./s/esco-0030.html
+./s/esco-0031 (5).html
+./s/esco-0031 (6).html
+./s/esco-0031 (7).html
+./s/esco-0031.html
+./s/esco-0032 (5).html
+./s/esco-0032 (6).html
+./s/esco-0032 (7).html
+./s/esco-0032.html
+./s/esco-0033 (5).html
+./s/esco-0033 (6).html
+./s/esco-0033 (7).html
+./s/esco-0033.html
+./s/esco-0034 (5).html
+./s/esco-0034 (6).html
+./s/esco-0034 (7).html
+./s/esco-0034.html
+./s/esco-0035 (5).html
+./s/esco-0035 (6).html
+./s/esco-0035 (7).html
+./s/esco-0035.html
+./s/esco-0036 (5).html
+./s/esco-0036 (6).html
+./s/esco-0036 (7).html
+./s/esco-0036.html
+./s/esco-0037 (5).html
+./s/esco-0037 (6).html
+./s/esco-0037 (7).html
+./s/esco-0037.html
+./s/esco-0038 (5).html
+./s/esco-0038 (6).html
+./s/esco-0038 (7).html
+./s/esco-0038.html
+./s/esco-0039 (5).html
+./s/esco-0039 (6).html
+./s/esco-0039 (7).html
+./s/esco-0039.html
+./s/esco-0040 (5).html
+./s/esco-0040 (6).html
+./s/esco-0040 (7).html
+./s/esco-0040.html
+./s/esco-0041.html
+./s/esco-0042.html
+./s/esco-0043.html
+./s/esco-0044.html
+./s/esco-0045.html
+./s/esco-0046.html
+./s/esco-0047.html
+./s/esco-0048.html
+./s/esco-0049.html
+./s/esco-0050.html
+./s/esco-0051.html
+./s/esco-0052.html
+./s/esco-0053.html
+./s/esco-0054.html
+./s/esco-0055.html
+./s/esco-0056.html
+./s/esco-0057.html
+./s/esco-0058.html
+./s/esco-0059.html
+./s/esco-0060.html
+./s/flight-claim-pack.html
+./s/gold-fx-daily-sheet.html
+./s/grant-match-report.html
+./s/historical-price-comparison.html
+./s/index (3).html
+./s/index.html
+./s/landed-cost-sheet.html
+./s/maintenance-schedule.html
+./s/opportunity-digest.html
+./s/order.html
+./s/price-inflation-audit.html
+./s/relocation-cost-comparison.html
+./s/remote-salary-benchmark.html
+./s/rental-yield-comparison.html
+./s/shortage-list-reading.html
+./s/software-cost-cut-audit.html
+./s/study-abroad-cost-plan.html
+./s/supplier-shipping-risk-log.html
+./s/supplier-solvency-check.html
+./s/unit-price-pack-audit.html
+./s/uptime-incident-report.html
+./s/web-developer (2).html
+./s/web-developer.html
+./s/zero-capital-business-plan.html
+./samples/index (8).html
+./samples/index.html
+./service-lines.html
+./services.html
+./shop/black-friday.html
+./shop/index (7).html
+./shop/index.html
+./template/mini/README.md
+./template/mini/mini-site.html
+./tools/agri-prices.html
+./tools/aid-grants.html
+./tools/auctions.html
+./tools/calories.html
+./tools/care-guide.html
+./tools/citations.html
+./tools/company-distress.html
+./tools/crisis-watch.html
+./tools/customs-guide.html
+./tools/daily-puzzle.html
+./tools/deals.html
+./tools/debt-payoff.html
+./tools/debt-scenarios.html
+./tools/dev-templates.html
+./tools/document-organizer.html
+./tools/energy-calculator.html
+./tools/fact-check.html
+./tools/flight-claims.html
+./tools/flight-rights.html
+./tools/free-alternatives.html
+./tools/frugal.html
+./tools/gold-currency-monitor.html
+./tools/gold-hedge.html
+./tools/gold-usd.html
+./tools/image-compress.html
+./tools/image-convert.html
+./tools/immigration-directory.html
+./tools/inflation-hedge.html
+./tools/inflation-history.html
+./tools/invoice.html
+./tools/json-formatter.html
+./tools/meal-planner.html
+./tools/media-verifier.html
+./tools/medicine-shortages.html
+./tools/metronome.html
+./tools/micro-business-ideas.html
+./tools/news-audio.html
+./tools/news-brief.html
+./tools/ppp-calculator.html
+./tools/preparedness-planner.html
+./tools/prices.html
+./tools/privacy-kit.html
+./tools/privacy-toolkit.html
+./tools/project-planner.html
+./tools/qr-label.html
+./tools/recession-proof-jobs.html
+./tools/remote-jobs.html
+./tools/rent-compare.html
+./tools/rent-monitor.html
+./tools/repair-guides.html
+./tools/service-status.html
+./tools/shipping-disruption-tracker.html
+./tools/shrinkflation-tracker.html
+./tools/study-costs.html
+./tools/temporary-stay-comparison.html
+./tools/text-adventure.html
+./tools/tool-page-service.html
+./tools/travel-risk.html
+./tools/unit-price.html
+./tools/war-economy-jobs.html
+./transcription-guide.html
+./transcription-samples/overview-sheet.md
+./transcription.html
+./ts-beauty.html
+./work/index.html
