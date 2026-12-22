@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 06:39 (توقيت القاهرة)",
+ "updated": "2026-12-22 06:28 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,9 +7,21 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 11
+  "kept": 12
  },
  "jobs": [
+  {
+   "t": "Senior Manager, Software Engineering",
+   "co": "Freenome",
+   "cat": "programming",
+   "type": "عن بُعد",
+   "loc": "Worldwide",
+   "sal": "",
+   "d": "2026-12-21T00:00:10+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-senior-manager-software-engineering-freenome-1139343",
+   "x": "About this opportunity: As a Senior Manager, Software Engineering you will join our team to build and manage a team developing Freenome’s engineering software platform that is part of our diagnostic products. You will pa…",
+   "s": "RemoteOK"
+  },
   {
    "t": "Advanced Support Lead",
    "co": "Cloudbeds",
