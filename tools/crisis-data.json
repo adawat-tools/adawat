@@ -1,51 +1,107 @@
 {
- "updated": "2026-12-21 06:17 (توقيت القاهرة)",
+ "updated": "2026-12-22 06:10 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 12
+  "items": 18
  },
  "items": [
+  {
+   "t": "US passes bill to ban prediction market bets on death and war",
+   "u": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Prediction platforms are facing growing scrutiny after users appeared to cash in on controversial bets.",
+   "d": "2026-12-22T02:55:57+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
+   "u": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
+   "s": "CNBC Markets",
+   "x": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
+   "d": "2026-12-22T02:53:49+00:00",
+   "c": "money"
+  },
+  {
+   "t": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+   "u": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "The European Commission criticised the bill saying it runs counter to shared goals of \"ensuring economic security\".",
+   "d": "2026-12-22T01:35:15+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
+   "u": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html",
+   "s": "CNBC Markets",
+   "x": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
+   "d": "2026-12-22T01:14:14+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+   "u": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+   "s": "CNBC Markets",
+   "x": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
+   "d": "2026-12-21T22:08:11+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "مسؤولة بالمركزي الأوروبي لصحيفة ألمانية: احتفظوا بالنقد في منازلكم تحسبا لهجمات سيبرانية",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/22/%d9%85%d8%b3%d8%a4%d9%88%d9%84%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%b1%d9%83%d8%b2%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a-%d9%84%d8%b5%d8%ad%d9%8a%d9%81%d8%a9?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "نصحت مسؤولة في البنك المركزي الأوروبي الأسر بالاحتفاظ بأموال نقدية للطوارئ، تحسبا لتعطل أنظمة الدفع الإلكتروني بسبب الهجمات السيبرانية، التي تضاعفت حوادثها المبلغ عنها للمصرف في عام 2026.",
+   "d": "2026-12-21T21:34:35+03:00",
+   "c": "money"
+  },
+  {
+   "t": "العراق يسعى لاستقطاب شركات النفط الأمريكية بعقود أكثر جاذبية",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/22/%d8%a7%d9%84%d8%b9%d8%b1%d8%a7%d9%82-%d9%8a%d8%b3%d8%b9%d9%89-%d9%84%d8%a7%d8%b3%d8%aa%d9%82%d8%b7%d8%a7%d8%a8-%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7%d9%84%d9%86%d9%81%d8%b7?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "يسعى العراق لاستقطاب شركات النفط الأمريكية بعقود أكثر جاذبية لزيادة الإنتاج والإيرادات وتنويع مسارات التصدير، بالتزامن مع انضمامه إلى غرفة التجارة الدولية لتعزيز الاستثمارات الأجنبية.",
+   "d": "2026-12-21T21:19:25+03:00",
+   "c": "money"
+  },
+  {
+   "t": "هل تنقذ منصات التوريد الرقمي البقالة التقليدية من هيمنة السلاسل الكبرى؟",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/22/%d9%87%d9%84-%d8%aa%d9%86%d9%82%d8%b0-%d9%85%d9%86%d8%b5%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d8%b1%d9%82%d9%85%d9%8a-%d8%a7%d9%84%d8%a8%d9%82%d8%a7%d9%84%d8%a9?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "بدأت شركات ناشئة في تطوير منصات رقمية تربط البقالين وصغار التجار بالموردين وتجار الجملة، في محاولة لتحسين شروط التزود بالسلع، والقدرة على المنافسة مع توسع السلاسل التجارية الكبرى.",
+   "d": "2026-12-21T21:10:00+03:00",
+   "c": "supply"
+  },
+  {
+   "t": "The market looks to make it four in a row — plus, Amazon lets an outside AI agent in",
+   "u": "https://www.cnbc.com/investingclub/2026/12/21/the-market-looks-to-make-it-four-in-a-row-plus-amazon-lets-an-outside-ai-agent-in.html",
+   "s": "CNBC Markets",
+   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+   "d": "2026-12-21T20:03:45+00:00",
+   "c": "money"
+  },
+  {
+   "t": "How wealthy investors use stock market volatility to save on taxes",
+   "u": "https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
+   "s": "CNBC Markets",
+   "x": "Volatility in the stock market may have a silver lining for wealthy investors: more opportunities to harvest losses and lower their tax bills.",
+   "d": "2026-12-21T19:09:18+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Job seekers are tired of hearing your bad advice: It’s ‘oblivious to the realities of the current market’",
+   "u": "https://www.cnbc.com/make-it/2026/12/21/job-search-advice-job-seekers-are-tired-of-hiring.html",
+   "s": "CNBC Markets",
+   "x": "We asked job seekers of the internet about the worst advice they're hearing to get hired. The responses poured in.",
+   "d": "2026-12-21T14:15:01+00:00",
+   "c": "money"
+  },
   {
    "t": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
    "u": "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_medium=RSS&at_campaign=rss",
    "s": "BBC World",
-   "x": "Energy minister Tim Hodgson told the BBC that the completing the proposed Pacific Link pipeline would that Canada is a reliable partner.",
+   "x": "Energy minister Tim Hodgson told the BBC that the completing the proposed Pacific Link pipeline would demonstrate that Canada is a reliable economic partner.",
    "d": "2026-12-21T00:28:22+00:00",
    "c": "money"
-  },
-  {
-   "t": "Ignore death crosses and other nonsense — signs of market resilience are everywhere",
-   "u": "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html",
-   "s": "CNBC Markets",
-   "x": "There are meaningless technical indicators, and there are meaningful ones.",
-   "d": "2026-12-20T23:45:53+00:00",
-   "c": "money"
-  },
-  {
-   "t": "كاتس يكشف كواليس إلغاء \"الحملة الثالثة\" ضد إيران",
-   "u": "https://www.aljazeera.net/news/2026/12/21/%d9%83%d8%a7%d8%aa%d8%b3-%d9%8a%d9%83%d8%b4%d9%81-%d8%b9%d9%86-%d9%83%d9%88%d8%a7%d9%84%d9%8a%d8%b3-%d8%a5%d9%84%d8%ba%d8%a7%d8%a1-%d8%a7%d9%84%d8%ad%d9%85%d9%84%d8%a9?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "قال وزير الدفاع الإسرائيلي السابق يسرائيل كاتس الأحد إنه كان هناك \"تاريخ محدد\" لشن هجوم إسرائيلي أمريكي جديد على إيران، لكن الأمريكيين ألغوه بعد تشكيل الحكومة الإسرائيلية الجديدة.",
-   "d": "2026-12-20T22:22:05+03:00",
-   "c": "boycott"
-  },
-  {
-   "t": "التحكيم من حاوية شحن في أصغر الدوريات الأوروبية.. تقنية \"فار لايت\" ثورة أم \"فوضى\"؟",
-   "u": "https://www.aljazeera.net/sport/2026/12/21/%d8%aa%d9%82%d9%86%d9%8a%d8%a9-%d9%81%d8%a7%d8%b1-%d9%84%d8%a7%d9%8a%d8%aa-%d8%ab%d9%88%d8%b1%d8%a9-%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d8%a7?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "أثار اعتماد نظام \"فار لايت\" في الدوري الويلزي جدلا واسعا بين تطلع الاتحاد لتطوير التحكيم والمنظومة، وشكاوى الأندية والمدربين من محدودية التقنية وتعطيل اللعب.",
-   "d": "2026-12-20T21:45:01+03:00",
-   "c": "supply"
-  },
-  {
-   "t": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
-   "u": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
-   "s": "CNBC Markets",
-   "x": "The bill includes language from the closely watched AI Overwatch Act, Chip Security Act and MATCH Act",
-   "d": "2026-12-20T20:06:14+00:00",
-   "c": "supply"
   },
   {
    "t": "The food banks relieving Christmas anxiety",
@@ -54,14 +110,6 @@
    "x": "A food bank says it is \"incredibly busy this year, it seems to get worse around Christmas time\".",
    "d": "2026-12-20T06:47:12+00:00",
    "c": "prices"
-  },
-  {
-   "t": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
-   "u": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
-   "s": "CNBC Markets",
-   "x": "Anthropic carried out a record IPO in November, but trading got off to a rocky start following its Nasdaq debut.",
-   "d": "2026-12-18T22:13:40+00:00",
-   "c": "money"
   },
   {
    "t": "Japan lifts interest rate again, ending the year with most hikes since 1989",
