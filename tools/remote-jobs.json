@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 06:28 (توقيت القاهرة)",
+ "updated": "2026-12-23 06:30 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,9 +7,21 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 12
+  "kept": 9
  },
  "jobs": [
+  {
+   "t": "Loan Coordinator",
+   "co": "Pavago",
+   "cat": "salesforce, recruiter, coordinator",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-21T16:00:09+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-loan-coordinator-pavago-1139364",
+   "x": "Loan Coordinator – Mortgage Operations & Lender Liaison Full-Time | Remote | U.S. Business Hours About the Role At Pavago, one of our clients is hiring a proactive and highly organized Loan Coordinator to manage loan fil…",
+   "s": "RemoteOK"
+  },
   {
    "t": "Senior Manager, Software Engineering",
    "co": "Freenome",
@@ -32,54 +44,6 @@
    "d": "2026-12-19T00:00:23+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-advanced-support-lead-cloudbeds-1139244",
    "x": "What Makes Cloudbeds Unique At Cloudbeds, we're not just building software, we're transforming hospitality. Our platform powers hotels across 150 countries, processing billions in bookings annually. From boutique propert…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Licensing Coordinator (Contractor)",
-   "co": "Duolingo",
-   "cat": "sales",
-   "type": "عن بُعد",
-   "loc": "Worldwide",
-   "sal": "",
-   "d": "2026-12-18T06:20:07+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-licensing-coordinator-contractor-duolingo-1139194",
-   "x": "Our mission at Duolingo is to develop the best education in the world and make it universally available. But we’ve got more left to do — and that's where you come in! Role summary The Licensing Coordinator will support t…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Firearms and Ammunition Specialist",
-   "co": "Prointegrate",
-   "cat": "hr, education, technical",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "62400–195000",
-   "d": "2026-12-18T00:00:46+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-firearms-and-ammunition-specialist-prointegrate-1139117",
-   "x": "Role Title: Firearms and Ammunition Specialist Role Type: Contractor Location: Remote Pay Range: $80.00-$250.00/hr we are engaging Firearms and Ammunition Specialists to contribute expert knowledge to a customer-driven p…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Senior Software Engineer AI Enablement",
-   "co": "NinjaOne",
-   "cat": "dev, design, customer support",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-18T00:00:40+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-ai-enablement-ninjaone-1139116",
-   "x": "About us NinjaOne unifies IT to simplify work for nearly 40,000 customers in 140+ countries The NinjaOne Unified IT Operations Platform delivers endpoint management, autonomous patching, backup, and remote access in a si…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Head of Marketing & Communications",
-   "co": "garden3d",
-   "cat": "senior, marketing, design",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "140000–250000",
-   "d": "2026-12-17T16:52:19+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-head-of-marketing-communications-garden3d-1139114",
-   "x": "We are hiring a Head of Marketing & Communications to tell the garden3d story across the internet, from wherever in the world you happen to be. Original job posting link 🌎 About garden3d We are worker owned creative coll…",
    "s": "RemoteOK"
   },
   {
