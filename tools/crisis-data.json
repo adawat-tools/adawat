@@ -1,12 +1,116 @@
 {
- "updated": "2026-12-22 06:10 (توقيت القاهرة)",
+ "updated": "2026-12-23 06:13 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 18
+  "items": 21
  },
  "items": [
+  {
+   "t": "الأسعار في مصر.. محاولة لقراءة موضوعية",
+   "u": "https://www.aljazeera.net/opinions/2026/12/23/%d8%a7%d9%84%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-%d9%85%d8%ad%d8%a7%d9%88%d9%84%d8%a9-%d9%84%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d9%85%d9%88%d8%b6%d9%88%d8%b9%d9%8a%d8%a9?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "يتتبع المقال تحولات الأسعار والقوة الشرائية في مصر على مدى أكثر من نصف قرن، ويناقش كلفة الإصلاح الاقتصادي وسياسات الدعم، معتبرا اختلال التوازن بين الإنتاج والاستهلاك جوهر الأزمة.",
+   "d": "2026-12-23T01:47:51+03:00",
+   "c": "prices"
+  },
+  {
+   "t": "Why TV prices are beating inflation",
+   "u": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "When most things are getting more expensive, televisions have become better value. Why is that?",
+   "d": "2026-12-23T00:01:37+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "برشلونة يرفض تخفيض سعر أراوخو ويضع ليفربول أمام خيارين",
+   "u": "https://www.aljazeera.net/sport/2026/12/23/%d9%84%d9%8a%d9%81%d8%b1%d8%a8%d9%88%d9%84-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9-%d8%a3%d8%b1%d8%a7%d9%88%d8%ae%d9%88?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "انتقل المدافع الأوروغواياني رونالد أراوخو من برشلونة إلى ليفربول على سبيل الإعارة نهاية الصيف الماضي، ويبحث الفريقان عن الوصول إلى صيغة نهائية لانتقال اللاعب بصفة دائمة.",
+   "d": "2026-12-23T00:00:00+03:00",
+   "c": "prices"
+  },
+  {
+   "t": "قيود تصدير الرقائق تهبط بأسهم التكنولوجيا الأمريكية عند الإغلاق",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/23/%d9%82%d9%8a%d9%88%d8%af-%d8%aa%d8%b5%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a6%d9%82-%d8%aa%d9%87%d8%a8%d8%b7-%d8%a8%d8%a3%d8%b3%d9%87%d9%85?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "تراجعت مؤشرات وول ستريت بعد إقرار مجلس النواب الأمريكي تشريعا لتشديد قيود تصدير الرقائق وخفض التصنيف الائتماني لإنفيديا، لتنتهي موجة صعود استمرت 4 جلسات.",
+   "d": "2026-12-22T23:47:40+03:00",
+   "c": "supply"
+  },
+  {
+   "t": "Jim Cramer identifies 5 stock market ‘no-fly zones’ for investors to avoid",
+   "u": "https://www.cnbc.com/2026/12/22/jim-cramer-5-stock-market-no-fly-zones-for-investors-to-avoid.html",
+   "s": "CNBC Markets",
+   "x": "CNBC’s Jim Cramer identified five stock market “no-fly zones”: athleisure, gambling, discount retailers, data center builders and packaged food.",
+   "d": "2026-12-22T23:12:44+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Trump leaves open whether he’ll sign AI chip export control bill",
+   "u": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
+   "s": "CNBC Markets",
+   "x": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
+   "d": "2026-12-22T22:38:03+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "الزلزولي خيار بديل.. أرسنال يتفق مع نوسا ويصطدم بمطالب لايبزيغ المالية",
+   "u": "https://www.aljazeera.net/sport/2026/12/23/%d8%a7%d9%84%d8%b2%d9%84%d8%b2%d9%88%d9%84%d9%8a-%d8%ae%d9%8a%d8%a7%d8%b1-%d8%a8%d8%af%d9%8a%d9%84-%d8%a3%d8%b1%d8%b3%d9%86%d8%a7%d9%84-%d9%8a%d8%aa%d9%81%d9%82-%d9%85%d8%b9-%d9%86%d9%88%d8%b3%d8%a7?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "يصطدم أرسنال بمطالب مالية تتجاوز 100 مليون يورو لإتمام صفقة النرويجي أنطونيو نوسا، مما قد يدفعه إلى التحرك لضم الدولي المغربي عبد الصمد الزلزولي.",
+   "d": "2026-12-22T21:45:00+03:00",
+   "c": "boycott"
+  },
+  {
+   "t": "Share Energy set to increase electricity prices by 21%",
+   "u": "https://www.bbc.co.uk/news/articles/cxm224ey379lo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "The supplier says it can no longer \"absorb\" an increase to the wholesale cost of electricity.",
+   "d": "2026-12-22T21:37:36+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "u": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "s": "CNBC Markets",
+   "x": "U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week.",
+   "d": "2026-12-22T21:02:42+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
+   "u": "https://www.cnbc.com/make-it/2026/12/22/why-the-us-condo-market-favors-buyers.html",
+   "s": "CNBC Markets",
+   "x": "Condos still offer a more affordable path to homeownership than detached homes, but buyers hoping for quickly rising property values may be disappointed.",
+   "d": "2026-12-22T19:55:42+00:00",
+   "c": "money"
+  },
+  {
+   "t": "SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion",
+   "u": "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html",
+   "s": "CNBC Markets",
+   "x": "After spending tens of billions of dollars to build up a cloud portfolio, SAP is now opening its wallet in an attempt to play a bigger role in AI.",
+   "d": "2026-12-22T16:32:32+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
+   "u": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
+   "s": "CNBC Markets",
+   "x": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country.",
+   "d": "2026-12-22T13:12:44+00:00",
+   "c": "money"
+  },
+  {
+   "t": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
+   "u": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html",
+   "s": "CNBC Markets",
+   "x": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
+   "d": "2026-12-22T05:53:00+00:00",
+   "c": "prices"
+  },
   {
    "t": "US passes bill to ban prediction market bets on death and war",
    "u": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
@@ -16,92 +120,12 @@
    "c": "money"
   },
   {
-   "t": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
-   "u": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
-   "s": "CNBC Markets",
-   "x": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
-   "d": "2026-12-22T02:53:49+00:00",
-   "c": "money"
-  },
-  {
-   "t": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
-   "u": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "The European Commission criticised the bill saying it runs counter to shared goals of \"ensuring economic security\".",
-   "d": "2026-12-22T01:35:15+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
-   "u": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html",
-   "s": "CNBC Markets",
-   "x": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
-   "d": "2026-12-22T01:14:14+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
-   "u": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-   "s": "CNBC Markets",
-   "x": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
-   "d": "2026-12-21T22:08:11+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "مسؤولة بالمركزي الأوروبي لصحيفة ألمانية: احتفظوا بالنقد في منازلكم تحسبا لهجمات سيبرانية",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/22/%d9%85%d8%b3%d8%a4%d9%88%d9%84%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%b1%d9%83%d8%b2%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a-%d9%84%d8%b5%d8%ad%d9%8a%d9%81%d8%a9?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "نصحت مسؤولة في البنك المركزي الأوروبي الأسر بالاحتفاظ بأموال نقدية للطوارئ، تحسبا لتعطل أنظمة الدفع الإلكتروني بسبب الهجمات السيبرانية، التي تضاعفت حوادثها المبلغ عنها للمصرف في عام 2026.",
-   "d": "2026-12-21T21:34:35+03:00",
-   "c": "money"
-  },
-  {
-   "t": "العراق يسعى لاستقطاب شركات النفط الأمريكية بعقود أكثر جاذبية",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/22/%d8%a7%d9%84%d8%b9%d8%b1%d8%a7%d9%82-%d9%8a%d8%b3%d8%b9%d9%89-%d9%84%d8%a7%d8%b3%d8%aa%d9%82%d8%b7%d8%a7%d8%a8-%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%a7%d9%84%d9%86%d9%81%d8%b7?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "يسعى العراق لاستقطاب شركات النفط الأمريكية بعقود أكثر جاذبية لزيادة الإنتاج والإيرادات وتنويع مسارات التصدير، بالتزامن مع انضمامه إلى غرفة التجارة الدولية لتعزيز الاستثمارات الأجنبية.",
-   "d": "2026-12-21T21:19:25+03:00",
-   "c": "money"
-  },
-  {
-   "t": "هل تنقذ منصات التوريد الرقمي البقالة التقليدية من هيمنة السلاسل الكبرى؟",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/22/%d9%87%d9%84-%d8%aa%d9%86%d9%82%d8%b0-%d9%85%d9%86%d8%b5%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d9%88%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d8%b1%d9%82%d9%85%d9%8a-%d8%a7%d9%84%d8%a8%d9%82%d8%a7%d9%84%d8%a9?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "بدأت شركات ناشئة في تطوير منصات رقمية تربط البقالين وصغار التجار بالموردين وتجار الجملة، في محاولة لتحسين شروط التزود بالسلع، والقدرة على المنافسة مع توسع السلاسل التجارية الكبرى.",
-   "d": "2026-12-21T21:10:00+03:00",
-   "c": "supply"
-  },
-  {
-   "t": "The market looks to make it four in a row — plus, Amazon lets an outside AI agent in",
-   "u": "https://www.cnbc.com/investingclub/2026/12/21/the-market-looks-to-make-it-four-in-a-row-plus-amazon-lets-an-outside-ai-agent-in.html",
-   "s": "CNBC Markets",
-   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
-   "d": "2026-12-21T20:03:45+00:00",
-   "c": "money"
-  },
-  {
-   "t": "How wealthy investors use stock market volatility to save on taxes",
-   "u": "https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
-   "s": "CNBC Markets",
-   "x": "Volatility in the stock market may have a silver lining for wealthy investors: more opportunities to harvest losses and lower their tax bills.",
-   "d": "2026-12-21T19:09:18+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Job seekers are tired of hearing your bad advice: It’s ‘oblivious to the realities of the current market’",
-   "u": "https://www.cnbc.com/make-it/2026/12/21/job-search-advice-job-seekers-are-tired-of-hiring.html",
-   "s": "CNBC Markets",
-   "x": "We asked job seekers of the internet about the worst advice they're hearing to get hired. The responses poured in.",
-   "d": "2026-12-21T14:15:01+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
-   "u": "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_medium=RSS&at_campaign=rss",
+   "t": "Beirut port blast judge issues new arrest warrants for former senior officials",
+   "u": "https://www.bbc.co.uk/news/articles/cvlyy8xxzl5po?at_medium=RSS&at_campaign=rss",
    "s": "BBC World",
-   "x": "Energy minister Tim Hodgson told the BBC that the completing the proposed Pacific Link pipeline would demonstrate that Canada is a reliable economic partner.",
-   "d": "2026-12-21T00:28:22+00:00",
-   "c": "money"
+   "x": "Thirty people, including a former prime minister, have already been summoned to appear before a judge.",
+   "d": "2026-12-21T17:38:19+00:00",
+   "c": "supply"
   },
   {
    "t": "The food banks relieving Christmas anxiety",
