@@ -1,18 +1,66 @@
 {
- "updated": "2026-12-23 06:13 (توقيت القاهرة)",
+ "updated": "2026-12-24 06:13 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 21
+  "items": 15
  },
  "items": [
   {
-   "t": "الأسعار في مصر.. محاولة لقراءة موضوعية",
-   "u": "https://www.aljazeera.net/opinions/2026/12/23/%d8%a7%d9%84%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-%d9%85%d8%ad%d8%a7%d9%88%d9%84%d8%a9-%d9%84%d9%82%d8%b1%d8%a7%d8%a1%d8%a9-%d9%85%d9%88%d8%b6%d9%88%d8%b9%d9%8a%d8%a9?traffic_source=rss",
+   "t": "من الحقائب الفاخرة إلى ثروة النفط.. كيف راهنت واشنطن على خليفة مادورو؟",
+   "u": "https://www.aljazeera.net/politics/2026/12/24/%d9%85%d9%86-%d8%ad%d9%82%d8%a7%d8%a6%d8%a8-%d9%87%d9%8a%d8%b1%d9%85%d9%8a%d8%b3-%d8%a5%d9%84%d9%89-%d8%ab%d8%b1%d9%88%d8%a9-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%83%d9%8a%d9%81?traffic_source=rss",
    "s": "الجزيرة",
-   "x": "يتتبع المقال تحولات الأسعار والقوة الشرائية في مصر على مدى أكثر من نصف قرن، ويناقش كلفة الإصلاح الاقتصادي وسياسات الدعم، معتبرا اختلال التوازن بين الإنتاج والاستهلاك جوهر الأزمة.",
-   "d": "2026-12-23T01:47:51+03:00",
+   "x": "كشفت نيويورك تايمز كواليس الرهان الأمريكي على ديلسي رودريغيز قبل الإطاحة بمادورو، وكيف شكلت أزياؤها الفاخرة وإدارتها ملف النفط مؤشرات دفعت واشنطن إلى الاعتقاد بإمكانية التعاون معها.",
+   "d": "2026-12-23T23:14:34+03:00",
+   "c": "money"
+  },
+  {
+   "t": "زيت الزيتون التونسي.. تراجعٌ في الإنتاج وسط تحديات مناخية وتنافسية شديدة",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/24/%d8%b2%d9%8a%d8%aa-%d8%a7%d9%84%d8%b2%d9%8a%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a-%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d9%81%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%aa%d8%a7%d8%ac?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "يواجه زيت الزيتون التونسي تراجعا متوقعا في الإنتاج بنسبة تقارب 40% بسبب الجفاف والتغير المناخي، مع تحديات تمويلية وتسويقية وتنافسية وضعف الترويج رغم وصوله إلى 85 دولة في أنحاء العالم.",
+   "d": "2026-12-23T22:53:54+03:00",
+   "c": "prices"
+  },
+  {
+   "t": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+   "u": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+   "s": "CNBC Markets",
+   "x": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
+   "d": "2026-12-23T22:12:49+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "10-year Treasury yield rises to 5.02% as inflation remains elevated",
+   "u": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "s": "CNBC Markets",
+   "x": "Investors assessed the Federal Reserve's preferred inflation gauge that came in hotter than expected.",
+   "d": "2026-12-23T21:10:57+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "الكشف عن سرقة سيارات بقيمة 2.6 مليون جنيه استرليني في لندن لشحنها إلى الإمارات",
+   "u": "https://www.bbc.com/arabic/articles/cqr775gn7d1ko?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "قالت المدعية العامة لويز أوكلي، أمام المحكمة، بأن الرجلين متورطان في سرقة 88 سيارة، معظمها من طراز لاند روفر وتويوتا ولكزس جديدة، رغم أن الشرطة تعتقد أن العدد الإجمالي قد يكون أعلى بكثير.",
+   "d": "2026-12-23T18:30:48+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Trump leaves open whether he’ll sign AI chip export control bill",
+   "u": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
+   "s": "CNBC Markets",
+   "x": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
+   "d": "2026-12-23T16:04:16+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "Cost of living squeeze hitting foodbank donations",
+   "u": "https://www.bbc.co.uk/news/articles/c6x2257dvnl8o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Foodbank bosses in Worthing and Uckfield say they have seen fewer donations and higher demand.",
+   "d": "2026-12-23T06:09:08+00:00",
    "c": "prices"
   },
   {
@@ -24,59 +72,11 @@
    "c": "prices"
   },
   {
-   "t": "برشلونة يرفض تخفيض سعر أراوخو ويضع ليفربول أمام خيارين",
-   "u": "https://www.aljazeera.net/sport/2026/12/23/%d9%84%d9%8a%d9%81%d8%b1%d8%a8%d9%88%d9%84-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9-%d8%a3%d8%b1%d8%a7%d9%88%d8%ae%d9%88?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "انتقل المدافع الأوروغواياني رونالد أراوخو من برشلونة إلى ليفربول على سبيل الإعارة نهاية الصيف الماضي، ويبحث الفريقان عن الوصول إلى صيغة نهائية لانتقال اللاعب بصفة دائمة.",
-   "d": "2026-12-23T00:00:00+03:00",
-   "c": "prices"
-  },
-  {
-   "t": "قيود تصدير الرقائق تهبط بأسهم التكنولوجيا الأمريكية عند الإغلاق",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/23/%d9%82%d9%8a%d9%88%d8%af-%d8%aa%d8%b5%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a6%d9%82-%d8%aa%d9%87%d8%a8%d8%b7-%d8%a8%d8%a3%d8%b3%d9%87%d9%85?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "تراجعت مؤشرات وول ستريت بعد إقرار مجلس النواب الأمريكي تشريعا لتشديد قيود تصدير الرقائق وخفض التصنيف الائتماني لإنفيديا، لتنتهي موجة صعود استمرت 4 جلسات.",
-   "d": "2026-12-22T23:47:40+03:00",
-   "c": "supply"
-  },
-  {
-   "t": "Jim Cramer identifies 5 stock market ‘no-fly zones’ for investors to avoid",
-   "u": "https://www.cnbc.com/2026/12/22/jim-cramer-5-stock-market-no-fly-zones-for-investors-to-avoid.html",
-   "s": "CNBC Markets",
-   "x": "CNBC’s Jim Cramer identified five stock market “no-fly zones”: athleisure, gambling, discount retailers, data center builders and packaged food.",
-   "d": "2026-12-22T23:12:44+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Trump leaves open whether he’ll sign AI chip export control bill",
-   "u": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
-   "s": "CNBC Markets",
-   "x": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
-   "d": "2026-12-22T22:38:03+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "الزلزولي خيار بديل.. أرسنال يتفق مع نوسا ويصطدم بمطالب لايبزيغ المالية",
-   "u": "https://www.aljazeera.net/sport/2026/12/23/%d8%a7%d9%84%d8%b2%d9%84%d8%b2%d9%88%d9%84%d9%8a-%d8%ae%d9%8a%d8%a7%d8%b1-%d8%a8%d8%af%d9%8a%d9%84-%d8%a3%d8%b1%d8%b3%d9%86%d8%a7%d9%84-%d9%8a%d8%aa%d9%81%d9%82-%d9%85%d8%b9-%d9%86%d9%88%d8%b3%d8%a7?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "يصطدم أرسنال بمطالب مالية تتجاوز 100 مليون يورو لإتمام صفقة النرويجي أنطونيو نوسا، مما قد يدفعه إلى التحرك لضم الدولي المغربي عبد الصمد الزلزولي.",
-   "d": "2026-12-22T21:45:00+03:00",
-   "c": "boycott"
-  },
-  {
    "t": "Share Energy set to increase electricity prices by 21%",
    "u": "https://www.bbc.co.uk/news/articles/cxm224ey379lo?at_medium=RSS&at_campaign=rss",
    "s": "BBC Business",
    "x": "The supplier says it can no longer \"absorb\" an increase to the wholesale cost of electricity.",
    "d": "2026-12-22T21:37:36+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
-   "u": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
-   "s": "CNBC Markets",
-   "x": "U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week.",
-   "d": "2026-12-22T21:02:42+00:00",
    "c": "prices"
   },
   {
@@ -88,59 +88,11 @@
    "c": "money"
   },
   {
-   "t": "SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion",
-   "u": "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html",
-   "s": "CNBC Markets",
-   "x": "After spending tens of billions of dollars to build up a cloud portfolio, SAP is now opening its wallet in an attempt to play a bigger role in AI.",
-   "d": "2026-12-22T16:32:32+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "What 20 years of CNBC polling reveal about how Americans see the economy and themselves",
-   "u": "https://www.cnbc.com/2026/12/22/all-america-survey-20-years.html",
-   "s": "CNBC Markets",
-   "x": "Two decades, 78 surveys and more than 64,000 interviews. Here’s the story they tell about the country.",
-   "d": "2026-12-22T13:12:44+00:00",
-   "c": "money"
-  },
-  {
-   "t": "The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño",
-   "u": "https://www.cnbc.com/2026/12/22/insurers-outlook-hurricanes-war-el-nino.html",
-   "s": "CNBC Markets",
-   "x": "Commercial insurance rates could stay under pressure across much of Asia in 2027, even as disaster and geopolitical risks persist, experts told CNBC.",
-   "d": "2026-12-22T05:53:00+00:00",
-   "c": "prices"
-  },
-  {
    "t": "US passes bill to ban prediction market bets on death and war",
    "u": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
    "s": "BBC Business",
    "x": "Prediction platforms are facing growing scrutiny after users appeared to cash in on controversial bets.",
    "d": "2026-12-22T02:55:57+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Beirut port blast judge issues new arrest warrants for former senior officials",
-   "u": "https://www.bbc.co.uk/news/articles/cvlyy8xxzl5po?at_medium=RSS&at_campaign=rss",
-   "s": "BBC World",
-   "x": "Thirty people, including a former prime minister, have already been summoned to appear before a judge.",
-   "d": "2026-12-21T17:38:19+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "The food banks relieving Christmas anxiety",
-   "u": "https://www.bbc.co.uk/news/articles/cm792pgxzq83o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "A food bank says it is \"incredibly busy this year, it seems to get worse around Christmas time\".",
-   "d": "2026-12-20T06:47:12+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "Japan lifts interest rate again, ending the year with most hikes since 1989",
-   "u": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "The move is the third time the BoJ has lifted borrowing costs this year as it grapples with controlling inflation.",
-   "d": "2026-12-18T08:12:12+00:00",
    "c": "money"
   },
   {
