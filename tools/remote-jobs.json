@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 06:30 (توقيت القاهرة)",
+ "updated": "2026-12-24 06:31 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -10,6 +10,18 @@
   "kept": 9
  },
  "jobs": [
+  {
+   "t": "Video Editor",
+   "co": "Awe Inspired",
+   "cat": "design, video, social media",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "30000–50000",
+   "d": "2026-12-22T22:51:47+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
+   "x": "About the Role Awe Inspired is looking for a full-time, remote video editor based outside the US to help scale our video program as we create more content than ever across the brand. You'll edit everything from organic a…",
+   "s": "RemoteOK"
+  },
   {
    "t": "Loan Coordinator",
    "co": "Pavago",
@@ -32,18 +44,6 @@
    "d": "2026-12-21T00:00:10+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-senior-manager-software-engineering-freenome-1139343",
    "x": "About this opportunity: As a Senior Manager, Software Engineering you will join our team to build and manage a team developing Freenome’s engineering software platform that is part of our diagnostic products. You will pa…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Advanced Support Lead",
-   "co": "Cloudbeds",
-   "cat": "technical, customer support, dev",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-19T00:00:23+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-advanced-support-lead-cloudbeds-1139244",
-   "x": "What Makes Cloudbeds Unique At Cloudbeds, we're not just building software, we're transforming hospitality. Our platform powers hotels across 150 countries, processing billions in bookings annually. From boutique propert…",
    "s": "RemoteOK"
   },
   {
