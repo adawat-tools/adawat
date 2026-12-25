@@ -1,27 +1,67 @@
 {
- "updated": "2026-12-24 06:13 (توقيت القاهرة)",
+ "updated": "2026-12-25 06:15 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 15
+  "items": 16
  },
  "items": [
   {
-   "t": "من الحقائب الفاخرة إلى ثروة النفط.. كيف راهنت واشنطن على خليفة مادورو؟",
-   "u": "https://www.aljazeera.net/politics/2026/12/24/%d9%85%d9%86-%d8%ad%d9%82%d8%a7%d8%a6%d8%a8-%d9%87%d9%8a%d8%b1%d9%85%d9%8a%d8%b3-%d8%a5%d9%84%d9%89-%d8%ab%d8%b1%d9%88%d8%a9-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%83%d9%8a%d9%81?traffic_source=rss",
+   "t": "Copper faces a $332 billion mining investment gap even as prices slide",
+   "u": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+   "s": "CNBC Markets",
+   "x": "Copper hit a one-year low in mid-December. $332 billion in new mine investment is needed to close a projected supply gap by 2050.",
+   "d": "2026-12-25T02:26:05+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "تركيا تبدأ إجراءات نقل منظومة صواريخ \"إس-400\" إلى إندونيسيا",
+   "u": "https://www.aljazeera.net/news/2026/12/25/%d8%aa%d8%b1%d9%83%d9%8a%d8%a7-%d8%aa%d8%a8%d8%af%d8%a1-%d8%a5%d8%ac%d8%b1%d8%a7%d8%a1%d8%a7%d8%aa-%d9%86%d9%82%d9%84-%d9%85%d9%86%d8%b8%d9%88%d9%85%d8%a9-%d8%a5%d8%b3-400-%d8%a5%d9%84%d9%89?traffic_source=rss",
    "s": "الجزيرة",
-   "x": "كشفت نيويورك تايمز كواليس الرهان الأمريكي على ديلسي رودريغيز قبل الإطاحة بمادورو، وكيف شكلت أزياؤها الفاخرة وإدارتها ملف النفط مؤشرات دفعت واشنطن إلى الاعتقاد بإمكانية التعاون معها.",
-   "d": "2026-12-23T23:14:34+03:00",
+   "x": "نقلت وكالة رويترز عن مصدرين مطلعين -أحدهما أمريكي- أن تركيا تستعد ⁠لبدء نقل منظومة ⁠الدفاع الصاروخي الروسية \"إس-400\" إلى إندونيسيا خلال الساعات المقبلة.",
+   "d": "2026-12-24T23:18:39+03:00",
+   "c": "supply"
+  },
+  {
+   "t": "خسائر العراق جراء استهداف ناقلات النفط تتجاوز 700 مليون دولار",
+   "u": "https://www.aljazeera.net/news/2026/12/25/%d8%ae%d9%84%d8%a7%d9%84-%d8%a3%d9%8a%d8%a7%d9%85-%d8%a7%d9%84%d8%b9%d8%b1%d8%a7%d9%82-%d8%ae%d8%b3%d8%a7%d8%a6%d8%b1-%d8%a7%d8%b3%d8%aa%d9%87%d8%af%d8%a7%d9%81-%d9%86%d8%a7%d9%82%d9%84%d8%a7%d8%aa?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "قال المتحدث باسم الحكومة العراقية حيدر العبودي إن خسائر بلاده جراء استهداف الناقلات النفطية تجاوزت 700 مليون دولار، مؤكدا رفض بغداد جرّ الحرب إلى أراضيها واستهداف اقتصادها.",
+   "d": "2026-12-24T22:46:10+03:00",
    "c": "money"
   },
   {
-   "t": "زيت الزيتون التونسي.. تراجعٌ في الإنتاج وسط تحديات مناخية وتنافسية شديدة",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/24/%d8%b2%d9%8a%d8%aa-%d8%a7%d9%84%d8%b2%d9%8a%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a-%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d9%81%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%aa%d8%a7%d8%ac?traffic_source=rss",
+   "t": "ترمب يعتزم تشديد قيود تصدير الرقائق إلى الصين رغم تمديد الهدنة التجارية",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/25/%d8%aa%d8%b1%d9%85%d8%a8-%d9%8a%d8%b9%d8%aa%d8%b2%d9%85-%d8%aa%d8%b4%d8%af%d9%8a%d8%af-%d9%82%d9%8a%d9%88%d8%af-%d8%aa%d8%b5%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a6%d9%82?traffic_source=rss",
    "s": "الجزيرة",
-   "x": "يواجه زيت الزيتون التونسي تراجعا متوقعا في الإنتاج بنسبة تقارب 40% بسبب الجفاف والتغير المناخي، مع تحديات تمويلية وتسويقية وتنافسية وضعف الترويج رغم وصوله إلى 85 دولة في أنحاء العالم.",
-   "d": "2026-12-23T22:53:54+03:00",
-   "c": "prices"
+   "x": "أعلن ترمب عزمه توقيع قانون يشدد قيود تصدير رقائق الذكاء الاصطناعي إلى الصين، رغم تمديد الهدنة التجارية 6 أشهر، فيما تدرس بكين حظر صادرات المعادن النادرة.",
+   "d": "2026-12-24T21:35:53+03:00",
+   "c": "supply"
+  },
+  {
+   "t": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
+   "u": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "Imperial Brands, which owns Davidoff cigarettes and Blu Vapes, would be the latest big UK company to leave the FTSE 100.",
+   "d": "2026-12-24T15:28:06+00:00",
+   "c": "money"
+  },
+  {
+   "t": "بيت لحم تحتفل بالميلاد.. فرح يعود إلى ساحة المهد واقتصاد ينتظر التعافي",
+   "u": "https://www.bbc.com/arabic/articles/cm17709k7jero?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "يشير وزير السياحة الفلسطيني إلى أن الحركة السياحية في المدينة لم تتعافَ سوى بنسبة 20 في المئة مقارنةً بمستوياتها ما قبل الحرب، وذلك بعد ثلاثة أعوام من الركود والتراجع منذ اندلاع الحرب في السابع من أكتوبر/تشرين الأول 2023…",
+   "d": "2026-12-24T12:34:25+00:00",
+   "c": "money"
+  },
+  {
+   "t": "The controversial Rosebank oil field in Britain highlights a global energy tension",
+   "u": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+   "s": "CNBC Markets",
+   "x": "Rosebank oil field in the North Sea has become a test of how governments balance the economy and climate change.",
+   "d": "2026-12-24T06:07:43+00:00",
+   "c": "money"
   },
   {
    "t": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
@@ -32,36 +72,20 @@
    "c": "supply"
   },
   {
-   "t": "10-year Treasury yield rises to 5.02% as inflation remains elevated",
-   "u": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "t": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+   "u": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
    "s": "CNBC Markets",
-   "x": "Investors assessed the Federal Reserve's preferred inflation gauge that came in hotter than expected.",
-   "d": "2026-12-23T21:10:57+00:00",
+   "x": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
+   "d": "2026-12-23T15:16:06+00:00",
    "c": "prices"
   },
   {
-   "t": "الكشف عن سرقة سيارات بقيمة 2.6 مليون جنيه استرليني في لندن لشحنها إلى الإمارات",
-   "u": "https://www.bbc.com/arabic/articles/cqr775gn7d1ko?at_medium=RSS&at_campaign=rss",
-   "s": "BBC عربي",
-   "x": "قالت المدعية العامة لويز أوكلي، أمام المحكمة، بأن الرجلين متورطان في سرقة 88 سيارة، معظمها من طراز لاند روفر وتويوتا ولكزس جديدة، رغم أن الشرطة تعتقد أن العدد الإجمالي قد يكون أعلى بكثير.",
-   "d": "2026-12-23T18:30:48+00:00",
+   "t": "Republicans are losing faith in the economy under Trump, surveys show",
+   "u": "https://www.cnbc.com/2026/12/23/republicans-economy-confidence-trump.html",
+   "s": "CNBC Markets",
+   "x": "The Conference Board found that Republican consumer confidence fell significantly in December. CNBC polling showed doubts before the midterms.",
+   "d": "2026-12-23T15:03:18+00:00",
    "c": "money"
-  },
-  {
-   "t": "Trump leaves open whether he’ll sign AI chip export control bill",
-   "u": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
-   "s": "CNBC Markets",
-   "x": "Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
-   "d": "2026-12-23T16:04:16+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "Cost of living squeeze hitting foodbank donations",
-   "u": "https://www.bbc.co.uk/news/articles/c6x2257dvnl8o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Foodbank bosses in Worthing and Uckfield say they have seen fewer donations and higher demand.",
-   "d": "2026-12-23T06:09:08+00:00",
-   "c": "prices"
   },
   {
    "t": "Why TV prices are beating inflation",
@@ -70,22 +94,6 @@
    "x": "When most things are getting more expensive, televisions have become better value. Why is that?",
    "d": "2026-12-23T00:01:37+00:00",
    "c": "prices"
-  },
-  {
-   "t": "Share Energy set to increase electricity prices by 21%",
-   "u": "https://www.bbc.co.uk/news/articles/cxm224ey379lo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "The supplier says it can no longer \"absorb\" an increase to the wholesale cost of electricity.",
-   "d": "2026-12-22T21:37:36+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "It’s a buyer’s market for condos in much of the U.S.—even in cities with housing shortages",
-   "u": "https://www.cnbc.com/make-it/2026/12/22/why-the-us-condo-market-favors-buyers.html",
-   "s": "CNBC Markets",
-   "x": "Condos still offer a more affordable path to homeownership than detached homes, but buyers hoping for quickly rising property values may be disappointed.",
-   "d": "2026-12-22T19:55:42+00:00",
-   "c": "money"
   },
   {
    "t": "US passes bill to ban prediction market bets on death and war",
