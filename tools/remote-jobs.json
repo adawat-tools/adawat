@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 06:31 (توقيت القاهرة)",
+ "updated": "2026-12-25 06:33 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,9 +7,57 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 9
+  "kept": 12
  },
  "jobs": [
+  {
+   "t": "Head of Product Marketing",
+   "co": "Lattice",
+   "cat": "marketing",
+   "type": "عن بُعد",
+   "loc": "Worldwide",
+   "sal": "",
+   "d": "2026-12-24T01:20:20+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-head-of-product-marketing-lattice-1139492",
+   "x": "This is Marketing at Lattice We're looking for a Head of Product Marketing to accelerate Lattice's upmarket growth and establish Pace, our new AI-native business performance platform. You're an exceptional storyteller, c…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Creative Director",
+   "co": "Lattice",
+   "cat": "marketing",
+   "type": "عن بُعد",
+   "loc": "Worldwide",
+   "sal": "",
+   "d": "2026-12-24T01:00:21+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-creative-director-lattice-1139491",
+   "x": "This is Marketing at Lattice We're looking for a Creative Director to shape Lattice's creative vision and expression as we redefine business performance for a world of people and AI. You'll bring our strategy to life thr…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Work from Home CSR Needed Urgently $6k Monthly",
+   "co": "LaBottega USA",
+   "cat": "sales, customer support, virtual assistant",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "200000–240000",
+   "d": "2026-12-23T16:19:41+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-work-from-home-csr-needed-urgently-6k-monthly-labottega-usa-1139468",
+   "x": "DO NOT APPLY IF YOU ARE NOT CURRENTLY LIVING IN THE UNITED STATES OF AMERICA. DO NOT APPLY IF YOU ARE NOT CURRENTLY LIVING IN THE UNITED STATES OF AMERICA. La Bottega USA is looking for a customer-oriented service repres…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "IT & Security Lead",
+   "co": "OpsMill",
+   "cat": "infosec, design, saas",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-23T16:00:22+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-it-security-lead-opsmill-1139466",
+   "x": "About OpsMill OpsMill builds the foundation for infrastructure automation. With Infrahub at the core, network and infrastructure teams build the automation platform their business needs, and spend their engineering time…",
+   "s": "RemoteOK"
+  },
   {
    "t": "Video Editor",
    "co": "Awe Inspired",
@@ -32,18 +80,6 @@
    "d": "2026-12-21T16:00:09+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-loan-coordinator-pavago-1139364",
    "x": "Loan Coordinator – Mortgage Operations & Lender Liaison Full-Time | Remote | U.S. Business Hours About the Role At Pavago, one of our clients is hiring a proactive and highly organized Loan Coordinator to manage loan fil…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Senior Manager, Software Engineering",
-   "co": "Freenome",
-   "cat": "programming",
-   "type": "عن بُعد",
-   "loc": "Worldwide",
-   "sal": "",
-   "d": "2026-12-21T00:00:10+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-senior-manager-software-engineering-freenome-1139343",
-   "x": "About this opportunity: As a Senior Manager, Software Engineering you will join our team to build and manage a team developing Freenome’s engineering software platform that is part of our diagnostic products. You will pa…",
    "s": "RemoteOK"
   },
   {
