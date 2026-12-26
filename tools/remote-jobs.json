@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 06:33 (توقيت القاهرة)",
+ "updated": "2026-12-26 06:24 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,7 +7,7 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 12
+  "kept": 11
  },
  "jobs": [
   {
@@ -68,18 +68,6 @@
    "d": "2026-12-22T22:51:47+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
    "x": "About the Role Awe Inspired is looking for a full-time, remote video editor based outside the US to help scale our video program as we create more content than ever across the brand. You'll edit everything from organic a…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Loan Coordinator",
-   "co": "Pavago",
-   "cat": "salesforce, recruiter, coordinator",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "",
-   "d": "2026-12-21T16:00:09+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-loan-coordinator-pavago-1139364",
-   "x": "Loan Coordinator – Mortgage Operations & Lender Liaison Full-Time | Remote | U.S. Business Hours About the Role At Pavago, one of our clients is hiring a proactive and highly organized Loan Coordinator to manage loan fil…",
    "s": "RemoteOK"
   },
   {
