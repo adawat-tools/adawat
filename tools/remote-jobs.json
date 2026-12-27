@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 06:24 (توقيت القاهرة)",
+ "updated": "2026-12-27 06:30 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,9 +7,33 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 11
+  "kept": 13
  },
  "jobs": [
+  {
+   "t": "Staff Machine Learning Scientist (R14406)",
+   "co": "Oportun",
+   "cat": "product",
+   "type": "عن بُعد",
+   "loc": "Worldwide",
+   "sal": "",
+   "d": "2026-12-26T00:00:21+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-staff-machine-learning-scientist-r14406-oportun-1139531",
+   "x": "Who We Are Oportun (Nasdaq: OPRT) is a mission-driven financial services company that puts its members' financial goals within reach. With intelligent borrowing, savings, and budgeting capabilities, Oportun empowers memb…",
+   "s": "RemoteOK"
+  },
+  {
+   "t": "Full Stack Software Engineer",
+   "co": "SkyCell AG",
+   "cat": "full stack, dev, design",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "",
+   "d": "2026-12-26T00:00:04+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-full-stack-software-engineer-skycell-ag-1139530",
+   "x": "Software is not just vital but a strategic cornerstone of our operations. We're looking for a Full-Stack Software Engineer (Java/TypeScript) to build the software our customers rely on - from pharma cold-chain visibility…",
+   "s": "RemoteOK"
+  },
   {
    "t": "Head of Product Marketing",
    "co": "Lattice",
