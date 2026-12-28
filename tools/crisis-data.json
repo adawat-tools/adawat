@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 06:11 (توقيت القاهرة)",
+ "updated": "2026-12-28 06:24 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
@@ -7,6 +7,38 @@
   "items": 18
  },
  "items": [
+  {
+   "t": "الاقتصاد العالمي 2026: النفط والذهب واقتصادات الخليج في الصدارة في عام الصدمات الكبرى",
+   "u": "https://www.bbc.com/arabic/articles/cqp995nz0lrgo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC عربي",
+   "x": "2026 شهدت قفزات هائلة للنفط مع انهيار الذهب وأحداث غيرت ملامح الاقتصاد العالمي.",
+   "d": "2026-12-28T04:15:02+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Trump says he will let export-control bill become law without his signature",
+   "u": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "s": "CNBC Markets",
+   "x": "If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law.",
+   "d": "2026-12-27T22:58:31+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "2 big things we're watching in the stock market in the week ahead",
+   "u": "https://www.cnbc.com/investingclub/2026/12/27/2-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
+   "s": "CNBC Markets",
+   "x": "The Federal Reserve's December meeting minutes are the main event.",
+   "d": "2026-12-27T22:30:10+00:00",
+   "c": "money"
+  },
+  {
+   "t": "الذكاء الاصطناعي يرفع صفقات الاندماج والاستحواذ العالمية إلى 5.61 تريليونات دولار",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/27/%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%8a%d8%b1%d9%81%d8%b9-%d8%b5%d9%81%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d9%86%d8%af%d9%85%d8%a7%d8%ac?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "ارتفعت قيمة صفقات الاندماج والاستحواذ العالمية 9% في عام 2026 إلى 5.61 تريليونات دولار، مسجلة ثاني أعلى مستوى تاريخيا، بدعم من استثمارات الذكاء الاصطناعي والصفقات الكبرى.",
+   "d": "2026-12-27T20:57:26+03:00",
+   "c": "money"
+  },
   {
    "t": "Watch: Korean food is disappearing across the country - the BBC cooks some to find out why",
    "u": "https://www.bbc.co.uk/news/videos/c62kkdd52l3go?at_medium=RSS&at_campaign=rss",
@@ -24,36 +56,12 @@
    "c": "prices"
   },
   {
-   "t": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
-   "u": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC World",
-   "x": "The incident comes a day after at least 19 people died in similar incidents in southern Nigeria.",
-   "d": "2026-12-26T20:45:16+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "خمسة مخاطر قد تهز الاقتصاد العالمي في 2027 - مقال في الغارديان",
-   "u": "https://www.bbc.com/arabic/articles/cq8rrj003x12o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC عربي",
-   "x": ": تتناول جولة الصحافة أبرز التحديات التي تواجه الاقتصاد العالمي في 2027، وكيف أفقدنا الهوس بالإنتاجية متعة الفراغ، والمخاطر الصحية للتناوب بين العمل ليلاً ونهاراً.",
-   "d": "2026-12-26T09:33:43+00:00",
-   "c": "money"
-  },
-  {
    "t": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
    "u": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
    "s": "CNBC Markets",
    "x": "Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
    "d": "2026-12-26T06:00:01+00:00",
    "c": "money"
-  },
-  {
-   "t": "Love Is Blind South Africa fuels debate over paying bride prices",
-   "u": "https://www.bbc.co.uk/news/articles/c6grrygj2ndwo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC World",
-   "x": "While some say it is part of tradition, others argue that paying lobola can leave women feeling owned.",
-   "d": "2026-12-26T00:02:20+00:00",
-   "c": "prices"
   },
   {
    "t": "Copper faces a $332 billion mining investment gap even as prices slide",
@@ -86,14 +94,6 @@
    "x": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
    "d": "2026-12-23T22:12:49+00:00",
    "c": "supply"
-  },
-  {
-   "t": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
-   "u": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
-   "s": "CNBC Markets",
-   "x": "Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
-   "d": "2026-12-23T15:16:06+00:00",
-   "c": "prices"
   },
   {
    "t": "Republicans are losing faith in the economy under Trump, surveys show",
