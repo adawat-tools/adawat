@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 06:30 (توقيت القاهرة)",
+ "updated": "2026-12-28 06:45 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,9 +7,21 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 13
+  "kept": 14
  },
  "jobs": [
+  {
+   "t": "Content Orchestrator",
+   "co": "Mission Inbox",
+   "cat": "design, saas, customer support",
+   "type": "عن بُعد",
+   "loc": "أي مكان",
+   "sal": "24000–24000",
+   "d": "2026-12-27T00:00:09+00:00",
+   "u": "https://remoteOK.com/remote-jobs/remote-content-orchestrator-mission-inbox-1139538",
+   "x": "The Opportunity Mission Inbox gives companies their own dedicated email infrastructure, so their emails land in the inbox instead of spam. We check 50M+ emails every month, and our leadership team has plenty to say about…",
+   "s": "RemoteOK"
+  },
   {
    "t": "Staff Machine Learning Scientist (R14406)",
    "co": "Oportun",
