@@ -1,12 +1,60 @@
 {
- "updated": "2026-12-28 06:24 (توقيت القاهرة)",
+ "updated": "2026-12-29 07:12 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 18
+  "items": 16
  },
  "items": [
+  {
+   "t": "رهان بـ7 ملايين يورو لإنهاء أزمة الجبهة اليسرى.. فياريال يحسم صفقة الجزائري إلياس حماش",
+   "u": "https://www.aljazeera.net/sport/2026/12/29/%d8%a5%d9%84%d9%8a%d8%a7%d8%b3-%d8%ad%d9%85%d8%a7%d8%b4-%d9%81%d9%8a%d8%a7%d8%b1%d9%8a%d8%a7%d9%84-%d8%aa%d8%b9%d8%a7%d9%82%d8%af?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "خطف فياريال الموهبة الجزائرية من أنياب ميلان وآيندهوفن، واضعاً 7 ملايين يورو وعقداً يمتد حتى 2032 لحسم صفقة إلياس حماش، وإنهاء أزمة الجبهة اليسرى قبل انطلاق النصف الثاني من الموسم.",
+   "d": "2026-12-28T22:00:00+03:00",
+   "c": "money"
+  },
+  {
+   "t": "بسبب حظر تصدير الرقائق للصين.. لماذا حذّر ترمب من حرب عالمية ثالثة؟",
+   "u": "https://www.aljazeera.net/news/2026/12/29/%d8%a8%d8%b3%d8%a8%d8%a8-%d8%ad%d8%b8%d8%b1-%d8%aa%d8%b5%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a6%d9%82-%d9%84%d9%84%d8%b5%d9%8a%d9%86-%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d8%ad%d8%b0%d8%b1-2?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "يرى محللون أن منع تصدير الرقائق الأمريكية إلى الصين قد لا يفضي إلى حرب عالمية ثالثة، وأنه سيزيد من الضغوط غير العسكرية على تايوان، فيما يرى آخرون أنه قد يشعل حربا أكثر شراسة من الحروب التقليدية.",
+   "d": "2026-12-28T21:31:43+03:00",
+   "c": "supply"
+  },
+  {
+   "t": "The housing market is still struggling, but prices keep rising. Here's why",
+   "u": "https://www.cnbc.com/2026/12/28/the-housing-market-is-still-struggling-but-prices-keep-rising-heres-why.html",
+   "s": "CNBC Markets",
+   "x": "Home sales are dropping, mortgage demand is weakening and mortgage rates are rising. All would normally point to falling home prices.",
+   "d": "2026-12-28T19:56:55+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "From AI bets to oil shocks: Turbulent 2026 in six charts",
+   "u": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+   "s": "CNBC Markets",
+   "x": "A record-breaking stock rally, tumultuous AI trade, oil disruptions and a reversal in monetary policy shaped a year that tested investor risk appetite in 2026.",
+   "d": "2026-12-28T17:31:11+00:00",
+   "c": "money"
+  },
+  {
+   "t": "Trump says he will let export control bill become law without his signature",
+   "u": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "s": "CNBC Markets",
+   "x": "If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law.",
+   "d": "2026-12-28T14:21:13+00:00",
+   "c": "supply"
+  },
+  {
+   "t": "Op-ed: The hidden economic cost of the U.S. measles resurgence",
+   "u": "https://www.cnbc.com/2026/12/28/the-hidden-economic-cost-of-the-us-measles-resurgence-op-ed.html",
+   "s": "CNBC Markets",
+   "x": "The spread of measles in the U.S. threatens business and the economy in addition to public health, Jay Timmons and Jerome Adams write.",
+   "d": "2026-12-28T11:00:01+00:00",
+   "c": "prices"
+  },
   {
    "t": "الاقتصاد العالمي 2026: النفط والذهب واقتصادات الخليج في الصدارة في عام الصدمات الكبرى",
    "u": "https://www.bbc.com/arabic/articles/cqp995nz0lrgo?at_medium=RSS&at_campaign=rss",
@@ -14,38 +62,6 @@
    "x": "2026 شهدت قفزات هائلة للنفط مع انهيار الذهب وأحداث غيرت ملامح الاقتصاد العالمي.",
    "d": "2026-12-28T04:15:02+00:00",
    "c": "money"
-  },
-  {
-   "t": "Trump says he will let export-control bill become law without his signature",
-   "u": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
-   "s": "CNBC Markets",
-   "x": "If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law.",
-   "d": "2026-12-27T22:58:31+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "2 big things we're watching in the stock market in the week ahead",
-   "u": "https://www.cnbc.com/investingclub/2026/12/27/2-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
-   "s": "CNBC Markets",
-   "x": "The Federal Reserve's December meeting minutes are the main event.",
-   "d": "2026-12-27T22:30:10+00:00",
-   "c": "money"
-  },
-  {
-   "t": "الذكاء الاصطناعي يرفع صفقات الاندماج والاستحواذ العالمية إلى 5.61 تريليونات دولار",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/27/%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%8a%d8%b1%d9%81%d8%b9-%d8%b5%d9%81%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d9%86%d8%af%d9%85%d8%a7%d8%ac?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "ارتفعت قيمة صفقات الاندماج والاستحواذ العالمية 9% في عام 2026 إلى 5.61 تريليونات دولار، مسجلة ثاني أعلى مستوى تاريخيا، بدعم من استثمارات الذكاء الاصطناعي والصفقات الكبرى.",
-   "d": "2026-12-27T20:57:26+03:00",
-   "c": "money"
-  },
-  {
-   "t": "Watch: Korean food is disappearing across the country - the BBC cooks some to find out why",
-   "u": "https://www.bbc.co.uk/news/videos/c62kkdd52l3go?at_medium=RSS&at_campaign=rss",
-   "s": "BBC World",
-   "x": "The BBC's Jake Kwon makes Korean dishes, as he explains why traditional restaurants are slowly disappearing across the country.",
-   "d": "2026-12-26T23:06:43+00:00",
-   "c": "prices"
   },
   {
    "t": "Korean food is having a global moment - but is struggling at home",
@@ -80,44 +96,12 @@
    "c": "money"
   },
   {
-   "t": "The controversial Rosebank oil field in Britain highlights a global energy tension",
-   "u": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
-   "s": "CNBC Markets",
-   "x": "Rosebank oil field in the North Sea has become a test of how governments balance the economy and climate change.",
-   "d": "2026-12-24T06:07:43+00:00",
-   "c": "money"
-  },
-  {
-   "t": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
-   "u": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
-   "s": "CNBC Markets",
-   "x": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
-   "d": "2026-12-23T22:12:49+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "Republicans are losing faith in the economy under Trump, surveys show",
-   "u": "https://www.cnbc.com/2026/12/23/republicans-economy-confidence-trump.html",
-   "s": "CNBC Markets",
-   "x": "The Conference Board found that Republican consumer confidence fell significantly in December. CNBC polling showed doubts before the midterms.",
-   "d": "2026-12-23T15:03:18+00:00",
-   "c": "money"
-  },
-  {
    "t": "Why TV prices are beating inflation",
    "u": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
    "s": "BBC Business",
    "x": "When most things are getting more expensive, televisions have become better value. Why is that?",
    "d": "2026-12-23T00:01:37+00:00",
    "c": "prices"
-  },
-  {
-   "t": "US passes bill to ban prediction market bets on death and war",
-   "u": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Prediction platforms are facing growing scrutiny after users appeared to cash in on controversial bets.",
-   "d": "2026-12-22T02:55:57+00:00",
-   "c": "money"
   },
   {
    "t": "Comex Gold, Silver Settle Lower",
