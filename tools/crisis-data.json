@@ -1,27 +1,67 @@
 {
- "updated": "2026-12-29 07:12 (توقيت القاهرة)",
+ "updated": "2026-12-30 06:16 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 16
+  "items": 17
  },
  "items": [
   {
-   "t": "رهان بـ7 ملايين يورو لإنهاء أزمة الجبهة اليسرى.. فياريال يحسم صفقة الجزائري إلياس حماش",
-   "u": "https://www.aljazeera.net/sport/2026/12/29/%d8%a5%d9%84%d9%8a%d8%a7%d8%b3-%d8%ad%d9%85%d8%a7%d8%b4-%d9%81%d9%8a%d8%a7%d8%b1%d9%8a%d8%a7%d9%84-%d8%aa%d8%b9%d8%a7%d9%82%d8%af?traffic_source=rss",
+   "t": "من السنغافوري الذي أفلت من قبضة واشنطن ومدّ شريان النفط الإيراني؟",
+   "u": "https://www.aljazeera.net/politics/2026/12/30/%d8%b1%d8%ba%d9%85-%d8%a7%d9%84%d8%b9%d9%82%d9%88%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%b1%d8%ac%d9%84-%d8%b3%d9%86%d8%ba%d8%a7%d9%81%d9%88%d8%b1%d9%8a?traffic_source=rss",
    "s": "الجزيرة",
-   "x": "خطف فياريال الموهبة الجزائرية من أنياب ميلان وآيندهوفن، واضعاً 7 ملايين يورو وعقداً يمتد حتى 2032 لحسم صفقة إلياس حماش، وإنهاء أزمة الجبهة اليسرى قبل انطلاق النصف الثاني من الموسم.",
-   "d": "2026-12-28T22:00:00+03:00",
+   "x": "كشف تحقيق صحفي أمريكي عن دور رجل الأعمال السنغافوري منصور غاندي في دعم نقل النفط الإيراني إلى الصين عبر شركات لوجستية، رغم العقوبات الأمريكية، مستخدما هياكل تجارية بديلة لإخفاء أنشطته ومواصلة أعماله.",
+   "d": "2026-12-30T01:06:08+03:00",
    "c": "money"
   },
   {
-   "t": "بسبب حظر تصدير الرقائق للصين.. لماذا حذّر ترمب من حرب عالمية ثالثة؟",
-   "u": "https://www.aljazeera.net/news/2026/12/29/%d8%a8%d8%b3%d8%a8%d8%a8-%d8%ad%d8%b8%d8%b1-%d8%aa%d8%b5%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a6%d9%82-%d9%84%d9%84%d8%b5%d9%8a%d9%86-%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d8%ad%d8%b0%d8%b1-2?traffic_source=rss",
+   "t": "100 مليون يورو قد لا تكفي.. باريس سان جيرمان يستهدف نجم يوفنتوس التركي",
+   "u": "https://www.aljazeera.net/sport/2026/12/30/100-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d9%8a%d9%88%d8%b1%d9%88-%d9%82%d8%af-%d9%84%d8%a7-%d8%aa%d9%83%d9%81%d9%8a-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3-%d8%b3%d8%a7%d9%86-%d8%ac%d9%8a%d8%b1%d9%85%d8%a7%d9%86?traffic_source=rss",
    "s": "الجزيرة",
-   "x": "يرى محللون أن منع تصدير الرقائق الأمريكية إلى الصين قد لا يفضي إلى حرب عالمية ثالثة، وأنه سيزيد من الضغوط غير العسكرية على تايوان، فيما يرى آخرون أنه قد يشعل حربا أكثر شراسة من الحروب التقليدية.",
-   "d": "2026-12-28T21:31:43+03:00",
-   "c": "supply"
+   "x": "رغم خوضه 73 دقيقة فقط في الدوري الإيطالي هذا الموسم، يستعد باريس سان جيرمان لتقديم عرض بـ100 مليون يورو لضم نجم يوفنتوس التركي كينان يلدز، لكن مطالب النادي الإيطالي قد تعرقل الصفقة.",
+   "d": "2026-12-30T00:00:00+03:00",
+   "c": "money"
+  },
+  {
+   "t": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
+   "u": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
+   "s": "CNBC Markets",
+   "x": "Chinese stocks are headed for their worst year since 2022 despite the country's emergence as a powerhouse in AI which has lifted tech-heavy Asian indexes.",
+   "d": "2026-12-29T23:59:49+00:00",
+   "c": "money"
+  },
+  {
+   "t": "العالم فقد 2.8 مليار برميل نفط.. أزمة هرمز تخلق أكبر صدمة إمدادات في التاريخ",
+   "u": "https://www.aljazeera.net/ebusiness/2026/12/30/%d8%b7%d8%a7%d9%82%d8%a9?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "تسببت أزمة مضيق هرمز في أكبر صدمة لإمدادات الطاقة في التاريخ، مع تراجع تدفقات النفط والغاز وارتفاع أسعار النفط والوقود، وسط اضطراب حركة الملاحة منذ نهاية فبراير/شباط الماضي.",
+   "d": "2026-12-29T21:52:02+03:00",
+   "c": "money"
+  },
+  {
+   "t": "What new memory price forecasts mean for Micron — plus, Starbucks experiments",
+   "u": "https://www.cnbc.com/investingclub/2026/12/29/what-new-memory-price-forecasts-mean-for-micron-plus-starbucks-experiments.html",
+   "s": "CNBC Markets",
+   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+   "d": "2026-12-29T19:27:36+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Starbucks to test new food items in 2027 as turnaround gains steam",
+   "u": "https://www.cnbc.com/2026/12/29/starbucks-2027-food-menu-tests.html",
+   "s": "CNBC Markets",
+   "x": "Starbucks plans to test new food in 2027, with pizza-inspired bites, bakery items and breakfast sandwich updates on the list.",
+   "d": "2026-12-29T14:03:05+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Cost of living increases debt concerns",
+   "u": "https://www.bbc.co.uk/news/articles/cwkgg05kpddmo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "One charity says it is expecting \"record numbers of clients coming to register for help\".",
+   "d": "2026-12-29T06:28:44+00:00",
+   "c": "prices"
   },
   {
    "t": "The housing market is still struggling, but prices keep rising. Here's why",
@@ -53,38 +93,6 @@
    "s": "CNBC Markets",
    "x": "The spread of measles in the U.S. threatens business and the economy in addition to public health, Jay Timmons and Jerome Adams write.",
    "d": "2026-12-28T11:00:01+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "الاقتصاد العالمي 2026: النفط والذهب واقتصادات الخليج في الصدارة في عام الصدمات الكبرى",
-   "u": "https://www.bbc.com/arabic/articles/cqp995nz0lrgo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC عربي",
-   "x": "2026 شهدت قفزات هائلة للنفط مع انهيار الذهب وأحداث غيرت ملامح الاقتصاد العالمي.",
-   "d": "2026-12-28T04:15:02+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Korean food is having a global moment - but is struggling at home",
-   "u": "https://www.bbc.co.uk/news/articles/ck987736p3v4o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC World",
-   "x": "The unique culinary traditions that have long defined Korean food are becoming harder to keep alive.",
-   "d": "2026-12-26T23:05:52+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
-   "u": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
-   "s": "CNBC Markets",
-   "x": "Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
-   "d": "2026-12-26T06:00:01+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Copper faces a $332 billion mining investment gap even as prices slide",
-   "u": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
-   "s": "CNBC Markets",
-   "x": "Copper hit a one-year low in mid-December. $332 billion in new mine investment is needed to close a projected supply gap by 2050.",
-   "d": "2026-12-25T02:26:05+00:00",
    "c": "prices"
   },
   {
