@@ -1,26 +1,42 @@
 {
- "updated": "2026-12-30 06:16 (توقيت القاهرة)",
+ "updated": "2026-12-31 06:15 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 17
+  "items": 12
  },
  "items": [
   {
-   "t": "من السنغافوري الذي أفلت من قبضة واشنطن ومدّ شريان النفط الإيراني؟",
-   "u": "https://www.aljazeera.net/politics/2026/12/30/%d8%b1%d8%ba%d9%85-%d8%a7%d9%84%d8%b9%d9%82%d9%88%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%b1%d8%ac%d9%84-%d8%b3%d9%86%d8%ba%d8%a7%d9%81%d9%88%d8%b1%d9%8a?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "كشف تحقيق صحفي أمريكي عن دور رجل الأعمال السنغافوري منصور غاندي في دعم نقل النفط الإيراني إلى الصين عبر شركات لوجستية، رغم العقوبات الأمريكية، مستخدما هياكل تجارية بديلة لإخفاء أنشطته ومواصلة أعماله.",
-   "d": "2026-12-30T01:06:08+03:00",
+   "t": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
+   "u": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC Business",
+   "x": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
+   "d": "2026-12-31T01:52:39+00:00",
+   "c": "prices"
+  },
+  {
+   "t": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk",
+   "u": "https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html",
+   "s": "CNBC Markets",
+   "x": "Bain Capital, Blackstone and Japanese financial behemoth MUFG invested in Indian shadow lenders earlier this year to get a slice of the growing demand for gold loans.",
+   "d": "2026-12-31T00:24:13+00:00",
    "c": "money"
   },
   {
-   "t": "100 مليون يورو قد لا تكفي.. باريس سان جيرمان يستهدف نجم يوفنتوس التركي",
-   "u": "https://www.aljazeera.net/sport/2026/12/30/100-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d9%8a%d9%88%d8%b1%d9%88-%d9%82%d8%af-%d9%84%d8%a7-%d8%aa%d9%83%d9%81%d9%8a-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3-%d8%b3%d8%a7%d9%86-%d8%ac%d9%8a%d8%b1%d9%85%d8%a7%d9%86?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "رغم خوضه 73 دقيقة فقط في الدوري الإيطالي هذا الموسم، يستعد باريس سان جيرمان لتقديم عرض بـ100 مليون يورو لضم نجم يوفنتوس التركي كينان يلدز، لكن مطالب النادي الإيطالي قد تعرقل الصفقة.",
-   "d": "2026-12-30T00:00:00+03:00",
+   "t": "Prediction market traders are split on rate outlook for 2027",
+   "u": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html",
+   "s": "CNBC Markets",
+   "x": "Traders see similar odds that the bank raises rates by exactly 25, 50 or 75 basis points next year.",
+   "d": "2026-12-30T19:47:49+00:00",
+   "c": "money"
+  },
+  {
+   "t": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+   "u": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+   "s": "CNBC Markets",
+   "x": "Havana's crude imports this year have cratered with the exception of some Russian supplies entering the island nation in March, according to the Kpler data.",
+   "d": "2026-12-30T16:35:48+00:00",
    "c": "money"
   },
   {
@@ -28,24 +44,8 @@
    "u": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
    "s": "CNBC Markets",
    "x": "Chinese stocks are headed for their worst year since 2022 despite the country's emergence as a powerhouse in AI which has lifted tech-heavy Asian indexes.",
-   "d": "2026-12-29T23:59:49+00:00",
+   "d": "2026-12-30T04:51:27+00:00",
    "c": "money"
-  },
-  {
-   "t": "العالم فقد 2.8 مليار برميل نفط.. أزمة هرمز تخلق أكبر صدمة إمدادات في التاريخ",
-   "u": "https://www.aljazeera.net/ebusiness/2026/12/30/%d8%b7%d8%a7%d9%82%d8%a9?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "تسببت أزمة مضيق هرمز في أكبر صدمة لإمدادات الطاقة في التاريخ، مع تراجع تدفقات النفط والغاز وارتفاع أسعار النفط والوقود، وسط اضطراب حركة الملاحة منذ نهاية فبراير/شباط الماضي.",
-   "d": "2026-12-29T21:52:02+03:00",
-   "c": "money"
-  },
-  {
-   "t": "What new memory price forecasts mean for Micron — plus, Starbucks experiments",
-   "u": "https://www.cnbc.com/investingclub/2026/12/29/what-new-memory-price-forecasts-mean-for-micron-plus-starbucks-experiments.html",
-   "s": "CNBC Markets",
-   "x": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
-   "d": "2026-12-29T19:27:36+00:00",
-   "c": "prices"
   },
   {
    "t": "Starbucks to test new food items in 2027 as turnaround gains steam",
@@ -64,52 +64,12 @@
    "c": "prices"
   },
   {
-   "t": "The housing market is still struggling, but prices keep rising. Here's why",
-   "u": "https://www.cnbc.com/2026/12/28/the-housing-market-is-still-struggling-but-prices-keep-rising-heres-why.html",
-   "s": "CNBC Markets",
-   "x": "Home sales are dropping, mortgage demand is weakening and mortgage rates are rising. All would normally point to falling home prices.",
-   "d": "2026-12-28T19:56:55+00:00",
-   "c": "prices"
-  },
-  {
-   "t": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-   "u": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-   "s": "CNBC Markets",
-   "x": "A record-breaking stock rally, tumultuous AI trade, oil disruptions and a reversal in monetary policy shaped a year that tested investor risk appetite in 2026.",
-   "d": "2026-12-28T17:31:11+00:00",
-   "c": "money"
-  },
-  {
-   "t": "Trump says he will let export control bill become law without his signature",
-   "u": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
-   "s": "CNBC Markets",
-   "x": "If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law.",
-   "d": "2026-12-28T14:21:13+00:00",
-   "c": "supply"
-  },
-  {
-   "t": "Op-ed: The hidden economic cost of the U.S. measles resurgence",
-   "u": "https://www.cnbc.com/2026/12/28/the-hidden-economic-cost-of-the-us-measles-resurgence-op-ed.html",
-   "s": "CNBC Markets",
-   "x": "The spread of measles in the U.S. threatens business and the economy in addition to public health, Jay Timmons and Jerome Adams write.",
-   "d": "2026-12-28T11:00:01+00:00",
-   "c": "prices"
-  },
-  {
    "t": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
    "u": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
    "s": "BBC Business",
    "x": "Imperial Brands, which owns Davidoff cigarettes and Blu Vapes, would be the latest big UK company to leave the FTSE 100.",
    "d": "2026-12-24T15:28:06+00:00",
    "c": "money"
-  },
-  {
-   "t": "Why TV prices are beating inflation",
-   "u": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "When most things are getting more expensive, televisions have become better value. Why is that?",
-   "d": "2026-12-23T00:01:37+00:00",
-   "c": "prices"
   },
   {
    "t": "Comex Gold, Silver Settle Lower",
