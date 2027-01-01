@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 06:34 (توقيت القاهرة)",
+ "updated": "2027-01-01 06:37 (توقيت القاهرة)",
  "source": "RemoteOK (remoteok.com) + Remotive (remotive.com)",
  "stats": {
   "sources_ok": [
@@ -7,7 +7,7 @@
    "Remotive"
   ],
   "sources_failed": [],
-  "kept": 16
+  "kept": 14
  },
  "jobs": [
   {
@@ -97,13 +97,13 @@
   {
    "t": "$6K Monthly Customer Service Agent",
    "co": "LaBottega USA",
-   "cat": "customer support, sales, virtual assistant",
+   "cat": "customer support, exec, sales",
    "type": "عن بُعد",
    "loc": "أي مكان",
    "sal": "200000–240000",
    "d": "2026-12-23T16:19:41+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-6k-monthly-customer-service-agent-labottega-usa-1139468",
-   "x": "DO NOT APPLY IF YOU ARE NOT CURRENTLY LIVING IN THE UNITED STATES OF AMERICA. DO NOT APPLY IF YOU ARE NOT CURRENTLY LIVING IN THE UNITED STATES OF AMERICA. La Bottega USA is looking for a customer-oriented service repres…",
+   "x": "DO NOT APPLY IF YOU ARE NOT CURRENTLY LIVING IN THE UNITED STATES OF AMERICA. We are looking for a reliable, customer-focused Customer Service Representative to join our team. In this role, you will serve as the voice of…",
    "s": "RemoteOK"
   },
   {
@@ -116,18 +116,6 @@
    "d": "2026-12-23T16:00:22+00:00",
    "u": "https://remoteOK.com/remote-jobs/remote-it-security-lead-opsmill-1139466",
    "x": "About OpsMill OpsMill builds the foundation for infrastructure automation. With Infrahub at the core, network and infrastructure teams build the automation platform their business needs, and spend their engineering time…",
-   "s": "RemoteOK"
-  },
-  {
-   "t": "Video Editor",
-   "co": "Awe Inspired",
-   "cat": "design, video, ecommerce",
-   "type": "عن بُعد",
-   "loc": "أي مكان",
-   "sal": "30000–50000",
-   "d": "2026-12-22T22:51:47+00:00",
-   "u": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
-   "x": "About the Role Awe Inspired is looking for a full-time, remote video editor based outside the US to help scale our video program as we create more content than ever across the brand. You'll edit everything from organic a…",
    "s": "RemoteOK"
   },
   {
@@ -188,18 +176,6 @@
    "d": "2026-12-02T20:02:27",
    "u": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
    "x": "CT Marketing Agency is seeking skilled Freelance Copywriters to write high-quality, SEO-driven content for eCommerce and lead generation websites. This is a freelance, project-based writing role. The ideal candidate has…",
-   "s": "Remotive"
-  },
-  {
-   "t": "Full-Stack Developer",
-   "co": "Fluence International, Inc.",
-   "cat": "Software Development",
-   "type": "contract",
-   "loc": "Worldwide",
-   "sal": "$3.5k–$5k/month",
-   "d": "2026-11-29T18:56:57",
-   "u": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
-   "x": "We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic-assisted therapy and mental health. You…",
    "s": "Remotive"
   }
  ]
