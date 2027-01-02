@@ -1,51 +1,59 @@
 {
- "updated": "2027-01-01 06:18 (توقيت القاهرة)",
+ "updated": "2027-01-02 06:07 (توقيت القاهرة)",
  "sources": "BBC عربي، الجزيرة، BBC Business، CNBC Markets، WSJ Markets، BBC World",
  "stats": {
   "feeds_ok": 6,
   "feeds_failed": [],
-  "items": 18
+  "items": 19
  },
  "items": [
   {
-   "t": "Four things to consider as energy prices soar",
-   "u": "https://www.bbc.co.uk/news/articles/crm4rygl4m3o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC Business",
-   "x": "Household energy bills are about to increase but there are ways to keep a lid on your expenditure.",
-   "d": "2027-01-01T01:34:37+00:00",
-   "c": "prices"
+   "t": "هل يصمد الاقتصاد الإيراني أمام تجدد الحرب؟",
+   "u": "https://www.aljazeera.net/ebusiness/2027/1/2/%d9%87%d9%84-%d9%8a%d8%b5%d9%85%d8%af-%d8%a7%d9%84%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af-%d8%a7%d9%84%d8%a5%d9%8a%d8%b1%d8%a7%d9%86%d9%8a-%d8%a3%d9%85%d8%a7%d9%85-%d8%aa%d8%ac%d8%af%d8%af?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "انكماش اقتصادي يتجاوز 10% وتضخم يقترب من 95% وتراجع حاد في الإيرادات النفطية، فإلى متى يستطيع اقتصاد إيران تحمل الحرب والحصار؟",
+   "d": "2027-01-02T03:27:59+03:00",
+   "c": "money"
   },
   {
-   "t": "Energy bills rise for millions as new price cap kicks in",
+   "t": "تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟",
+   "u": "https://www.aljazeera.net/ebusiness/2027/1/2/%d8%aa%d8%ac%d8%af%d8%af-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d8%b9%d9%84%d9%89-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%87%d9%84-%d9%8a%d8%aa%d8%ac%d8%a7%d9%88%d8%b2-%d8%a7%d9%84%d9%86%d9%81%d8%b7-100?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "بعد ارتفاع خام برنت إلى أكثر من 90 دولارا، يهدد تجدد الحرب على إيران بتقويض توقعات تراجع أسعار النفط في 2027، وسط مخاوف من اضطراب إمدادات الخليج.",
+   "d": "2027-01-02T00:39:11+03:00",
+   "c": "money"
+  },
+  {
+   "t": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+   "u": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+   "s": "BBC World",
+   "x": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
+   "d": "2027-01-01T23:42:46+00:00",
+   "c": "boycott"
+  },
+  {
+   "t": "أموريم يسعى لاستعادة أحد نجومه السابقين.. ويونايتد يطلب 60 مليون يورو",
+   "u": "https://www.aljazeera.net/sport/2027/1/2/%d8%a3%d9%85%d9%88%d8%b1%d9%8a%d9%85-%d9%8a%d8%b3%d8%b9%d9%89-%d9%84%d8%a7%d8%b3%d8%aa%d8%b9%d8%a7%d8%af%d8%a9-%d8%a3%d8%ad%d8%af-%d9%86%d8%ac%d9%88%d9%85%d9%87?traffic_source=rss",
+   "s": "الجزيرة",
+   "x": "دفعت إصابة البرازيلي إندريك ميلان الإيطالي إلى فتح مفاوضات رسمية مع مانشستر يونايتد لضم الإيفواري عماد ديالو، الذي تألق تحت قيادة مدربه السابق روبن أموريم.",
+   "d": "2027-01-01T23:30:00+03:00",
+   "c": "money"
+  },
+  {
+   "t": "Energy bills rise for millions as price cap jumps by 26%",
    "u": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
    "s": "BBC Business",
-   "x": "Costs are going up by 26% but more than 20 million households will receive a one-off £100 payment.",
-   "d": "2027-01-01T00:03:35+00:00",
+   "x": "Gas and electricity costs rise as the weather turns colder but 20 million homes will get a £100 payment.",
+   "d": "2027-01-01T10:43:50+00:00",
    "c": "prices"
   },
   {
-   "t": "\"لديهم المال\".. سائق يخدع مسنّة ويستولي على 26 ألف دولار أجراً لرحلة قصيرة",
-   "u": "https://www.aljazeera.net/misc/2027/1/1/%d9%84%d8%af%d9%8a%d9%87%d9%85-%d8%a7%d9%84%d9%85%d8%a7%d9%84-%d8%b3%d8%a7%d8%a6%d9%82-%d9%8a%d8%ae%d8%af%d8%b9-%d9%85%d8%b3%d9%86%d8%a9-%d9%88%d9%8a%d8%b3%d8%aa%d9%88%d9%84%d9%8a?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "رحلة قصيرة إلى المنزل تكلف مسنّة أكثر من 26 ألف دولار والشرطة تقبض على السائق المحتال.",
-   "d": "2026-12-31T22:22:51+03:00",
-   "c": "money"
-  },
-  {
-   "t": "بتكوين تخسر 42% في 2026 ومخاطر الفائدة والحوسبة الكمية تهدد تعافيها",
-   "u": "https://www.aljazeera.net/ebusiness/2027/1/1/%d8%a8%d8%aa%d9%83%d9%88%d9%8a%d9%86-%d8%aa%d8%ae%d8%b3%d8%b1-42-%d9%81%d9%8a-2026-%d9%88%d9%85%d8%ae%d8%a7%d8%b7%d8%b1-%d8%a7%d9%84%d9%81%d8%a7%d8%a6%d8%af%d8%a9?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "سجلت بتكوين أسوأ أداء سنوي منذ 2022 بخسائر تناهز 42%، رغم انتعاشها فوق 50 ألف دولار، مع مخاوف من استمرار ضغوط الفائدة ومخاطر الحوسبة الكمية خلال 2027.",
-   "d": "2026-12-31T21:23:42+03:00",
-   "c": "money"
-  },
-  {
-   "t": "النفط يختتم 2026 بمكاسب تصل إلى 48% هي الأكبر في 5 سنوات",
-   "u": "https://www.aljazeera.net/ebusiness/2027/1/1/%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%8a%d8%ae%d8%aa%d8%aa%d9%85-2026-%d8%a8%d9%85%d9%83%d8%a7%d8%b3%d8%a8-%d8%aa%d8%b5%d9%84-%d8%a5%d9%84%d9%89-48-%d9%87%d9%8a-%d8%a7%d9%84%d8%a3%d9%83%d8%a8%d8%b1?traffic_source=rss",
-   "s": "الجزيرة",
-   "x": "حقق النفط أكبر مكاسب سنوية منذ 2021، إذ صعد خام برنت 48% والخام الأمريكي 41% في 2026، مدفوعين بتداعيات الحرب على إيران واضطرابات الإمدادات وتصاعد التوترات في الشرق الأوسط.",
-   "d": "2026-12-31T21:08:58+03:00",
-   "c": "money"
+   "t": "The strongest El Niño in decades is set to push up shipping and food prices in 2027",
+   "u": "https://www.cnbc.com/2027/01/01/el-nino-shipping-costs-food-prices-2027.html",
+   "s": "CNBC Markets",
+   "x": "The strongest El Niño since 1950 could raise shipping costs and food prices in 2027 as weather disrupts crop production and complicates freight routes.",
+   "d": "2027-01-01T05:01:01+00:00",
+   "c": "prices"
   },
   {
    "t": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
